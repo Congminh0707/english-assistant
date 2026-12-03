@@ -2,12 +2,15 @@ import {
   applyFood,
   clampStat,
   decayStats,
+  displayStageFor,
   FOODS,
   isFoodId,
+  isStageUnlocked,
   levelFromTotalXp,
   PAT_LIMIT_PER_HOUR,
   PAT_MOOD_GAIN,
   stageForLevel,
+  type PetStage,
   type PetStats
 } from '@shared/pet'
 import type { PetState } from '@shared/schemas/pet'
@@ -100,6 +103,23 @@ export class PetService {
     return state
   }
 
+  /**
+   * Chọn ngoại hình: bất kỳ giai đoạn nào đã mở khoá (cấp 50 vẫn dùng lại được trứng).
+   * Chọn giai đoạn cao nhất = quay về chế độ tự theo tiến hoá (lưu null).
+   */
+  setStage(stage: PetStage): PetState {
+    this.tick()
+    const row = this.row()
+    const { level } = levelFromTotalXp(row.totalXp)
+    if (!isStageUnlocked(level, stage)) throw new AppError('LEVEL_TOO_LOW', 'errors.levelTooLow')
+    const displayStage = stage === stageForLevel(level) ? null : stage
+    const now = this.deps.clock.now()
+    this.deps.pets.update(row.id, { displayStage }, now)
+    const state = this.toState({ ...row, displayStage })
+    this.deps.bus.emit('pet.updated', state)
+    return state
+  }
+
   /** Hồi năng lượng khi đang ngủ (chạy sau tick để không bị trừ ngược) */
   rest(energyGain: number): PetState {
     this.tick()
@@ -124,7 +144,8 @@ export class PetService {
     return {
       name: row.name,
       characterId: normalizeCharacterId(row.characterId),
-      stage: stageForLevel(level),
+      stage: displayStageFor(level, row.displayStage),
+      maxStage: stageForLevel(level),
       level,
       xpInLevel,
       xpForNext,

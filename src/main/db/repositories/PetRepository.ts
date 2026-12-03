@@ -18,6 +18,7 @@ export type PetUpdate = Partial<
     | 'lastTickAt'
     | 'name'
     | 'equipped'
+    | 'displayStage'
   >
 >
 
@@ -42,6 +43,7 @@ export class PetRepository {
       energy: 80,
       affection: 0,
       equipped: '[]',
+      displayStage: null,
       lastTickAt: now,
       createdAt: now,
       updatedAt: now,

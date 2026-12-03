@@ -74,7 +74,8 @@ erDiagram
 | hunger, mood, energy | REAL | 0–100 |
 | affection | INTEGER | |
 | equipped | TEXT | Mảng JSON phụ kiện đang đeo (`["acc:bow"]`), mặc định `[]` — migration 0003 |
-| stage | TEXT | `egg`/`baby`/`teen`/`adult`/`legend` |
+| stage | TEXT | `egg`/`baby`/`teen`/`adult`/`legend` — **không lưu**, tính từ level (`stageForLevel`) |
+| display_stage | TEXT NULL | Ngoại hình người dùng chọn trong trang Thú cưng (migration 0012, 2026-12-03): giai đoạn đã mở khoá nào cũng dùng lại được (cấp 50 vẫn dùng trứng). `NULL` = theo giai đoạn cao nhất. Giá trị vượt quá giai đoạn mở khoá bị bỏ qua (`displayStageFor`). `PetState.stage` = ngoại hình hiển thị, `PetState.maxStage` = giai đoạn mở khoá (dùng cho tiến hoá/ăn mừng) |
 | equipped | TEXT JSON | `{ "hat": "item:hat:straw", "glasses": null }` |
 | last_tick_at | INTEGER | Để tính giảm chỉ số khi app tắt |
 | position | TEXT JSON | Vị trí màn hình lần cuối `{displayId, x, y}` |

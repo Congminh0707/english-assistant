@@ -2,6 +2,11 @@
 
 Mỗi lần phát hành ghi một mục (tiếng Việt). `scripts/release/check-version.mjs` yêu cầu mục cho phiên bản mới nếu file này tồn tại.
 
+## 2.6.0 — 2026-12-03
+
+- Thú cưng lên cấp vẫn dùng lại được các dạng đã qua (ví dụ cấp 50 vẫn dùng trứng): trang Thú cưng → cây tiến hoá → "Dùng dạng này"; đổi dạng không bị tính là tiến hoá
+- Sửa bong bóng thẻ ôn của mascot bị cắt phần trên khi nghĩa/đáp án dài (cửa sổ mascot cao hơn)
+
 ## 2.5.0 — 2026-11-27
 
 - Bài đọc B1–C2: soạn lại bài tập 51 bài, thêm hai dạng mới là nối tiêu đề với đoạn văn và điền tóm tắt từ ngân hàng từ; thêm câu hỏi suy luận và đoán nghĩa từ theo ngữ cảnh

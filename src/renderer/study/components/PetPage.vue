@@ -9,7 +9,7 @@ import {
   normalizeCharacterId,
   type CharacterId
 } from '@shared/characters'
-import { nextStage, PET_STAGES } from '@shared/pet'
+import { nextStage, PET_STAGES, type PetStage } from '@shared/pet'
 import type { ShopItem, ShopState } from '@shared/schemas/shop'
 import { invoke, IpcError } from '@renderer/shared/ipc'
 import { usePetStore } from '@renderer/shared/stores/pet'
@@ -97,6 +97,20 @@ function lockText(id: CharacterId): string {
   return shop.value.coins < item.price
     ? t('shop.tooExpensive', { n: item.price - shop.value.coins })
     : ''
+}
+
+/** Dùng lại ngoại hình của giai đoạn đã mở khoá (vd cấp 50 vẫn dùng được trứng) */
+async function useStage(stage: PetStage): Promise<void> {
+  if (busy.value) return
+  busy.value = true
+  try {
+    await petStore.setStage(stage)
+    emit('changed')
+  } catch (err) {
+    say(t(err instanceof IpcError ? err.info.messageKey : 'errors.unknown'))
+  } finally {
+    busy.value = false
+  }
 }
 
 const loadFailed = ref(false)
@@ -259,8 +273,23 @@ onMounted(load)
           {{ pet.level < s.minLevel ? '???' : t(`pet.stage.${s.stage}`) }}
         </div>
         <div class="muted small">{{ t('study.pet.fromLevel', { level: s.minLevel }) }}</div>
+        <template v-if="viewing === current && pet.level >= s.minLevel">
+          <button v-if="pet.stage === s.stage" type="button" class="btn btn--sm btn--block" disabled>
+            {{ t('study.pet.usingStage') }}
+          </button>
+          <button
+            v-else
+            type="button"
+            class="btn btn--sm btn--block btn--primary"
+            :disabled="busy"
+            @click="useStage(s.stage)"
+          >
+            {{ t('study.pet.useStage') }}
+          </button>
+        </template>
       </article>
     </div>
+    <p class="muted small">{{ t('study.pet.stageHint') }}</p>
   </section>
 </template>
 

@@ -24,7 +24,8 @@ export function useEvolution(pet: Ref<PetState | null>): {
   const evolution = ref<EvolutionEvent | null>(null)
 
   watch(
-    () => (pet.value ? `${pet.value.characterId}/${pet.value.stage}` : ''),
+    // Dùng maxStage (mở khoá theo level), không phải stage đang hiển thị: đổi ngoại hình không phải tiến hoá
+    () => (pet.value ? `${pet.value.characterId}/${pet.value.maxStage}` : ''),
     (key) => {
       const p = pet.value
       if (!key || !p) return
@@ -35,17 +36,17 @@ export function useEvolution(pet: Ref<PetState | null>): {
       } catch {
         /* không có localStorage: coi như chưa xem */
       }
-      if (seen && rank(p.stage) > rank(seen)) {
+      if (seen && rank(p.maxStage) > rank(seen)) {
         evolution.value = {
           character: p.characterId,
           name: p.name,
           from: seen,
-          to: p.stage,
+          to: p.maxStage,
           accessories: p.equipped
         }
       }
       try {
-        localStorage.setItem(storeKey, p.stage)
+        localStorage.setItem(storeKey, p.maxStage)
       } catch {
         /* bỏ qua */
       }

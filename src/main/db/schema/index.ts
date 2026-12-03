@@ -39,6 +39,8 @@ export const petStates = sqliteTable(
     affection: integer('affection').notNull().default(0),
     /** Phụ kiện đang đeo: mảng JSON id ('acc:bow'...) */
     equipped: text('equipped').notNull().default('[]'),
+    /** Giai đoạn ngoại hình người dùng chọn (≤ giai đoạn đã mở khoá); null = theo giai đoạn cao nhất */
+    displayStage: text('display_stage'),
     lastTickAt: integer('last_tick_at').notNull(),
     ...timestamps
   },

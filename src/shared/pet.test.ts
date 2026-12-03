@@ -20,6 +20,8 @@ import {
   PET_STAT_MAX,
   PET_STAT_MIN,
   stageForLevel,
+  displayStageFor,
+  isStageUnlocked,
   xpForNextLevel
 } from './pet'
 
@@ -85,6 +87,16 @@ describe('level', () => {
     expect(stageForLevel(10)).toBe('teen')
     expect(stageForLevel(25)).toBe('adult')
     expect(stageForLevel(50)).toBe('legend')
+  })
+
+  it('ngoại hình: dùng lại được giai đoạn đã qua, không chọn được giai đoạn chưa mở', () => {
+    expect(displayStageFor(50, null)).toBe('legend')
+    expect(displayStageFor(50, 'egg')).toBe('egg')
+    expect(displayStageFor(50, 'teen')).toBe('teen')
+    expect(displayStageFor(10, 'legend')).toBe('teen') // chưa mở khoá → về giai đoạn cao nhất
+    expect(displayStageFor(10, 'bậy')).toBe('teen')
+    expect(isStageUnlocked(50, 'egg')).toBe(true)
+    expect(isStageUnlocked(9, 'teen')).toBe(false)
   })
 })
 

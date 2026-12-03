@@ -8,6 +8,7 @@ export const INVOKE_CHANNELS = [
   'pet:get',
   'pet:pat',
   'pet:feed',
+  'pet:set-stage',
   'inventory:list',
   'settings:get-all',
   'settings:set',

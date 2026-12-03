@@ -295,12 +295,14 @@ function onVisibilityChange(): void {
 /** Ngoại hình hiện tại: nhân vật + giai đoạn tiến hoá */
 const character = computed(() => normalizeCharacterId(petStore.pet?.characterId ?? ''))
 const stage = computed(() => petStore.pet?.stage ?? 'baby')
+/** Giai đoạn mở khoá theo level: chỉ nó mới tính là "tiến hoá" (đổi ngoại hình không ăn mừng) */
+const maxStage = computed(() => petStore.pet?.maxStage ?? 'baby')
 const size = computed(() => Math.round(48 * settingsStore.settings['mascot.scale'] * SIZE_FACTOR))
 
 /** Lên giai đoạn mới (lên cấp qua mốc): ăn mừng. Đổi nhân vật thì không chúc mừng */
 let shown = ''
 watch(
-  () => `${character.value}/${stage.value}`,
+  () => `${character.value}/${maxStage.value}`,
   (next) => {
     const previous = shown
     shown = next
@@ -327,7 +329,7 @@ onMounted(async () => {
   const [settings] = await Promise.all([settingsStore.load(), petStore.load()])
   locale.value = settings['ui.language']
 
-  shown = `${character.value}/${stage.value}`
+  shown = `${character.value}/${maxStage.value}`
   const scale = settings['mascot.scale']
   // Hoạt ảnh tự do của nhân vật đang dùng (nếu có, xem shared/pet/quirks). Trứng chưa có hình để diễn;
   // người dùng tắt chuyển động thì hình đứng yên nên cũng bỏ qua.

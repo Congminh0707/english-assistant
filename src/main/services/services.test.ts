@@ -86,6 +86,22 @@ describe('PetService', () => {
     const next = c.pet.get().mood
     expect(c.pet.pat().mood).toBeGreaterThan(next)
   })
+
+  it('cấp cao vẫn dùng lại được giai đoạn đã qua, không chọn được giai đoạn chưa mở', () => {
+    c.xp.grant({ amount: 100_000, reason: 'test' })
+    const high = c.pet.get()
+    expect(high.maxStage).toBe('adult')
+    expect(high.stage).toBe('adult')
+
+    expect(c.pet.setStage('egg')).toMatchObject({ stage: 'egg', maxStage: 'adult' })
+    expect(c.pet.get().stage).toBe('egg') // lưu bền, không bị tick ghi đè
+    expect(() => c.pet.setStage('legend')).toThrow(/LEVEL_TOO_LOW/)
+    expect(c.pet.get().stage).toBe('egg')
+
+    // Chọn lại giai đoạn cao nhất = tự theo tiến hoá
+    expect(c.pet.setStage('adult').stage).toBe('adult')
+    expect(c.pet.row().displayStage).toBeNull()
+  })
 })
 
 describe('XpService', () => {

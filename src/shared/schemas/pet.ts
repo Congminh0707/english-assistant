@@ -1,9 +1,14 @@
 import { z } from 'zod'
 
+export const PetStageSchema = z.enum(['egg', 'baby', 'teen', 'adult', 'legend'])
+
 export const PetStateSchema = z.object({
   name: z.string(),
   characterId: z.string(),
-  stage: z.enum(['egg', 'baby', 'teen', 'adult', 'legend']),
+  /** Giai đoạn đang hiển thị (người dùng có thể chọn lại giai đoạn đã qua; mặc định = maxStage) */
+  stage: PetStageSchema,
+  /** Giai đoạn cao nhất đã mở khoá theo level — dùng cho tiến hoá, không phụ thuộc lựa chọn hiển thị */
+  maxStage: PetStageSchema,
   level: z.number().int(),
   xpInLevel: z.number().int(),
   xpForNext: z.number().int(),

@@ -23,6 +23,9 @@ gantt
 
 ## Nhật ký tiến độ (cập nhật liên tục)
 
+- [x] (2026-12-03) **Dùng lại ngoại hình đã qua**: thú cưng lên cấp vẫn chọn lại được giai đoạn cũ (vd cấp 50 dùng trứng). Migration `0012` (`pet_states.display_stage`), kênh IPC `pet:set-stage`, `PetService.setStage`, `PetState.maxStage`, nút "Dùng dạng này" ở cây tiến hoá trang Thú cưng. Màn hình tiến hoá và lời ăn mừng của mascot dựa trên `maxStage` nên đổi ngoại hình không bị báo là tiến hoá. Kiểm: `pnpm lint && pnpm test` (876 test), `pnpm typecheck`, `pnpm ui:audit`.
+- [x] (2026-12-03) Cửa sổ mascot cao 580px (trước 440) để thẻ ôn có nghĩa dài không bị cắt phần trên.
+
 - [x] (2026-11-27) **Phát hành v2.5.0**: gộp `feat/reading-advanced` và `feat/shop-characters` vào `master` (fast-forward), `package.json` 2.5.0, `CHANGELOG.md`. Gói `listening-audio` 1.8.0 và content pack 1.7.0 giữ nguyên.
 
 - [x] (2026-11-16, nhánh `feat/shop-characters`, phát hành trong bản 2.5.0) **Gói nhân vật cài bằng tay** ([decisions #69](decisions.md), [05 §12](05-mascot-system.md)): repo công khai chỉ có 5 nhân vật gốc + cơ chế gói `.eapack` trong `userData/character-packs/` (kiểm tra ở main, đăng ký lúc chạy, mục "Gói nhân vật" trong Cài đặt, `pnpm pack:characters`). Đã kiểm cài/gỡ qua `ui:shot`/CDP và `pnpm build:unpack`. 🚧 Còn: chưa chạy qua nút "Cài gói nhân vật…" thật (hộp thoại chọn file chưa tự động hoá); tên thú cưng mặc định của nhân vật gói giữ lại sau khi gỡ.

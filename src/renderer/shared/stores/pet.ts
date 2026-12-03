@@ -26,6 +26,12 @@ export const usePetStore = defineStore('pet', () => {
     return { before, after: pet.value }
   }
 
+  /** Chọn ngoại hình theo một giai đoạn đã mở khoá */
+  async function setStage(stage: PetState['stage']): Promise<PetState> {
+    pet.value = await invoke('pet:set-stage', { stage })
+    return pet.value
+  }
+
   /** Nghe cập nhật do main đẩy xuống; trả về hàm huỷ */
   function listen(): () => void {
     return window.api.on('pet:updated', (state) => {
@@ -33,5 +39,5 @@ export const usePetStore = defineStore('pet', () => {
     })
   }
 
-  return { pet, load, pat, listen }
+  return { pet, load, pat, setStage, listen }
 })

@@ -151,6 +151,18 @@ export function stageForLevel(level: number): PetStage {
   return current
 }
 
+const stageRank = (stage: string): number => PET_STAGES.findIndex((s) => s.stage === stage)
+
+/** Giai đoạn đã mở khoá ở level này thì được phép chọn làm ngoại hình (cấp cao vẫn dùng lại được trứng...) */
+export const isStageUnlocked = (level: number, stage: PetStage): boolean =>
+  stageRank(stage) >= 0 && stageRank(stage) <= stageRank(stageForLevel(level))
+
+/** Ngoại hình hiển thị: lựa chọn của người dùng nếu còn hợp lệ, ngược lại là giai đoạn cao nhất */
+export function displayStageFor(level: number, chosen: string | null | undefined): PetStage {
+  const found = PET_STAGES.find((s) => s.stage === chosen)
+  return found && isStageUnlocked(level, found.stage) ? found.stage : stageForLevel(level)
+}
+
 /** Giai đoạn kế tiếp và level cần đạt; null nếu đã ở giai đoạn cuối */
 export function nextStage(level: number): { stage: PetStage; minLevel: number } | null {
   return PET_STAGES.find((s) => s.minLevel > level) ?? null

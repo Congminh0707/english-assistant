@@ -6,6 +6,7 @@ import {
   InventoryItemSchema,
   MascotReactionSchema,
   MascotSleepSchema,
+  PetStageSchema,
   PetStateSchema
 } from './schemas/pet'
 import { SettingsSchema, SettingUpdateSchema } from './schemas/settings'
@@ -169,6 +170,7 @@ export const invokeContract = {
   'pet:get': { input: z.void(), output: PetStateSchema },
   'pet:pat': { input: z.void(), output: PetStateSchema },
   'pet:feed': { input: z.object({ itemId: z.string().min(1) }), output: PetStateSchema },
+  'pet:set-stage': { input: z.object({ stage: PetStageSchema }), output: PetStateSchema },
   'inventory:list': { input: z.void(), output: z.array(InventoryItemSchema) },
   'settings:get-all': { input: z.void(), output: SettingsSchema },
   'settings:set': { input: SettingUpdateSchema, output: SettingsSchema },

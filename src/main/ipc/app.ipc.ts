@@ -25,6 +25,7 @@ export function registerAppIpc(
   handle('pet:get', () => c.pet.get())
   handle('pet:pat', () => c.pet.pat())
   handle('pet:feed', ({ itemId }) => c.pet.feed(itemId))
+  handle('pet:set-stage', ({ stage }) => c.pet.setStage(stage))
   handle('inventory:list', () => c.inventory.list())
   handle('settings:get-all', () => c.settings.all())
   handle('settings:set', ({ key, value }) => c.settings.setFromRenderer(key, value))

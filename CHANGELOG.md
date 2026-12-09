@@ -2,6 +2,11 @@
 
 Mỗi lần phát hành ghi một mục (tiếng Việt). `scripts/release/check-version.mjs` yêu cầu mục cho phiên bản mới nếu file này tồn tại.
 
+## 2.6.1 — 2026-12-09
+
+- Popup học nhanh của thú cưng xoay hết từ đã lưu: mỗi từ hiện một lần rồi mới lặp; từ đang học hoặc hay quên được hỏi thêm sau khi cả sổ đã đi qua
+- Từ chưa đến hạn hiện nghĩa (Học nhanh) và không đổi lịch ôn
+
 ## 2.6.0 — 2026-12-03
 
 - Thú cưng lên cấp vẫn dùng lại được các dạng đã qua (ví dụ cấp 50 vẫn dùng trứng): trang Thú cưng → cây tiến hoá → "Dùng dạng này"; đổi dạng không bị tính là tiến hoá

@@ -554,3 +554,10 @@ Mẫu:
   6. **Phát hành**: chỉ chủ dự án tự đưa file gói cho người được phép; không đưa vào bộ cài, không commit `private/`.
 - **Đánh đổi**: `private/guest-pack/` là **bản duy nhất, chưa có quản lý phiên bản hay sao lưu** (một bản chép tạm nằm trong thư mục tạm của phiên làm việc) — cần chủ dự án quyết một kho git riêng hoặc sao lưu; thêm mã cơ chế công khai (loader, kiểm tra, UI, công cụ đóng gói); `CharacterId` thành `string` nên mất kiểm tra kiểu theo danh sách cố định cho id của gói; ai cài gói thì tên thú cưng mặc định của nhân vật gói giữ lại sau khi gỡ.
 - **Thay thế đã cân nhắc**: xoá hẳn nhân vật khỏi app (mất công vẽ, trái ý chủ dự án); giữ trong repo nhưng chặn lúc build (hình vẫn nằm trong lịch sử git công khai); gói tải riêng có kênh cập nhật (quá phức tạp so với "đơn giản", cần máy chủ); đặt file gói ngay trong `userData` mà không có giao diện (khó dùng).
+
+## #70 — Popup học nhanh xoay cả sổ từ (2026-12-08) — Đã quyết định
+
+- **Bối cảnh**: mascot hỏi ôn bằng cách bốc trong nhóm thẻ đến hạn sớm nhất. Sổ đã lưu vài trăm từ thì popup vẫn lặp một vài từ đến hạn; phần còn lại không được hiện.
+- **Quyết định**: một vòng (`src/shared/quickWords.ts`) đi qua mọi thẻ `en_vi` còn dùng. Lượt đầu không lặp. Từ đến hạn được hỏi (trắc nghiệm, chấm FSRS) và đứng trước; từ đang học, hay quên hoặc độ nhớ thấp có 3 suất, từ đến hạn còn lại 2 suất, suất thêm chỉ sau khi cả sổ đã hiện một lần và được rải cách nhau. Từ chưa đến hạn (kể cả từ mới vượt hạn mức ngày) hiện nghĩa, không chấm lịch. Khi không còn từ cần hỏi, cuối lượt đầu xen một từ mới. Bỏ qua thì từ đó về cuối vòng nếu không còn suất. Vòng chỉ nằm trong bộ nhớ, tắt app thì xáo lại. Từ vừa ôn vẫn ẩn theo `review.hideMinutes`.
+- **Lý do**: kho lớn phải được xoay hết; từ yếu vẫn gặp thường hơn, nhưng không chiếm popup trước khi các từ khác xuất hiện.
+- **Đánh đổi**: từ chưa đến hạn hiện nghĩa ngay (không kiểm tra nhớ) để khỏi đụng lịch FSRS; một vòng hàng trăm từ thì suất thêm của từ yếu đến khá muộn; vòng không sống sót qua lần tắt app.

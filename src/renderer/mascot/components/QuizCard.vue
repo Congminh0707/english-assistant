@@ -115,7 +115,11 @@ onUnmounted(() => {
     </div>
     <div class="head">
       <span class="title">{{
-        quiz.kind === 'review' ? t('quiz.reviewTitle') : t('quiz.newTitle')
+        quiz.kind === 'review'
+          ? t('quiz.reviewTitle')
+          : quiz.kind === 'recall'
+            ? t('quiz.recallTitle')
+            : t('quiz.newTitle')
       }}</span>
       <span v-if="quiz.kind === 'review' && quiz.dueCount > 1" class="muted">
         {{ t('quiz.dueLeft', { count: quiz.dueCount }) }}

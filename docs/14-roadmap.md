@@ -23,6 +23,10 @@ gantt
 
 ## Nhật ký tiến độ (cập nhật liên tục)
 
+- [x] (2026-12-09) **Phát hành v2.6.1**: popup học nhanh xoay cả sổ từ. `package.json` 2.6.1, `CHANGELOG.md`. Gói từ điển và gói âm thanh giữ nguyên. Đẩy `master` sang nhánh `release` để workflow tạo tag `v2.6.1`.
+
+- [x] (2026-12-08) **Popup học nhanh xoay cả sổ từ**: mascot không lặp vài từ đến hạn trong khi sổ đã có hàng trăm từ. `src/shared/quickWords.ts` xếp một vòng — mỗi từ một lần, từ cần ôn có thêm suất sau khi hết vòng, từ chưa đến hạn hiện nghĩa (`recall`) không chấm FSRS, kho đang nghỉ thì xen một từ mới. [07](07-learning-modules.md), [05](05-mascot-system.md), [decisions #70](decisions.md). `pnpm lint` 0 lỗi, `pnpm test` 885 qua, `pnpm ui:audit` 0 lỗi.
+
 - [x] (2026-12-03) **Dùng lại ngoại hình đã qua**: thú cưng lên cấp vẫn chọn lại được giai đoạn cũ (vd cấp 50 dùng trứng). Migration `0012` (`pet_states.display_stage`), kênh IPC `pet:set-stage`, `PetService.setStage`, `PetState.maxStage`, nút "Dùng dạng này" ở cây tiến hoá trang Thú cưng. Màn hình tiến hoá và lời ăn mừng của mascot dựa trên `maxStage` nên đổi ngoại hình không bị báo là tiến hoá. Kiểm: `pnpm lint && pnpm test` (876 test), `pnpm typecheck`, `pnpm ui:audit`.
 - [x] (2026-12-03) Cửa sổ mascot cao 580px (trước 440) để thẻ ôn có nghĩa dài không bị cắt phần trên.
 

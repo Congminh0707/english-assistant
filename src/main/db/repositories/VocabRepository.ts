@@ -567,4 +567,15 @@ export class VocabRepository {
       .get()
     return Number(row?.n ?? 0)
   }
+
+  /** contentId đã được ôn sau mốc (bất kỳ dạng thẻ) — popup học nhanh không hiện lại từ vừa ôn */
+  contentIdsReviewedSince(profileId: string, sinceMs: number): Set<string> {
+    const rows = this.db
+      .select({ contentId: srsCards.contentId })
+      .from(srsReviews)
+      .innerJoin(srsCards, eq(srsCards.id, srsReviews.cardId))
+      .where(and(eq(srsReviews.profileId, profileId), sql`${srsReviews.reviewedAt} > ${sinceMs}`))
+      .all()
+    return new Set(rows.map((r) => r.contentId))
+  }
 }

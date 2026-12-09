@@ -347,16 +347,58 @@ describe('SrsService + MicroLearningService', () => {
     c.settings.set('learning.level', 'A1_1')
   })
 
-  it('không có thẻ đến hạn → giới thiệu từ mới đúng trình độ, chưa lưu', () => {
+  it('không có thẻ đến hạn → xoay hết từ đã lưu rồi mới giới thiệu từ mới', () => {
     c.vocab.save({ contentId: 'word:en:left', text: 'left' })
     c.vocab.save({ contentId: 'word:en:leave', text: 'leave' })
     clock.advance(-60_000) // thẻ vừa tạo chưa đến hạn
-    const quiz = c.micro.next()
-    expect(quiz?.kind).toBe('new')
-    if (quiz?.kind === 'new') {
-      expect(quiz.lemma).toBe('go') // từ duy nhất cùng level, thuộc danh sách chuẩn, chưa lưu
-      expect(quiz.vi[0]).toBe('đi')
+    const shown: string[] = []
+    for (let i = 0; i < 2; i++) {
+      const quiz = c.micro.next()
+      expect(quiz?.kind).toBe('recall')
+      if (quiz?.kind === 'recall') shown.push(quiz.lemma)
     }
+    expect(shown.sort()).toEqual(['leave', 'left'])
+    const fresh = c.micro.next()
+    expect(fresh?.kind).toBe('new')
+    if (fresh?.kind === 'new') {
+      expect(fresh.lemma).toBe('go') // từ duy nhất cùng level, thuộc danh sách chuẩn, chưa lưu
+      expect(fresh.vi[0]).toBe('đi')
+    }
+  })
+
+  it('popup học nhanh không lặp từ cho đến khi xoay hết kho đang đến hạn', () => {
+    for (const w of ['go', 'apple', 'left', 'leave', 'ponder']) {
+      c.vocab.save({ contentId: `word:en:${w}`, text: w })
+    }
+    const seen = new Set<string>()
+    for (let i = 0; i < 5; i++) {
+      const quiz = c.micro.next()
+      expect(quiz?.kind).toBe('review')
+      if (quiz?.kind === 'review') seen.add(quiz.lemma)
+    }
+    expect(seen).toEqual(new Set(['go', 'apple', 'left', 'leave', 'ponder']))
+    const again = c.micro.next()
+    expect(again?.kind).toBe('review')
+    if (again?.kind === 'review') expect(seen.has(again.lemma)).toBe(true)
+  })
+
+  it('bỏ qua một từ thì từ kế tiếp là từ khác; từ vừa ôn bị ẩn khi còn từ khác', () => {
+    c.vocab.save({ contentId: 'word:en:go', text: 'go' })
+    c.vocab.save({ contentId: 'word:en:apple', text: 'apple' })
+    const first = c.micro.next()
+    expect(first?.kind).toBe('review')
+    const second = c.micro.next()
+    expect(second?.kind).toBe('review')
+    if (first?.kind === 'review' && second?.kind === 'review') {
+      expect(second.lemma).not.toBe(first.lemma)
+    }
+
+    c.settings.set('review.hideMinutes', 30)
+    if (second?.kind !== 'review') throw new Error('expected review')
+    c.micro.answer(second.id, 0, 1000)
+    const third = c.micro.next()
+    expect(third?.kind === 'review' || third?.kind === 'recall').toBe(true)
+    if (third && third.kind !== 'new') expect(third.lemma).not.toBe(second.lemma)
   })
 
   it('hỏi ôn thẻ đến hạn: trả lời đúng nhanh → lịch ôn lùi về sau, +2 XP, ghi nhật ký', () => {
@@ -1278,8 +1320,9 @@ describe('thẻ ôn tập nhiều hướng', () => {
     saveAndGraduate('go', 'I go to school.')
     clock.advance(DAY + 1000)
     const quiz = c.micro.next()
-    // Thẻ en_vi của "go" chưa đến hạn lại ngay; câu hỏi (nếu có) không phải ôn thẻ phụ
-    expect(quiz === null || quiz.kind === 'new').toBe(true)
+    // Chỉ thẻ en_vi của "go": hỏi nếu đến hạn, không thì nhắc nghĩa — không hỏi thẻ phụ
+    expect(quiz?.kind === 'recall' || quiz?.kind === 'review').toBe(true)
+    if (quiz && quiz.kind !== 'new') expect(quiz.lemma).toBe('go')
   })
 })
 

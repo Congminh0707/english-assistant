@@ -25,10 +25,26 @@ export const NewWordQuizSchema = z.object({
   example: z.object({ en: z.string(), vi: z.string().nullable() }).nullable()
 })
 
-export const QuizSchema = z.discriminatedUnion('kind', [ReviewQuizSchema, NewWordQuizSchema])
+/** Từ đã lưu nhưng chưa đến hạn hỏi: hiện nghĩa để xoay cả sổ, không chấm SRS */
+export const RecallQuizSchema = z.object({
+  kind: z.literal('recall'),
+  id: z.string(),
+  lemma: z.string(),
+  ipa: z.string().nullable(),
+  pos: z.array(z.string()),
+  vi: z.array(z.string()),
+  example: z.object({ en: z.string(), vi: z.string().nullable() }).nullable()
+})
+
+export const QuizSchema = z.discriminatedUnion('kind', [
+  ReviewQuizSchema,
+  NewWordQuizSchema,
+  RecallQuizSchema
+])
 export type Quiz = z.infer<typeof QuizSchema>
 export type ReviewQuiz = z.infer<typeof ReviewQuizSchema>
 export type NewWordQuiz = z.infer<typeof NewWordQuizSchema>
+export type RecallQuiz = z.infer<typeof RecallQuizSchema>
 
 export const QuizAnswerInputSchema = z.object({
   quizId: z.string(),

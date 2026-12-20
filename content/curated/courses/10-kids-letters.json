@@ -1,0 +1,84 @@
+{
+  "license": "proprietary-own",
+  "course": {
+    "id": "kids-letters",
+    "title": "Chữ cái và âm (cho bé)",
+    "summary": "Bé học 26 chữ cái qua từ khoá có hình, bố mẹ học cách đọc âm gọn và câu nói với con. Mỗi bài một buổi 10–12 phút ngồi học cùng nhau.",
+    "icon": "🔤",
+    "levelFrom": "PA1_1",
+    "levelTo": "PA1_1",
+    "order": 10,
+    "audience": "child"
+  },
+  "units": [
+    {
+      "id": "letters-a-h",
+      "title": "Chữ A–H",
+      "summary": "A, B, C, D, E, F, G, H và từ khoá: apple, ball, cat, dog…",
+      "steps": [
+        {
+          "kind": "lesson",
+          "id": "parenting.praise"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsletters.a-d"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsletters.e-h"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsletters.review-a-h"
+        }
+      ]
+    },
+    {
+      "id": "letters-i-p",
+      "title": "Chữ I–P",
+      "summary": "I, J, K, L, M, N, O, P và từ khoá: kite, lion, monkey, pig…",
+      "steps": [
+        {
+          "kind": "lesson",
+          "id": "parenting.commands"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsletters.i-l"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsletters.m-p"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsletters.review-i-p"
+        }
+      ]
+    },
+    {
+      "id": "letters-q-z",
+      "title": "Chữ Q–Z",
+      "summary": "Q đến Z và ôn cả bảng chữ cái: queen, sun, tiger, zebra…",
+      "steps": [
+        {
+          "kind": "lesson",
+          "id": "kidsletters.q-t"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsletters.u-z"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsletters.review-q-z"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsletters.review-all"
+        }
+      ]
+    }
+  ]
+}

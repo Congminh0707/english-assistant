@@ -1,0 +1,204 @@
+{
+  "license": "proprietary-own",
+  "course": {
+    "id": "kids-start",
+    "title": "Bước đầu (cho bé)",
+    "summary": "Bé học từ qua hình, bố mẹ học câu nói với con. Mỗi bài một buổi 10–15 phút ngồi học cùng nhau.",
+    "icon": "🐣",
+    "levelFrom": "PA1_1",
+    "levelTo": "PA1_2",
+    "order": 11,
+    "audience": "child"
+  },
+  "units": [
+    {
+      "id": "body",
+      "title": "Cơ thể bé",
+      "summary": "Đầu, mắt, tai, tay, chân và các bộ phận khác.",
+      "steps": [
+        {
+          "kind": "lesson",
+          "id": "parenting.start-finish"
+        },
+        {
+          "kind": "lesson",
+          "id": "parenting.what-is-this"
+        },
+        {
+          "kind": "lesson",
+          "id": "parenting3.repeat-after-me"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidstown.body-1"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidstown.body-2"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidstown.body-3"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsreviewtown.body"
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "title": "Quần áo & đồ trong nhà",
+      "summary": "Áo khoác, ủng, ghế sofa, gương, cái cốc…",
+      "steps": [
+        {
+          "kind": "lesson",
+          "id": "parenting.praise"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidstown.home-1"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidstown.home-2"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidstown.home-3"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsreviewtown.home"
+        }
+      ]
+    },
+    {
+      "id": "tasty",
+      "title": "Món ngon",
+      "summary": "Trái cây, món ăn và đồ uống: thanh long, phở, sữa chua…",
+      "steps": [
+        {
+          "kind": "lesson",
+          "id": "parenting.commands"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidstown.tasty-1"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidstown.tasty-2"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidstown.tasty-3"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsreviewtown.tasty"
+        }
+      ]
+    },
+    {
+      "id": "streets",
+      "title": "Quanh bé",
+      "summary": "Xe cộ và nơi chốn: xe tải, công viên, thư viện…",
+      "steps": [
+        {
+          "kind": "lesson",
+          "id": "parenting3.safe-and-polite"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidstown.streets-1"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidstown.streets-2"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidstown.streets-3"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsreviewtown.streets"
+        }
+      ]
+    },
+    {
+      "id": "jobs",
+      "title": "Nghề nghiệp",
+      "summary": "Bác sĩ, giáo viên, đầu bếp, phi công…",
+      "steps": [
+        {
+          "kind": "lesson",
+          "id": "kidstown.jobs-1"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidstown.jobs-2"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidstown.jobs-3"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsreviewtown.jobs"
+        }
+      ]
+    },
+    {
+      "id": "wild",
+      "title": "Bạn thú hoang dã",
+      "summary": "Vẹt, sóc, hà mã, cá sấu và nhiều con vật khác.",
+      "steps": [
+        {
+          "kind": "lesson",
+          "id": "parenting3.keep-going"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidstown.wild-1"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidstown.wild-2"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidstown.wild-3"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsreviewtown.wild"
+        }
+      ]
+    },
+    {
+      "id": "school",
+      "title": "Trường học",
+      "summary": "Đồ dùng ở trường: bút, thước, vở, bàn học…",
+      "steps": [
+        {
+          "kind": "lesson",
+          "id": "kidstown.school-1"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidstown.school-2"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidstown.school-3"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsreviewtown.school"
+        }
+      ]
+    }
+  ]
+}

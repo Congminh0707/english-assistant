@@ -1347,8 +1347,8 @@
       "saveHint": "Lưu mẫu câu này vào sổ thẻ để ôn"
     },
     "parent": {
-      "banner": "Chế độ phụ huynh",
-      "backToKid": "Quay lại màn hình của bé"
+      "banner": "Đang học cùng bé",
+      "letKidPlay": "Cho bé chơi"
     },
     "lessons": {
       "title": "Bài học nền tảng",
@@ -1407,7 +1407,7 @@
       "speakHelp": "Bấm micro và đọc to câu này.",
       "speakWordHelp": "Bấm micro và đọc to từ này.",
       "skipSpeak": "Bỏ qua câu này",
-      "autoSaved": "Đã lưu {n} từ mới của bài vào sổ từ",
+      "autoSaved": "Đã thêm {n} từ mới của bài vào thẻ ôn",
       "translateHelp": "Dịch câu sau sang tiếng Anh.",
       "writeHelp": "Viết bằng tiếng Anh theo đề bài.",
       "respondHelp": "Trả lời câu hỏi bằng tiếng Anh (nói, tối đa 30 giây).",
@@ -1495,6 +1495,7 @@
       "done": "Hoàn thành khoá",
       "back": "Tất cả khoá học",
       "backToCourse": "Về lộ trình",
+      "empty": "Chưa có khoá học nào cho hồ sơ này. Hãy quay lại sau nhé!",
       "levels": "Từ {from} đến {to}",
       "minutes": "{n} phút",
       "next": "Tiếp theo",

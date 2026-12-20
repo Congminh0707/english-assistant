@@ -1,5 +1,5 @@
 // Tạo gói âm thanh tạo sẵn (MP3, giọng Kokoro) để người dùng tải thêm — không nhét vào bộ cài.
-// Chạy: node scripts/audio/build-listening-audio.mjs [phiên bản=1.0.0] [--base <zip cũ>] [--list]
+// Chạy: node scripts/audio/build-listening-audio.mjs [phiên bản=1.0.0] [--base <zip cũ>] [--cache <thư mục>] [--jobs <n>] [--list]
 // Cần: model Kokoro đã tải trong %APPDATA%/english-assistant/models (bật "Giọng tự nhiên" trong app một lần),
 //      devDependency @breezystack/lamejs (bộ mã hoá MP3, LGPL — chỉ dùng lúc build, không đóng vào app).
 // Gói gồm mọi câu tĩnh (biết trước) mà app đọc to: bài nghe, bài học/ngữ pháp/bài đọc (ví dụ, lưới âm, đoạn đọc,
@@ -10,7 +10,15 @@
 // `--base <zip>`: dùng lại clip đã có trong gói cũ (cùng khoá), chỉ tạo phần còn thiếu — nhanh hơn nhiều khi chỉ thêm nội dung.
 // Đầu ra: content/.build/audio/listening-audio-<ver>.zip (+ .sha256) → đưa lên GitHub Release (docs/15 §7).
 import { createHash } from 'node:crypto'
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  renameSync,
+  statSync,
+  writeFileSync
+} from 'node:fs'
 import { join, resolve } from 'node:path'
 
 // Dùng chung quy ước khoá/giọng và cách dựng câu với app (Node 22.18+ chạy được file .ts thuần kiểu)
@@ -342,16 +350,42 @@ const t0 = Date.now()
 const queue = [...wanted]
   .filter(([key]) => !clips[key])
   .sort(([, a], [, b]) => Number(b.accent === 'uk') - Number(a.accent === 'uk'))
-for (const [key, item] of queue) {
-  const out = await tts.generate(item.text, {
-    voice: PACK_VOICES[item.accent],
-    speed: kokoroSpeed(item.rate)
-  })
+// `--cache <thư mục>`: mỗi clip tạo xong được ghi ra đó ngay (ghi tạm rồi đổi tên), chạy lại thì dùng clip đã có — build dài bị ngắt vẫn làm tiếp được.
+// `--jobs <n>`: tạo n clip song song (mặc định 1; 3 nhanh hơn rõ trên CPU nhiều nhân).
+const argAfter = (flag) => {
+  const i = process.argv.indexOf(flag)
+  return i > 0 ? process.argv[i + 1] : undefined
+}
+const cacheDir = argAfter('--cache') ? resolve(argAfter('--cache')) : null
+const jobs = Math.max(1, Number(argAfter('--jobs')) || 1)
+if (cacheDir) mkdirSync(cacheDir, { recursive: true })
+async function render([key, item]) {
   const name = `${key}.mp3`
-  files[`clips/${name}`] = [new Uint8Array(toMp3(out.audio, out.sampling_rate)), { level: 0 }]
+  const cached = cacheDir ? join(cacheDir, name) : null
+  let mp3
+  if (cached && existsSync(cached)) {
+    mp3 = new Uint8Array(readFileSync(cached))
+  } else {
+    const out = await tts.generate(item.text, {
+      voice: PACK_VOICES[item.accent],
+      speed: kokoroSpeed(item.rate)
+    })
+    mp3 = new Uint8Array(toMp3(out.audio, out.sampling_rate))
+    if (cached) {
+      writeFileSync(`${cached}.tmp`, mp3)
+      renameSync(`${cached}.tmp`, cached)
+    }
+  }
+  files[`clips/${name}`] = [mp3, { level: 0 }]
   clips[key] = name
   if (++n % 25 === 0) console.log(`${n}/${queue.length} (${Math.round((Date.now() - t0) / 1000)}s)`)
 }
+let nextIndex = 0
+await Promise.all(
+  Array.from({ length: jobs }, async () => {
+    while (nextIndex < queue.length) await render(queue[nextIndex++])
+  })
+)
 for (const [id, path] of realRecordings) {
   const key = packClipKey('us', 1, realAudioText(id))
   const name = `${key}.mp3`

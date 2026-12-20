@@ -82,7 +82,16 @@ export class SrsService {
     return minutes > 0 ? now - minutes * 60_000 : undefined
   }
 
-  dueCount(directions: CardDirection[] = [...REVIEW_DIRECTIONS]): number {
+  /**
+   * Hướng thẻ ôn mặc định: các hướng của sổ từ; hồ sơ trẻ em thêm thẻ hình (audio_picture) để thẻ bé học
+   * ở bài học/bản đồ cũng vào phiên ôn và lộ trình hằng ngày của cửa sổ Học tập.
+   */
+  private defaultDirections(): CardDirection[] {
+    const base: CardDirection[] = [...REVIEW_DIRECTIONS]
+    return this.deps.profiles.active().isChild ? [...base, 'audio_picture'] : base
+  }
+
+  dueCount(directions: CardDirection[] = this.defaultDirections()): number {
     const { vocab, profiles, clock } = this.deps
     const profileId = profiles.activeId()
     const now = clock.now()
@@ -98,7 +107,7 @@ export class SrsService {
    */
   dueCards(
     limit = 20,
-    directions: CardDirection[] = [...REVIEW_DIRECTIONS],
+    directions: CardDirection[] = this.defaultDirections(),
     /** false = không ẩn từ vừa ôn (chế độ trẻ em cần lặp lại ngay) */
     bury = true
   ): SrsCardRow[] {

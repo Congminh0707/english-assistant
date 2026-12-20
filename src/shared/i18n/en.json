@@ -1347,8 +1347,8 @@
       "saveHint": "Save this phrase to your cards for review"
     },
     "parent": {
-      "banner": "Parent mode",
-      "backToKid": "Back to the child's screen"
+      "banner": "Learning together with your child",
+      "letKidPlay": "Let your child play"
     },
     "lessons": {
       "title": "Foundation lessons",
@@ -1407,7 +1407,7 @@
       "speakHelp": "Tap the microphone and read this sentence aloud.",
       "speakWordHelp": "Tap the microphone and say this word aloud.",
       "skipSpeak": "Skip this one",
-      "autoSaved": "Saved {n} new word from this lesson to your word list | Saved {n} new words from this lesson to your word list",
+      "autoSaved": "Added {n} new word from this lesson to your review cards | Added {n} new words from this lesson to your review cards",
       "translateHelp": "Translate this sentence into English.",
       "writeHelp": "Write in English for this task.",
       "respondHelp": "Answer the question in English (speak, up to 30 seconds).",
@@ -1495,6 +1495,7 @@
       "done": "Course complete",
       "back": "All courses",
       "backToCourse": "Back to course",
+      "empty": "No courses for this profile yet. Please check back later!",
       "levels": "From {from} to {to}",
       "minutes": "{n} min",
       "next": "Up next",

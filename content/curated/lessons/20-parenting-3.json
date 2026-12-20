@@ -1,0 +1,704 @@
+{
+  "license": "proprietary-own",
+  "unit": {
+    "id": "parenting3",
+    "title": "Học cùng con (3)",
+    "summary": "Cách dạy bé một từ mới (nói theo, đến lượt con), câu an toàn và lịch sự, và cách động viên khi bé không muốn học.",
+    "icon": "🤗",
+    "order": 20
+  },
+  "lessons": [
+    {
+      "id": "parenting3.repeat-after-me",
+      "title": "Dạy bé nói theo",
+      "summary": "Repeat after me., Say it with me., Your turn. — các bước dạy bé một từ mới.",
+      "level": "PA1_1",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Khi nào dùng:** khi dạy bé một từ mới, ví dụ lúc xem thẻ hình hoặc nghe bài trong app. Đi theo bốn bước ngắn:\n\n- **Nghe:** chỉ vào hình, nói từ đó hai lần. Muốn bé chỉ hình thì nói `Show me the cat.`\n- **Nói cùng:** `Say it with me.` hoặc `Repeat after me.` Bố mẹ nói trước, bé nói theo.\n- **Bé tự nói:** `Your turn.` hoặc hỏi `Can you say it?`\n- Bé ngập ngừng thì nói `Let's try together.` Bé nói được thì `One more time.` để nhắc lại, rồi khen `Good listening!`\n\nMỗi lần chỉ dạy 3–5 từ. Bé chỉ đúng hình mà chưa nói được cũng là đã học rồi."
+        },
+        {
+          "type": "examples",
+          "title": "Câu nói với con",
+          "items": [
+            {
+              "en": "Repeat after me.",
+              "vi": "Con nói theo bố mẹ nhé.",
+              "note": "Nói từ mới thật chậm và rõ, rồi dừng lại chờ bé."
+            },
+            {
+              "en": "Say it with me.",
+              "vi": "Cùng nói với bố mẹ nào.",
+              "note": "Bố mẹ và bé nói cùng lúc. Bé nhút nhát sẽ dễ mở miệng hơn."
+            },
+            {
+              "en": "Your turn.",
+              "vi": "Đến lượt con.",
+              "note": "Đưa tay về phía bé khi nói để bé hiểu là đến lượt mình."
+            },
+            {
+              "en": "Can you say it?",
+              "vi": "Con nói được không?",
+              "note": "Hỏi nhẹ nhàng. Bé lắc đầu thì chuyển sang `Let's try together.`"
+            },
+            {
+              "en": "Show me the cat.",
+              "vi": "Con chỉ cho bố mẹ con mèo nào.",
+              "note": "Nói ngắn hơn là `Show me.` Bé chỉ vào hình là được, chưa cần nói.",
+              "picture": "cat"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "Người Việt hay nói `Follow me.` để bảo bé nói theo, nhưng câu này nghĩa là \"đi theo bố mẹ\". Nói đúng: `Repeat after me.` Cũng đừng nói `Your time.` khi muốn nói \"đến lượt con\": câu đúng là `Your turn.`"
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "Look! A cat. Repeat after me: cat.",
+              "vi": "Nhìn này! Con mèo. Con nói theo bố mẹ nhé: cat."
+            },
+            {
+              "speaker": "B",
+              "en": "Cat!",
+              "vi": "Cat!"
+            },
+            {
+              "speaker": "A",
+              "en": "Good! Say it with me. Cat, cat!",
+              "vi": "Giỏi lắm! Cùng nói với bố mẹ nào. Cat, cat!"
+            },
+            {
+              "speaker": "B",
+              "en": "Cat, cat!",
+              "vi": "Cat, cat!"
+            },
+            {
+              "speaker": "A",
+              "en": "Now show me the dog.",
+              "vi": "Giờ con chỉ cho bố mẹ con chó nào."
+            },
+            {
+              "speaker": "B",
+              "en": "Here!",
+              "vi": "Đây ạ!"
+            },
+            {
+              "speaker": "A",
+              "en": "Good listening! Can you say it?",
+              "vi": "Con nghe giỏi lắm! Con nói được không?"
+            },
+            {
+              "speaker": "B",
+              "en": "Dog?",
+              "vi": "Dog ạ?"
+            },
+            {
+              "speaker": "A",
+              "en": "Yes! One more time.",
+              "vi": "Đúng rồi! Thêm một lần nữa nhé."
+            },
+            {
+              "speaker": "B",
+              "en": "Dog!",
+              "vi": "Dog!"
+            },
+            {
+              "speaker": "A",
+              "en": "Your turn. What is this?",
+              "vi": "Đến lượt con. Đây là con gì?"
+            },
+            {
+              "speaker": "B",
+              "en": "Um...",
+              "vi": "Ờ..."
+            },
+            {
+              "speaker": "A",
+              "en": "Let's try together. Cat!",
+              "vi": "Mình cùng thử nào. Cat!"
+            },
+            {
+              "speaker": "B",
+              "en": "Cat!",
+              "vi": "Cat!"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "listen",
+          "say": "Repeat after me.",
+          "prompt": "Câu này nghĩa là gì?",
+          "choices": [
+            "Con nghe bố mẹ đọc nhé.",
+            "Con nói theo bố mẹ nhé.",
+            "Con đi theo bố mẹ nhé."
+          ],
+          "answer": 1
+        },
+        {
+          "type": "listen",
+          "say": "Your turn.",
+          "prompt": "Câu này nghĩa là gì?",
+          "choices": [
+            "Đến lượt mẹ.",
+            "Con quay đi.",
+            "Đến lượt con."
+          ],
+          "answer": 2
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép câu tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "Say it with me.",
+              "right": "Cùng nói với bố mẹ nào."
+            },
+            {
+              "left": "Show me.",
+              "right": "Con chỉ cho bố mẹ xem."
+            },
+            {
+              "left": "One more time.",
+              "right": "Thêm một lần nữa nhé."
+            },
+            {
+              "left": "Good listening!",
+              "right": "Con nghe giỏi lắm!"
+            }
+          ]
+        },
+        {
+          "type": "picture",
+          "word": "Show me the cat.",
+          "listen": true,
+          "choices": [
+            "dog",
+            "cat",
+            "rabbit"
+          ],
+          "answer": 1,
+          "explain": "Bé nghe và chọn hình con mèo."
+        },
+        {
+          "type": "listen",
+          "say": "Can you say it?",
+          "prompt": "Câu này nghĩa là gì?",
+          "choices": [
+            "Con nói được không?",
+            "Con nghe được không?",
+            "Con vẽ được không?"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Show me the apple.",
+          "listen": true,
+          "choices": [
+            "banana",
+            "orange",
+            "apple"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "order",
+          "hint": "Con nói theo bố mẹ nhé.",
+          "answer": "Repeat after me."
+        },
+        {
+          "type": "order",
+          "hint": "Mình cùng thử nào.",
+          "answer": "Let's try together."
+        },
+        {
+          "type": "listen",
+          "say": "Good listening!",
+          "prompt": "Bố mẹ nói câu này khi nào?",
+          "choices": [
+            "Khi muốn bé nói to hơn nữa",
+            "Khi bé nghe kỹ và làm đúng",
+            "Khi bé không chịu nghe lời"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "speak",
+          "say": "Say it with me. Your turn.",
+          "prompt": "Nói theo câu mẫu"
+        }
+      ]
+    },
+    {
+      "id": "parenting3.safe-and-polite",
+      "title": "An toàn và lịch sự",
+      "summary": "Stop!, Hot! Don't touch!, Say please., Say sorry. — giữ bé an toàn và dạy bé nói lịch sự.",
+      "level": "PA1_2",
+      "minutes": 13,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Khi nào dùng:** trong nhà, ở bếp, khi ra đường và khi bé chơi với bạn. Bài này có hai nhóm câu.\n\n- **An toàn:** câu rất ngắn, nói to và rõ để bé dừng ngay: `Stop!`, `Wait!`, `Hot!`, `Don't touch!`, `Be careful!`, `Hold my hand.`\n- **Lịch sự:** nhắc bé nói `please` khi xin đồ, `thank you` khi được cho, `sorry` khi làm bạn buồn: `Say please.`, `Say thank you.`, `Say sorry.`\n- **Chơi với bạn:** `Share with your friend.` (chia đồ chơi cho bạn) và `Clean up!` (dọn đồ chơi khi chơi xong).\n\nBố mẹ cũng nói `please` và `thank you` với bé. Bé học theo việc bố mẹ làm nhiều hơn lời bố mẹ dạy."
+        },
+        {
+          "type": "examples",
+          "title": "Câu nói với con",
+          "items": [
+            {
+              "en": "Stop! Wait!",
+              "vi": "Dừng lại! Đợi đã!",
+              "note": "Giọng chắc và rõ, không cần giải thích dài. Bé an toàn rồi mới giải thích."
+            },
+            {
+              "en": "Hot! Don't touch!",
+              "vi": "Nóng đấy! Đừng chạm vào!",
+              "note": "`Don't` + động từ = đừng làm gì. Dùng gần bếp, ấm nước, bát canh."
+            },
+            {
+              "en": "Be careful! Hold my hand.",
+              "vi": "Cẩn thận! Con nắm tay bố mẹ nhé.",
+              "note": "Khi qua đường, lên xuống cầu thang hoặc ở chỗ đông người.",
+              "picture": "hand"
+            },
+            {
+              "en": "Say please.",
+              "vi": "Con xin đi nào.",
+              "note": "Khi bé đòi đồ. Bé nói `Water, please!` là đủ lịch sự."
+            },
+            {
+              "en": "Say sorry to your friend.",
+              "vi": "Con xin lỗi bạn đi.",
+              "note": "Sau đó khen bé: `Thank you for saying sorry.`"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "Người Việt hay nói `No touch!` (dịch \"không chạm\"). Nói đúng: `Don't touch!` Khi dịch \"xin lỗi bạn\", nhiều người nói `Say sorry with your friend.` Câu đúng dùng `to`: `Say sorry to your friend.`"
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "Stop! Wait!",
+              "vi": "Dừng lại! Đợi đã!"
+            },
+            {
+              "speaker": "B",
+              "en": "Why?",
+              "vi": "Sao thế ạ?"
+            },
+            {
+              "speaker": "A",
+              "en": "The soup is hot. Don't touch!",
+              "vi": "Canh nóng đấy. Đừng chạm vào!"
+            },
+            {
+              "speaker": "B",
+              "en": "Okay. Water!",
+              "vi": "Vâng. Con muốn uống nước!"
+            },
+            {
+              "speaker": "A",
+              "en": "Say please.",
+              "vi": "Con xin đi nào."
+            },
+            {
+              "speaker": "B",
+              "en": "Water, please!",
+              "vi": "Cho con xin nước ạ!"
+            },
+            {
+              "speaker": "A",
+              "en": "Here you go.",
+              "vi": "Nước của con đây."
+            },
+            {
+              "speaker": "B",
+              "en": "Thank you!",
+              "vi": "Con cảm ơn!"
+            },
+            {
+              "speaker": "A",
+              "en": "Lan wants your car. Share with your friend.",
+              "vi": "Bạn Lan muốn chơi xe của con. Con chia cho bạn nhé."
+            },
+            {
+              "speaker": "B",
+              "en": "Here, Lan.",
+              "vi": "Đây, Lan."
+            },
+            {
+              "speaker": "A",
+              "en": "Good job! Now clean up, please.",
+              "vi": "Con giỏi lắm! Giờ mình dọn đồ chơi nào."
+            },
+            {
+              "speaker": "B",
+              "en": "All clean!",
+              "vi": "Dọn xong rồi ạ!"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "listen",
+          "say": "Don't touch!",
+          "prompt": "Câu này nghĩa là gì?",
+          "choices": [
+            "Đừng chạy nhanh!",
+            "Đừng nói to!",
+            "Đừng chạm vào!"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "listen",
+          "say": "Wait!",
+          "prompt": "Câu này nghĩa là gì?",
+          "choices": [
+            "Đợi đã!",
+            "Đi nào!",
+            "Lại đây!"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép câu tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "Stop!",
+              "right": "Dừng lại!"
+            },
+            {
+              "left": "Hot!",
+              "right": "Nóng đấy!"
+            },
+            {
+              "left": "Be careful!",
+              "right": "Cẩn thận nhé!"
+            },
+            {
+              "left": "Clean up!",
+              "right": "Dọn dẹp nào!"
+            },
+            {
+              "left": "Say sorry.",
+              "right": "Con xin lỗi đi."
+            }
+          ]
+        },
+        {
+          "type": "listen",
+          "say": "Say thank you.",
+          "prompt": "Câu này nghĩa là gì?",
+          "choices": [
+            "Con xin lỗi đi nào.",
+            "Con cảm ơn đi nào.",
+            "Con xin đi nào."
+          ],
+          "answer": 1
+        },
+        {
+          "type": "listen",
+          "say": "Share with your friend.",
+          "prompt": "Câu này nghĩa là gì?",
+          "choices": [
+            "Con chơi với bạn nhé.",
+            "Con chào bạn đi nhé.",
+            "Con chia cho bạn nhé."
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "Hold my hand.",
+          "listen": true,
+          "choices": [
+            "foot",
+            "hand",
+            "ear"
+          ],
+          "answer": 1,
+          "explain": "`hand` là bàn tay."
+        },
+        {
+          "type": "order",
+          "hint": "Con chia cho bạn nhé.",
+          "answer": "Share with your friend."
+        },
+        {
+          "type": "order",
+          "hint": "Con xin lỗi bạn đi.",
+          "answer": "Say sorry to your friend."
+        },
+        {
+          "type": "speak",
+          "say": "Hot! Don't touch!",
+          "prompt": "Nói theo câu mẫu"
+        },
+        {
+          "type": "speak",
+          "say": "Say please. Say thank you.",
+          "prompt": "Nói theo câu mẫu"
+        }
+      ]
+    },
+    {
+      "id": "parenting3.keep-going",
+      "title": "Khi bé không muốn học",
+      "summary": "It's okay., Let's take a break., You can do it! — giữ bình tĩnh và giúp bé học tiếp khi bé nản.",
+      "level": "PA1_2",
+      "minutes": 13,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Khi nào dùng:** đang học từ mới thì bé nói `No!`, quay đi, hoặc khóc vì chọn sai mấy lần liền. Đừng ép bé học tiếp ngay.\n\n- Nói `It's okay.` để bé biết sai không sao.\n- Cho bé nghỉ 2–3 phút: `Let's take a break.` Uống nước, đứng dậy vươn vai. Bé buồn thì hỏi `Do you want a hug?`\n- Cùng thở chậm: `Take a deep breath.`\n- Quay lại với từ dễ hơn: `Let's try again.` Khi bé gần làm được: `Don't give up. You can do it!`\n- Bé vẫn không muốn thì nói `All done!` và dừng. Hôm sau học tiếp, bé sẽ không sợ giờ học."
+        },
+        {
+          "type": "examples",
+          "title": "Câu nói với con",
+          "items": [
+            {
+              "en": "It's okay. That word is hard.",
+              "vi": "Không sao đâu. Từ đó khó mà.",
+              "note": "Bố mẹ nói là từ khó thì bé bớt xấu hổ khi sai."
+            },
+            {
+              "en": "Let's take a break.",
+              "vi": "Mình nghỉ một chút nhé.",
+              "note": "Nghỉ ngắn, rồi quay lại học. `break` = giờ nghỉ ngắn."
+            },
+            {
+              "en": "Let's take a deep breath together.",
+              "vi": "Mình cùng hít thở thật sâu nào.",
+              "note": "Hít vào chậm bằng mũi, thở ra bằng miệng. Bố mẹ làm cùng bé."
+            },
+            {
+              "en": "Don't give up. You can do it!",
+              "vi": "Đừng bỏ cuộc. Con làm được mà!",
+              "note": "Dùng khi bé gần làm được, chỉ cần cố thêm một chút."
+            },
+            {
+              "en": "Do you want a hug?",
+              "vi": "Con có muốn bố mẹ ôm không?",
+              "note": "Khi bé khóc hoặc bực bội: ôm trước, học sau.",
+              "picture": "heart"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "Người Việt hay dịch \"nghỉ một lát\" thành `Take a rest.` Với lúc nghỉ ngắn giữa giờ học, người Mỹ thường nói `Let's take a break.` Khi bé khóc, đừng nói ngay `Don't cry!` (Đừng khóc!). Nói `It's okay. I'm here.` để bé thấy được hiểu."
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "What is this?",
+              "vi": "Đây là con gì?"
+            },
+            {
+              "speaker": "B",
+              "en": "Um... I don't know.",
+              "vi": "Ờ... Con không biết."
+            },
+            {
+              "speaker": "A",
+              "en": "It's a rabbit. Can you say it?",
+              "vi": "Con thỏ đấy. Con nói được không?"
+            },
+            {
+              "speaker": "B",
+              "en": "No! I don't want to!",
+              "vi": "Không! Con không muốn!"
+            },
+            {
+              "speaker": "A",
+              "en": "It's okay. Let's take a break.",
+              "vi": "Không sao đâu. Mình nghỉ một chút nhé."
+            },
+            {
+              "speaker": "B",
+              "en": "Okay...",
+              "vi": "Vâng..."
+            },
+            {
+              "speaker": "A",
+              "en": "Take a deep breath with me. In... and out.",
+              "vi": "Hít thở sâu cùng bố mẹ nào. Hít vào... thở ra."
+            },
+            {
+              "speaker": "B",
+              "en": "In... and out.",
+              "vi": "Hít vào... thở ra."
+            },
+            {
+              "speaker": "A",
+              "en": "Do you want a hug?",
+              "vi": "Con có muốn bố mẹ ôm không?"
+            },
+            {
+              "speaker": "B",
+              "en": "Yes.",
+              "vi": "Có ạ."
+            },
+            {
+              "speaker": "A",
+              "en": "Ready? Let's try again. Rab-bit.",
+              "vi": "Sẵn sàng chưa? Mình thử lại nhé. Rab-bit."
+            },
+            {
+              "speaker": "B",
+              "en": "Rab... rab...",
+              "vi": "Rab... rab..."
+            },
+            {
+              "speaker": "A",
+              "en": "Don't give up. You can do it!",
+              "vi": "Đừng bỏ cuộc. Con làm được mà!"
+            },
+            {
+              "speaker": "B",
+              "en": "Rabbit!",
+              "vi": "Rabbit!"
+            },
+            {
+              "speaker": "A",
+              "en": "You did it! All done for today.",
+              "vi": "Con làm được rồi! Hôm nay mình học xong rồi."
+            },
+            {
+              "speaker": "B",
+              "en": "All done!",
+              "vi": "Xong rồi!"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "listen",
+          "say": "Let's take a break.",
+          "prompt": "Câu này nghĩa là gì?",
+          "choices": [
+            "Mình nghỉ một chút nhé.",
+            "Mình học thêm chút nhé.",
+            "Mình đi ngủ sớm nhé."
+          ],
+          "answer": 0
+        },
+        {
+          "type": "listen",
+          "say": "Don't give up.",
+          "prompt": "Câu này nghĩa là gì?",
+          "choices": [
+            "Đừng khóc nữa nhé.",
+            "Đừng bỏ cuộc nhé.",
+            "Đừng đi đâu nhé."
+          ],
+          "answer": 1
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép câu tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "It's okay.",
+              "right": "Không sao đâu."
+            },
+            {
+              "left": "You can do it!",
+              "right": "Con làm được mà!"
+            },
+            {
+              "left": "Let's try again.",
+              "right": "Mình thử lại nhé."
+            },
+            {
+              "left": "Do you want a hug?",
+              "right": "Con có muốn bố mẹ ôm không?"
+            },
+            {
+              "left": "All done!",
+              "right": "Xong rồi!"
+            }
+          ]
+        },
+        {
+          "type": "listen",
+          "say": "Take a deep breath.",
+          "prompt": "Câu này nghĩa là gì?",
+          "choices": [
+            "Uống một ngụm nước nào.",
+            "Ngồi xuống đây nào.",
+            "Hít thở thật sâu nào."
+          ],
+          "answer": 2
+        },
+        {
+          "type": "listen",
+          "say": "You can do it!",
+          "prompt": "Câu này nghĩa là gì?",
+          "choices": [
+            "Con làm được mà!",
+            "Con làm xong chưa?",
+            "Con ngồi yên nhé!"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Let's drink some water.",
+          "listen": true,
+          "choices": [
+            "milk",
+            "juice",
+            "water"
+          ],
+          "answer": 2,
+          "explain": "Giờ nghỉ: uống một chút nước (`water`)."
+        },
+        {
+          "type": "order",
+          "hint": "Mình nghỉ một chút nhé.",
+          "answer": "Let's take a break."
+        },
+        {
+          "type": "order",
+          "hint": "Hít thở sâu cùng bố mẹ nào.",
+          "answer": "Take a deep breath with me."
+        },
+        {
+          "type": "respond",
+          "question": "What do you say when your child doesn't want to learn?",
+          "vi": "Bạn nói gì khi con không muốn học?",
+          "minWords": 5,
+          "sample": "I say: It's okay. Let's take a break and try again later.",
+          "explain": "Bạn tự trả lời bằng giọng nói. Nghe câu mẫu, rồi dùng đúng câu này trong buổi học với con."
+        },
+        {
+          "type": "speak",
+          "say": "It's okay. You can do it!",
+          "prompt": "Nói theo câu mẫu"
+        }
+      ]
+    }
+  ]
+}

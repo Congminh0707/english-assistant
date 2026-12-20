@@ -70,6 +70,8 @@ import {
   ListeningUnitFileSchema,
   ReadingUnitFileSchema
 } from '@shared/schemas/lesson'
+import { pictureContentId } from '@shared/kids'
+import { PICTURE_WORDS } from '@shared/pictures'
 import { UsageRepository } from './db/repositories/UsageRepository'
 import { ProgressRepository } from './db/repositories/ProgressRepository'
 import { LessonRepository } from './db/repositories/LessonRepository'
@@ -345,7 +347,34 @@ export function createContainer(
   const lessons = new LessonService({
     library: new LessonLibrary(bundledLessonFiles),
     ...lessonDeps,
-    source: 'lesson'
+    source: 'lesson',
+    // Hồ sơ trẻ em đạt bài lần đầu: các hình ở khối `sounds` thành thẻ ôn 'pic:<id>' (audio_picture), cùng loại thẻ
+    // với chế độ trẻ em; không theo hạn mức từ mới của bé (bài học cùng phụ huynh). Trả số thẻ mới tạo.
+    onFirstPass: (lesson) => {
+      if (!profiles.active().isChild) return 0
+      try {
+        const pictures = [
+          ...new Set(
+            lesson.blocks.flatMap((b) =>
+              b.type === 'sounds' ? b.items.flatMap((i) => (i.picture ? [i.picture] : [])) : []
+            )
+          )
+        ].filter((id) => PICTURE_WORDS[id])
+        if (!pictures.length) return 0
+        return transaction(() => {
+          const profileId = profiles.activeId()
+          const now = clock.now()
+          // Gồm cả thẻ đã xoá mềm: không tạo lại thẻ phụ huynh đã gỡ
+          const have = new Set(repos.vocab.contentIdsByDirection(profileId, 'audio_picture'))
+          const fresh = pictures.filter((id) => !have.has(pictureContentId(id)))
+          for (const id of fresh) kids.introducePicture(profileId, id, now)
+          return fresh.length
+        })
+      } catch (err) {
+        console.warn('[lesson] create picture cards failed', err)
+        return 0
+      }
+    }
   })
   const grammar = new LessonService({
     library: new LessonLibrary(bundledGrammarFiles, console.warn, GrammarUnitFileSchema),

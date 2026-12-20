@@ -29,11 +29,12 @@ export class CourseService {
 
   list(): CourseSummary[] {
     const progress = this.progress()
-    return this.deps.library.courses().map((c) => this.summarise(c, progress))
+    return this.visible().map((c) => this.summarise(c, progress))
   }
 
   get(id: string): CourseDetail {
-    const course = this.deps.library.course(id)
+    // Khoá của nhóm khác (vd hồ sơ trẻ em mở khoá người lớn) coi như không tồn tại
+    const course = this.visible().find((c) => c.course.id === id)
     if (!course) throw new AppError('NOT_FOUND', 'errors.notFound')
     const progress = this.progress()
     return {
@@ -45,6 +46,18 @@ export class CourseService {
         steps: u.steps.map((s) => this.step(s, progress))
       }))
     }
+  }
+
+  /**
+   * Khoá hồ sơ đang dùng được thấy: hồ sơ trẻ em thấy khoá `child` rồi tới `all`, hồ sơ người lớn thấy `adult` và `all`.
+   * Thư viện đã xếp theo `order`; sort ổn định nên trong mỗi nhóm vẫn giữ thứ tự `order`.
+   */
+  private visible(): CourseFile[] {
+    const all = this.deps.library.courses()
+    if (!this.deps.profiles.active().isChild)
+      return all.filter((c) => c.course.audience !== 'child')
+    const rank = (c: CourseFile): number => (c.course.audience === 'child' ? 0 : 1)
+    return all.filter((c) => c.course.audience !== 'adult').sort((a, b) => rank(a) - rank(b))
   }
 
   private progress(): Progress {

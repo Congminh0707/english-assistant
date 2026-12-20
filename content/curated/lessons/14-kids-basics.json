@@ -1,0 +1,2314 @@
+{
+  "license": "proprietary-own",
+  "unit": {
+    "id": "kidsbasics",
+    "title": "Bé học từ: Màu, số, hình",
+    "summary": "Từ vựng có hình cho bé 4–8 tuổi: thêm màu sắc, các số 0, 11–20 và 100, các hình phẳng và hình khối. Mỗi bài một buổi 10–12 phút học cùng bố mẹ.",
+    "icon": "🎨",
+    "order": 14
+  },
+  "lessons": [
+    {
+      "id": "kidsbasics.colors-1",
+      "title": "Màu sắc (1)",
+      "summary": "Bé học 6 từ có hình: orange, purple, brown, gray, light blue, beige.",
+      "level": "PA1_1",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Chủ đề: **thêm màu sắc**. Hôm nay bé học: màu cam, màu tím, màu nâu, màu xám, màu xanh da trời nhạt, màu be.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi, nghe hội thoại mẫu rồi nói lại với con.\n- Cuối phần học có **Trò chơi 1 phút cùng con**.\n- Bài tập: bé nghe từ, rồi nghe cả câu và chọn hình; bố mẹ làm phần chọn nghĩa, ghép từ và nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "orange",
+              "note": "màu cam",
+              "picture": "orangecolor"
+            },
+            {
+              "text": "purple",
+              "note": "màu tím",
+              "picture": "purple"
+            },
+            {
+              "text": "brown",
+              "note": "màu nâu",
+              "picture": "brown"
+            },
+            {
+              "text": "gray",
+              "note": "màu xám",
+              "picture": "gray"
+            },
+            {
+              "text": "light blue",
+              "note": "màu xanh da trời nhạt",
+              "picture": "lightblue"
+            },
+            {
+              "text": "beige",
+              "note": "màu be",
+              "picture": "beige"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "I see an orange cup.",
+              "vi": "Bé thấy một cái cốc màu cam.",
+              "picture": "orangecolor"
+            },
+            {
+              "en": "I see a purple jacket.",
+              "vi": "Bé thấy một cái áo khoác màu tím.",
+              "picture": "purple"
+            },
+            {
+              "en": "I see a brown table.",
+              "vi": "Bé thấy một cái bàn màu nâu.",
+              "picture": "brown"
+            },
+            {
+              "en": "I see a gray seal.",
+              "vi": "Bé thấy một con hải cẩu màu xám.",
+              "picture": "gray"
+            },
+            {
+              "en": "I see a light blue towel.",
+              "vi": "Bé thấy một chiếc khăn màu xanh da trời nhạt.",
+              "picture": "lightblue"
+            },
+            {
+              "en": "I see a beige bowl.",
+              "vi": "Bé thấy một cái bát màu be.",
+              "picture": "beige"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "What color is your shirt?",
+              "vi": "Áo của con màu gì?"
+            },
+            {
+              "en": "Find something brown.",
+              "vi": "Con tìm một thứ màu nâu đi.",
+              "picture": "brown"
+            },
+            {
+              "en": "Purple is my favorite color.",
+              "vi": "Màu tím là màu bố mẹ thích nhất.",
+              "picture": "purple"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "Let's color the fish. Which crayon do you want?",
+              "vi": "Mình tô con cá nhé. Con muốn bút sáp nào?"
+            },
+            {
+              "speaker": "B",
+              "en": "Orange, please!",
+              "vi": "Màu cam ạ!"
+            },
+            {
+              "speaker": "A",
+              "en": "Here you are. And the sea? Light blue?",
+              "vi": "Đây con. Còn biển thì sao? Màu xanh da trời nhạt nhé?"
+            },
+            {
+              "speaker": "B",
+              "en": "Yes! Light blue!",
+              "vi": "Vâng! Xanh nhạt!"
+            },
+            {
+              "speaker": "A",
+              "en": "What a beautiful picture!",
+              "vi": "Bức tranh đẹp quá!"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Trò chơi 1 phút cùng con.** **Đi tìm màu.** Bố mẹ nói `Find something brown!`, bé chạy đi cầm một đồ vật màu nâu trong nhà mang lại. Đổi màu: `purple`, `gray`, `beige`… Bé mang đúng thì cả nhà cùng nói `Yes! It's brown!`"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "orange",
+          "listen": true,
+          "choices": [
+            "beige",
+            "gray",
+            "orangecolor"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "purple",
+          "listen": true,
+          "choices": [
+            "purple",
+            "lightblue",
+            "orangecolor"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "brown",
+          "listen": true,
+          "choices": [
+            "lightblue",
+            "brown",
+            "orangecolor"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "Point to gray.",
+          "listen": true,
+          "choices": [
+            "five",
+            "brown",
+            "gray"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "Can you find light blue?",
+          "listen": true,
+          "choices": [
+            "lightblue",
+            "five",
+            "purple",
+            "brown"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "listen",
+          "say": "Find something brown.",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Con tìm một thứ màu nâu đi.",
+            "Món quà này là của con.",
+            "Con giơ ba ngón tay nào."
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Show me beige.",
+          "listen": true,
+          "choices": [
+            "pink",
+            "gray",
+            "beige"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "Find purple.",
+          "listen": true,
+          "choices": [
+            "blue",
+            "purple",
+            "orangecolor"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "orange",
+              "right": "màu cam"
+            },
+            {
+              "left": "purple",
+              "right": "màu tím"
+            },
+            {
+              "left": "brown",
+              "right": "màu nâu"
+            },
+            {
+              "left": "gray",
+              "right": "màu xám"
+            },
+            {
+              "left": "light blue",
+              "right": "màu xanh da trời nhạt"
+            },
+            {
+              "left": "beige",
+              "right": "màu be"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "I see a purple jacket.",
+          "prompt": "Bé nói theo câu mẫu"
+        }
+      ]
+    },
+    {
+      "id": "kidsbasics.colors-2",
+      "title": "Màu sắc (2)",
+      "summary": "Bé học 6 từ có hình: black, white, gold, silver, turquoise, lime.",
+      "level": "PA1_1",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Chủ đề: **thêm màu sắc**. Hôm nay bé học: màu đen, màu trắng, màu vàng kim, màu bạc, màu xanh ngọc, màu xanh chanh.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi, nghe hội thoại mẫu rồi nói lại với con.\n- Cuối phần học có **Trò chơi 1 phút cùng con**.\n- Bài tập: bé nghe từ, rồi nghe cả câu và chọn hình; bố mẹ làm phần chọn nghĩa, ghép từ và nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "black",
+              "note": "màu đen",
+              "picture": "black"
+            },
+            {
+              "text": "white",
+              "note": "màu trắng",
+              "picture": "white"
+            },
+            {
+              "text": "gold",
+              "note": "màu vàng kim",
+              "picture": "gold"
+            },
+            {
+              "text": "silver",
+              "note": "màu bạc",
+              "picture": "silver"
+            },
+            {
+              "text": "turquoise",
+              "note": "màu xanh ngọc",
+              "picture": "turquoise"
+            },
+            {
+              "text": "lime",
+              "note": "màu xanh chanh",
+              "picture": "lime"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "I see a black bat.",
+              "vi": "Bé thấy một con dơi màu đen.",
+              "picture": "black"
+            },
+            {
+              "en": "I see a white sofa.",
+              "vi": "Bé thấy một chiếc ghế sofa màu trắng.",
+              "picture": "white"
+            },
+            {
+              "en": "I see a gold lamp.",
+              "vi": "Bé thấy một cái đèn màu vàng kim.",
+              "picture": "gold"
+            },
+            {
+              "en": "I see a silver ruler.",
+              "vi": "Bé thấy một cái thước màu bạc.",
+              "picture": "silver"
+            },
+            {
+              "en": "I see a turquoise scarf.",
+              "vi": "Bé thấy một chiếc khăn quàng cổ màu xanh ngọc.",
+              "picture": "turquoise"
+            },
+            {
+              "en": "I see a lime green bean.",
+              "vi": "Bé thấy một hạt đậu màu xanh chanh.",
+              "picture": "lime"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "Let's sort the toys by color.",
+              "vi": "Mình xếp đồ chơi theo màu nào."
+            },
+            {
+              "en": "Is it black or white?",
+              "vi": "Nó màu đen hay màu trắng?",
+              "picture": "black"
+            },
+            {
+              "en": "A gold star for you!",
+              "vi": "Tặng con một ngôi sao vàng!",
+              "picture": "gold"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "Look at my spoon. What color is it?",
+              "vi": "Nhìn cái thìa của bố mẹ này. Nó màu gì?"
+            },
+            {
+              "speaker": "B",
+              "en": "Silver!",
+              "vi": "Màu bạc!"
+            },
+            {
+              "speaker": "A",
+              "en": "Right! And this paper?",
+              "vi": "Đúng rồi! Còn tờ giấy này?"
+            },
+            {
+              "speaker": "B",
+              "en": "White!",
+              "vi": "Màu trắng!"
+            },
+            {
+              "speaker": "A",
+              "en": "You know so many colors!",
+              "vi": "Con biết nhiều màu quá!"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Trò chơi 1 phút cùng con.** **Xếp theo màu.** Đổ ra một ít khối gỗ, tất hoặc nắp chai. Bố mẹ chỉ chỗ và nói `Put the black ones here.` / `Put the white ones here.` Bé xếp đồ đúng màu vào đúng đống. Xếp xong cùng đếm mỗi đống."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "black",
+          "listen": true,
+          "choices": [
+            "black",
+            "turquoise",
+            "white"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "white",
+          "listen": true,
+          "choices": [
+            "black",
+            "white",
+            "gold"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "gold",
+          "listen": true,
+          "choices": [
+            "turquoise",
+            "lime",
+            "gold"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "Can you find silver?",
+          "listen": true,
+          "choices": [
+            "silver",
+            "three",
+            "gold"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Show me turquoise.",
+          "listen": true,
+          "choices": [
+            "lime",
+            "black",
+            "turquoise",
+            "purple"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "listen",
+          "say": "A gold star for you!",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Con đội mũ vào. Trời nắng đấy.",
+            "Tặng con một ngôi sao vàng!",
+            "Con dùng thìa nhé."
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "Find lime.",
+          "listen": true,
+          "choices": [
+            "purple",
+            "lime",
+            "gold"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "Point to gold.",
+          "listen": true,
+          "choices": [
+            "gold",
+            "white",
+            "ten"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "black",
+              "right": "màu đen"
+            },
+            {
+              "left": "white",
+              "right": "màu trắng"
+            },
+            {
+              "left": "gold",
+              "right": "màu vàng kim"
+            },
+            {
+              "left": "silver",
+              "right": "màu bạc"
+            },
+            {
+              "left": "turquoise",
+              "right": "màu xanh ngọc"
+            },
+            {
+              "left": "lime",
+              "right": "màu xanh chanh"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "I see a gold lamp.",
+          "prompt": "Bé nói theo câu mẫu"
+        }
+      ]
+    },
+    {
+      "id": "kidsbasics.colors-review",
+      "title": "Ôn tập: Màu sắc",
+      "summary": "Ôn lại 12 từ đã học về màu sắc, không có từ mới.",
+      "level": "PA1_1",
+      "minutes": 8,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Bài ôn tập**: không có từ mới. Bé nghe lại các từ đã học về màu sắc.\n\n- Bấm từng hình để nghe, bé nói theo. Từ nào bé quên thì nghe thêm hai lần.\n- Chơi **Trò chơi 1 phút cùng con** ở cuối phần học.\n- Bài tập trộn từ của nhiều bài: bé nghe và chọn hình; bố mẹ làm phần chọn nghĩa và ghép từ."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "black",
+              "note": "màu đen",
+              "picture": "black"
+            },
+            {
+              "text": "light blue",
+              "note": "màu xanh da trời nhạt",
+              "picture": "lightblue"
+            },
+            {
+              "text": "silver",
+              "note": "màu bạc",
+              "picture": "silver"
+            },
+            {
+              "text": "orange",
+              "note": "màu cam",
+              "picture": "orangecolor"
+            },
+            {
+              "text": "turquoise",
+              "note": "màu xanh ngọc",
+              "picture": "turquoise"
+            },
+            {
+              "text": "brown",
+              "note": "màu nâu",
+              "picture": "brown"
+            },
+            {
+              "text": "purple",
+              "note": "màu tím",
+              "picture": "purple"
+            },
+            {
+              "text": "gold",
+              "note": "màu vàng kim",
+              "picture": "gold"
+            },
+            {
+              "text": "white",
+              "note": "màu trắng",
+              "picture": "white"
+            },
+            {
+              "text": "gray",
+              "note": "màu xám",
+              "picture": "gray"
+            },
+            {
+              "text": "beige",
+              "note": "màu be",
+              "picture": "beige"
+            },
+            {
+              "text": "lime",
+              "note": "màu xanh chanh",
+              "picture": "lime"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "I see a light blue towel.",
+              "vi": "Bé thấy một chiếc khăn màu xanh da trời nhạt.",
+              "picture": "lightblue"
+            },
+            {
+              "en": "I see a brown table.",
+              "vi": "Bé thấy một cái bàn màu nâu.",
+              "picture": "brown"
+            },
+            {
+              "en": "I see a white sofa.",
+              "vi": "Bé thấy một chiếc ghế sofa màu trắng.",
+              "picture": "white"
+            },
+            {
+              "en": "I see a lime green bean.",
+              "vi": "Bé thấy một hạt đậu màu xanh chanh.",
+              "picture": "lime"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Trò chơi 1 phút cùng con.** **Màu gì đây?** Bố mẹ chỉ vào quần áo, đồ chơi quanh nhà và hỏi `What color is it?` Bé trả lời bằng tiếng Anh. Mỗi câu đúng được một cái vỗ tay; năm câu đúng thì đổi vai."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "black",
+          "listen": true,
+          "choices": [
+            "silver",
+            "black",
+            "lightblue"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "light blue",
+          "listen": true,
+          "choices": [
+            "lime",
+            "brown",
+            "lightblue"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "silver",
+          "listen": true,
+          "choices": [
+            "silver",
+            "orangecolor",
+            "beige"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "orange",
+          "listen": true,
+          "choices": [
+            "brown",
+            "gray",
+            "orangecolor"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "Show me turquoise.",
+          "listen": true,
+          "choices": [
+            "black",
+            "turquoise",
+            "white"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "Find brown.",
+          "listen": true,
+          "choices": [
+            "brown",
+            "five",
+            "lime",
+            "black"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "listen",
+          "say": "What color is your shirt?",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Áo của con màu gì?",
+            "Con có mười ngón chân đấy!",
+            "Mình tô bằng màu đỏ và xanh dương nào."
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Point to purple.",
+          "listen": true,
+          "choices": [
+            "black",
+            "purple",
+            "yellow"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "gold",
+              "right": "màu vàng kim"
+            },
+            {
+              "left": "white",
+              "right": "màu trắng"
+            },
+            {
+              "left": "gray",
+              "right": "màu xám"
+            },
+            {
+              "left": "beige",
+              "right": "màu be"
+            },
+            {
+              "left": "lime",
+              "right": "màu xanh chanh"
+            },
+            {
+              "left": "silver",
+              "right": "màu bạc"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "I see a gray seal.",
+          "prompt": "Bé nói theo câu mẫu"
+        }
+      ]
+    },
+    {
+      "id": "kidsbasics.numbers-1",
+      "title": "Con số 11–15",
+      "summary": "Bé học 6 từ có hình: zero, eleven, twelve, thirteen, fourteen, fifteen.",
+      "level": "PA1_1",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Chủ đề: **số từ 0 và 11 đến 15**. Hôm nay bé học: số không, mười một, mười hai, mười ba, mười bốn, mười lăm.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi, nghe hội thoại mẫu rồi nói lại với con.\n- Cuối phần học có **Trò chơi 1 phút cùng con**.\n- Bài tập: bé nghe từ, rồi nghe cả câu và chọn hình; bố mẹ làm phần chọn nghĩa, ghép từ và nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "zero",
+              "note": "số không",
+              "picture": "zero"
+            },
+            {
+              "text": "eleven",
+              "note": "mười một",
+              "picture": "eleven"
+            },
+            {
+              "text": "twelve",
+              "note": "mười hai",
+              "picture": "twelve"
+            },
+            {
+              "text": "thirteen",
+              "note": "mười ba",
+              "picture": "thirteen"
+            },
+            {
+              "text": "fourteen",
+              "note": "mười bốn",
+              "picture": "fourteen"
+            },
+            {
+              "text": "fifteen",
+              "note": "mười lăm",
+              "picture": "fifteen"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "I have zero pens.",
+              "vi": "Bé không có chiếc bút nào.",
+              "picture": "zero"
+            },
+            {
+              "en": "I have eleven pens.",
+              "vi": "Bé có mười một cây bút.",
+              "picture": "eleven"
+            },
+            {
+              "en": "I see twelve cups.",
+              "vi": "Bé thấy mười hai cái cốc.",
+              "picture": "twelve"
+            },
+            {
+              "en": "I see thirteen bats.",
+              "vi": "Bé thấy mười ba con dơi.",
+              "picture": "thirteen"
+            },
+            {
+              "en": "I have fourteen bowls.",
+              "vi": "Bé có mười bốn cái bát.",
+              "picture": "fourteen"
+            },
+            {
+              "en": "I have fifteen towels.",
+              "vi": "Bé có mười lăm chiếc khăn.",
+              "picture": "fifteen"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "Let's count to fifteen.",
+              "vi": "Mình đếm đến mười lăm nào.",
+              "picture": "fifteen"
+            },
+            {
+              "en": "How many spoons are there?",
+              "vi": "Có bao nhiêu cái thìa?"
+            },
+            {
+              "en": "Count with me!",
+              "vi": "Đếm cùng bố mẹ nào!"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "How many crayons do you have?",
+              "vi": "Con có bao nhiêu bút sáp?"
+            },
+            {
+              "speaker": "B",
+              "en": "I don't know.",
+              "vi": "Con không biết."
+            },
+            {
+              "speaker": "A",
+              "en": "Let's count them together.",
+              "vi": "Mình cùng đếm nhé."
+            },
+            {
+              "speaker": "B",
+              "en": "Ten, eleven, twelve!",
+              "vi": "Mười, mười một, mười hai!"
+            },
+            {
+              "speaker": "A",
+              "en": "Yes! Twelve crayons. Great counting!",
+              "vi": "Đúng! Mười hai cây bút sáp. Con đếm giỏi quá!"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Trò chơi 1 phút cùng con.** **Đếm bước chân.** Bố mẹ và bé đứng ở cửa phòng, cùng bước tới ghế sofa và đếm to từng bước bằng tiếng Anh. Thử đi bước nhỏ để đếm được tới `eleven`, `twelve`… `fifteen`."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "zero",
+          "listen": true,
+          "choices": [
+            "fifteen",
+            "fourteen",
+            "zero"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "eleven",
+          "listen": true,
+          "choices": [
+            "eleven",
+            "twelve",
+            "thirteen"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "twelve",
+          "listen": true,
+          "choices": [
+            "zero",
+            "thirteen",
+            "twelve"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "Where is number thirteen?",
+          "listen": true,
+          "choices": [
+            "white",
+            "thirteen",
+            "fourteen"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "Point to number fourteen.",
+          "listen": true,
+          "choices": [
+            "fourteen",
+            "eleven",
+            "zero",
+            "beige"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "listen",
+          "say": "How many spoons are there?",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Con dùng thìa nhé.",
+            "Mình vẽ cầu vồng nào.",
+            "Có bao nhiêu cái thìa?"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "Can you find number fifteen?",
+          "listen": true,
+          "choices": [
+            "twelve",
+            "fifteen",
+            "blue"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "Show me number eleven.",
+          "listen": true,
+          "choices": [
+            "eleven",
+            "fourteen",
+            "silver"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "zero",
+              "right": "số không"
+            },
+            {
+              "left": "eleven",
+              "right": "mười một"
+            },
+            {
+              "left": "twelve",
+              "right": "mười hai"
+            },
+            {
+              "left": "thirteen",
+              "right": "mười ba"
+            },
+            {
+              "left": "fourteen",
+              "right": "mười bốn"
+            },
+            {
+              "left": "fifteen",
+              "right": "mười lăm"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "I have fourteen bowls.",
+          "prompt": "Bé nói theo câu mẫu"
+        }
+      ]
+    },
+    {
+      "id": "kidsbasics.numbers-2",
+      "title": "Con số 16–20 và 100",
+      "summary": "Bé học 6 từ có hình: sixteen, seventeen, eighteen, nineteen, twenty, hundred.",
+      "level": "PA1_1",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Chủ đề: **số từ 16 đến 20 và 100**. Hôm nay bé học: mười sáu, mười bảy, mười tám, mười chín, hai mươi, một trăm.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi, nghe hội thoại mẫu rồi nói lại với con.\n- Cuối phần học có **Trò chơi 1 phút cùng con**.\n- Bài tập: bé nghe từ, rồi nghe cả câu và chọn hình; bố mẹ làm phần chọn nghĩa, ghép từ và nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "sixteen",
+              "note": "mười sáu",
+              "picture": "sixteen"
+            },
+            {
+              "text": "seventeen",
+              "note": "mười bảy",
+              "picture": "seventeen"
+            },
+            {
+              "text": "eighteen",
+              "note": "mười tám",
+              "picture": "eighteen"
+            },
+            {
+              "text": "nineteen",
+              "note": "mười chín",
+              "picture": "nineteen"
+            },
+            {
+              "text": "twenty",
+              "note": "hai mươi",
+              "picture": "twenty"
+            },
+            {
+              "text": "hundred",
+              "note": "một trăm",
+              "picture": "hundred"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "I see sixteen spiders.",
+              "vi": "Bé thấy mười sáu con nhện.",
+              "picture": "sixteen"
+            },
+            {
+              "en": "I have seventeen lamps.",
+              "vi": "Bé có mười bảy cái đèn.",
+              "picture": "seventeen"
+            },
+            {
+              "en": "I see eighteen jackets.",
+              "vi": "Bé thấy mười tám cái áo khoác.",
+              "picture": "eighteen"
+            },
+            {
+              "en": "I have nineteen rulers.",
+              "vi": "Bé có mười chín cái thước.",
+              "picture": "nineteen"
+            },
+            {
+              "en": "I have twenty crayons.",
+              "vi": "Bé có hai mươi cây bút sáp màu.",
+              "picture": "twenty"
+            },
+            {
+              "en": "I have a hundred pens.",
+              "vi": "Bé có một trăm cây bút.",
+              "picture": "hundred"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "Can you count to twenty?",
+              "vi": "Con đếm đến hai mươi được không?",
+              "picture": "twenty"
+            },
+            {
+              "en": "Clap your hands sixteen times.",
+              "vi": "Con vỗ tay mười sáu cái nhé.",
+              "picture": "sixteen"
+            },
+            {
+              "en": "Wow, one hundred! That's a lot!",
+              "vi": "Oa, một trăm! Nhiều quá!",
+              "picture": "hundred"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "Can you count to twenty?",
+              "vi": "Con đếm đến hai mươi được không?"
+            },
+            {
+              "speaker": "B",
+              "en": "Yes! Sixteen, seventeen, eighteen…",
+              "vi": "Được ạ! Mười sáu, mười bảy, mười tám…"
+            },
+            {
+              "speaker": "A",
+              "en": "Keep going!",
+              "vi": "Đếm tiếp đi!"
+            },
+            {
+              "speaker": "B",
+              "en": "Nineteen, twenty!",
+              "vi": "Mười chín, hai mươi!"
+            },
+            {
+              "speaker": "A",
+              "en": "You did it!",
+              "vi": "Con làm được rồi!"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Trò chơi 1 phút cùng con.** **Nhảy và đếm.** Bé nhảy tại chỗ, bố mẹ đếm cùng từ `sixteen` tới `twenty`. Lần sau bé tự đếm, bố mẹ nhảy. Ai đếm sai thì làm lại từ `sixteen`."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "sixteen",
+          "listen": true,
+          "choices": [
+            "sixteen",
+            "nineteen",
+            "twenty"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "seventeen",
+          "listen": true,
+          "choices": [
+            "twenty",
+            "nineteen",
+            "seventeen"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "eighteen",
+          "listen": true,
+          "choices": [
+            "seventeen",
+            "eighteen",
+            "sixteen"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "Point to number nineteen.",
+          "listen": true,
+          "choices": [
+            "nineteen",
+            "hundred",
+            "black"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Can you find number twenty?",
+          "listen": true,
+          "choices": [
+            "green",
+            "twenty",
+            "hundred",
+            "nineteen"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "listen",
+          "say": "Wow, one hundred! That's a lot!",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Oa, một trăm! Nhiều quá!",
+            "Con muốn ăn bánh mì hay cơm?",
+            "Đến giờ tắt ti vi rồi."
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Show me one hundred.",
+          "listen": true,
+          "choices": [
+            "hundred",
+            "three",
+            "seventeen"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Where is number eighteen?",
+          "listen": true,
+          "choices": [
+            "hundred",
+            "green",
+            "eighteen"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "sixteen",
+              "right": "mười sáu"
+            },
+            {
+              "left": "seventeen",
+              "right": "mười bảy"
+            },
+            {
+              "left": "eighteen",
+              "right": "mười tám"
+            },
+            {
+              "left": "nineteen",
+              "right": "mười chín"
+            },
+            {
+              "left": "twenty",
+              "right": "hai mươi"
+            },
+            {
+              "left": "hundred",
+              "right": "một trăm"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "I have a hundred pens.",
+          "prompt": "Bé nói theo câu mẫu"
+        }
+      ]
+    },
+    {
+      "id": "kidsbasics.numbers-review",
+      "title": "Ôn tập: Con số",
+      "summary": "Ôn lại 12 từ đã học về con số, không có từ mới.",
+      "level": "PA1_1",
+      "minutes": 8,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Bài ôn tập**: không có từ mới. Bé nghe lại các từ đã học về con số.\n\n- Bấm từng hình để nghe, bé nói theo. Từ nào bé quên thì nghe thêm hai lần.\n- Chơi **Trò chơi 1 phút cùng con** ở cuối phần học.\n- Bài tập trộn từ của nhiều bài: bé nghe và chọn hình; bố mẹ làm phần chọn nghĩa và ghép từ."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "nineteen",
+              "note": "mười chín",
+              "picture": "nineteen"
+            },
+            {
+              "text": "zero",
+              "note": "số không",
+              "picture": "zero"
+            },
+            {
+              "text": "thirteen",
+              "note": "mười ba",
+              "picture": "thirteen"
+            },
+            {
+              "text": "seventeen",
+              "note": "mười bảy",
+              "picture": "seventeen"
+            },
+            {
+              "text": "eighteen",
+              "note": "mười tám",
+              "picture": "eighteen"
+            },
+            {
+              "text": "fifteen",
+              "note": "mười lăm",
+              "picture": "fifteen"
+            },
+            {
+              "text": "twelve",
+              "note": "mười hai",
+              "picture": "twelve"
+            },
+            {
+              "text": "eleven",
+              "note": "mười một",
+              "picture": "eleven"
+            },
+            {
+              "text": "fourteen",
+              "note": "mười bốn",
+              "picture": "fourteen"
+            },
+            {
+              "text": "twenty",
+              "note": "hai mươi",
+              "picture": "twenty"
+            },
+            {
+              "text": "hundred",
+              "note": "một trăm",
+              "picture": "hundred"
+            },
+            {
+              "text": "sixteen",
+              "note": "mười sáu",
+              "picture": "sixteen"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "I have zero pens.",
+              "vi": "Bé không có chiếc bút nào.",
+              "picture": "zero"
+            },
+            {
+              "en": "I have fifteen towels.",
+              "vi": "Bé có mười lăm chiếc khăn.",
+              "picture": "fifteen"
+            },
+            {
+              "en": "I have fourteen bowls.",
+              "vi": "Bé có mười bốn cái bát.",
+              "picture": "fourteen"
+            },
+            {
+              "en": "I see sixteen spiders.",
+              "vi": "Bé thấy mười sáu con nhện.",
+              "picture": "sixteen"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Trò chơi 1 phút cùng con.** **Vỗ tay và đếm.** Bố mẹ vỗ tay một số lần từ 11 tới 20, bé đếm thầm rồi nói to con số (`Fourteen!`). Đổi vai: bé vỗ, bố mẹ đếm (thỉnh thoảng cố tình đếm sai để bé sửa)."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "nineteen",
+          "listen": true,
+          "choices": [
+            "twelve",
+            "twenty",
+            "nineteen"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "zero",
+          "listen": true,
+          "choices": [
+            "twelve",
+            "zero",
+            "twenty"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "thirteen",
+          "listen": true,
+          "choices": [
+            "thirteen",
+            "twenty",
+            "fourteen"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "seventeen",
+          "listen": true,
+          "choices": [
+            "twelve",
+            "seventeen",
+            "hundred"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "Can you find number eighteen?",
+          "listen": true,
+          "choices": [
+            "eighteen",
+            "thirteen",
+            "seventeen"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Show me number fifteen.",
+          "listen": true,
+          "choices": [
+            "twenty",
+            "sixteen",
+            "fifteen",
+            "two"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "listen",
+          "say": "Can you count to twenty?",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Mình đếm đến mười nào.",
+            "Con đếm đến hai mươi được không?",
+            "Mình gọi điện cho bà nào."
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "Where is number twelve?",
+          "listen": true,
+          "choices": [
+            "twelve",
+            "eighteen",
+            "silver"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "eleven",
+              "right": "mười một"
+            },
+            {
+              "left": "fourteen",
+              "right": "mười bốn"
+            },
+            {
+              "left": "twenty",
+              "right": "hai mươi"
+            },
+            {
+              "left": "hundred",
+              "right": "một trăm"
+            },
+            {
+              "left": "sixteen",
+              "right": "mười sáu"
+            },
+            {
+              "left": "thirteen",
+              "right": "mười ba"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "I have twenty crayons.",
+          "prompt": "Bé nói theo câu mẫu"
+        }
+      ]
+    },
+    {
+      "id": "kidsbasics.shapes-1",
+      "title": "Các hình (1)",
+      "summary": "Bé học 6 từ có hình: circle, square, triangle, rectangle, oval, diamond.",
+      "level": "PA1_1",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Chủ đề: **các hình phẳng**. Hôm nay bé học: hình tròn, hình vuông, hình tam giác, hình chữ nhật, hình bầu dục, hình thoi.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi, nghe hội thoại mẫu rồi nói lại với con.\n- Cuối phần học có **Trò chơi 1 phút cùng con**.\n- Bài tập: bé nghe từ, rồi nghe cả câu và chọn hình; bố mẹ làm phần chọn nghĩa, ghép từ và nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "circle",
+              "note": "hình tròn",
+              "picture": "circle"
+            },
+            {
+              "text": "square",
+              "note": "hình vuông",
+              "picture": "square"
+            },
+            {
+              "text": "triangle",
+              "note": "hình tam giác",
+              "picture": "triangle"
+            },
+            {
+              "text": "rectangle",
+              "note": "hình chữ nhật",
+              "picture": "rectangle"
+            },
+            {
+              "text": "oval",
+              "note": "hình bầu dục",
+              "picture": "oval"
+            },
+            {
+              "text": "diamond",
+              "note": "hình thoi",
+              "picture": "diamond"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "It's a circle.",
+              "vi": "Đây là hình tròn.",
+              "picture": "circle"
+            },
+            {
+              "en": "This is a square.",
+              "vi": "Đây là hình vuông.",
+              "picture": "square"
+            },
+            {
+              "en": "It's a triangle.",
+              "vi": "Đây là hình tam giác.",
+              "picture": "triangle"
+            },
+            {
+              "en": "This is a rectangle.",
+              "vi": "Đây là hình chữ nhật.",
+              "picture": "rectangle"
+            },
+            {
+              "en": "It's an oval.",
+              "vi": "Đây là hình bầu dục.",
+              "picture": "oval"
+            },
+            {
+              "en": "It's a diamond.",
+              "vi": "Đây là hình thoi.",
+              "picture": "diamond"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "Let's find shapes in our house.",
+              "vi": "Mình đi tìm các hình trong nhà nào."
+            },
+            {
+              "en": "The clock looks like a circle.",
+              "vi": "Cái đồng hồ trông giống hình tròn.",
+              "picture": "circle"
+            },
+            {
+              "en": "Draw a triangle, please.",
+              "vi": "Con vẽ một hình tam giác nhé.",
+              "picture": "triangle"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "Look at the window. What shape is it?",
+              "vi": "Nhìn cửa sổ kìa. Nó hình gì?"
+            },
+            {
+              "speaker": "B",
+              "en": "A square!",
+              "vi": "Hình vuông!"
+            },
+            {
+              "speaker": "A",
+              "en": "Good! And the door?",
+              "vi": "Giỏi! Còn cánh cửa?"
+            },
+            {
+              "speaker": "B",
+              "en": "A rectangle!",
+              "vi": "Hình chữ nhật!"
+            },
+            {
+              "speaker": "A",
+              "en": "That's right!",
+              "vi": "Đúng rồi!"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Trò chơi 1 phút cùng con.** **Săn hình trong nhà.** Bố mẹ nói `Find a circle!`, bé chạy đi chỉ một đồ vật tròn (cái đĩa, đồng hồ). Tiếp theo `Find a rectangle!` (cánh cửa, quyển sách), `Find a square!`…"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "circle",
+          "listen": true,
+          "choices": [
+            "triangle",
+            "circle",
+            "diamond"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "square",
+          "listen": true,
+          "choices": [
+            "square",
+            "rectangle",
+            "oval"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "triangle",
+          "listen": true,
+          "choices": [
+            "oval",
+            "triangle",
+            "square"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "Show me the rectangle.",
+          "listen": true,
+          "choices": [
+            "rectangle",
+            "twelve",
+            "circle"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Where is the oval?",
+          "listen": true,
+          "choices": [
+            "rectangle",
+            "diamond",
+            "oval",
+            "nine"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "listen",
+          "say": "The clock looks like a circle.",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Con vuốt ve con chó nhẹ nhàng nhé.",
+            "Nó màu đen hay màu trắng?",
+            "Cái đồng hồ trông giống hình tròn."
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "Point to the diamond.",
+          "listen": true,
+          "choices": [
+            "diamond",
+            "triangle",
+            "hundred"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Can you find the square?",
+          "listen": true,
+          "choices": [
+            "triangle",
+            "square",
+            "eight"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "circle",
+              "right": "hình tròn"
+            },
+            {
+              "left": "square",
+              "right": "hình vuông"
+            },
+            {
+              "left": "triangle",
+              "right": "hình tam giác"
+            },
+            {
+              "left": "rectangle",
+              "right": "hình chữ nhật"
+            },
+            {
+              "left": "oval",
+              "right": "hình bầu dục"
+            },
+            {
+              "left": "diamond",
+              "right": "hình thoi"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "This is a square.",
+          "prompt": "Bé nói theo câu mẫu"
+        }
+      ]
+    },
+    {
+      "id": "kidsbasics.shapes-2",
+      "title": "Các hình (2)",
+      "summary": "Bé học 6 từ có hình: hexagon, cross, crescent, cube, sphere, cone.",
+      "level": "PA1_1",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Chủ đề: **các hình khác và hình khối**. Hôm nay bé học: hình lục giác, hình chữ thập, hình lưỡi liềm, hình lập phương, hình cầu, hình nón.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi, nghe hội thoại mẫu rồi nói lại với con.\n- Cuối phần học có **Trò chơi 1 phút cùng con**.\n- Bài tập: bé nghe từ, rồi nghe cả câu và chọn hình; bố mẹ làm phần chọn nghĩa, ghép từ và nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "hexagon",
+              "note": "hình lục giác",
+              "picture": "hexagon"
+            },
+            {
+              "text": "cross",
+              "note": "hình chữ thập",
+              "picture": "cross"
+            },
+            {
+              "text": "crescent",
+              "note": "hình lưỡi liềm",
+              "picture": "crescent"
+            },
+            {
+              "text": "cube",
+              "note": "hình lập phương",
+              "picture": "cube"
+            },
+            {
+              "text": "sphere",
+              "note": "hình cầu",
+              "picture": "sphere"
+            },
+            {
+              "text": "cone",
+              "note": "hình nón",
+              "picture": "cone"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "It's a hexagon.",
+              "vi": "Đây là hình lục giác.",
+              "picture": "hexagon"
+            },
+            {
+              "en": "It's a cross.",
+              "vi": "Đây là hình chữ thập.",
+              "picture": "cross"
+            },
+            {
+              "en": "It's a crescent.",
+              "vi": "Đây là hình lưỡi liềm.",
+              "picture": "crescent"
+            },
+            {
+              "en": "It's a cube.",
+              "vi": "Đây là hình lập phương.",
+              "picture": "cube"
+            },
+            {
+              "en": "It's a sphere.",
+              "vi": "Đây là hình cầu.",
+              "picture": "sphere"
+            },
+            {
+              "en": "It's a cone.",
+              "vi": "Đây là hình nón.",
+              "picture": "cone"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "Look at the moon tonight. It's a crescent!",
+              "vi": "Nhìn kìa, tối nay trăng hình lưỡi liềm.",
+              "picture": "crescent"
+            },
+            {
+              "en": "Pass me the cube, please.",
+              "vi": "Con đưa bố mẹ khối lập phương nhé.",
+              "picture": "cube"
+            },
+            {
+              "en": "An ice cream cone! Yummy!",
+              "vi": "Một cây kem ốc quế! Ngon quá!",
+              "picture": "cone"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "Look! This ball is a sphere.",
+              "vi": "Nhìn này! Quả bóng là hình cầu."
+            },
+            {
+              "speaker": "B",
+              "en": "Sphere!",
+              "vi": "Hình cầu!"
+            },
+            {
+              "speaker": "A",
+              "en": "What shape is this box?",
+              "vi": "Cái hộp này hình gì?"
+            },
+            {
+              "speaker": "B",
+              "en": "It's a cube!",
+              "vi": "Là hình lập phương!"
+            },
+            {
+              "speaker": "A",
+              "en": "Super!",
+              "vi": "Siêu quá!"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Trò chơi 1 phút cùng con.** **Đồ vật hình khối.** Bày ra quả bóng (`sphere`), hộp vuông hoặc xúc xắc (`cube`), mũ sinh nhật (`cone`). Bố mẹ nói `Give me the sphere!`, bé đưa đúng đồ. Đổi vai: bé ra lệnh, bố mẹ đưa."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "hexagon",
+          "listen": true,
+          "choices": [
+            "hexagon",
+            "crescent",
+            "sphere"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "cross",
+          "listen": true,
+          "choices": [
+            "hexagon",
+            "cross",
+            "crescent"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "crescent",
+          "listen": true,
+          "choices": [
+            "crescent",
+            "sphere",
+            "cube"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Where is the cube?",
+          "listen": true,
+          "choices": [
+            "silver",
+            "sphere",
+            "cube"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "Point to the sphere.",
+          "listen": true,
+          "choices": [
+            "cube",
+            "cone",
+            "zero",
+            "sphere"
+          ],
+          "answer": 3
+        },
+        {
+          "type": "listen",
+          "say": "An ice cream cone! Yummy!",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Một cây kem ốc quế! Ngon quá!",
+            "Mình cho gà ăn nào.",
+            "Con dậm chân sáu cái nhé."
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Can you find the cone?",
+          "listen": true,
+          "choices": [
+            "cube",
+            "cone",
+            "oval"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "Show me the crescent.",
+          "listen": true,
+          "choices": [
+            "cone",
+            "silver",
+            "crescent"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "hexagon",
+              "right": "hình lục giác"
+            },
+            {
+              "left": "cross",
+              "right": "hình chữ thập"
+            },
+            {
+              "left": "crescent",
+              "right": "hình lưỡi liềm"
+            },
+            {
+              "left": "cube",
+              "right": "hình lập phương"
+            },
+            {
+              "left": "sphere",
+              "right": "hình cầu"
+            },
+            {
+              "left": "cone",
+              "right": "hình nón"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "It's a crescent.",
+          "prompt": "Bé nói theo câu mẫu"
+        }
+      ]
+    },
+    {
+      "id": "kidsbasics.shapes-review",
+      "title": "Ôn tập: Các hình",
+      "summary": "Ôn lại 12 từ đã học về các hình, không có từ mới.",
+      "level": "PA1_1",
+      "minutes": 8,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Bài ôn tập**: không có từ mới. Bé nghe lại các từ đã học về các hình.\n\n- Bấm từng hình để nghe, bé nói theo. Từ nào bé quên thì nghe thêm hai lần.\n- Chơi **Trò chơi 1 phút cùng con** ở cuối phần học.\n- Bài tập trộn từ của nhiều bài: bé nghe và chọn hình; bố mẹ làm phần chọn nghĩa và ghép từ."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "oval",
+              "note": "hình bầu dục",
+              "picture": "oval"
+            },
+            {
+              "text": "sphere",
+              "note": "hình cầu",
+              "picture": "sphere"
+            },
+            {
+              "text": "diamond",
+              "note": "hình thoi",
+              "picture": "diamond"
+            },
+            {
+              "text": "square",
+              "note": "hình vuông",
+              "picture": "square"
+            },
+            {
+              "text": "circle",
+              "note": "hình tròn",
+              "picture": "circle"
+            },
+            {
+              "text": "rectangle",
+              "note": "hình chữ nhật",
+              "picture": "rectangle"
+            },
+            {
+              "text": "cross",
+              "note": "hình chữ thập",
+              "picture": "cross"
+            },
+            {
+              "text": "hexagon",
+              "note": "hình lục giác",
+              "picture": "hexagon"
+            },
+            {
+              "text": "cone",
+              "note": "hình nón",
+              "picture": "cone"
+            },
+            {
+              "text": "cube",
+              "note": "hình lập phương",
+              "picture": "cube"
+            },
+            {
+              "text": "triangle",
+              "note": "hình tam giác",
+              "picture": "triangle"
+            },
+            {
+              "text": "crescent",
+              "note": "hình lưỡi liềm",
+              "picture": "crescent"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "It's a sphere.",
+              "vi": "Đây là hình cầu.",
+              "picture": "sphere"
+            },
+            {
+              "en": "This is a rectangle.",
+              "vi": "Đây là hình chữ nhật.",
+              "picture": "rectangle"
+            },
+            {
+              "en": "It's a cone.",
+              "vi": "Đây là hình nón.",
+              "picture": "cone"
+            },
+            {
+              "en": "It's a crescent.",
+              "vi": "Đây là hình lưỡi liềm.",
+              "picture": "crescent"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Trò chơi 1 phút cùng con.** **Vẽ hình trên lưng.** Bố mẹ lấy ngón tay vẽ một hình lên lưng bé (tròn, vuông, tam giác, chữ thập). Bé đoán và nói `Circle!`, `Triangle!`… Đổi vai cho bé vẽ lên lưng bố mẹ."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "oval",
+          "listen": true,
+          "choices": [
+            "circle",
+            "oval",
+            "square"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "sphere",
+          "listen": true,
+          "choices": [
+            "sphere",
+            "triangle",
+            "square"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "diamond",
+          "listen": true,
+          "choices": [
+            "crescent",
+            "triangle",
+            "diamond"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "square",
+          "listen": true,
+          "choices": [
+            "square",
+            "circle",
+            "crescent"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Point to the circle.",
+          "listen": true,
+          "choices": [
+            "hexagon",
+            "circle",
+            "six"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "Can you find the rectangle?",
+          "listen": true,
+          "choices": [
+            "eighteen",
+            "crescent",
+            "rectangle",
+            "circle"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "listen",
+          "say": "Let's find shapes in our house.",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Con cá voi rất to.",
+            "Mình đi thả diều nào.",
+            "Mình đi tìm các hình trong nhà nào."
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "Show me the cross.",
+          "listen": true,
+          "choices": [
+            "cross",
+            "triangle",
+            "five"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "hexagon",
+              "right": "hình lục giác"
+            },
+            {
+              "left": "cone",
+              "right": "hình nón"
+            },
+            {
+              "left": "cube",
+              "right": "hình lập phương"
+            },
+            {
+              "left": "triangle",
+              "right": "hình tam giác"
+            },
+            {
+              "left": "crescent",
+              "right": "hình lưỡi liềm"
+            },
+            {
+              "left": "diamond",
+              "right": "hình thoi"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "It's a cube.",
+          "prompt": "Bé nói theo câu mẫu"
+        }
+      ]
+    }
+  ]
+}

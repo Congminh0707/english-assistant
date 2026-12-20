@@ -20,7 +20,7 @@ Sau khi sửa bảng, cập nhật cột **Đo ngày** và (nếu đổi) nhắc
 | Hạng mục                                       | Giá trị                                                                                     | Đo bằng      | Đo ngày    |
 | ---------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------ | ---------- |
 | Phiên bản app                                  | 2.6.1                                                                                       | `pnpm stats` | 2026-12-09 |
-| Test (Vitest)                                  | 885 test / 85 file                                                                          | `pnpm test`  | 2026-12-08 |
+| Test (Vitest)                                  | 919 test / 86 file                                                                          | `pnpm test`  | 2026-12-20 |
 | Kênh IPC                                       | 131 invoke · 7 send · 14 event                                                              | `pnpm stats` | 2026-12-03 |
 | Migration DB (Drizzle)                         | 13 (`0000`–`0012`)                                                                          | `pnpm stats` | 2026-12-03 |
 | Nhân vật thú cưng                              | 5 gốc (Bi, Lupo, Draco, Robo, Kitsu) + nhân vật của gói nhân vật cài bằng tay (không nằm trong repo: [05 §12](05-mascot-system.md), [decisions #69](decisions.md)) | `pnpm stats` | 2026-11-15 |
@@ -31,7 +31,7 @@ Sau khi sửa bảng, cập nhật cột **Đo ngày** và (nếu đổi) nhắc
 
 | Hạng mục               | Số lượng                                         | Ghi chú                                                                          | Đo ngày    |
 | ---------------------- | ------------------------------------------------ | -------------------------------------------------------------------------------- | ---------- |
-| Bài học nền tảng       | 70 bài / 11 chương / 726 bài tập                 | chữ cái–phát âm, mẫu câu, các thì, cấu trúc, giao tiếp, hình minh hoạ, luyện nói, luyện viết (6 bài: 25 câu dịch + 6 đề viết), trả lời câu hỏi bằng giọng nói (6 bài: 26 câu `respond`) | 2026-11-11 |
+| Bài học nền tảng       | 185 bài / 20 chương / 1872 bài tập               | thêm 2026-12-20 cho học cùng con: `parenting` (12 bài), `parenting2` (4), `parenting3` (3) cho phụ huynh; `kidsletters` (10: bảng chữ cái + ôn), `kidstown` (21) + `kidsreviewtown` (7), `kidsbasics` (9), `kidsvn` (28), `kidsworld` (21) cho bé; trước đó chữ cái–phát âm, mẫu câu, các thì, cấu trúc, giao tiếp, hình minh hoạ, luyện nói, luyện viết (6 bài: 25 câu dịch + 6 đề viết), trả lời câu hỏi bằng giọng nói (6 bài: 26 câu `respond`) | 2026-12-20 |
 | Điểm ngữ pháp          | 56                                               |                                                                                  | 2026-11-05 |
 | Bài đọc                | 74 bài; 51 bài B1–C2 có 481 bài tập              | 51 bài B1–C2 soạn lại 2026-11-12: 46 `headings`, 51 `summary`, 199 `mcq` (61 suy luận, 51 từ trong ngữ cảnh, 40 mục đích, 31 ý chính), 145 `tf`, 40 `gap`; đáp án được giải độc lập khớp 481/481; đáp án đúng là lựa chọn dài nhất ở 76/199 `mcq` | 2026-11-12 |
 | Bài nghe               | 58                                               | đọc bằng TTS; có gói audio MP3 tạo sẵn tải thêm (12 bài VOA dùng bản thu thật)   | 2026-11-11 |
@@ -42,7 +42,7 @@ Sau khi sửa bảng, cập nhật cột **Đo ngày** và (nếu đổi) nhắc
 | Bản đồ thế giới của bé | 37 nơi / 337 từ / 21 công trình voxel            | tầng 1 VN 12×10, 6 nước 6×7, 9 kỳ quan 9×3, Làng của bé 7×16, Màu-số-hình 3×12 (docs/28); cả 37 nơi đã duyệt; 10 nơi `town`/`basics` được chủ dự án duyệt 2026-11-06 (`reviewed: true`) | 2026-11-05 |
 | Hình từ (bé)           | 337 = pixel tự vẽ + Twemoji + thẻ ChatGPT                      | `ALL_PICTURE_IDS`                                                                | 2026-11-01 |
 | Hình từ vector (bé)    | 189/189 (mọi hình từ), ưu tiên hơn pixel/Twemoji | `pnpm stats` (`src/renderer/shared/art/pictures/`)                               | 2026-11-01 |
-| Khoá học               | 5 khoá / 22 unit                                 |                                                                                  | 2026-11-05 |
+| Khoá học               | 10 khoá / 58 unit                                | 5 khoá người lớn cũ + `english-with-kids` (người lớn, 6 chương, 19 bài phụ huynh) + 4 khoá cho bé (`audience: child`): `kids-letters` (12 bước), `kids-start` (35), `kids-explore` (41), `kids-world` (29) = 117 bước, ≈ 21,6 giờ, phủ 337/337 từ có hình của Kid Worlds; `foundation-a1` là `all` (bé tiểu học sang khoá này sau khoá của bé). Không thêm chương vào `foundation-a1`/`communication-a2` để không kéo lùi tiến độ người lớn | 2026-12-20 |
 | Video (YouTube nhúng) | 12 video / 12 câu hỏi (mỗi video 1 câu ở cuối)   | `content/curated/videos/`; 8 video VOA đầy đủ, 4 đoạn podcast VOA; chỉ nhúng, không tải | 2026-11-05 |
 | Ngân hàng TOEIC        | 267 câu / 7 Part (12·45·45·36·45·24·60)          | `content/curated/toeic/`; đủ mini + full; AI sinh + AI tự duyệt, đo bằng `ToeicBank.info()` | 2026-11-05 |
 

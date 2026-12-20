@@ -1,0 +1,5275 @@
+{
+  "license": "proprietary-own",
+  "unit": {
+    "id": "kidstown",
+    "title": "Bé học từ: Thị trấn",
+    "summary": "Từ vựng có hình cho bé 4–8 tuổi: trường học, cơ thể, đồ trong nhà, nghề nghiệp, xe cộ, con vật, món ngon. Mỗi bài một buổi 10–15 phút học cùng bố mẹ.",
+    "icon": "🏘️",
+    "order": 13
+  },
+  "lessons": [
+    {
+      "id": "kidstown.school-1",
+      "title": "Trường học (1): pen, ruler, eraser…",
+      "summary": "Bé học 6 từ có hình: pen, ruler, eraser, notebook, crayon, paintbrush.",
+      "level": "PA1_2",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Chủ đề: **đồ dùng ở trường**. Hôm nay bé học: cái bút, cái thước, cục tẩy, quyển vở, bút sáp màu, cọ vẽ.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi.\n- Bài tập: bé nghe và chọn hình; bố mẹ làm phần chọn nghĩa, ghép từ và nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "pen",
+              "note": "cái bút",
+              "picture": "pen"
+            },
+            {
+              "text": "ruler",
+              "note": "cái thước",
+              "picture": "ruler"
+            },
+            {
+              "text": "eraser",
+              "note": "cục tẩy",
+              "picture": "eraser"
+            },
+            {
+              "text": "notebook",
+              "note": "quyển vở",
+              "picture": "notebook"
+            },
+            {
+              "text": "crayon",
+              "note": "bút sáp màu",
+              "picture": "crayon"
+            },
+            {
+              "text": "paintbrush",
+              "note": "cọ vẽ",
+              "picture": "paintbrush"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Lỗi hay gặp.** `ruler` /ˈrulər/ có /r/ ở đầu và /l/ ở giữa; người Việt hay đọc thành “lu-lơ”. Âm /r/: cong lưỡi, không chạm vòm miệng.\n\n`notebook` có /t/ và /k/: đừng nuốt. `paintbrush` kết thúc bằng /ʃ/."
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "This is my pen.",
+              "vi": "Đây là cái bút của bé.",
+              "picture": "pen"
+            },
+            {
+              "en": "I have a ruler.",
+              "vi": "Bé có một cái thước.",
+              "picture": "ruler"
+            },
+            {
+              "en": "I see an eraser.",
+              "vi": "Bé thấy một cục tẩy.",
+              "picture": "eraser"
+            },
+            {
+              "en": "This is my notebook.",
+              "vi": "Đây là quyển vở của bé.",
+              "picture": "notebook"
+            },
+            {
+              "en": "I like this crayon.",
+              "vi": "Bé thích cây bút sáp này.",
+              "picture": "crayon"
+            },
+            {
+              "en": "I have a paintbrush.",
+              "vi": "Bé có một cây cọ vẽ.",
+              "picture": "paintbrush"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "It's homework time. Do you have a pen?",
+              "vi": "Đến giờ làm bài rồi. Con có bút chưa?"
+            },
+            {
+              "speaker": "B",
+              "en": "No. Can I use your pen?",
+              "vi": "Chưa ạ. Con mượn bút của bố mẹ được không?"
+            },
+            {
+              "speaker": "A",
+              "en": "Sure, here you are.",
+              "vi": "Được chứ, của con đây."
+            },
+            {
+              "speaker": "B",
+              "en": "Thank you! Where is my ruler?",
+              "vi": "Con cảm ơn! Thước của con đâu rồi?"
+            },
+            {
+              "speaker": "A",
+              "en": "It's next to your notebook.",
+              "vi": "Nó ở cạnh quyển vở của con đấy."
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "Where is your pen?",
+              "vi": "Bút của con đâu rồi?",
+              "picture": "pen"
+            },
+            {
+              "en": "Let's draw with crayons.",
+              "vi": "Mình vẽ bằng bút sáp nào.",
+              "picture": "crayon"
+            },
+            {
+              "en": "Open your notebook, please.",
+              "vi": "Con mở vở ra nào.",
+              "picture": "notebook"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "pen",
+          "listen": true,
+          "choices": [
+            "ruler",
+            "pen",
+            "eraser"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "ruler",
+          "listen": true,
+          "choices": [
+            "eraser",
+            "rhino",
+            "ruler"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "eraser",
+          "listen": true,
+          "choices": [
+            "notebook",
+            "crayon",
+            "eraser"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "notebook",
+          "listen": true,
+          "choices": [
+            "crayon",
+            "notebook",
+            "spider"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "Where is the crayon?",
+          "listen": true,
+          "choices": [
+            "crayon",
+            "paintbrush",
+            "pen"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Find the paintbrush.",
+          "listen": true,
+          "choices": [
+            "paintbrush",
+            "pen",
+            "ruler"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "listen",
+          "say": "Let's draw with crayons.",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Con bật đèn lên giúp bố mẹ nhé.",
+            "Mình vẽ bằng bút sáp nào.",
+            "Mình đánh răng nào."
+          ],
+          "answer": 1
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "pen",
+              "right": "cái bút"
+            },
+            {
+              "left": "ruler",
+              "right": "cái thước"
+            },
+            {
+              "left": "eraser",
+              "right": "cục tẩy"
+            },
+            {
+              "left": "notebook",
+              "right": "quyển vở"
+            },
+            {
+              "left": "crayon",
+              "right": "bút sáp màu"
+            },
+            {
+              "left": "paintbrush",
+              "right": "cọ vẽ"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "This is my pen.",
+          "prompt": "Bé nói theo câu mẫu"
+        },
+        {
+          "type": "speak",
+          "say": "Where is your pen?",
+          "prompt": "Bố mẹ nói theo câu này"
+        }
+      ]
+    },
+    {
+      "id": "kidstown.school-2",
+      "title": "Trường học (2): glue, desk, blackboard…",
+      "summary": "Bé học 5 từ có hình: glue, desk, blackboard, globe, map.",
+      "level": "PA1_2",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Chủ đề: **đồ dùng ở trường**. Hôm nay bé học: keo dán, bàn học, bảng đen, quả địa cầu, bản đồ.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi.\n- Bài tập: bé nghe và chọn hình; bố mẹ làm phần chọn nghĩa, ghép từ và nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "glue",
+              "note": "keo dán",
+              "picture": "glue"
+            },
+            {
+              "text": "desk",
+              "note": "bàn học",
+              "picture": "desk"
+            },
+            {
+              "text": "blackboard",
+              "note": "bảng đen",
+              "picture": "blackboard"
+            },
+            {
+              "text": "globe",
+              "note": "quả địa cầu",
+              "picture": "globe"
+            },
+            {
+              "text": "map",
+              "note": "bản đồ",
+              "picture": "map"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Lỗi hay gặp.** `desk` kết thúc bằng /sk/: đọc rõ cả /s/ và /k/. `map` có /p/ cuối (khép môi).\n\n`glue`, `globe`, `blackboard` bắt đầu bằng cụm /gl/, /bl/: đọc liền, không chèn thành “gờ-lu”."
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "I have glue.",
+              "vi": "Bé có keo dán.",
+              "picture": "glue"
+            },
+            {
+              "en": "This is my desk.",
+              "vi": "Đây là bàn học của bé.",
+              "picture": "desk"
+            },
+            {
+              "en": "I see a blackboard.",
+              "vi": "Bé thấy một tấm bảng đen.",
+              "picture": "blackboard"
+            },
+            {
+              "en": "I see a globe.",
+              "vi": "Bé thấy một quả địa cầu.",
+              "picture": "globe"
+            },
+            {
+              "en": "This is a map.",
+              "vi": "Đây là một tấm bản đồ.",
+              "picture": "map"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "Let's make a card. Can you get the glue?",
+              "vi": "Mình làm thiệp nhé. Con lấy keo dán được không?"
+            },
+            {
+              "speaker": "B",
+              "en": "It's on my desk.",
+              "vi": "Nó ở trên bàn học của con ạ."
+            },
+            {
+              "speaker": "A",
+              "en": "Great. Can you bring it here?",
+              "vi": "Tốt. Con mang lại đây nhé?"
+            },
+            {
+              "speaker": "B",
+              "en": "Here it is!",
+              "vi": "Đây ạ!"
+            },
+            {
+              "speaker": "A",
+              "en": "Thanks! Let's make it together.",
+              "vi": "Cảm ơn con! Mình cùng làm nào."
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "Sit at your desk, please.",
+              "vi": "Con ngồi vào bàn học nào.",
+              "picture": "desk"
+            },
+            {
+              "en": "Can you find Vietnam on the map?",
+              "vi": "Con tìm Việt Nam trên bản đồ được không?",
+              "picture": "map"
+            },
+            {
+              "en": "Look! The globe is round.",
+              "vi": "Nhìn này! Quả địa cầu tròn đấy.",
+              "picture": "globe"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "notebook",
+          "listen": true,
+          "choices": [
+            "map",
+            "desk",
+            "notebook"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "glue",
+          "listen": true,
+          "choices": [
+            "glue",
+            "desk",
+            "blackboard"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "desk",
+          "listen": true,
+          "choices": [
+            "desk",
+            "blackboard",
+            "ruler"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "blackboard",
+          "listen": true,
+          "choices": [
+            "globe",
+            "blackboard",
+            "map"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "Look! The globe is round.",
+          "listen": true,
+          "choices": [
+            "map",
+            "notebook",
+            "globe"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "Point to the map.",
+          "listen": true,
+          "choices": [
+            "glue",
+            "map",
+            "desk"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "listen",
+          "say": "Can you find Vietnam on the map?",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Con tìm Việt Nam trên bản đồ được không?",
+            "Con nhìn con sứa thôi, đừng chạm vào nhé.",
+            "Con muốn uống nước ép hay nước lọc?"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "glue",
+              "right": "keo dán"
+            },
+            {
+              "left": "desk",
+              "right": "bàn học"
+            },
+            {
+              "left": "blackboard",
+              "right": "bảng đen"
+            },
+            {
+              "left": "globe",
+              "right": "quả địa cầu"
+            },
+            {
+              "left": "map",
+              "right": "bản đồ"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "I have glue.",
+          "prompt": "Bé nói theo câu mẫu"
+        },
+        {
+          "type": "speak",
+          "say": "Sit at your desk, please.",
+          "prompt": "Bố mẹ nói theo câu này"
+        }
+      ]
+    },
+    {
+      "id": "kidstown.school-3",
+      "title": "Trường học (3): paper, tape, calculator…",
+      "summary": "Bé học 5 từ có hình: paper, tape, calculator, school, lunchbox.",
+      "level": "PA1_2",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Chủ đề: **đồ dùng ở trường**. Hôm nay bé học: tờ giấy, băng dính, máy tính bỏ túi, trường học, hộp cơm.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi.\n- Bài tập: bé nghe và chọn hình; bố mẹ làm phần chọn nghĩa, ghép từ và nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "paper",
+              "note": "tờ giấy",
+              "picture": "paper"
+            },
+            {
+              "text": "tape",
+              "note": "băng dính",
+              "picture": "tape"
+            },
+            {
+              "text": "calculator",
+              "note": "máy tính bỏ túi",
+              "picture": "calculator"
+            },
+            {
+              "text": "school",
+              "note": "trường học",
+              "picture": "school"
+            },
+            {
+              "text": "lunchbox",
+              "note": "hộp cơm",
+              "picture": "lunchbox"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Lỗi hay gặp.** `school` /skul/ bắt đầu bằng cụm /sk/ và kết thúc bằng /l/: đừng đọc thành “sờ-cun”.\n\n`tape` có /p/ cuối, `lunchbox` có /ks/ cuối: đọc rõ âm cuối."
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "This is paper.",
+              "vi": "Đây là giấy.",
+              "picture": "paper"
+            },
+            {
+              "en": "This is my tape.",
+              "vi": "Đây là cuộn băng dính của bé.",
+              "picture": "tape"
+            },
+            {
+              "en": "It's a calculator.",
+              "vi": "Đó là máy tính bỏ túi.",
+              "picture": "calculator"
+            },
+            {
+              "en": "This is my school.",
+              "vi": "Đây là trường của bé.",
+              "picture": "school"
+            },
+            {
+              "en": "I have a lunchbox.",
+              "vi": "Bé có một hộp cơm.",
+              "picture": "lunchbox"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "Ready for school? Do you have your lunchbox?",
+              "vi": "Sẵn sàng đi học chưa? Con mang hộp cơm chưa?"
+            },
+            {
+              "speaker": "B",
+              "en": "Yes, it's in my bag.",
+              "vi": "Rồi ạ, nó ở trong cặp."
+            },
+            {
+              "speaker": "A",
+              "en": "Good. What do you need today?",
+              "vi": "Tốt. Hôm nay con cần gì nữa?"
+            },
+            {
+              "speaker": "B",
+              "en": "Paper and tape, please!",
+              "vi": "Giấy và băng dính ạ!"
+            },
+            {
+              "speaker": "A",
+              "en": "Here you are. Have a great day at school!",
+              "vi": "Của con đây. Chúc con một ngày vui ở trường!"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "Here is your lunchbox.",
+              "vi": "Hộp cơm của con đây.",
+              "picture": "lunchbox"
+            },
+            {
+              "en": "Do you like your school?",
+              "vi": "Con có thích trường của con không?",
+              "picture": "school"
+            },
+            {
+              "en": "Let's fold the paper.",
+              "vi": "Mình gấp giấy nào.",
+              "picture": "paper"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "glue",
+          "listen": true,
+          "choices": [
+            "paper",
+            "glue",
+            "calculator"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "paper",
+          "listen": true,
+          "choices": [
+            "tape",
+            "calculator",
+            "paper"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "tape",
+          "listen": true,
+          "choices": [
+            "tape",
+            "calculator",
+            "glue"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "calculator",
+          "listen": true,
+          "choices": [
+            "calculator",
+            "school",
+            "lunchbox"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "This is my school.",
+          "listen": true,
+          "choices": [
+            "lunchbox",
+            "blackboard",
+            "school"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "Where is the lunchbox?",
+          "listen": true,
+          "choices": [
+            "paper",
+            "lunchbox",
+            "tape"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "listen",
+          "say": "Do you like your school?",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Con tìm Việt Nam trên bản đồ được không?",
+            "Ở thư viện mình có thể đọc sách.",
+            "Con có thích trường của con không?"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "paper",
+              "right": "tờ giấy"
+            },
+            {
+              "left": "tape",
+              "right": "băng dính"
+            },
+            {
+              "left": "calculator",
+              "right": "máy tính bỏ túi"
+            },
+            {
+              "left": "school",
+              "right": "trường học"
+            },
+            {
+              "left": "lunchbox",
+              "right": "hộp cơm"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "This is paper.",
+          "prompt": "Bé nói theo câu mẫu"
+        },
+        {
+          "type": "speak",
+          "say": "Here is your lunchbox.",
+          "prompt": "Bố mẹ nói theo câu này"
+        }
+      ]
+    },
+    {
+      "id": "kidstown.body-1",
+      "title": "Cơ thể bé (1): head, eye, ear…",
+      "summary": "Bé học 6 từ có hình: head, eye, ear, nose, mouth, hand.",
+      "level": "PA1_1",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Chủ đề: **các bộ phận cơ thể**. Hôm nay bé học: cái đầu, con mắt, cái tai, cái mũi, cái miệng, bàn tay.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi.\n- Bài tập: bé nghe và chọn hình; bố mẹ làm phần chọn nghĩa, ghép từ và nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "head",
+              "note": "cái đầu",
+              "picture": "head"
+            },
+            {
+              "text": "eye",
+              "note": "con mắt",
+              "picture": "eye"
+            },
+            {
+              "text": "ear",
+              "note": "cái tai",
+              "picture": "ear"
+            },
+            {
+              "text": "nose",
+              "note": "cái mũi",
+              "picture": "nose"
+            },
+            {
+              "text": "mouth",
+              "note": "cái miệng",
+              "picture": "mouth"
+            },
+            {
+              "text": "hand",
+              "note": "bàn tay",
+              "picture": "hand"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Lỗi hay gặp.** Người Việt hay nuốt âm cuối: `head` phải nghe rõ /d/, `hand` có /nd/ cuối (không đọc thành “hen”).\n\n`mouth` kết thúc bằng âm `th` /θ/: đặt đầu lưỡi giữa hai hàm răng rồi thổi hơi, đừng đọc thành “mao”."
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "This is my head.",
+              "vi": "Đây là cái đầu của bé.",
+              "picture": "head"
+            },
+            {
+              "en": "I have two eyes.",
+              "vi": "Bé có hai mắt.",
+              "picture": "eye"
+            },
+            {
+              "en": "I have two ears.",
+              "vi": "Bé có hai tai.",
+              "picture": "ear"
+            },
+            {
+              "en": "I have a nose.",
+              "vi": "Bé có một cái mũi.",
+              "picture": "nose"
+            },
+            {
+              "en": "This is my mouth.",
+              "vi": "Đây là cái miệng của bé.",
+              "picture": "mouth"
+            },
+            {
+              "en": "I have two hands.",
+              "vi": "Bé có hai bàn tay.",
+              "picture": "hand"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "Let's play! Point to your nose.",
+              "vi": "Mình chơi nhé! Con chỉ vào mũi nào."
+            },
+            {
+              "speaker": "B",
+              "en": "Here is my nose!",
+              "vi": "Mũi của con đây!"
+            },
+            {
+              "speaker": "A",
+              "en": "Good! Now cover your eyes.",
+              "vi": "Giỏi! Giờ con che mắt lại nào."
+            },
+            {
+              "speaker": "B",
+              "en": "I can't see!",
+              "vi": "Con không nhìn thấy gì!"
+            },
+            {
+              "speaker": "A",
+              "en": "Peekaboo! Open your eyes.",
+              "vi": "Ú òa! Mở mắt ra nào."
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "Touch your nose!",
+              "vi": "Con chạm vào mũi đi!",
+              "picture": "nose"
+            },
+            {
+              "en": "Where are your eyes?",
+              "vi": "Mắt của con đâu?",
+              "picture": "eye"
+            },
+            {
+              "en": "Clap your hands!",
+              "vi": "Con vỗ tay nào!",
+              "picture": "hand"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "head",
+          "listen": true,
+          "choices": [
+            "eye",
+            "head",
+            "ear"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "eye",
+          "listen": true,
+          "choices": [
+            "ear",
+            "nose",
+            "eye"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "ear",
+          "listen": true,
+          "choices": [
+            "nose",
+            "mouth",
+            "ear"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "nose",
+          "listen": true,
+          "choices": [
+            "nose",
+            "mouth",
+            "hand"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Where is the mouth?",
+          "listen": true,
+          "choices": [
+            "hand",
+            "mouth",
+            "head"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "Point to the hand.",
+          "listen": true,
+          "choices": [
+            "hand",
+            "head",
+            "eye"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "listen",
+          "say": "Where are your eyes?",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Nghe kìa! Xe cứu thương đấy.",
+            "Con dậm chân nào!",
+            "Mắt của con đâu?"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "head",
+              "right": "cái đầu"
+            },
+            {
+              "left": "eye",
+              "right": "con mắt"
+            },
+            {
+              "left": "ear",
+              "right": "cái tai"
+            },
+            {
+              "left": "nose",
+              "right": "cái mũi"
+            },
+            {
+              "left": "mouth",
+              "right": "cái miệng"
+            },
+            {
+              "left": "hand",
+              "right": "bàn tay"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "This is my head.",
+          "prompt": "Bé nói theo câu mẫu"
+        },
+        {
+          "type": "speak",
+          "say": "Touch your nose!",
+          "prompt": "Bố mẹ nói theo câu này"
+        }
+      ]
+    },
+    {
+      "id": "kidstown.body-2",
+      "title": "Cơ thể bé (2): foot, leg, arm…",
+      "summary": "Bé học 5 từ có hình: foot, leg, arm, hair, tooth.",
+      "level": "PA1_1",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Chủ đề: **các bộ phận cơ thể**. Hôm nay bé học: bàn chân, cái chân, cánh tay, tóc, cái răng.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi.\n- Bài tập: bé nghe và chọn hình; bố mẹ làm phần chọn nghĩa, ghép từ và nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "foot",
+              "note": "bàn chân",
+              "picture": "foot"
+            },
+            {
+              "text": "leg",
+              "note": "cái chân",
+              "picture": "leg"
+            },
+            {
+              "text": "arm",
+              "note": "cánh tay",
+              "picture": "arm"
+            },
+            {
+              "text": "hair",
+              "note": "tóc",
+              "picture": "hair"
+            },
+            {
+              "text": "tooth",
+              "note": "cái răng",
+              "picture": "tooth"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Lỗi hay gặp.** `foot` kết thúc bằng /t/ (bật nhẹ), còn `tooth` kết thúc bằng /θ/ (lưỡi giữa hai răng, thổi hơi): đừng đọc cả hai thành “phút”, “tút”.\n\n`leg` có /g/ cuối, `arm` có /rm/ cuối: cong lưỡi rồi khép môi."
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "This is my foot.",
+              "vi": "Đây là bàn chân của bé.",
+              "picture": "foot"
+            },
+            {
+              "en": "I have two legs.",
+              "vi": "Bé có hai chân.",
+              "picture": "leg"
+            },
+            {
+              "en": "I have two arms.",
+              "vi": "Bé có hai cánh tay.",
+              "picture": "arm"
+            },
+            {
+              "en": "I like my hair.",
+              "vi": "Bé thích mái tóc của mình.",
+              "picture": "hair"
+            },
+            {
+              "en": "This is my tooth.",
+              "vi": "Đây là cái răng của bé.",
+              "picture": "tooth"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "Can you stand on one foot?",
+              "vi": "Con đứng một chân được không?"
+            },
+            {
+              "speaker": "B",
+              "en": "Yes! Look at me!",
+              "vi": "Được ạ! Bố mẹ nhìn con này!"
+            },
+            {
+              "speaker": "A",
+              "en": "Wow! Now wave your arms.",
+              "vi": "Ồ! Giờ con vẫy hai tay nào."
+            },
+            {
+              "speaker": "B",
+              "en": "Like a bird!",
+              "vi": "Giống con chim!"
+            },
+            {
+              "speaker": "A",
+              "en": "Ha ha! Now shake your legs!",
+              "vi": "Ha ha! Giờ con lắc lắc chân nào!"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "Stamp your feet!",
+              "vi": "Con dậm chân nào!",
+              "picture": "foot"
+            },
+            {
+              "en": "Raise your arms!",
+              "vi": "Con giơ hai tay lên nào!",
+              "picture": "arm"
+            },
+            {
+              "en": "Let's brush your teeth.",
+              "vi": "Mình đánh răng nào.",
+              "picture": "tooth"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "nose",
+          "listen": true,
+          "choices": [
+            "nose",
+            "leg",
+            "hair"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "foot",
+          "listen": true,
+          "choices": [
+            "foot",
+            "leg",
+            "arm"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "leg",
+          "listen": true,
+          "choices": [
+            "arm",
+            "leg",
+            "eye"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "arm",
+          "listen": true,
+          "choices": [
+            "hair",
+            "tooth",
+            "arm"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "Point to the hair.",
+          "listen": true,
+          "choices": [
+            "tooth",
+            "nose",
+            "hair"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "Where is the tooth?",
+          "listen": true,
+          "choices": [
+            "foot",
+            "tooth",
+            "leg"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "listen",
+          "say": "Raise your arms!",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Con giơ hai tay lên nào!",
+            "Con có thích thanh long không?",
+            "Ở thư viện mình có thể đọc sách."
+          ],
+          "answer": 0
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "foot",
+              "right": "bàn chân"
+            },
+            {
+              "left": "leg",
+              "right": "cái chân"
+            },
+            {
+              "left": "arm",
+              "right": "cánh tay"
+            },
+            {
+              "left": "hair",
+              "right": "tóc"
+            },
+            {
+              "left": "tooth",
+              "right": "cái răng"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "This is my foot.",
+          "prompt": "Bé nói theo câu mẫu"
+        },
+        {
+          "type": "speak",
+          "say": "Stamp your feet!",
+          "prompt": "Bố mẹ nói theo câu này"
+        }
+      ]
+    },
+    {
+      "id": "kidstown.body-3",
+      "title": "Cơ thể bé (3): finger, face, tongue…",
+      "summary": "Bé học 5 từ có hình: finger, face, tongue, knee, belly.",
+      "level": "PA1_1",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Chủ đề: **các bộ phận cơ thể**. Hôm nay bé học: ngón tay, khuôn mặt, cái lưỡi, đầu gối, cái bụng.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi.\n- Bài tập: bé nghe và chọn hình; bố mẹ làm phần chọn nghĩa, ghép từ và nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "finger",
+              "note": "ngón tay",
+              "picture": "finger"
+            },
+            {
+              "text": "face",
+              "note": "khuôn mặt",
+              "picture": "face"
+            },
+            {
+              "text": "tongue",
+              "note": "cái lưỡi",
+              "picture": "tongue"
+            },
+            {
+              "text": "knee",
+              "note": "đầu gối",
+              "picture": "knee"
+            },
+            {
+              "text": "belly",
+              "note": "cái bụng",
+              "picture": "belly"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Lỗi hay gặp.** `knee` có chữ `k` câm: đọc /ni/ như “ni”. `tongue` đọc /tʌŋ/ (gần “tăng”), chữ `ue` cuối không đọc.\n\n`face` kết thúc bằng /s/: giữ âm gió ở cuối, đừng đọc thành “phây”."
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "This is my finger.",
+              "vi": "Đây là ngón tay của bé.",
+              "picture": "finger"
+            },
+            {
+              "en": "This is my face.",
+              "vi": "Đây là khuôn mặt của bé.",
+              "picture": "face"
+            },
+            {
+              "en": "This is my tongue.",
+              "vi": "Đây là lưỡi của bé.",
+              "picture": "tongue"
+            },
+            {
+              "en": "This is my knee.",
+              "vi": "Đây là đầu gối của bé.",
+              "picture": "knee"
+            },
+            {
+              "en": "This is my belly.",
+              "vi": "Đây là bụng của bé.",
+              "picture": "belly"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "How many fingers do you have?",
+              "vi": "Con có bao nhiêu ngón tay?"
+            },
+            {
+              "speaker": "B",
+              "en": "Ten fingers!",
+              "vi": "Mười ngón ạ!"
+            },
+            {
+              "speaker": "A",
+              "en": "Right! Now make a funny face.",
+              "vi": "Đúng rồi! Giờ con làm mặt hề nào."
+            },
+            {
+              "speaker": "B",
+              "en": "Look! My tongue is out!",
+              "vi": "Nhìn này! Con lè lưỡi ra!"
+            },
+            {
+              "speaker": "A",
+              "en": "So funny! I love your face.",
+              "vi": "Buồn cười quá! Bố mẹ yêu khuôn mặt con lắm."
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "Touch your knees!",
+              "vi": "Con chạm vào đầu gối đi!",
+              "picture": "knee"
+            },
+            {
+              "en": "Wiggle your fingers!",
+              "vi": "Con ngọ nguậy các ngón tay nào!",
+              "picture": "finger"
+            },
+            {
+              "en": "Show me your tongue!",
+              "vi": "Con lè lưỡi cho bố mẹ xem nào!",
+              "picture": "tongue"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "leg",
+          "listen": true,
+          "choices": [
+            "leg",
+            "tongue",
+            "belly"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "finger",
+          "listen": true,
+          "choices": [
+            "face",
+            "tongue",
+            "finger"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "face",
+          "listen": true,
+          "choices": [
+            "tongue",
+            "arm",
+            "face"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "tongue",
+          "listen": true,
+          "choices": [
+            "knee",
+            "tongue",
+            "belly"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "Where is the knee?",
+          "listen": true,
+          "choices": [
+            "knee",
+            "belly",
+            "tooth"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Point to the belly.",
+          "listen": true,
+          "choices": [
+            "finger",
+            "belly",
+            "face"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "listen",
+          "say": "Wiggle your fingers!",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Con muốn uống nước ép hay nước lọc?",
+            "Con ngọ nguậy các ngón tay nào!",
+            "Mình đeo găng tay vào nào."
+          ],
+          "answer": 1
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "finger",
+              "right": "ngón tay"
+            },
+            {
+              "left": "face",
+              "right": "khuôn mặt"
+            },
+            {
+              "left": "tongue",
+              "right": "cái lưỡi"
+            },
+            {
+              "left": "knee",
+              "right": "đầu gối"
+            },
+            {
+              "left": "belly",
+              "right": "cái bụng"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "This is my finger.",
+          "prompt": "Bé nói theo câu mẫu"
+        },
+        {
+          "type": "speak",
+          "say": "Touch your knees!",
+          "prompt": "Bố mẹ nói theo câu này"
+        }
+      ]
+    },
+    {
+      "id": "kidstown.home-1",
+      "title": "Quần áo & đồ trong nhà (1): jacket, pants, skirt…",
+      "summary": "Bé học 6 từ có hình: jacket, pants, skirt, boots, scarf, gloves.",
+      "level": "PA1_1",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Chủ đề: **quần áo và đồ dùng trong nhà**. Hôm nay bé học: áo khoác, quần dài, váy, đôi ủng, khăn quàng cổ, găng tay.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi.\n- Bài tập: bé nghe và chọn hình; bố mẹ làm phần chọn nghĩa, ghép từ và nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "jacket",
+              "note": "áo khoác",
+              "picture": "jacket"
+            },
+            {
+              "text": "pants",
+              "note": "quần dài",
+              "picture": "pants"
+            },
+            {
+              "text": "skirt",
+              "note": "váy",
+              "picture": "skirt"
+            },
+            {
+              "text": "boots",
+              "note": "đôi ủng",
+              "picture": "boots"
+            },
+            {
+              "text": "scarf",
+              "note": "khăn quàng cổ",
+              "picture": "scarf"
+            },
+            {
+              "text": "gloves",
+              "note": "găng tay",
+              "picture": "gloves"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Lỗi hay gặp.** Đồ đi theo đôi có `s` cuối: `pants`, `boots` đọc rõ /ts/, `gloves` đọc /vz/. Người Việt hay bỏ mất âm cuối này.\n\n`skirt` và `scarf` bắt đầu bằng cụm /sk/: không chèn thêm “sờ” thành “sờ-kớt”."
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "I have a jacket.",
+              "vi": "Bé có một cái áo khoác.",
+              "picture": "jacket"
+            },
+            {
+              "en": "I like my pants.",
+              "vi": "Bé thích quần dài của mình.",
+              "picture": "pants"
+            },
+            {
+              "en": "This is my skirt.",
+              "vi": "Đây là váy của bé.",
+              "picture": "skirt"
+            },
+            {
+              "en": "I like my boots.",
+              "vi": "Bé thích đôi ủng của mình.",
+              "picture": "boots"
+            },
+            {
+              "en": "This is my scarf.",
+              "vi": "Đây là khăn quàng của bé.",
+              "picture": "scarf"
+            },
+            {
+              "en": "I have gloves.",
+              "vi": "Bé có găng tay.",
+              "picture": "gloves"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "We're going out. Can you get your jacket?",
+              "vi": "Mình sắp ra ngoài. Con lấy áo khoác được không?"
+            },
+            {
+              "speaker": "B",
+              "en": "Here it is!",
+              "vi": "Đây ạ!"
+            },
+            {
+              "speaker": "A",
+              "en": "Thank you! Now put on your boots.",
+              "vi": "Cảm ơn con! Giờ con đi ủng vào nhé."
+            },
+            {
+              "speaker": "B",
+              "en": "Can I wear my scarf too?",
+              "vi": "Con quàng khăn nữa được không?"
+            },
+            {
+              "speaker": "A",
+              "en": "Yes, it's cold today.",
+              "vi": "Được, hôm nay trời lạnh."
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "It's cold. Put on your jacket.",
+              "vi": "Trời lạnh. Con mặc áo khoác vào nhé.",
+              "picture": "jacket"
+            },
+            {
+              "en": "Where are your boots?",
+              "vi": "Đôi ủng của con đâu rồi?",
+              "picture": "boots"
+            },
+            {
+              "en": "Let's put on your gloves.",
+              "vi": "Mình đeo găng tay vào nào.",
+              "picture": "gloves"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "jacket",
+          "listen": true,
+          "choices": [
+            "pants",
+            "skirt",
+            "jacket"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "pants",
+          "listen": true,
+          "choices": [
+            "skirt",
+            "knee",
+            "pants"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "skirt",
+          "listen": true,
+          "choices": [
+            "boots",
+            "skirt",
+            "scarf"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "boots",
+          "listen": true,
+          "choices": [
+            "boots",
+            "scarf",
+            "finger"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Where is the scarf?",
+          "listen": true,
+          "choices": [
+            "gloves",
+            "scarf",
+            "jacket"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "Find the gloves.",
+          "listen": true,
+          "choices": [
+            "gloves",
+            "jacket",
+            "pants"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "listen",
+          "say": "Where are your boots?",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Con ngồi vào bàn học nào.",
+            "Đôi ủng của con đâu rồi?",
+            "Con đặt bát lên bàn nhé."
+          ],
+          "answer": 1
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "jacket",
+              "right": "áo khoác"
+            },
+            {
+              "left": "pants",
+              "right": "quần dài"
+            },
+            {
+              "left": "skirt",
+              "right": "váy"
+            },
+            {
+              "left": "boots",
+              "right": "đôi ủng"
+            },
+            {
+              "left": "scarf",
+              "right": "khăn quàng cổ"
+            },
+            {
+              "left": "gloves",
+              "right": "găng tay"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "I have a jacket.",
+          "prompt": "Bé nói theo câu mẫu"
+        },
+        {
+          "type": "speak",
+          "say": "It's cold. Put on your jacket.",
+          "prompt": "Bố mẹ nói theo câu này"
+        }
+      ]
+    },
+    {
+      "id": "kidstown.home-2",
+      "title": "Quần áo & đồ trong nhà (2): pajamas, raincoat, sofa…",
+      "summary": "Bé học 5 từ có hình: pajamas, raincoat, sofa, lamp, table.",
+      "level": "PA1_1",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Chủ đề: **quần áo và đồ dùng trong nhà**. Hôm nay bé học: bộ đồ ngủ, áo mưa, ghế sofa, cái đèn, cái bàn.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi.\n- Bài tập: bé nghe và chọn hình; bố mẹ làm phần chọn nghĩa, ghép từ và nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "pajamas",
+              "note": "bộ đồ ngủ",
+              "picture": "pajamas"
+            },
+            {
+              "text": "raincoat",
+              "note": "áo mưa",
+              "picture": "raincoat"
+            },
+            {
+              "text": "sofa",
+              "note": "ghế sofa",
+              "picture": "sofa"
+            },
+            {
+              "text": "lamp",
+              "note": "cái đèn",
+              "picture": "lamp"
+            },
+            {
+              "text": "table",
+              "note": "cái bàn",
+              "picture": "table"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Lỗi hay gặp.** `lamp` kết thúc bằng /mp/: khép môi ở cuối, đừng đọc thành “lem”.\n\n`table` /ˈteɪbəl/ có /l/ cuối (đầu lưỡi chạm lợi trên), đừng đọc thành “tây-bồ”. `raincoat` có /t/ cuối, đọc nhẹ nhưng đừng bỏ."
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "I like my pajamas.",
+              "vi": "Bé thích bộ đồ ngủ của mình.",
+              "picture": "pajamas"
+            },
+            {
+              "en": "This is my raincoat.",
+              "vi": "Đây là áo mưa của bé.",
+              "picture": "raincoat"
+            },
+            {
+              "en": "I see a sofa.",
+              "vi": "Bé thấy một chiếc ghế sofa.",
+              "picture": "sofa"
+            },
+            {
+              "en": "I see a lamp.",
+              "vi": "Bé thấy một cái đèn.",
+              "picture": "lamp"
+            },
+            {
+              "en": "This is a table.",
+              "vi": "Đây là một cái bàn.",
+              "picture": "table"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "It's bedtime. Where are your pajamas?",
+              "vi": "Đến giờ đi ngủ rồi. Bộ đồ ngủ của con đâu?"
+            },
+            {
+              "speaker": "B",
+              "en": "They're on the sofa.",
+              "vi": "Ở trên ghế sofa ạ."
+            },
+            {
+              "speaker": "A",
+              "en": "Please bring them here.",
+              "vi": "Con mang lại đây nhé."
+            },
+            {
+              "speaker": "B",
+              "en": "Can you turn off the lamp?",
+              "vi": "Bố mẹ tắt đèn giúp con được không?"
+            },
+            {
+              "speaker": "A",
+              "en": "Sure. Good night!",
+              "vi": "Được chứ. Chúc con ngủ ngon!"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "It's raining. Put on your raincoat.",
+              "vi": "Trời mưa. Con mặc áo mưa vào nhé.",
+              "picture": "raincoat"
+            },
+            {
+              "en": "Turn on the lamp, please.",
+              "vi": "Con bật đèn lên giúp bố mẹ nhé.",
+              "picture": "lamp"
+            },
+            {
+              "en": "Let's sit on the sofa.",
+              "vi": "Mình ngồi lên ghế sofa nào.",
+              "picture": "sofa"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "jacket",
+          "listen": true,
+          "choices": [
+            "jacket",
+            "table",
+            "raincoat"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "pajamas",
+          "listen": true,
+          "choices": [
+            "raincoat",
+            "sofa",
+            "pajamas"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "raincoat",
+          "listen": true,
+          "choices": [
+            "raincoat",
+            "sofa",
+            "scarf"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "sofa",
+          "listen": true,
+          "choices": [
+            "lamp",
+            "sofa",
+            "table"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "Where is the lamp?",
+          "listen": true,
+          "choices": [
+            "table",
+            "jacket",
+            "lamp"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "Point to the table.",
+          "listen": true,
+          "choices": [
+            "pajamas",
+            "table",
+            "raincoat"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "listen",
+          "say": "Turn on the lamp, please.",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Ở thư viện mình có thể đọc sách.",
+            "Bút của con đâu rồi?",
+            "Con bật đèn lên giúp bố mẹ nhé."
+          ],
+          "answer": 2
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "pajamas",
+              "right": "bộ đồ ngủ"
+            },
+            {
+              "left": "raincoat",
+              "right": "áo mưa"
+            },
+            {
+              "left": "sofa",
+              "right": "ghế sofa"
+            },
+            {
+              "left": "lamp",
+              "right": "cái đèn"
+            },
+            {
+              "left": "table",
+              "right": "cái bàn"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "I like my pajamas.",
+          "prompt": "Bé nói theo câu mẫu"
+        },
+        {
+          "type": "speak",
+          "say": "It's raining. Put on your raincoat.",
+          "prompt": "Bố mẹ nói theo câu này"
+        }
+      ]
+    },
+    {
+      "id": "kidstown.home-3",
+      "title": "Quần áo & đồ trong nhà (3): mirror, towel, soap…",
+      "summary": "Bé học 5 từ có hình: mirror, towel, soap, cup, bowl.",
+      "level": "PA1_1",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Chủ đề: **quần áo và đồ dùng trong nhà**. Hôm nay bé học: cái gương, khăn tắm, xà phòng, cái cốc, cái bát.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi.\n- Bài tập: bé nghe và chọn hình; bố mẹ làm phần chọn nghĩa, ghép từ và nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "mirror",
+              "note": "cái gương",
+              "picture": "mirror"
+            },
+            {
+              "text": "towel",
+              "note": "khăn tắm",
+              "picture": "towel"
+            },
+            {
+              "text": "soap",
+              "note": "xà phòng",
+              "picture": "soap"
+            },
+            {
+              "text": "cup",
+              "note": "cái cốc",
+              "picture": "cup"
+            },
+            {
+              "text": "bowl",
+              "note": "cái bát",
+              "picture": "bowl"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Lỗi hay gặp.** `soap` /soʊp/ và `cup` /kʌp/ kết thúc bằng /p/: khép hai môi lại ở cuối, người Việt hay để mất âm này.\n\n`bowl` /boʊl/ có /l/ cuối. `mirror` có /r/: cong lưỡi, đừng đọc thành “mi-ơ”."
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "I see a mirror.",
+              "vi": "Bé thấy một cái gương.",
+              "picture": "mirror"
+            },
+            {
+              "en": "This is my towel.",
+              "vi": "Đây là khăn tắm của bé.",
+              "picture": "towel"
+            },
+            {
+              "en": "This is soap.",
+              "vi": "Đây là xà phòng.",
+              "picture": "soap"
+            },
+            {
+              "en": "I have a cup.",
+              "vi": "Bé có một cái cốc.",
+              "picture": "cup"
+            },
+            {
+              "en": "I see a bowl.",
+              "vi": "Bé thấy một cái bát.",
+              "picture": "bowl"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "Time to wash up. Can you pass me the soap?",
+              "vi": "Đến giờ rửa ráy rồi. Con đưa bố mẹ xà phòng nhé?"
+            },
+            {
+              "speaker": "B",
+              "en": "Here you are.",
+              "vi": "Của bố mẹ đây ạ."
+            },
+            {
+              "speaker": "A",
+              "en": "Thanks! Now dry your hands with the towel.",
+              "vi": "Cảm ơn con! Giờ con lau tay bằng khăn nhé."
+            },
+            {
+              "speaker": "B",
+              "en": "Done! My hands are clean.",
+              "vi": "Xong rồi! Tay con sạch rồi."
+            },
+            {
+              "speaker": "A",
+              "en": "Great! Now get your cup and bowl.",
+              "vi": "Giỏi lắm! Giờ con lấy cốc và bát nhé."
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "Look in the mirror!",
+              "vi": "Con soi gương đi!",
+              "picture": "mirror"
+            },
+            {
+              "en": "Wash your hands with soap.",
+              "vi": "Con rửa tay bằng xà phòng nhé.",
+              "picture": "soap"
+            },
+            {
+              "en": "Put your bowl on the table.",
+              "vi": "Con đặt bát lên bàn nhé.",
+              "picture": "bowl"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "pajamas",
+          "listen": true,
+          "choices": [
+            "mirror",
+            "soap",
+            "pajamas"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "mirror",
+          "listen": true,
+          "choices": [
+            "towel",
+            "mirror",
+            "soap"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "towel",
+          "listen": true,
+          "choices": [
+            "soap",
+            "pajamas",
+            "towel"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "soap",
+          "listen": true,
+          "choices": [
+            "soap",
+            "cup",
+            "bowl"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Find the cup.",
+          "listen": true,
+          "choices": [
+            "cup",
+            "bowl",
+            "sofa"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Where is the bowl?",
+          "listen": true,
+          "choices": [
+            "mirror",
+            "bowl",
+            "towel"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "listen",
+          "say": "Wash your hands with soap.",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Con rửa tay bằng xà phòng nhé.",
+            "Con ngọ nguậy các ngón tay nào!",
+            "Con nhện có tám chân."
+          ],
+          "answer": 0
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "mirror",
+              "right": "cái gương"
+            },
+            {
+              "left": "towel",
+              "right": "khăn tắm"
+            },
+            {
+              "left": "soap",
+              "right": "xà phòng"
+            },
+            {
+              "left": "cup",
+              "right": "cái cốc"
+            },
+            {
+              "left": "bowl",
+              "right": "cái bát"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "I see a mirror.",
+          "prompt": "Bé nói theo câu mẫu"
+        },
+        {
+          "type": "speak",
+          "say": "Look in the mirror!",
+          "prompt": "Bố mẹ nói theo câu này"
+        }
+      ]
+    },
+    {
+      "id": "kidstown.jobs-1",
+      "title": "Nghề nghiệp (1): doctor, teacher, farmer…",
+      "summary": "Bé học 6 từ có hình: doctor, teacher, farmer, chef, police, firefighter.",
+      "level": "PA1_1",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Chủ đề: **những người làm việc**. Hôm nay bé học: bác sĩ, giáo viên, nông dân, đầu bếp, cảnh sát, lính cứu hỏa.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi.\n- Bài tập: bé nghe và chọn hình; bố mẹ làm phần chọn nghĩa, ghép từ và nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "doctor",
+              "note": "bác sĩ",
+              "picture": "doctor"
+            },
+            {
+              "text": "teacher",
+              "note": "giáo viên",
+              "picture": "teacher"
+            },
+            {
+              "text": "farmer",
+              "note": "nông dân",
+              "picture": "farmer"
+            },
+            {
+              "text": "chef",
+              "note": "đầu bếp",
+              "picture": "chef"
+            },
+            {
+              "text": "police",
+              "note": "cảnh sát (một người: police officer)",
+              "picture": "police"
+            },
+            {
+              "text": "firefighter",
+              "note": "lính cứu hỏa",
+              "picture": "firefighter"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Lỗi hay gặp.** `chef` bắt đầu bằng /ʃ/ (“sh”, chu môi), không phải “ch” như trong `teacher`.\n\n`police` nhấn âm sau: /pəˈlis/, có /s/ cuối. Đuôi `-er` (`teacher`, `farmer`, `firefighter`) đọc /ər/: cong lưỡi nhẹ."
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "She is a doctor.",
+              "vi": "Cô ấy là bác sĩ.",
+              "picture": "doctor"
+            },
+            {
+              "en": "He is a teacher.",
+              "vi": "Chú ấy là giáo viên.",
+              "picture": "teacher"
+            },
+            {
+              "en": "He is a farmer.",
+              "vi": "Chú ấy là nông dân.",
+              "picture": "farmer"
+            },
+            {
+              "en": "She is a chef.",
+              "vi": "Cô ấy là đầu bếp.",
+              "picture": "chef"
+            },
+            {
+              "en": "I see a police officer.",
+              "vi": "Bé thấy một chú cảnh sát.",
+              "picture": "police"
+            },
+            {
+              "en": "He is a firefighter.",
+              "vi": "Chú ấy là lính cứu hỏa.",
+              "picture": "firefighter"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "Who helps sick people?",
+              "vi": "Ai giúp người bị ốm?"
+            },
+            {
+              "speaker": "B",
+              "en": "A doctor!",
+              "vi": "Bác sĩ ạ!"
+            },
+            {
+              "speaker": "A",
+              "en": "Yes! And who grows rice?",
+              "vi": "Đúng rồi! Còn ai trồng lúa?"
+            },
+            {
+              "speaker": "B",
+              "en": "A farmer!",
+              "vi": "Nông dân ạ!"
+            },
+            {
+              "speaker": "A",
+              "en": "Right! You know a lot of jobs.",
+              "vi": "Đúng! Con biết nhiều nghề quá."
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "Who is this? It's a teacher.",
+              "vi": "Đây là ai? Đó là một giáo viên.",
+              "picture": "teacher"
+            },
+            {
+              "en": "The firefighter is brave.",
+              "vi": "Chú lính cứu hỏa rất dũng cảm.",
+              "picture": "firefighter"
+            },
+            {
+              "en": "The chef cooks food.",
+              "vi": "Đầu bếp nấu đồ ăn.",
+              "picture": "chef"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "doctor",
+          "listen": true,
+          "choices": [
+            "teacher",
+            "doctor",
+            "farmer"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "teacher",
+          "listen": true,
+          "choices": [
+            "teacher",
+            "farmer",
+            "zoo"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "farmer",
+          "listen": true,
+          "choices": [
+            "farmer",
+            "chef",
+            "police"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "chef",
+          "listen": true,
+          "choices": [
+            "police",
+            "chef",
+            "bridge"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "Find the police officer.",
+          "listen": true,
+          "choices": [
+            "firefighter",
+            "doctor",
+            "police"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "Where is the firefighter?",
+          "listen": true,
+          "choices": [
+            "doctor",
+            "teacher",
+            "firefighter"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "listen",
+          "say": "The firefighter is brave.",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Con bật đèn lên giúp bố mẹ nhé.",
+            "Chú lính cứu hỏa rất dũng cảm.",
+            "Mắt của con đâu?"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "doctor",
+              "right": "bác sĩ"
+            },
+            {
+              "left": "teacher",
+              "right": "giáo viên"
+            },
+            {
+              "left": "farmer",
+              "right": "nông dân"
+            },
+            {
+              "left": "chef",
+              "right": "đầu bếp"
+            },
+            {
+              "left": "police",
+              "right": "cảnh sát"
+            },
+            {
+              "left": "firefighter",
+              "right": "lính cứu hỏa"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "She is a doctor.",
+          "prompt": "Bé nói theo câu mẫu"
+        },
+        {
+          "type": "speak",
+          "say": "Who is this? It's a teacher.",
+          "prompt": "Bố mẹ nói theo câu này"
+        }
+      ]
+    },
+    {
+      "id": "kidstown.jobs-2",
+      "title": "Nghề nghiệp (2): nurse, driver, pilot…",
+      "summary": "Bé học 5 từ có hình: nurse, driver, pilot, artist, singer.",
+      "level": "PA1_1",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Chủ đề: **những người làm việc**. Hôm nay bé học: y tá, tài xế, phi công, họa sĩ, ca sĩ.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi.\n- Bài tập: bé nghe và chọn hình; bố mẹ làm phần chọn nghĩa, ghép từ và nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "nurse",
+              "note": "y tá",
+              "picture": "nurse"
+            },
+            {
+              "text": "driver",
+              "note": "tài xế",
+              "picture": "driver"
+            },
+            {
+              "text": "pilot",
+              "note": "phi công",
+              "picture": "pilot"
+            },
+            {
+              "text": "artist",
+              "note": "họa sĩ",
+              "picture": "artist"
+            },
+            {
+              "text": "singer",
+              "note": "ca sĩ",
+              "picture": "singer"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Lỗi hay gặp.** `nurse` /nɜrs/: cong lưỡi ở /ɜr/ và có /s/ cuối. `pilot` và `artist` có /t/ cuối: đọc nhẹ, đừng bỏ.\n\n`singer` /ˈsɪŋər/: không đọc rõ âm /g/."
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "She is a nurse.",
+              "vi": "Cô ấy là y tá.",
+              "picture": "nurse"
+            },
+            {
+              "en": "He is a driver.",
+              "vi": "Chú ấy là tài xế.",
+              "picture": "driver"
+            },
+            {
+              "en": "She is a pilot.",
+              "vi": "Cô ấy là phi công.",
+              "picture": "pilot"
+            },
+            {
+              "en": "She is an artist.",
+              "vi": "Cô ấy là họa sĩ.",
+              "picture": "artist"
+            },
+            {
+              "en": "She is a singer.",
+              "vi": "Cô ấy là ca sĩ.",
+              "picture": "singer"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "What does a pilot do?",
+              "vi": "Phi công làm gì nhỉ?"
+            },
+            {
+              "speaker": "B",
+              "en": "A pilot flies airplanes!",
+              "vi": "Phi công lái máy bay ạ!"
+            },
+            {
+              "speaker": "A",
+              "en": "Good! What does an artist do?",
+              "vi": "Giỏi! Thế họa sĩ làm gì?"
+            },
+            {
+              "speaker": "B",
+              "en": "An artist paints pictures.",
+              "vi": "Họa sĩ vẽ tranh ạ."
+            },
+            {
+              "speaker": "A",
+              "en": "Yes! Let's paint a picture too.",
+              "vi": "Đúng rồi! Mình cũng vẽ một bức tranh nào."
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "A pilot flies airplanes.",
+              "vi": "Phi công lái máy bay.",
+              "picture": "pilot"
+            },
+            {
+              "en": "Let's sing together!",
+              "vi": "Mình hát cùng nhau nào!",
+              "picture": "singer"
+            },
+            {
+              "en": "Do you want to be an artist?",
+              "vi": "Con có muốn làm họa sĩ không?",
+              "picture": "artist"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "chef",
+          "listen": true,
+          "choices": [
+            "artist",
+            "chef",
+            "nurse"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "nurse",
+          "listen": true,
+          "choices": [
+            "driver",
+            "nurse",
+            "pilot"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "driver",
+          "listen": true,
+          "choices": [
+            "pilot",
+            "teacher",
+            "driver"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "pilot",
+          "listen": true,
+          "choices": [
+            "pilot",
+            "artist",
+            "singer"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Point to the artist.",
+          "listen": true,
+          "choices": [
+            "singer",
+            "chef",
+            "artist"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "Where is the singer?",
+          "listen": true,
+          "choices": [
+            "singer",
+            "nurse",
+            "driver"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "listen",
+          "say": "Let's sing together!",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Mình hát cùng nhau nào!",
+            "Sữa chua tốt cho con đấy.",
+            "Mình đánh răng nào."
+          ],
+          "answer": 0
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "nurse",
+              "right": "y tá"
+            },
+            {
+              "left": "driver",
+              "right": "tài xế"
+            },
+            {
+              "left": "pilot",
+              "right": "phi công"
+            },
+            {
+              "left": "artist",
+              "right": "họa sĩ"
+            },
+            {
+              "left": "singer",
+              "right": "ca sĩ"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "She is a nurse.",
+          "prompt": "Bé nói theo câu mẫu"
+        },
+        {
+          "type": "speak",
+          "say": "A pilot flies airplanes.",
+          "prompt": "Bố mẹ nói theo câu này"
+        }
+      ]
+    },
+    {
+      "id": "kidstown.jobs-3",
+      "title": "Nghề nghiệp (3): dancer, builder, astronaut…",
+      "summary": "Bé học 5 từ có hình: dancer, builder, astronaut, fisherman, postman.",
+      "level": "PA1_1",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Chủ đề: **những người làm việc**. Hôm nay bé học: diễn viên múa, thợ xây, phi hành gia, người đánh cá, người đưa thư.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi.\n- Bài tập: bé nghe và chọn hình; bố mẹ làm phần chọn nghĩa, ghép từ và nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "dancer",
+              "note": "diễn viên múa",
+              "picture": "dancer"
+            },
+            {
+              "text": "builder",
+              "note": "thợ xây",
+              "picture": "builder"
+            },
+            {
+              "text": "astronaut",
+              "note": "phi hành gia",
+              "picture": "astronaut"
+            },
+            {
+              "text": "fisherman",
+              "note": "người đánh cá",
+              "picture": "fisherman"
+            },
+            {
+              "text": "postman",
+              "note": "người đưa thư (người Mỹ hay nói mail carrier)",
+              "picture": "postman"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Lỗi hay gặp.** `builder` đọc /ˈbɪldər/: chữ `u` không đọc, nghe như “bil-đơ”.\n\n`fisherman` có /ʃ/ (chu môi như “sh”). `astronaut` có /t/ cuối, `dancer` có /s/ ở giữa: /ˈdænsər/."
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "She is a dancer.",
+              "vi": "Cô ấy là diễn viên múa.",
+              "picture": "dancer"
+            },
+            {
+              "en": "He is a builder.",
+              "vi": "Chú ấy là thợ xây.",
+              "picture": "builder"
+            },
+            {
+              "en": "He is an astronaut.",
+              "vi": "Chú ấy là phi hành gia.",
+              "picture": "astronaut"
+            },
+            {
+              "en": "He is a fisherman.",
+              "vi": "Chú ấy là người đánh cá.",
+              "picture": "fisherman"
+            },
+            {
+              "en": "He is a postman.",
+              "vi": "Chú ấy là người đưa thư.",
+              "picture": "postman"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "When you grow up, what do you want to be?",
+              "vi": "Lớn lên con muốn làm nghề gì?"
+            },
+            {
+              "speaker": "B",
+              "en": "An astronaut!",
+              "vi": "Phi hành gia ạ!"
+            },
+            {
+              "speaker": "A",
+              "en": "Wow! You can go to space.",
+              "vi": "Ồ! Con sẽ được bay vào vũ trụ."
+            },
+            {
+              "speaker": "B",
+              "en": "What about you?",
+              "vi": "Còn bố mẹ thì sao?"
+            },
+            {
+              "speaker": "A",
+              "en": "I want to be a dancer!",
+              "vi": "Bố mẹ muốn làm diễn viên múa!"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "Let's dance!",
+              "vi": "Mình nhảy múa nào!",
+              "picture": "dancer"
+            },
+            {
+              "en": "The astronaut goes to space.",
+              "vi": "Phi hành gia bay vào vũ trụ.",
+              "picture": "astronaut"
+            },
+            {
+              "en": "What do you want to be when you grow up?",
+              "vi": "Lớn lên con muốn làm gì?"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "pilot",
+          "listen": true,
+          "choices": [
+            "pilot",
+            "postman",
+            "builder"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "dancer",
+          "listen": true,
+          "choices": [
+            "builder",
+            "dancer",
+            "astronaut"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "builder",
+          "listen": true,
+          "choices": [
+            "astronaut",
+            "builder",
+            "singer"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "astronaut",
+          "listen": true,
+          "choices": [
+            "astronaut",
+            "fisherman",
+            "postman"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Find the fisherman.",
+          "listen": true,
+          "choices": [
+            "postman",
+            "driver",
+            "fisherman"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "Where is the postman?",
+          "listen": true,
+          "choices": [
+            "dancer",
+            "builder",
+            "postman"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "listen",
+          "say": "The astronaut goes to space.",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Trời mưa. Con mặc áo mưa vào nhé.",
+            "Nghe kìa! Xe cứu thương đấy.",
+            "Phi hành gia bay vào vũ trụ."
+          ],
+          "answer": 2
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "dancer",
+              "right": "diễn viên múa"
+            },
+            {
+              "left": "builder",
+              "right": "thợ xây"
+            },
+            {
+              "left": "astronaut",
+              "right": "phi hành gia"
+            },
+            {
+              "left": "fisherman",
+              "right": "người đánh cá"
+            },
+            {
+              "left": "postman",
+              "right": "người đưa thư"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "She is a dancer.",
+          "prompt": "Bé nói theo câu mẫu"
+        },
+        {
+          "type": "speak",
+          "say": "Let's dance!",
+          "prompt": "Bố mẹ nói theo câu này"
+        }
+      ]
+    },
+    {
+      "id": "kidstown.streets-1",
+      "title": "Quanh bé (1): truck, taxi, ship…",
+      "summary": "Bé học 6 từ có hình: truck, taxi, ship, helicopter, ambulance, fire truck.",
+      "level": "PA1_1",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Chủ đề: **xe cộ và nơi chốn**. Hôm nay bé học: xe tải, xe taxi, con tàu, trực thăng, xe cứu thương, xe cứu hỏa.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi.\n- Bài tập: bé nghe và chọn hình; bố mẹ làm phần chọn nghĩa, ghép từ và nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "truck",
+              "note": "xe tải",
+              "picture": "truck"
+            },
+            {
+              "text": "taxi",
+              "note": "xe taxi",
+              "picture": "taxi"
+            },
+            {
+              "text": "ship",
+              "note": "con tàu",
+              "picture": "ship"
+            },
+            {
+              "text": "helicopter",
+              "note": "trực thăng",
+              "picture": "helicopter"
+            },
+            {
+              "text": "ambulance",
+              "note": "xe cứu thương",
+              "picture": "ambulance"
+            },
+            {
+              "text": "fire truck",
+              "note": "xe cứu hỏa",
+              "picture": "firetruck"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Lỗi hay gặp.** `truck` kết thúc bằng /k/, `ship` kết thúc bằng /p/: đừng nuốt âm cuối.\n\n`ship` bắt đầu bằng /ʃ/ (chu môi như “sh”), khác `sip`. `taxi` có /ks/ ở giữa: /ˈtæksi/."
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "I see a truck.",
+              "vi": "Bé thấy một chiếc xe tải.",
+              "picture": "truck"
+            },
+            {
+              "en": "I see a taxi.",
+              "vi": "Bé thấy một chiếc taxi.",
+              "picture": "taxi"
+            },
+            {
+              "en": "I see a ship.",
+              "vi": "Bé thấy một con tàu.",
+              "picture": "ship"
+            },
+            {
+              "en": "I see a helicopter.",
+              "vi": "Bé thấy một chiếc trực thăng.",
+              "picture": "helicopter"
+            },
+            {
+              "en": "It's an ambulance.",
+              "vi": "Đó là xe cứu thương.",
+              "picture": "ambulance"
+            },
+            {
+              "en": "I see a fire truck.",
+              "vi": "Bé thấy một chiếc xe cứu hỏa.",
+              "picture": "firetruck"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "Look out the window. What can you see?",
+              "vi": "Con nhìn ra cửa sổ đi. Con thấy gì nào?"
+            },
+            {
+              "speaker": "B",
+              "en": "A big truck!",
+              "vi": "Một chiếc xe tải to!"
+            },
+            {
+              "speaker": "A",
+              "en": "Listen! What's that noise?",
+              "vi": "Nghe kìa! Tiếng gì thế?"
+            },
+            {
+              "speaker": "B",
+              "en": "Wee-woo! It's an ambulance!",
+              "vi": "Ò e ò e! Xe cứu thương đấy!"
+            },
+            {
+              "speaker": "A",
+              "en": "Yes! It's going to the hospital.",
+              "vi": "Đúng rồi! Nó đang tới bệnh viện."
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "Look, a big truck!",
+              "vi": "Nhìn kìa, một chiếc xe tải to!",
+              "picture": "truck"
+            },
+            {
+              "en": "Listen! It's an ambulance.",
+              "vi": "Nghe kìa! Xe cứu thương đấy.",
+              "picture": "ambulance"
+            },
+            {
+              "en": "Let's count the taxis.",
+              "vi": "Mình đếm xe taxi nào.",
+              "picture": "taxi"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "truck",
+          "listen": true,
+          "choices": [
+            "truck",
+            "taxi",
+            "ship"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "taxi",
+          "listen": true,
+          "choices": [
+            "ship",
+            "taxi",
+            "bean"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "ship",
+          "listen": true,
+          "choices": [
+            "ship",
+            "helicopter",
+            "ambulance"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "helicopter",
+          "listen": true,
+          "choices": [
+            "ambulance",
+            "peanut",
+            "helicopter"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "Listen! It's an ambulance.",
+          "listen": true,
+          "choices": [
+            "firetruck",
+            "truck",
+            "ambulance"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "Where is the fire truck?",
+          "listen": true,
+          "choices": [
+            "taxi",
+            "firetruck",
+            "ship"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "listen",
+          "say": "Listen! It's an ambulance.",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Con muốn uống nước ép hay nước lọc?",
+            "Mình gấp giấy nào.",
+            "Nghe kìa! Xe cứu thương đấy."
+          ],
+          "answer": 2
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "truck",
+              "right": "xe tải"
+            },
+            {
+              "left": "taxi",
+              "right": "xe taxi"
+            },
+            {
+              "left": "ship",
+              "right": "con tàu"
+            },
+            {
+              "left": "helicopter",
+              "right": "trực thăng"
+            },
+            {
+              "left": "ambulance",
+              "right": "xe cứu thương"
+            },
+            {
+              "left": "fire truck",
+              "right": "xe cứu hỏa"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "I see a truck.",
+          "prompt": "Bé nói theo câu mẫu"
+        },
+        {
+          "type": "speak",
+          "say": "Look, a big truck!",
+          "prompt": "Bố mẹ nói theo câu này"
+        }
+      ]
+    },
+    {
+      "id": "kidstown.streets-2",
+      "title": "Quanh bé (2): tractor, road, hospital…",
+      "summary": "Bé học 5 từ có hình: tractor, road, hospital, park, shop.",
+      "level": "PA1_1",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Chủ đề: **xe cộ và nơi chốn**. Hôm nay bé học: máy kéo, con đường, bệnh viện, công viên, cửa hàng.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi.\n- Bài tập: bé nghe và chọn hình; bố mẹ làm phần chọn nghĩa, ghép từ và nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "tractor",
+              "note": "máy kéo",
+              "picture": "tractor"
+            },
+            {
+              "text": "road",
+              "note": "con đường",
+              "picture": "road"
+            },
+            {
+              "text": "hospital",
+              "note": "bệnh viện",
+              "picture": "hospital"
+            },
+            {
+              "text": "park",
+              "note": "công viên",
+              "picture": "park"
+            },
+            {
+              "text": "shop",
+              "note": "cửa hàng",
+              "picture": "shop"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Lỗi hay gặp.** `road` /roʊd/ có /d/ cuối, `park` có /rk/ cuối: cong lưỡi rồi bật /k/.\n\n`shop` bắt đầu bằng /ʃ/ (chu môi), đừng đọc thành “sóp”. `hospital` có /l/ cuối."
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "It's a tractor.",
+              "vi": "Đó là một chiếc máy kéo.",
+              "picture": "tractor"
+            },
+            {
+              "en": "I see a road.",
+              "vi": "Bé thấy một con đường.",
+              "picture": "road"
+            },
+            {
+              "en": "This is the hospital.",
+              "vi": "Đây là bệnh viện.",
+              "picture": "hospital"
+            },
+            {
+              "en": "I like the park.",
+              "vi": "Bé thích công viên.",
+              "picture": "park"
+            },
+            {
+              "en": "I see a shop.",
+              "vi": "Bé thấy một cửa hàng.",
+              "picture": "shop"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "Where do you want to go today?",
+              "vi": "Hôm nay con muốn đi đâu?"
+            },
+            {
+              "speaker": "B",
+              "en": "To the park!",
+              "vi": "Đi công viên ạ!"
+            },
+            {
+              "speaker": "A",
+              "en": "Okay. First, let's go to the shop.",
+              "vi": "Được. Trước tiên mình ghé cửa hàng nhé."
+            },
+            {
+              "speaker": "B",
+              "en": "Can we buy milk?",
+              "vi": "Mình mua sữa được không ạ?"
+            },
+            {
+              "speaker": "A",
+              "en": "Yes. Hold my hand when we cross the road.",
+              "vi": "Được. Khi qua đường con nắm tay bố mẹ nhé."
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "Let's go to the park.",
+              "vi": "Mình đi công viên nào.",
+              "picture": "park"
+            },
+            {
+              "en": "Hold my hand when we cross the road.",
+              "vi": "Khi qua đường, con nắm tay bố mẹ nhé.",
+              "picture": "road"
+            },
+            {
+              "en": "Let's buy milk at the shop.",
+              "vi": "Mình ra cửa hàng mua sữa nào.",
+              "picture": "shop"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "truck",
+          "listen": true,
+          "choices": [
+            "tractor",
+            "truck",
+            "hospital"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "tractor",
+          "listen": true,
+          "choices": [
+            "road",
+            "tractor",
+            "hospital"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "road",
+          "listen": true,
+          "choices": [
+            "road",
+            "hospital",
+            "ambulance"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "hospital",
+          "listen": true,
+          "choices": [
+            "park",
+            "shop",
+            "hospital"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "Let's go to the park.",
+          "listen": true,
+          "choices": [
+            "park",
+            "shop",
+            "truck"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Find the shop.",
+          "listen": true,
+          "choices": [
+            "tractor",
+            "road",
+            "shop"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "listen",
+          "say": "Hold my hand when we cross the road.",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Con tìm Việt Nam trên bản đồ được không?",
+            "Khi qua đường, con nắm tay bố mẹ nhé.",
+            "Lớn lên con muốn làm gì?"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "tractor",
+              "right": "máy kéo"
+            },
+            {
+              "left": "road",
+              "right": "con đường"
+            },
+            {
+              "left": "hospital",
+              "right": "bệnh viện"
+            },
+            {
+              "left": "park",
+              "right": "công viên"
+            },
+            {
+              "left": "shop",
+              "right": "cửa hàng"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "It's a tractor.",
+          "prompt": "Bé nói theo câu mẫu"
+        },
+        {
+          "type": "speak",
+          "say": "Let's go to the park.",
+          "prompt": "Bố mẹ nói theo câu này"
+        }
+      ]
+    },
+    {
+      "id": "kidstown.streets-3",
+      "title": "Quanh bé (3): farm, beach, zoo…",
+      "summary": "Bé học 5 từ có hình: farm, beach, zoo, library, bridge.",
+      "level": "PA1_1",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Chủ đề: **xe cộ và nơi chốn**. Hôm nay bé học: trang trại, bãi biển, sở thú, thư viện, cây cầu.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi.\n- Bài tập: bé nghe và chọn hình; bố mẹ làm phần chọn nghĩa, ghép từ và nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "farm",
+              "note": "trang trại",
+              "picture": "farm"
+            },
+            {
+              "text": "beach",
+              "note": "bãi biển",
+              "picture": "beach"
+            },
+            {
+              "text": "zoo",
+              "note": "sở thú",
+              "picture": "zoo"
+            },
+            {
+              "text": "library",
+              "note": "thư viện",
+              "picture": "library"
+            },
+            {
+              "text": "bridge",
+              "note": "cây cầu",
+              "picture": "bridge"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Lỗi hay gặp.** `beach` có nguyên âm /i/ kéo dài và kết thúc bằng /tʃ/; `bridge` kết thúc bằng /dʒ/: đừng bỏ âm cuối.\n\n`zoo` bắt đầu bằng /z/ (rung), đừng đọc thành “du” hay “su”. `library` có cả /l/ và /r/: /ˈlaɪbrɛri/."
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "I see a farm.",
+              "vi": "Bé thấy một trang trại.",
+              "picture": "farm"
+            },
+            {
+              "en": "I like the beach.",
+              "vi": "Bé thích bãi biển.",
+              "picture": "beach"
+            },
+            {
+              "en": "I like the zoo.",
+              "vi": "Bé thích sở thú.",
+              "picture": "zoo"
+            },
+            {
+              "en": "This is a library.",
+              "vi": "Đây là một thư viện.",
+              "picture": "library"
+            },
+            {
+              "en": "I see a bridge.",
+              "vi": "Bé thấy một cây cầu.",
+              "picture": "bridge"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "It's the weekend! Beach or zoo?",
+              "vi": "Cuối tuần rồi! Đi biển hay sở thú?"
+            },
+            {
+              "speaker": "B",
+              "en": "The zoo, please!",
+              "vi": "Sở thú ạ!"
+            },
+            {
+              "speaker": "A",
+              "en": "Okay! We cross a big bridge to get there.",
+              "vi": "Được! Mình đi qua một cây cầu lớn để tới đó."
+            },
+            {
+              "speaker": "B",
+              "en": "Can we go to the library after that?",
+              "vi": "Sau đó mình đi thư viện được không ạ?"
+            },
+            {
+              "speaker": "A",
+              "en": "Sure! We can read a book about animals.",
+              "vi": "Được chứ! Mình đọc một quyển sách về con vật."
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "Let's go to the zoo!",
+              "vi": "Mình đi sở thú nào!",
+              "picture": "zoo"
+            },
+            {
+              "en": "We can read books at the library.",
+              "vi": "Ở thư viện mình có thể đọc sách.",
+              "picture": "library"
+            },
+            {
+              "en": "Do you like the beach?",
+              "vi": "Con có thích bãi biển không?",
+              "picture": "beach"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "park",
+          "listen": true,
+          "choices": [
+            "beach",
+            "park",
+            "library"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "farm",
+          "listen": true,
+          "choices": [
+            "farm",
+            "beach",
+            "zoo"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "beach",
+          "listen": true,
+          "choices": [
+            "zoo",
+            "road",
+            "beach"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "zoo",
+          "listen": true,
+          "choices": [
+            "library",
+            "zoo",
+            "bridge"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "Where is the library?",
+          "listen": true,
+          "choices": [
+            "bridge",
+            "park",
+            "library"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "Point to the bridge.",
+          "listen": true,
+          "choices": [
+            "bridge",
+            "farm",
+            "beach"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "listen",
+          "say": "We can read books at the library.",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Ở thư viện mình có thể đọc sách.",
+            "Trời mưa. Con mặc áo mưa vào nhé.",
+            "Phi công lái máy bay."
+          ],
+          "answer": 0
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "farm",
+              "right": "trang trại"
+            },
+            {
+              "left": "beach",
+              "right": "bãi biển"
+            },
+            {
+              "left": "zoo",
+              "right": "sở thú"
+            },
+            {
+              "left": "library",
+              "right": "thư viện"
+            },
+            {
+              "left": "bridge",
+              "right": "cây cầu"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "I see a farm.",
+          "prompt": "Bé nói theo câu mẫu"
+        },
+        {
+          "type": "speak",
+          "say": "Let's go to the zoo!",
+          "prompt": "Bố mẹ nói theo câu này"
+        }
+      ]
+    },
+    {
+      "id": "kidstown.wild-1",
+      "title": "Bạn thú hoang dã (1): bat, squirrel, hedgehog…",
+      "summary": "Bé học 6 từ có hình: bat, squirrel, hedgehog, parrot, eagle, flamingo.",
+      "level": "PA1_2",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Chủ đề: **thêm nhiều con vật**. Hôm nay bé học: con dơi, con sóc, con nhím, con vẹt, chim đại bàng, chim hồng hạc.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi.\n- Bài tập: bé nghe và chọn hình; bố mẹ làm phần chọn nghĩa, ghép từ và nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "bat",
+              "note": "con dơi",
+              "picture": "bat"
+            },
+            {
+              "text": "squirrel",
+              "note": "con sóc",
+              "picture": "squirrel"
+            },
+            {
+              "text": "hedgehog",
+              "note": "con nhím",
+              "picture": "hedgehog"
+            },
+            {
+              "text": "parrot",
+              "note": "con vẹt",
+              "picture": "parrot"
+            },
+            {
+              "text": "eagle",
+              "note": "chim đại bàng",
+              "picture": "eagle"
+            },
+            {
+              "text": "flamingo",
+              "note": "chim hồng hạc",
+              "picture": "flamingo"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Lỗi hay gặp.** `bat` /bæt/: mở miệng rộng và giữ /t/ cuối. `squirrel` khó: /ˈskwɜrəl/, có /r/ ở giữa và /l/ cuối.\n\n`eagle` có /l/ cuối (đầu lưỡi chạm lợi trên), đừng đọc thành “i-gồ”."
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "I see a bat.",
+              "vi": "Bé thấy một con dơi.",
+              "picture": "bat"
+            },
+            {
+              "en": "I see a squirrel.",
+              "vi": "Bé thấy một con sóc.",
+              "picture": "squirrel"
+            },
+            {
+              "en": "It's a hedgehog.",
+              "vi": "Đó là một con nhím.",
+              "picture": "hedgehog"
+            },
+            {
+              "en": "It's a parrot.",
+              "vi": "Đó là một con vẹt.",
+              "picture": "parrot"
+            },
+            {
+              "en": "It's an eagle.",
+              "vi": "Đó là một con chim đại bàng.",
+              "picture": "eagle"
+            },
+            {
+              "en": "It's a flamingo.",
+              "vi": "Đó là một con chim hồng hạc.",
+              "picture": "flamingo"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "We're at the zoo! Which animal is pink?",
+              "vi": "Mình đang ở sở thú! Con vật nào màu hồng?"
+            },
+            {
+              "speaker": "B",
+              "en": "The flamingo!",
+              "vi": "Chim hồng hạc ạ!"
+            },
+            {
+              "speaker": "A",
+              "en": "Yes! And which bird can talk?",
+              "vi": "Đúng rồi! Còn con chim nào biết nói?"
+            },
+            {
+              "speaker": "B",
+              "en": "The parrot! Hello, parrot!",
+              "vi": "Con vẹt ạ! Chào vẹt!"
+            },
+            {
+              "speaker": "A",
+              "en": "Ha ha! It says hello too!",
+              "vi": "Ha ha! Nó cũng chào con kìa!"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "Look! A parrot can talk.",
+              "vi": "Nhìn kìa! Con vẹt biết nói đấy.",
+              "picture": "parrot"
+            },
+            {
+              "en": "The flamingo is pink.",
+              "vi": "Con chim hồng hạc màu hồng.",
+              "picture": "flamingo"
+            },
+            {
+              "en": "Where is the squirrel?",
+              "vi": "Con sóc đâu rồi?",
+              "picture": "squirrel"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "bat",
+          "listen": true,
+          "choices": [
+            "bat",
+            "squirrel",
+            "hedgehog"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "squirrel",
+          "listen": true,
+          "choices": [
+            "hedgehog",
+            "dancer",
+            "squirrel"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "hedgehog",
+          "listen": true,
+          "choices": [
+            "hedgehog",
+            "parrot",
+            "eagle"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "parrot",
+          "listen": true,
+          "choices": [
+            "eagle",
+            "parrot",
+            "astronaut"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "Where is the eagle?",
+          "listen": true,
+          "choices": [
+            "flamingo",
+            "bat",
+            "eagle"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "Find the flamingo.",
+          "listen": true,
+          "choices": [
+            "bat",
+            "flamingo",
+            "squirrel"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "listen",
+          "say": "The flamingo is pink.",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Con chim hồng hạc màu hồng.",
+            "Con có thích trường của con không?",
+            "Mắt của con đâu?"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "bat",
+              "right": "con dơi"
+            },
+            {
+              "left": "squirrel",
+              "right": "con sóc"
+            },
+            {
+              "left": "hedgehog",
+              "right": "con nhím"
+            },
+            {
+              "left": "parrot",
+              "right": "con vẹt"
+            },
+            {
+              "left": "eagle",
+              "right": "chim đại bàng"
+            },
+            {
+              "left": "flamingo",
+              "right": "chim hồng hạc"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "I see a bat.",
+          "prompt": "Bé nói theo câu mẫu"
+        },
+        {
+          "type": "speak",
+          "say": "Look! A parrot can talk.",
+          "prompt": "Bố mẹ nói theo câu này"
+        }
+      ]
+    },
+    {
+      "id": "kidstown.wild-2",
+      "title": "Bạn thú hoang dã (2): seal, jellyfish, starfish…",
+      "summary": "Bé học 5 từ có hình: seal, jellyfish, starfish, seahorse, ladybug.",
+      "level": "PA1_2",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Chủ đề: **thêm nhiều con vật**. Hôm nay bé học: hải cẩu, con sứa, sao biển, cá ngựa, bọ rùa.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi.\n- Bài tập: bé nghe và chọn hình; bố mẹ làm phần chọn nghĩa, ghép từ và nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "seal",
+              "note": "hải cẩu",
+              "picture": "seal"
+            },
+            {
+              "text": "jellyfish",
+              "note": "con sứa",
+              "picture": "jellyfish"
+            },
+            {
+              "text": "starfish",
+              "note": "sao biển",
+              "picture": "starfish"
+            },
+            {
+              "text": "seahorse",
+              "note": "cá ngựa",
+              "picture": "seahorse"
+            },
+            {
+              "text": "ladybug",
+              "note": "bọ rùa",
+              "picture": "ladybug"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Lỗi hay gặp.** `seal` có /l/ cuối. `jellyfish` và `starfish` kết thúc bằng /ʃ/ (chu môi như “sh”), đừng đọc thành “phít”.\n\n`ladybug` có /g/ cuối: đọc rõ, đừng nuốt."
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "I see a seal.",
+              "vi": "Bé thấy một con hải cẩu.",
+              "picture": "seal"
+            },
+            {
+              "en": "It's a jellyfish.",
+              "vi": "Đó là một con sứa.",
+              "picture": "jellyfish"
+            },
+            {
+              "en": "I see a starfish.",
+              "vi": "Bé thấy một con sao biển.",
+              "picture": "starfish"
+            },
+            {
+              "en": "It's a seahorse.",
+              "vi": "Đó là một con cá ngựa.",
+              "picture": "seahorse"
+            },
+            {
+              "en": "I see a ladybug.",
+              "vi": "Bé thấy một con bọ rùa.",
+              "picture": "ladybug"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "Look in the water! Can you find the starfish?",
+              "vi": "Nhìn xuống nước kìa! Con tìm được sao biển không?"
+            },
+            {
+              "speaker": "B",
+              "en": "There it is! It looks like a star.",
+              "vi": "Nó kia ạ! Trông giống ngôi sao."
+            },
+            {
+              "speaker": "A",
+              "en": "And where is the seahorse?",
+              "vi": "Còn cá ngựa ở đâu?"
+            },
+            {
+              "speaker": "B",
+              "en": "Here! It's so small.",
+              "vi": "Đây ạ! Nó bé xíu."
+            },
+            {
+              "speaker": "A",
+              "en": "Good eyes! Don't touch the jellyfish, okay?",
+              "vi": "Mắt con tinh quá! Đừng chạm vào con sứa nhé?"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "The starfish lives in the sea.",
+              "vi": "Sao biển sống ở biển.",
+              "picture": "starfish"
+            },
+            {
+              "en": "How many spots does the ladybug have?",
+              "vi": "Con bọ rùa có mấy chấm?",
+              "picture": "ladybug"
+            },
+            {
+              "en": "Look at the jellyfish, but don't touch it.",
+              "vi": "Con nhìn con sứa thôi, đừng chạm vào nhé.",
+              "picture": "jellyfish"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "bat",
+          "listen": true,
+          "choices": [
+            "jellyfish",
+            "seahorse",
+            "bat"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "seal",
+          "listen": true,
+          "choices": [
+            "jellyfish",
+            "seal",
+            "starfish"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "jellyfish",
+          "listen": true,
+          "choices": [
+            "jellyfish",
+            "starfish",
+            "eagle"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "starfish",
+          "listen": true,
+          "choices": [
+            "seahorse",
+            "starfish",
+            "ladybug"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "Find the seahorse.",
+          "listen": true,
+          "choices": [
+            "seahorse",
+            "ladybug",
+            "bat"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Where is the ladybug?",
+          "listen": true,
+          "choices": [
+            "seal",
+            "jellyfish",
+            "ladybug"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "listen",
+          "say": "How many spots does the ladybug have?",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Nhìn này! Quả địa cầu tròn đấy.",
+            "Mình đếm xe taxi nào.",
+            "Con bọ rùa có mấy chấm?"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "seal",
+              "right": "hải cẩu"
+            },
+            {
+              "left": "jellyfish",
+              "right": "con sứa"
+            },
+            {
+              "left": "starfish",
+              "right": "sao biển"
+            },
+            {
+              "left": "seahorse",
+              "right": "cá ngựa"
+            },
+            {
+              "left": "ladybug",
+              "right": "bọ rùa"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "I see a seal.",
+          "prompt": "Bé nói theo câu mẫu"
+        },
+        {
+          "type": "speak",
+          "say": "The starfish lives in the sea.",
+          "prompt": "Bố mẹ nói theo câu này"
+        }
+      ]
+    },
+    {
+      "id": "kidstown.wild-3",
+      "title": "Bạn thú hoang dã (3): spider, worm, hippo…",
+      "summary": "Bé học 5 từ có hình: spider, worm, hippo, rhino, crocodile.",
+      "level": "PA1_2",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Chủ đề: **thêm nhiều con vật**. Hôm nay bé học: con nhện, con giun, hà mã, tê giác, cá sấu.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi.\n- Bài tập: bé nghe và chọn hình; bố mẹ làm phần chọn nghĩa, ghép từ và nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "spider",
+              "note": "con nhện",
+              "picture": "spider"
+            },
+            {
+              "text": "worm",
+              "note": "con giun",
+              "picture": "worm"
+            },
+            {
+              "text": "hippo",
+              "note": "hà mã",
+              "picture": "hippo"
+            },
+            {
+              "text": "rhino",
+              "note": "tê giác",
+              "picture": "rhino"
+            },
+            {
+              "text": "crocodile",
+              "note": "cá sấu",
+              "picture": "crocodile"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Lỗi hay gặp.** `worm` /wɜrm/: cong lưỡi rồi khép môi ở /m/. `rhino` có chữ `h` không đọc: /ˈraɪnoʊ/.\n\n`crocodile` có /l/ cuối, `spider` có /d/ ở giữa: đọc rõ, đừng nuốt."
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "I see a spider.",
+              "vi": "Bé thấy một con nhện.",
+              "picture": "spider"
+            },
+            {
+              "en": "It's a worm.",
+              "vi": "Đó là một con giun.",
+              "picture": "worm"
+            },
+            {
+              "en": "I see a hippo.",
+              "vi": "Bé thấy một con hà mã.",
+              "picture": "hippo"
+            },
+            {
+              "en": "It's a rhino.",
+              "vi": "Đó là một con tê giác.",
+              "picture": "rhino"
+            },
+            {
+              "en": "I see a crocodile.",
+              "vi": "Bé thấy một con cá sấu.",
+              "picture": "crocodile"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "Shush! What's in the garden?",
+              "vi": "Suỵt! Trong vườn có gì thế?"
+            },
+            {
+              "speaker": "B",
+              "en": "A worm! It's long.",
+              "vi": "Một con giun! Nó dài lắm."
+            },
+            {
+              "speaker": "A",
+              "en": "And look up there. A spider!",
+              "vi": "Nhìn lên kia nữa. Một con nhện!"
+            },
+            {
+              "speaker": "B",
+              "en": "It has eight legs!",
+              "vi": "Nó có tám chân!"
+            },
+            {
+              "speaker": "A",
+              "en": "Good counting! Let's leave them alone.",
+              "vi": "Con đếm giỏi lắm! Mình để chúng yên nhé."
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "The hippo is very big!",
+              "vi": "Con hà mã to quá!",
+              "picture": "hippo"
+            },
+            {
+              "en": "The spider has eight legs.",
+              "vi": "Con nhện có tám chân.",
+              "picture": "spider"
+            },
+            {
+              "en": "The crocodile has big teeth.",
+              "vi": "Con cá sấu có hàm răng to.",
+              "picture": "crocodile"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "jellyfish",
+          "listen": true,
+          "choices": [
+            "hippo",
+            "crocodile",
+            "jellyfish"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "spider",
+          "listen": true,
+          "choices": [
+            "worm",
+            "spider",
+            "hippo"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "worm",
+          "listen": true,
+          "choices": [
+            "hippo",
+            "starfish",
+            "worm"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "hippo",
+          "listen": true,
+          "choices": [
+            "hippo",
+            "rhino",
+            "crocodile"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Point to the rhino.",
+          "listen": true,
+          "choices": [
+            "crocodile",
+            "rhino",
+            "ladybug"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "The crocodile has big teeth.",
+          "listen": true,
+          "choices": [
+            "crocodile",
+            "spider",
+            "worm"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "listen",
+          "say": "The spider has eight legs.",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Con bật đèn lên giúp bố mẹ nhé.",
+            "Con nhện có tám chân.",
+            "Sao biển sống ở biển."
+          ],
+          "answer": 1
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "spider",
+              "right": "con nhện"
+            },
+            {
+              "left": "worm",
+              "right": "con giun"
+            },
+            {
+              "left": "hippo",
+              "right": "hà mã"
+            },
+            {
+              "left": "rhino",
+              "right": "tê giác"
+            },
+            {
+              "left": "crocodile",
+              "right": "cá sấu"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "I see a spider.",
+          "prompt": "Bé nói theo câu mẫu"
+        },
+        {
+          "type": "speak",
+          "say": "The hippo is very big!",
+          "prompt": "Bố mẹ nói theo câu này"
+        }
+      ]
+    },
+    {
+      "id": "kidstown.tasty-1",
+      "title": "Món ngon (1): dragon fruit, lychee, papaya…",
+      "summary": "Bé học 6 từ có hình: dragon fruit, lychee, papaya, durian, pho, spring roll.",
+      "level": "PA1_1",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Chủ đề: **đồ ăn và đồ uống**. Hôm nay bé học: thanh long, quả vải, quả đu đủ, sầu riêng, phở, gỏi cuốn.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi.\n- Bài tập: bé nghe và chọn hình; bố mẹ làm phần chọn nghĩa, ghép từ và nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "dragon fruit",
+              "note": "thanh long",
+              "picture": "dragonfruit"
+            },
+            {
+              "text": "lychee",
+              "note": "quả vải",
+              "picture": "lychee"
+            },
+            {
+              "text": "papaya",
+              "note": "quả đu đủ",
+              "picture": "papaya"
+            },
+            {
+              "text": "durian",
+              "note": "sầu riêng",
+              "picture": "durian"
+            },
+            {
+              "text": "pho",
+              "note": "phở",
+              "picture": "pho"
+            },
+            {
+              "text": "spring roll",
+              "note": "gỏi cuốn hoặc chả giò",
+              "picture": "springroll"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Lỗi hay gặp.** `fruit` có /t/ cuối và `roll` có /l/ cuối: đọc rõ, đừng nuốt.\n\n`spring` bắt đầu bằng cụm /spr/: không chèn nguyên âm thành “sờ-pờ-rinh”. `papaya` nhấn âm giữa: /pəˈpaɪə/."
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "I like dragon fruit.",
+              "vi": "Bé thích thanh long.",
+              "picture": "dragonfruit"
+            },
+            {
+              "en": "I like lychee.",
+              "vi": "Bé thích quả vải.",
+              "picture": "lychee"
+            },
+            {
+              "en": "I see a papaya.",
+              "vi": "Bé thấy một quả đu đủ.",
+              "picture": "papaya"
+            },
+            {
+              "en": "I see a durian.",
+              "vi": "Bé thấy một quả sầu riêng.",
+              "picture": "durian"
+            },
+            {
+              "en": "I like pho.",
+              "vi": "Bé thích phở.",
+              "picture": "pho"
+            },
+            {
+              "en": "I like spring rolls.",
+              "vi": "Bé thích gỏi cuốn.",
+              "picture": "springroll"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "I'm hungry. What do you want to eat?",
+              "vi": "Bố mẹ đói rồi. Con muốn ăn gì?"
+            },
+            {
+              "speaker": "B",
+              "en": "Pho, please!",
+              "vi": "Phở ạ!"
+            },
+            {
+              "speaker": "A",
+              "en": "Good idea! And for dessert?",
+              "vi": "Ý hay đấy! Còn món tráng miệng?"
+            },
+            {
+              "speaker": "B",
+              "en": "Dragon fruit!",
+              "vi": "Thanh long ạ!"
+            },
+            {
+              "speaker": "A",
+              "en": "Yum! Let's go.",
+              "vi": "Ngon quá! Mình đi nào."
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "Do you like dragon fruit?",
+              "vi": "Con có thích thanh long không?",
+              "picture": "dragonfruit"
+            },
+            {
+              "en": "Let's eat pho for breakfast.",
+              "vi": "Sáng nay mình ăn phở nhé.",
+              "picture": "pho"
+            },
+            {
+              "en": "Durian smells very strong!",
+              "vi": "Sầu riêng mùi nồng quá!",
+              "picture": "durian"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "dragon fruit",
+          "listen": true,
+          "choices": [
+            "lychee",
+            "dragonfruit",
+            "papaya"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "lychee",
+          "listen": true,
+          "choices": [
+            "papaya",
+            "towel",
+            "lychee"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "papaya",
+          "listen": true,
+          "choices": [
+            "papaya",
+            "durian",
+            "pho"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "durian",
+          "listen": true,
+          "choices": [
+            "durian",
+            "pho",
+            "cup"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "I want some pho.",
+          "listen": true,
+          "choices": [
+            "springroll",
+            "dragonfruit",
+            "pho"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "Find the spring roll.",
+          "listen": true,
+          "choices": [
+            "dragonfruit",
+            "springroll",
+            "lychee"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "listen",
+          "say": "Let's eat pho for breakfast.",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Sáng nay mình ăn phở nhé.",
+            "Trời mưa. Con mặc áo mưa vào nhé.",
+            "Con chạm vào đầu gối đi!"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "dragon fruit",
+              "right": "thanh long"
+            },
+            {
+              "left": "lychee",
+              "right": "quả vải"
+            },
+            {
+              "left": "papaya",
+              "right": "quả đu đủ"
+            },
+            {
+              "left": "durian",
+              "right": "sầu riêng"
+            },
+            {
+              "left": "pho",
+              "right": "phở"
+            },
+            {
+              "left": "spring roll",
+              "right": "gỏi cuốn"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "I like dragon fruit.",
+          "prompt": "Bé nói theo câu mẫu"
+        },
+        {
+          "type": "speak",
+          "say": "Do you like dragon fruit?",
+          "prompt": "Bố mẹ nói theo câu này"
+        }
+      ]
+    },
+    {
+      "id": "kidstown.tasty-2",
+      "title": "Món ngon (2): juice, water, pasta…",
+      "summary": "Bé học 5 từ có hình: juice, water, pasta, sausage, lollipop.",
+      "level": "PA1_1",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Chủ đề: **đồ ăn và đồ uống**. Hôm nay bé học: nước ép, nước, mì Ý, xúc xích, kẹo mút.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi.\n- Bài tập: bé nghe và chọn hình; bố mẹ làm phần chọn nghĩa, ghép từ và nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "juice",
+              "note": "nước ép",
+              "picture": "juice"
+            },
+            {
+              "text": "water",
+              "note": "nước",
+              "picture": "water"
+            },
+            {
+              "text": "pasta",
+              "note": "mì Ý",
+              "picture": "pasta"
+            },
+            {
+              "text": "sausage",
+              "note": "xúc xích",
+              "picture": "sausage"
+            },
+            {
+              "text": "lollipop",
+              "note": "kẹo mút",
+              "picture": "lollipop"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Lỗi hay gặp.** `juice` kết thúc bằng /s/: có âm gió ở cuối. `sausage` /ˈsɔsɪdʒ/ kết thúc bằng /dʒ/, `lollipop` kết thúc bằng /p/ (khép môi).\n\n`water`: người Mỹ đọc chữ `t` ở giữa rất nhẹ, gần như /d/, và có /r/ cuối."
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "I like juice.",
+              "vi": "Bé thích nước ép.",
+              "picture": "juice"
+            },
+            {
+              "en": "I like water.",
+              "vi": "Bé thích uống nước.",
+              "picture": "water"
+            },
+            {
+              "en": "I like pasta.",
+              "vi": "Bé thích mì Ý.",
+              "picture": "pasta"
+            },
+            {
+              "en": "I see a sausage.",
+              "vi": "Bé thấy một cây xúc xích.",
+              "picture": "sausage"
+            },
+            {
+              "en": "I have a lollipop.",
+              "vi": "Bé có một cây kẹo mút.",
+              "picture": "lollipop"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "Are you thirsty?",
+              "vi": "Con có khát không?"
+            },
+            {
+              "speaker": "B",
+              "en": "Yes! Can I have some juice?",
+              "vi": "Có ạ! Cho con uống nước ép được không?"
+            },
+            {
+              "speaker": "A",
+              "en": "Water first, then juice.",
+              "vi": "Uống nước trước, rồi đến nước ép nhé."
+            },
+            {
+              "speaker": "B",
+              "en": "Okay! And a lollipop?",
+              "vi": "Vâng! Thế còn kẹo mút ạ?"
+            },
+            {
+              "speaker": "A",
+              "en": "After dinner. We have pasta tonight.",
+              "vi": "Sau bữa tối nhé. Tối nay nhà mình ăn mì Ý."
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "Drink some water, please.",
+              "vi": "Con uống chút nước nhé.",
+              "picture": "water"
+            },
+            {
+              "en": "Do you want juice or water?",
+              "vi": "Con muốn uống nước ép hay nước lọc?",
+              "picture": "juice"
+            },
+            {
+              "en": "Just one lollipop, okay?",
+              "vi": "Chỉ một cây kẹo mút thôi nhé?",
+              "picture": "lollipop"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "durian",
+          "listen": true,
+          "choices": [
+            "durian",
+            "pasta",
+            "lollipop"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "juice",
+          "listen": true,
+          "choices": [
+            "water",
+            "pasta",
+            "juice"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "water",
+          "listen": true,
+          "choices": [
+            "pasta",
+            "water",
+            "lychee"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "pasta",
+          "listen": true,
+          "choices": [
+            "pasta",
+            "sausage",
+            "lollipop"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Where is the sausage?",
+          "listen": true,
+          "choices": [
+            "lollipop",
+            "sausage",
+            "durian"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "I want a lollipop.",
+          "listen": true,
+          "choices": [
+            "juice",
+            "water",
+            "lollipop"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "listen",
+          "say": "Do you want juice or water?",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Trời lạnh. Con mặc áo khoác vào nhé.",
+            "Con giơ hai tay lên nào!",
+            "Con muốn uống nước ép hay nước lọc?"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "juice",
+              "right": "nước ép"
+            },
+            {
+              "left": "water",
+              "right": "nước"
+            },
+            {
+              "left": "pasta",
+              "right": "mì Ý"
+            },
+            {
+              "left": "sausage",
+              "right": "xúc xích"
+            },
+            {
+              "left": "lollipop",
+              "right": "kẹo mút"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "I like juice.",
+          "prompt": "Bé nói theo câu mẫu"
+        },
+        {
+          "type": "speak",
+          "say": "Drink some water, please.",
+          "prompt": "Bố mẹ nói theo câu này"
+        }
+      ]
+    },
+    {
+      "id": "kidstown.tasty-3",
+      "title": "Món ngon (3): yogurt, peanut, pumpkin…",
+      "summary": "Bé học 5 từ có hình: yogurt, peanut, pumpkin, cabbage, bean.",
+      "level": "PA1_1",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Chủ đề: **đồ ăn và đồ uống**. Hôm nay bé học: sữa chua, lạc (đậu phộng), bí đỏ, bắp cải, hạt đậu.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi.\n- Bài tập: bé nghe và chọn hình; bố mẹ làm phần chọn nghĩa, ghép từ và nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "yogurt",
+              "note": "sữa chua",
+              "picture": "yogurt"
+            },
+            {
+              "text": "peanut",
+              "note": "lạc (đậu phộng)",
+              "picture": "peanut"
+            },
+            {
+              "text": "pumpkin",
+              "note": "bí đỏ",
+              "picture": "pumpkin"
+            },
+            {
+              "text": "cabbage",
+              "note": "bắp cải",
+              "picture": "cabbage"
+            },
+            {
+              "text": "bean",
+              "note": "hạt đậu",
+              "picture": "bean"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Lỗi hay gặp.** `peanut` có /t/ cuối, `yogurt` /ˈjoʊgərt/ có /rt/ cuối: đừng nuốt âm cuối.\n\n`cabbage` /ˈkæbɪdʒ/ kết thúc bằng /dʒ/, đừng đọc thành “ca-bê”. `bean` /bin/ có /n/ cuối rõ."
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "I like yogurt.",
+              "vi": "Bé thích sữa chua.",
+              "picture": "yogurt"
+            },
+            {
+              "en": "I see a peanut.",
+              "vi": "Bé thấy một hạt lạc.",
+              "picture": "peanut"
+            },
+            {
+              "en": "I see a pumpkin.",
+              "vi": "Bé thấy một quả bí đỏ.",
+              "picture": "pumpkin"
+            },
+            {
+              "en": "I see a cabbage.",
+              "vi": "Bé thấy một cây bắp cải.",
+              "picture": "cabbage"
+            },
+            {
+              "en": "I see a bean.",
+              "vi": "Bé thấy một hạt đậu.",
+              "picture": "bean"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "Let's cook together! Can you wash the cabbage?",
+              "vi": "Mình cùng nấu ăn nhé! Con rửa bắp cải được không?"
+            },
+            {
+              "speaker": "B",
+              "en": "Yes! What about the pumpkin?",
+              "vi": "Được ạ! Còn bí đỏ thì sao?"
+            },
+            {
+              "speaker": "A",
+              "en": "I'll cut the pumpkin. You count the beans.",
+              "vi": "Bố mẹ cắt bí đỏ. Con đếm hạt đậu nhé."
+            },
+            {
+              "speaker": "B",
+              "en": "One, two, three… ten beans!",
+              "vi": "Một, hai, ba… mười hạt đậu!"
+            },
+            {
+              "speaker": "A",
+              "en": "Good job! You can have yogurt after lunch.",
+              "vi": "Giỏi lắm! Ăn trưa xong con được ăn sữa chua."
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "Yogurt is good for you.",
+              "vi": "Sữa chua tốt cho con đấy.",
+              "picture": "yogurt"
+            },
+            {
+              "en": "Let's make pumpkin soup.",
+              "vi": "Mình nấu súp bí đỏ nào.",
+              "picture": "pumpkin"
+            },
+            {
+              "en": "Can you count the beans?",
+              "vi": "Con đếm hạt đậu được không?",
+              "picture": "bean"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "lollipop",
+          "listen": true,
+          "choices": [
+            "cabbage",
+            "yogurt",
+            "lollipop"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "yogurt",
+          "listen": true,
+          "choices": [
+            "peanut",
+            "yogurt",
+            "pumpkin"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "peanut",
+          "listen": true,
+          "choices": [
+            "pumpkin",
+            "peanut",
+            "sausage"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "pumpkin",
+          "listen": true,
+          "choices": [
+            "pumpkin",
+            "cabbage",
+            "bean"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Find the cabbage.",
+          "listen": true,
+          "choices": [
+            "cabbage",
+            "bean",
+            "juice"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Point to the bean.",
+          "listen": true,
+          "choices": [
+            "yogurt",
+            "peanut",
+            "bean"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "listen",
+          "say": "Let's make pumpkin soup.",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Con chim hồng hạc màu hồng.",
+            "Mình nấu súp bí đỏ nào.",
+            "Hộp cơm của con đây."
+          ],
+          "answer": 1
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "yogurt",
+              "right": "sữa chua"
+            },
+            {
+              "left": "peanut",
+              "right": "lạc (đậu phộng)"
+            },
+            {
+              "left": "pumpkin",
+              "right": "bí đỏ"
+            },
+            {
+              "left": "cabbage",
+              "right": "bắp cải"
+            },
+            {
+              "left": "bean",
+              "right": "hạt đậu"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "I like yogurt.",
+          "prompt": "Bé nói theo câu mẫu"
+        },
+        {
+          "type": "speak",
+          "say": "Yogurt is good for you.",
+          "prompt": "Bố mẹ nói theo câu này"
+        }
+      ]
+    }
+  ]
+}

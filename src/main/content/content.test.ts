@@ -9,12 +9,20 @@ import { CONTENT_DB_SCHEMA } from '../../../scripts/content/build/schema'
 import { normalizeQuery } from '@shared/schemas/dictionary'
 import { LessonCompleteInputSchema } from '@shared/schemas/lesson'
 import type { PlacementResult } from '@shared/schemas/placement'
+import { pictureForWord } from '@shared/pictures'
+import { StudyNextSchema } from '@shared/schemas/study'
 import type { Exercise, PracticeAnswer, PracticeSummary } from '@shared/schemas/practice'
 import { FakeClock } from '../core/Clock'
 import { openUserDb, type UserDbConnection } from '../db/client'
 import { ExamRepository } from '../db/repositories/ExamRepository'
 import { FreeWritingRepository } from '../db/repositories/FreeWritingRepository'
+import { LessonRepository } from '../db/repositories/LessonRepository'
+import { VocabRepository } from '../db/repositories/VocabRepository'
+import { XpRepository } from '../db/repositories/XpRepository'
 import { createContainer, type Container } from '../container'
+import { CourseService } from '../services/CourseService'
+import { DailyPlanService } from '../services/DailyPlanService'
+import { CourseLibrary } from './CourseLibrary'
 import { compareVersions } from './ContentPackService'
 import { computeStreak } from '../services/StudyService'
 
@@ -1563,7 +1571,12 @@ describe('tiến bộ theo kỹ năng', () => {
     const n = lesson.exercises.length
     expect(byType.map((b) => b.type)).toEqual(expect.arrayContaining(['headings', 'summary']))
     // Đúng dữ liệu renderer gửi cho kênh lesson:complete
-    const input = LessonCompleteInputSchema.parse({ lessonId: lesson.id, correct: n, total: n, byType })
+    const input = LessonCompleteInputSchema.parse({
+      lessonId: lesson.id,
+      correct: n,
+      total: n,
+      byType
+    })
     const res = c.readings.complete(input.lessonId, input.correct, input.total, input.byType)
     expect(res.score).toBe(100)
     const accuracy = c.stats.stats().accuracy
@@ -2005,6 +2018,134 @@ describe('lộ trình hằng ngày', () => {
   })
 })
 
+describe('khoá học theo hồ sơ (người lớn / trẻ em)', () => {
+  let clock: FakeClock
+  let courses: CourseService
+  let plan: DailyPlanService
+  /** Mỗi khoá giả 4 bước riêng (2 chương × 2 bài) lấy từ bài nền tảng có thật, không phụ thuộc file khoá trong content/ */
+  let stepsOf: Record<string, string[]>
+
+  const courseFile = (id: string, audience: string, order: number, ids: string[]): unknown => ({
+    license: 'proprietary-own',
+    course: {
+      id,
+      title: id,
+      summary: id,
+      icon: 'book',
+      levelFrom: 'A1_1',
+      levelTo: 'A1_2',
+      order,
+      audience
+    },
+    units: [
+      {
+        id: 'u1',
+        title: 'U1',
+        summary: 'U1',
+        steps: ids.slice(0, 2).map((s) => ({ kind: 'lesson', id: s }))
+      },
+      {
+        id: 'u2',
+        title: 'U2',
+        summary: 'U2',
+        steps: ids.slice(2, 4).map((s) => ({ kind: 'lesson', id: s }))
+      }
+    ]
+  })
+  const finish = (id: string): void => {
+    const n = c.lessons.get(id).exercises.length
+    c.lessons.complete(id, n, n)
+  }
+  const useKid = (track: 'primary' | 'toeic' = 'primary'): void => {
+    const kid = c.profiles.create({ name: 'Bé', track, isChild: true })
+    c.profiles.switchTo(kid.id)
+  }
+
+  beforeEach(() => {
+    conn.close()
+    conn = openUserDb(':memory:', MIGRATIONS)
+    clock = new FakeClock()
+    c = createContainer(conn, clock, { packsDir: join(tmp, 'packs') })
+    const ids = c.lessons.catalog().units.flatMap((u) => u.lessons.map((l) => l.id))
+    expect(ids.length).toBeGreaterThanOrEqual(16)
+    stepsOf = {
+      'k-adult': ids.slice(0, 4),
+      'k-all': ids.slice(4, 8),
+      'k-child-b': ids.slice(8, 12),
+      'k-child-a': ids.slice(12, 16)
+    }
+    // Thứ tự `order` cố ý xen kẽ để kiểm tra khoá `child` được đưa lên trước khoá `all`
+    const library = new CourseLibrary([
+      courseFile('k-adult', 'adult', 1, stepsOf['k-adult']),
+      courseFile('k-all', 'all', 2, stepsOf['k-all']),
+      courseFile('k-child-b', 'child', 4, stepsOf['k-child-b']),
+      courseFile('k-child-a', 'child', 3, stepsOf['k-child-a'])
+    ])
+    const services = {
+      lesson: c.lessons,
+      grammar: c.grammar,
+      reading: c.readings,
+      listening: c.listening
+    }
+    const lessonRepo = new LessonRepository(conn.db)
+    courses = new CourseService({ library, services, repo: lessonRepo, profiles: c.profiles })
+    plan = new DailyPlanService({
+      srs: c.srs,
+      vocab: new VocabRepository(conn.db),
+      xpRepo: new XpRepository(conn.db),
+      courses,
+      progress: c.progress,
+      services,
+      lessonRepo,
+      exams: new ExamRepository(conn.db),
+      settings: c.settings,
+      profiles: c.profiles,
+      clock
+    })
+  })
+
+  it.each([
+    { profile: 'người lớn', kid: false, visible: ['k-adult', 'k-all'], hidden: 'k-child-a' },
+    {
+      profile: 'trẻ em',
+      kid: true,
+      visible: ['k-child-a', 'k-child-b', 'k-all'],
+      hidden: 'k-adult'
+    }
+  ])(
+    'hồ sơ $profile chỉ thấy khoá của nhóm mình; mở khoá nhóm khác → NOT_FOUND',
+    ({ kid, visible, hidden }) => {
+      if (kid) useKid()
+      expect(courses.list().map((x) => x.id)).toEqual(visible)
+      expect(courses.get(visible[0]).id).toBe(visible[0])
+      expect(() => courses.get(hidden)).toThrow(/NOT_FOUND/)
+    }
+  )
+
+  it('lộ trình hằng ngày của bé: chỉ bước của khoá bé (không kỹ năng/luyện tập/TOEIC); xong khoá thì sang khoá kế', () => {
+    // Hồ sơ trẻ em gắn mục tiêu TOEIC (giao diện không cho chọn, dựng thẳng để thử chốt chặn) vẫn không có mục TOEIC.
+    // Bé ở dưới trình độ bắt đầu của mọi khoá vẫn có khoá để học; 60 phút để lộ trình thêm bước.
+    useKid('toeic')
+    c.settings.set('learning.level', 'PA1_1')
+    c.settings.set('learning.dailyMinutes', 60)
+    c.vocab.save({ contentId: 'word:en:go', text: 'go' })
+
+    const today = plan.plan().items
+    expect(today[0].kind).toBe('review')
+    expect(today.length).toBeGreaterThan(2) // có cả bước thêm cho đủ phút
+    expect(today.slice(1).every((i) => i.kind === 'lesson')).toBe(true)
+    expect(today[1].lessonId).toBe(stepsOf['k-child-a'][0])
+    expect(today.slice(1).every((i) => stepsOf['k-child-a'].includes(i.lessonId!))).toBe(true)
+
+    for (const id of stepsOf['k-child-a']) finish(id)
+    clock.advance(24 * 3_600_000)
+    expect(plan.plan().items.find((i) => i.kind === 'lesson')).toMatchObject({
+      lessonId: stepsOf['k-child-b'][0],
+      subtitle: 'k-child-b'
+    })
+  })
+})
+
 describe('Bài đọc: tự lưu từ khó khi lần đầu đạt bài', () => {
   const LESSON = 'readlife.my-morning'
   const savedRows = (): Array<{ text: string; context: string | null }> =>
@@ -2058,5 +2199,68 @@ describe('Bài đọc: tự lưu từ khó khi lần đầu đạt bài', () => 
     c.settings.set('learning.level', 'PA1_1')
     expect(pass()).toMatchObject({ firstCompletion: true })
     expect(savedRows()).toHaveLength(0)
+  })
+})
+
+describe('Bài học cùng phụ huynh: hình ở khối sounds thành thẻ ôn của bé', () => {
+  const LESSON = 'kidstown.school-1'
+  const picCards = (): string[] =>
+    (
+      conn.sqlite
+        .prepare(
+          "SELECT content_id AS id FROM srs_cards WHERE direction = 'audio_picture' ORDER BY rowid"
+        )
+        .all() as Array<{ id: string }>
+    ).map((r) => r.id)
+  /** Thẻ kỳ vọng tính từ chính bài (nội dung có thể đổi): hình của khối sounds, không trùng, giữ thứ tự */
+  const expected = (): string[] => [
+    ...new Set(
+      c.lessons
+        .get(LESSON)
+        .blocks.flatMap((b) =>
+          b.type === 'sounds' ? b.items.flatMap((i) => (i.picture ? [`pic:${i.picture}`] : [])) : []
+        )
+    )
+  ]
+  const finish = (ratio: number): ReturnType<Container['lessons']['complete']> => {
+    const n = c.lessons.get(LESSON).exercises.length
+    return c.lessons.complete(LESSON, Math.floor(n * ratio), n)
+  }
+  const asChild = (): void => {
+    const kid = c.profiles.create({ name: 'Bé', track: 'primary', isChild: true })
+    c.profiles.switchTo(kid.id)
+    legacyReview(c)
+  }
+
+  it('lần đầu đạt tạo thẻ pic:<id>; làm lại không tạo thêm; thẻ vào lộ trình và phiên ôn', () => {
+    asChild()
+    expect(expected().length).toBeGreaterThan(0)
+    const first = finish(1)
+    expect(first).toMatchObject({ firstCompletion: true, savedWords: expected().length })
+    expect(picCards()).toEqual(expected())
+
+    expect(finish(1).savedWords ?? 0).toBe(0)
+    expect(picCards()).toEqual(expected())
+
+    const review = c.dailyPlan.plan().items.find((i) => i.kind === 'review')
+    expect(review?.count).toBeGreaterThan(0)
+    const next = StudyNextSchema.parse(c.study.next())
+    expect(next.card?.direction).toBe('en_vi')
+    expect(expected()).toContain(`pic:${pictureForWord(next.card!.lemma)}`)
+  })
+
+  it('điểm dưới 70% không tạo thẻ', () => {
+    asChild()
+    expect(finish(0.5)).toMatchObject({ firstCompletion: false })
+    expect(picCards()).toEqual([])
+  })
+
+  it('hồ sơ người lớn đạt bài không tạo thẻ, số thẻ đến hạn không đổi', () => {
+    const before = c.srs.dueCount()
+    const result = finish(1)
+    expect(result.firstCompletion).toBe(true)
+    expect(result.savedWords ?? 0).toBe(0)
+    expect(picCards()).toEqual([])
+    expect(c.srs.dueCount()).toBe(before)
   })
 })

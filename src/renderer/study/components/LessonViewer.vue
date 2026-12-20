@@ -9,6 +9,7 @@ import { cefrLabel } from '@shared/placement'
 import SpeakPractice from '@renderer/shared/components/SpeakPractice.vue'
 import MdText from './MdText.vue'
 import PicText from '@renderer/shared/components/PicText.vue'
+import PictureImage from '@renderer/shared/components/PictureImage.vue'
 import ListeningPlayer from './ListeningPlayer.vue'
 import RealAudioPlayer from './RealAudioPlayer.vue'
 import ReadingPassage from './ReadingPassage.vue'
@@ -101,7 +102,18 @@ onMounted(() => {
                   class="sound"
                   @click="speak(item.say ?? item.text, undefined, 0.8)"
                 >
-                  <PicText class="sound-text" :text="item.text" :size="64" :with-label="true" />
+                  <!-- Có id hình riêng (bài cho bé) thì vẽ hình đó to hơn, chữ ở dưới; không thì hình suy ra từ chữ -->
+                  <template v-if="item.picture">
+                    <PictureImage :id="item.picture" :size="80" />
+                    <span class="sound-text">{{ item.text }}</span>
+                  </template>
+                  <PicText
+                    v-else
+                    class="sound-text"
+                    :text="item.text"
+                    :size="64"
+                    :with-label="true"
+                  />
                   <span v-if="item.ipa" class="sound-ipa">{{ item.ipa }}</span>
                   <span v-if="item.note" class="sound-note">{{ item.note }}</span>
                 </button>
@@ -168,6 +180,7 @@ onMounted(() => {
             <h2 v-if="block.title">{{ block.title }}</h2>
             <ul class="examples">
               <li v-for="(ex, j) in block.items" :key="j">
+                <PictureImage v-if="ex.picture" :id="ex.picture" :size="48" class="ex-pic" />
                 <button
                   type="button"
                   class="btn btn--sm btn--icon"
@@ -286,7 +299,8 @@ h2 {
   gap: 8px;
   align-items: flex-start;
 }
-.examples li > .btn {
+.examples li > .btn,
+.examples li > .ex-pic {
   flex: none;
 }
 .en {

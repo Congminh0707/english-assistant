@@ -95,8 +95,12 @@ const choiceHandler: Handler<ChoiceEx> = {
   canCheck: (_ex, st) => st.chosen !== null,
   isCorrect: (ex, st) => st.chosen !== null && contentIndex(st, st.chosen) === ex.answer,
   items: noItems,
+  // Bài chọn hình có `word` là cả câu (bài học cùng con, kết thúc bằng . ! ?) thì chỉ nêu hình đúng:
+  // "dog = Can you find the dog?" đọc gượng. Cụm hai từ như "fire truck" vẫn giữ dạng "hình = từ".
   solution: (ex) =>
-    ex.type === 'picture' ? `${ex.choices[ex.answer]} = ${ex.word}` : ex.choices[ex.answer]
+    ex.type === 'picture' && !/[.!?]$/.test(ex.word.trim())
+      ? `${ex.choices[ex.answer]} = ${ex.word}`
+      : ex.choices[ex.answer]
 }
 
 const norm = (s: string): string => s.trim().toLowerCase()

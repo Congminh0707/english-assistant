@@ -1,0 +1,133 @@
+{
+  "license": "proprietary-own",
+  "course": {
+    "id": "english-with-kids",
+    "title": "Tiếng Anh cùng con",
+    "summary": "Cho bố mẹ dạy con 4–8 tuổi: những câu nói với con khi học, khi ăn, khi tắm, khi đi ngủ và khi trò chuyện mỗi ngày.",
+    "icon": "👨‍👩‍👧",
+    "levelFrom": "PA1_1",
+    "levelTo": "A1_2",
+    "order": 6,
+    "audience": "adult"
+  },
+  "units": [
+    {
+      "id": "learn-together",
+      "title": "Ngồi học cùng con",
+      "summary": "Khen con, ra lệnh đơn giản, hỏi \"What is this?\".",
+      "steps": [
+        {
+          "kind": "lesson",
+          "id": "parenting.praise"
+        },
+        {
+          "kind": "lesson",
+          "id": "parenting.commands"
+        },
+        {
+          "kind": "lesson",
+          "id": "parenting.what-is-this"
+        }
+      ]
+    },
+    {
+      "id": "fun-lessons",
+      "title": "Buổi học vui",
+      "summary": "Mở đầu và kết thúc buổi học, màu sắc và con số, cảm xúc.",
+      "steps": [
+        {
+          "kind": "lesson",
+          "id": "parenting.start-finish"
+        },
+        {
+          "kind": "lesson",
+          "id": "parenting.colors-numbers"
+        },
+        {
+          "kind": "lesson",
+          "id": "parenting.feelings"
+        }
+      ]
+    },
+    {
+      "id": "daily-routines",
+      "title": "Sinh hoạt hằng ngày",
+      "summary": "Giờ ăn, giờ tắm, giờ đi ngủ.",
+      "steps": [
+        {
+          "kind": "lesson",
+          "id": "parenting.mealtime"
+        },
+        {
+          "kind": "lesson",
+          "id": "parenting.bathtime"
+        },
+        {
+          "kind": "lesson",
+          "id": "parenting.bedtime"
+        }
+      ]
+    },
+    {
+      "id": "talk-together",
+      "title": "Trò chuyện cùng con",
+      "summary": "Đọc truyện, chơi ngoài trời, hỏi về một ngày của con.",
+      "steps": [
+        {
+          "kind": "lesson",
+          "id": "parenting.story-time"
+        },
+        {
+          "kind": "lesson",
+          "id": "parenting.outdoor"
+        },
+        {
+          "kind": "lesson",
+          "id": "parenting.your-day"
+        }
+      ]
+    },
+    {
+      "id": "play-and-routines",
+      "title": "Chơi và nề nếp mỗi ngày",
+      "summary": "Trò chơi \"Simon says\" và \"I spy\", buổi sáng, sau giờ học và động viên con.",
+      "steps": [
+        {
+          "kind": "lesson",
+          "id": "parenting2.simon-says"
+        },
+        {
+          "kind": "lesson",
+          "id": "parenting2.i-spy"
+        },
+        {
+          "kind": "lesson",
+          "id": "parenting2.morning"
+        },
+        {
+          "kind": "lesson",
+          "id": "parenting2.after-school"
+        }
+      ]
+    },
+    {
+      "id": "teach-safe-encourage",
+      "title": "Dạy từ, an toàn và động viên",
+      "summary": "Cách dẫn con nói theo, nhắc an toàn và lịch sự, động viên khi con nản.",
+      "steps": [
+        {
+          "kind": "lesson",
+          "id": "parenting3.repeat-after-me"
+        },
+        {
+          "kind": "lesson",
+          "id": "parenting3.safe-and-polite"
+        },
+        {
+          "kind": "lesson",
+          "id": "parenting3.keep-going"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2911 @@
+{
+  "license": "proprietary-own",
+  "unit": {
+    "id": "kidsletters",
+    "title": "Bé học chữ cái",
+    "summary": "Bảng chữ cái cho bé 4–8 tuổi học cùng bố mẹ: tên chữ, âm hay gặp và một từ khoá có hình cho mỗi chữ. 6 bài chữ và 4 bài ôn tập, mỗi bài một buổi 10–12 phút.",
+    "icon": "🔤",
+    "order": 17
+  },
+  "lessons": [
+    {
+      "id": "kidsletters.a-d",
+      "title": "Chữ A–D",
+      "summary": "Bé học chữ A, B, C, D với từ khoá có hình: apple, ball, cat, dog.",
+      "level": "PA1_1",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Chủ đề: **chữ A, B, C, D**. Mỗi chữ có tên chữ (đọc khi đánh vần), một âm hay gặp và một từ khoá có hình: A – apple, B – ball, C – cat, D – dog.\n\nChữ `b` và `d` hay bị viết ngược: `b` có “bụng” bên phải, `d` có “bụng” bên trái.\n\n- Bấm ô chữ để nghe **tên chữ**, đọc câu mẫu để nghe **từ khoá**; bé nói theo.\n- Đọc âm thật gọn, không thêm “ờ” sau phụ âm: `b` chứ không phải “bờ”.\n- Bài tập: bé nghe rồi chọn hình hoặc chọn chữ; bố mẹ làm phần ghép và cùng bé nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm chữ để nghe tên chữ",
+          "items": [
+            {
+              "text": "A a",
+              "say": "A",
+              "note": "âm: a bẹt, miệng mở rộng như cười · apple – quả táo",
+              "picture": "apple"
+            },
+            {
+              "text": "B b",
+              "say": "bee",
+              "note": "âm: b gọn, mím môi rồi bật (không “bờ”) · ball – quả bóng",
+              "picture": "ball"
+            },
+            {
+              "text": "C c",
+              "say": "see",
+              "note": "âm: k gọn như “c” trong “cá” (không “cờ”) · cat – con mèo",
+              "picture": "cat"
+            },
+            {
+              "text": "D d",
+              "say": "dee",
+              "note": "âm: d gọn, đầu lưỡi chạm lợi trên (không “đờ”) · dog – con chó",
+              "picture": "dog"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Cho bố mẹ: tên chữ và âm (đọc gần đúng)",
+          "head": [
+            "Chữ",
+            "Tên chữ",
+            "Âm trong từ",
+            "Từ khoá"
+          ],
+          "rows": [
+            [
+              "A a",
+              "ây",
+              "a bẹt, miệng mở rộng như cười",
+              "apple (quả táo)"
+            ],
+            [
+              "B b",
+              "bi",
+              "b gọn, mím môi rồi bật (không “bờ”)",
+              "ball (quả bóng)"
+            ],
+            [
+              "C c",
+              "xi",
+              "k gọn như “c” trong “cá” (không “cờ”)",
+              "cat (con mèo)"
+            ],
+            [
+              "D d",
+              "đi",
+              "d gọn, đầu lưỡi chạm lợi trên (không “đờ”)",
+              "dog (con chó)"
+            ]
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "Apple starts with the letter A.",
+              "vi": "A là chữ đầu của apple (quả táo).",
+              "picture": "apple"
+            },
+            {
+              "en": "B is for ball.",
+              "vi": "B là chữ đầu của ball (quả bóng).",
+              "picture": "ball"
+            },
+            {
+              "en": "C is for cat.",
+              "vi": "C là chữ đầu của cat (con mèo).",
+              "picture": "cat"
+            },
+            {
+              "en": "D is for dog.",
+              "vi": "D là chữ đầu của dog (con chó).",
+              "picture": "dog"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "Look! This is the letter A.",
+              "vi": "Nhìn này! Đây là chữ A.",
+              "picture": "apple"
+            },
+            {
+              "en": "Can you find the letter B?",
+              "vi": "Con tìm chữ B được không?",
+              "picture": "ball"
+            },
+            {
+              "en": "Let's draw a big C.",
+              "vi": "Mình vẽ một chữ C thật to nào.",
+              "picture": "cat"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "Let's look at this book. Can you find a B?",
+              "vi": "Mình xem quyển sách này nhé. Con tìm được chữ B không?"
+            },
+            {
+              "speaker": "B",
+              "en": "Here! B!",
+              "vi": "Đây ạ! Chữ B!"
+            },
+            {
+              "speaker": "A",
+              "en": "Yes! B is for ball. Now find a D.",
+              "vi": "Đúng rồi! B là chữ đầu của ball. Giờ con tìm chữ D nhé."
+            },
+            {
+              "speaker": "B",
+              "en": "D! D is for dog!",
+              "vi": "Chữ D! D là chữ đầu của dog!"
+            },
+            {
+              "speaker": "A",
+              "en": "Well done!",
+              "vi": "Giỏi lắm!"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Trò chơi 1 phút cùng con.** Bố mẹ nói tên chữ (“B!”), bé chạy đi lấy quả bóng hoặc chỉ vào hình quả bóng. Làm lần lượt với A, C, D, rồi đổi vai: bé nói chữ, bố mẹ đi tìm."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "ball",
+          "listen": true,
+          "choices": [
+            "ball",
+            "cat",
+            "apple"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "dog",
+          "listen": true,
+          "choices": [
+            "ball",
+            "egg",
+            "dog"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "apple",
+          "listen": true,
+          "choices": [
+            "dog",
+            "apple",
+            "fish"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "cat",
+          "listen": true,
+          "choices": [
+            "apple",
+            "ball",
+            "cat"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "listen",
+          "say": "apple",
+          "prompt": "Nghe từ. Từ này bắt đầu bằng chữ nào?",
+          "choices": [
+            "B b",
+            "A a",
+            "D d"
+          ],
+          "answer": 1,
+          "explain": "apple bắt đầu bằng chữ A."
+        },
+        {
+          "type": "listen",
+          "say": "dog",
+          "prompt": "Nghe từ. Từ này bắt đầu bằng chữ nào?",
+          "choices": [
+            "B b",
+            "C c",
+            "D d"
+          ],
+          "answer": 2,
+          "explain": "dog bắt đầu bằng chữ D (không phải B: hai chữ này hay bị nhầm)."
+        },
+        {
+          "type": "picture",
+          "word": "What starts with the letter C?",
+          "listen": true,
+          "choices": [
+            "dog",
+            "cat",
+            "egg"
+          ],
+          "answer": 1,
+          "explain": "cat bắt đầu bằng chữ C."
+        },
+        {
+          "type": "picture",
+          "word": "What starts with the letter B?",
+          "listen": true,
+          "choices": [
+            "apple",
+            "fish",
+            "ball"
+          ],
+          "answer": 2,
+          "explain": "ball bắt đầu bằng chữ B."
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép chữ với từ khoá (bố mẹ đọc to từng từ cho bé)",
+          "pairs": [
+            {
+              "left": "A a",
+              "right": "apple"
+            },
+            {
+              "left": "B b",
+              "right": "ball"
+            },
+            {
+              "left": "C c",
+              "right": "cat"
+            },
+            {
+              "left": "D d",
+              "right": "dog"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "D is for dog.",
+          "prompt": "Bé nói theo: tên chữ và từ khoá"
+        }
+      ]
+    },
+    {
+      "id": "kidsletters.e-h",
+      "title": "Chữ E–H",
+      "summary": "Bé học chữ E, F, G, H với từ khoá có hình: egg, fish, goat, hat.",
+      "level": "PA1_1",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Chủ đề: **chữ E, F, G, H**. Mỗi chữ có tên chữ (đọc khi đánh vần), một âm hay gặp và một từ khoá có hình: E – egg, F – fish, G – goat, H – hat.\n\n`h` chỉ là hơi thở ra nhẹ, đừng đọc thành “hờ”. `f` giống “ph” tiếng Việt: răng trên chạm môi dưới.\n\n- Bấm ô chữ để nghe **tên chữ**, đọc câu mẫu để nghe **từ khoá**; bé nói theo.\n- Đọc âm thật gọn, không thêm “ờ” sau phụ âm: `b` chứ không phải “bờ”.\n- Bài tập: bé nghe rồi chọn hình hoặc chọn chữ; bố mẹ làm phần ghép và cùng bé nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm chữ để nghe tên chữ",
+          "items": [
+            {
+              "text": "E e",
+              "say": "ee",
+              "note": "âm: e ngắn như trong “em” · egg – quả trứng",
+              "picture": "egg"
+            },
+            {
+              "text": "F f",
+              "say": "ef",
+              "note": "âm: ph: răng trên chạm môi dưới, thổi hơi · fish – con cá",
+              "picture": "fish"
+            },
+            {
+              "text": "G g",
+              "say": "gee",
+              "note": "âm: g gọn như trong “ga” (không “gờ”) · goat – con dê",
+              "picture": "goat"
+            },
+            {
+              "text": "H h",
+              "say": "aitch",
+              "note": "âm: chỉ là hơi thở ra nhẹ, như hà hơi · hat – cái mũ",
+              "picture": "hat"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Cho bố mẹ: tên chữ và âm (đọc gần đúng)",
+          "head": [
+            "Chữ",
+            "Tên chữ",
+            "Âm trong từ",
+            "Từ khoá"
+          ],
+          "rows": [
+            [
+              "E e",
+              "i",
+              "e ngắn như trong “em”",
+              "egg (quả trứng)"
+            ],
+            [
+              "F f",
+              "ép-ph",
+              "ph: răng trên chạm môi dưới, thổi hơi",
+              "fish (con cá)"
+            ],
+            [
+              "G g",
+              "chi (có rung cổ)",
+              "g gọn như trong “ga” (không “gờ”)",
+              "goat (con dê)"
+            ],
+            [
+              "H h",
+              "ây-ch",
+              "chỉ là hơi thở ra nhẹ, như hà hơi",
+              "hat (cái mũ)"
+            ]
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "E is for egg.",
+              "vi": "E là chữ đầu của egg (quả trứng).",
+              "picture": "egg"
+            },
+            {
+              "en": "F is for fish.",
+              "vi": "F là chữ đầu của fish (con cá).",
+              "picture": "fish"
+            },
+            {
+              "en": "G is for goat.",
+              "vi": "G là chữ đầu của goat (con dê).",
+              "picture": "goat"
+            },
+            {
+              "en": "H is for hat.",
+              "vi": "H là chữ đầu của hat (cái mũ).",
+              "picture": "hat"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "What starts with F? Fish!",
+              "vi": "Cái gì bắt đầu bằng chữ F? Con cá!",
+              "picture": "fish"
+            },
+            {
+              "en": "Trace the letter E with your finger.",
+              "vi": "Con lấy ngón tay tô theo chữ E nào.",
+              "picture": "egg"
+            },
+            {
+              "en": "Say it with me: hat.",
+              "vi": "Con nói cùng bố mẹ nào: hat.",
+              "picture": "hat"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "Let's play with your toys. Where is the goat?",
+              "vi": "Mình chơi đồ chơi nhé. Con dê đâu rồi?"
+            },
+            {
+              "speaker": "B",
+              "en": "Here is the goat!",
+              "vi": "Con dê đây ạ!"
+            },
+            {
+              "speaker": "A",
+              "en": "G is for goat. Now put on this hat.",
+              "vi": "G là chữ đầu của goat. Giờ con đội cái mũ này vào nhé."
+            },
+            {
+              "speaker": "B",
+              "en": "H is for hat!",
+              "vi": "H là chữ đầu của hat!"
+            },
+            {
+              "speaker": "A",
+              "en": "You look great!",
+              "vi": "Trông con đẹp quá!"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Trò chơi 1 phút cùng con.** Bố mẹ đội một chiếc mũ và nói “H is for hat!”. Bé nói đúng từ thì được đội mũ. Làm tiếp với quả trứng (đồ chơi hoặc hình) cho chữ E."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "fish",
+          "listen": true,
+          "choices": [
+            "egg",
+            "fish",
+            "hat"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "egg",
+          "listen": true,
+          "choices": [
+            "egg",
+            "goat",
+            "apple"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "hat",
+          "listen": true,
+          "choices": [
+            "fish",
+            "dog",
+            "hat"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "goat",
+          "listen": true,
+          "choices": [
+            "cat",
+            "goat",
+            "hat"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "listen",
+          "say": "egg",
+          "prompt": "Nghe từ. Từ này bắt đầu bằng chữ nào?",
+          "choices": [
+            "A a",
+            "E e",
+            "F f"
+          ],
+          "answer": 1,
+          "explain": "egg bắt đầu bằng chữ E."
+        },
+        {
+          "type": "listen",
+          "say": "goat",
+          "prompt": "Nghe từ. Từ này bắt đầu bằng chữ nào?",
+          "choices": [
+            "G g",
+            "C c",
+            "H h"
+          ],
+          "answer": 0,
+          "explain": "goat bắt đầu bằng chữ G."
+        },
+        {
+          "type": "picture",
+          "word": "What starts with the letter F?",
+          "listen": true,
+          "choices": [
+            "ball",
+            "goat",
+            "fish"
+          ],
+          "answer": 2,
+          "explain": "fish bắt đầu bằng chữ F."
+        },
+        {
+          "type": "picture",
+          "word": "What starts with the letter H?",
+          "listen": true,
+          "choices": [
+            "hat",
+            "egg",
+            "apple"
+          ],
+          "answer": 0,
+          "explain": "hat bắt đầu bằng chữ H."
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép chữ với từ khoá (bố mẹ đọc to từng từ cho bé)",
+          "pairs": [
+            {
+              "left": "E e",
+              "right": "egg"
+            },
+            {
+              "left": "F f",
+              "right": "fish"
+            },
+            {
+              "left": "G g",
+              "right": "goat"
+            },
+            {
+              "left": "H h",
+              "right": "hat"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "G is for goat.",
+          "prompt": "Bé nói theo: tên chữ và từ khoá"
+        }
+      ]
+    },
+    {
+      "id": "kidsletters.i-l",
+      "title": "Chữ I–L",
+      "summary": "Bé học chữ I, J, K, L với từ khoá có hình: ice cream, jam, kite, lion.",
+      "level": "PA1_1",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Chủ đề: **chữ I, J, K, L**. Mỗi chữ có tên chữ (đọc khi đánh vần), một âm hay gặp và một từ khoá có hình: I – ice cream, J – jam, K – kite, L – lion.\n\nChữ `I` hoa và chữ `l` thường trông rất giống nhau, hãy chỉ cho bé cả hai. Chưa có hình cho từ bắt đầu bằng âm i ngắn, nên từ khoá là `ice cream`: ở đây i đọc “ai” giống tên chữ.\n\n- Bấm ô chữ để nghe **tên chữ**, đọc câu mẫu để nghe **từ khoá**; bé nói theo.\n- Đọc âm thật gọn, không thêm “ờ” sau phụ âm: `b` chứ không phải “bờ”.\n- Bài tập: bé nghe rồi chọn hình hoặc chọn chữ; bố mẹ làm phần ghép và cùng bé nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm chữ để nghe tên chữ",
+          "items": [
+            {
+              "text": "I i",
+              "say": "eye",
+              "note": "âm: trong ice cream đọc “ai”; âm ngắn là “i” cụt như trong it · ice cream – kem",
+              "picture": "icecream"
+            },
+            {
+              "text": "J j",
+              "say": "jay",
+              "note": "âm: gần “ch” nhưng rung cổ · jam – mứt",
+              "picture": "jam"
+            },
+            {
+              "text": "K k",
+              "say": "kay",
+              "note": "âm: k gọn như “c” trong “cá” · kite – con diều",
+              "picture": "kite"
+            },
+            {
+              "text": "L l",
+              "say": "ell",
+              "note": "âm: l như tiếng Việt · lion – con sư tử",
+              "picture": "lion"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Cho bố mẹ: tên chữ và âm (đọc gần đúng)",
+          "head": [
+            "Chữ",
+            "Tên chữ",
+            "Âm trong từ",
+            "Từ khoá"
+          ],
+          "rows": [
+            [
+              "I i",
+              "ai",
+              "trong ice cream đọc “ai”; âm ngắn là “i” cụt như trong it",
+              "ice cream (kem)"
+            ],
+            [
+              "J j",
+              "chây (có rung cổ)",
+              "gần “ch” nhưng rung cổ",
+              "jam (mứt)"
+            ],
+            [
+              "K k",
+              "kây",
+              "k gọn như “c” trong “cá”",
+              "kite (con diều)"
+            ],
+            [
+              "L l",
+              "el (gần “eo”)",
+              "l như tiếng Việt",
+              "lion (con sư tử)"
+            ]
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "I is for ice cream.",
+              "vi": "I là chữ đầu của ice cream (kem).",
+              "picture": "icecream"
+            },
+            {
+              "en": "J is for jam.",
+              "vi": "J là chữ đầu của jam (mứt).",
+              "picture": "jam"
+            },
+            {
+              "en": "K is for kite.",
+              "vi": "K là chữ đầu của kite (con diều).",
+              "picture": "kite"
+            },
+            {
+              "en": "L is for lion.",
+              "vi": "L là chữ đầu của lion (con sư tử).",
+              "picture": "lion"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "Which letter is this?",
+              "vi": "Đây là chữ gì?",
+              "picture": "kite"
+            },
+            {
+              "en": "Show me the letter L.",
+              "vi": "Con chỉ cho bố mẹ chữ L nào.",
+              "picture": "lion"
+            },
+            {
+              "en": "Let's write J in the air.",
+              "vi": "Mình viết chữ J lên không trung nào.",
+              "picture": "jam"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "Look at the ice cream shop. Which letter is this?",
+              "vi": "Nhìn cửa hàng kem kìa. Đây là chữ gì?"
+            },
+            {
+              "speaker": "B",
+              "en": "I!",
+              "vi": "Chữ I!"
+            },
+            {
+              "speaker": "A",
+              "en": "Yes! I is for ice cream.",
+              "vi": "Đúng rồi! I là chữ đầu của ice cream."
+            },
+            {
+              "speaker": "B",
+              "en": "I want ice cream!",
+              "vi": "Con muốn ăn kem!"
+            },
+            {
+              "speaker": "A",
+              "en": "Ha ha! Maybe later.",
+              "vi": "Ha ha! Để lát nữa nhé."
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Trò chơi 1 phút cùng con.** Bố mẹ làm động tác, bé đoán chữ: thả diều (K – kite), gầm như sư tử (L – lion), ăn kem (I – ice cream), phết mứt lên bánh (J – jam). Bé đoán đúng thì đổi vai."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "kite",
+          "listen": true,
+          "choices": [
+            "kite",
+            "lion",
+            "jam"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "ice cream",
+          "listen": true,
+          "choices": [
+            "cat",
+            "kite",
+            "icecream"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "lion",
+          "listen": true,
+          "choices": [
+            "goat",
+            "lion",
+            "icecream"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "jam",
+          "listen": true,
+          "choices": [
+            "egg",
+            "lion",
+            "jam"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "listen",
+          "say": "lion",
+          "prompt": "Nghe từ. Từ này bắt đầu bằng chữ nào?",
+          "choices": [
+            "I i",
+            "L l",
+            "J j"
+          ],
+          "answer": 1,
+          "explain": "lion bắt đầu bằng chữ L."
+        },
+        {
+          "type": "listen",
+          "say": "jam",
+          "prompt": "Nghe từ. Từ này bắt đầu bằng chữ nào?",
+          "choices": [
+            "J j",
+            "G g",
+            "K k"
+          ],
+          "answer": 0,
+          "explain": "jam bắt đầu bằng chữ J."
+        },
+        {
+          "type": "picture",
+          "word": "What starts with the letter K?",
+          "listen": true,
+          "choices": [
+            "hat",
+            "kite",
+            "jam"
+          ],
+          "answer": 1,
+          "explain": "kite bắt đầu bằng chữ K."
+        },
+        {
+          "type": "picture",
+          "word": "What starts with the letter I?",
+          "listen": true,
+          "choices": [
+            "icecream",
+            "fish",
+            "lion"
+          ],
+          "answer": 0,
+          "explain": "ice cream bắt đầu bằng chữ I."
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép chữ với từ khoá (bố mẹ đọc to từng từ cho bé)",
+          "pairs": [
+            {
+              "left": "I i",
+              "right": "ice cream"
+            },
+            {
+              "left": "J j",
+              "right": "jam"
+            },
+            {
+              "left": "K k",
+              "right": "kite"
+            },
+            {
+              "left": "L l",
+              "right": "lion"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "L is for lion.",
+          "prompt": "Bé nói theo: tên chữ và từ khoá"
+        }
+      ]
+    },
+    {
+      "id": "kidsletters.m-p",
+      "title": "Chữ M–P",
+      "summary": "Bé học chữ M, N, O, P với từ khoá có hình: monkey, nose, octopus, pig.",
+      "level": "PA1_1",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Chủ đề: **chữ M, N, O, P**. Mỗi chữ có tên chữ (đọc khi đánh vần), một âm hay gặp và một từ khoá có hình: M – monkey, N – nose, O – octopus, P – pig.\n\n`p` bật hơi mạnh (đặt tay trước miệng sẽ thấy gió), `b` thì không. `o` trong `octopus` đọc gần như “a”, miệng mở to.\n\n- Bấm ô chữ để nghe **tên chữ**, đọc câu mẫu để nghe **từ khoá**; bé nói theo.\n- Đọc âm thật gọn, không thêm “ờ” sau phụ âm: `b` chứ không phải “bờ”.\n- Bài tập: bé nghe rồi chọn hình hoặc chọn chữ; bố mẹ làm phần ghép và cùng bé nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm chữ để nghe tên chữ",
+          "items": [
+            {
+              "text": "M m",
+              "say": "em",
+              "note": "âm: mím môi ngân “mmm” · monkey – con khỉ",
+              "picture": "monkey"
+            },
+            {
+              "text": "N n",
+              "say": "en",
+              "note": "âm: ngân “nnn”, đầu lưỡi chạm lợi trên · nose – cái mũi",
+              "picture": "nose"
+            },
+            {
+              "text": "O o",
+              "say": "oh",
+              "note": "âm: gần “a”, miệng mở to · octopus – con bạch tuộc",
+              "picture": "octopus"
+            },
+            {
+              "text": "P p",
+              "say": "pee",
+              "note": "âm: p bật hơi mạnh (không “pờ”) · pig – con heo",
+              "picture": "pig"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Cho bố mẹ: tên chữ và âm (đọc gần đúng)",
+          "head": [
+            "Chữ",
+            "Tên chữ",
+            "Âm trong từ",
+            "Từ khoá"
+          ],
+          "rows": [
+            [
+              "M m",
+              "em",
+              "mím môi ngân “mmm”",
+              "monkey (con khỉ)"
+            ],
+            [
+              "N n",
+              "en",
+              "ngân “nnn”, đầu lưỡi chạm lợi trên",
+              "nose (cái mũi)"
+            ],
+            [
+              "O o",
+              "âu",
+              "gần “a”, miệng mở to",
+              "octopus (con bạch tuộc)"
+            ],
+            [
+              "P p",
+              "pi",
+              "p bật hơi mạnh (không “pờ”)",
+              "pig (con heo)"
+            ]
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "M is for monkey.",
+              "vi": "M là chữ đầu của monkey (con khỉ).",
+              "picture": "monkey"
+            },
+            {
+              "en": "N is for nose.",
+              "vi": "N là chữ đầu của nose (cái mũi).",
+              "picture": "nose"
+            },
+            {
+              "en": "O is for octopus.",
+              "vi": "O là chữ đầu của octopus (con bạch tuộc).",
+              "picture": "octopus"
+            },
+            {
+              "en": "P is for pig.",
+              "vi": "P là chữ đầu của pig (con heo).",
+              "picture": "pig"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "Put your lips together and hum.",
+              "vi": "Con mím môi lại nào: mmm.",
+              "picture": "monkey"
+            },
+            {
+              "en": "Is this a P or a B?",
+              "vi": "Đây là chữ P hay chữ B?",
+              "picture": "pig"
+            },
+            {
+              "en": "Find something that starts with N.",
+              "vi": "Con tìm một thứ bắt đầu bằng chữ N nào.",
+              "picture": "nose"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "Touch your nose. N is for nose.",
+              "vi": "Con chạm vào mũi nào. N là chữ đầu của nose."
+            },
+            {
+              "speaker": "B",
+              "en": "Nose!",
+              "vi": "Cái mũi!"
+            },
+            {
+              "speaker": "A",
+              "en": "Good! What starts with P?",
+              "vi": "Giỏi! Cái gì bắt đầu bằng chữ P?"
+            },
+            {
+              "speaker": "B",
+              "en": "Pig! Oink, oink!",
+              "vi": "Con heo! Ụt ịt!"
+            },
+            {
+              "speaker": "A",
+              "en": "Ha ha! Well done!",
+              "vi": "Ha ha! Giỏi lắm!"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Trò chơi 1 phút cùng con.** Bố mẹ và bé đặt tay trước miệng, cùng nói “p, p, p” để thấy gió, rồi nói “mmm” để thấy môi rung. Sau đó bố mẹ nói một từ khoá, bé đoán chữ đầu."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "pig",
+          "listen": true,
+          "choices": [
+            "pig",
+            "monkey",
+            "nose"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "monkey",
+          "listen": true,
+          "choices": [
+            "octopus",
+            "monkey",
+            "dog"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "octopus",
+          "listen": true,
+          "choices": [
+            "pig",
+            "fish",
+            "octopus"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "nose",
+          "listen": true,
+          "choices": [
+            "kite",
+            "nose",
+            "monkey"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "listen",
+          "say": "nose",
+          "prompt": "Nghe từ. Từ này bắt đầu bằng chữ nào?",
+          "choices": [
+            "N n",
+            "M m",
+            "H h"
+          ],
+          "answer": 0,
+          "explain": "nose bắt đầu bằng chữ N."
+        },
+        {
+          "type": "listen",
+          "say": "pig",
+          "prompt": "Nghe từ. Từ này bắt đầu bằng chữ nào?",
+          "choices": [
+            "B b",
+            "D d",
+            "P p"
+          ],
+          "answer": 2,
+          "explain": "pig bắt đầu bằng chữ P (b, d, p trông giống nhau, bé hay nhầm)."
+        },
+        {
+          "type": "picture",
+          "word": "What starts with the letter M?",
+          "listen": true,
+          "choices": [
+            "lion",
+            "pig",
+            "monkey"
+          ],
+          "answer": 2,
+          "explain": "monkey bắt đầu bằng chữ M."
+        },
+        {
+          "type": "picture",
+          "word": "What starts with the letter O?",
+          "listen": true,
+          "choices": [
+            "egg",
+            "octopus",
+            "nose"
+          ],
+          "answer": 1,
+          "explain": "octopus bắt đầu bằng chữ O."
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép chữ với từ khoá (bố mẹ đọc to từng từ cho bé)",
+          "pairs": [
+            {
+              "left": "M m",
+              "right": "monkey"
+            },
+            {
+              "left": "N n",
+              "right": "nose"
+            },
+            {
+              "left": "O o",
+              "right": "octopus"
+            },
+            {
+              "left": "P p",
+              "right": "pig"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "P is for pig.",
+          "prompt": "Bé nói theo: tên chữ và từ khoá"
+        }
+      ]
+    },
+    {
+      "id": "kidsletters.q-t",
+      "title": "Chữ Q–T",
+      "summary": "Bé học chữ Q, R, S, T với từ khoá có hình: queen, rabbit, sun, tiger.",
+      "level": "PA1_1",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Chủ đề: **chữ Q, R, S, T**. Mỗi chữ có tên chữ (đọc khi đánh vần), một âm hay gặp và một từ khoá có hình: Q – queen, R – rabbit, S – sun, T – tiger.\n\nChưa có hình cho từ bắt đầu bằng q, nên từ khoá là `queen` (nữ hoàng) với hình **vương miện**. `q` gần như luôn đi với `u`: `qu` đọc “kw”. `s` tiếng Anh đọc giống “x” tiếng Việt.\n\n- Bấm ô chữ để nghe **tên chữ**, đọc câu mẫu để nghe **từ khoá**; bé nói theo.\n- Đọc âm thật gọn, không thêm “ờ” sau phụ âm: `b` chứ không phải “bờ”.\n- Bài tập: bé nghe rồi chọn hình hoặc chọn chữ; bố mẹ làm phần ghép và cùng bé nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm chữ để nghe tên chữ",
+          "items": [
+            {
+              "text": "Q q",
+              "say": "cue",
+              "note": "âm: qu đọc “kw” · queen – nữ hoàng – hình vương miện",
+              "picture": "crown"
+            },
+            {
+              "text": "R r",
+              "say": "are",
+              "note": "âm: cong lưỡi về sau, không rung lưỡi · rabbit – con thỏ",
+              "picture": "rabbit"
+            },
+            {
+              "text": "S s",
+              "say": "ess",
+              "note": "âm: giống “x” tiếng Việt, xì hơi “sss” · sun – mặt trời",
+              "picture": "sun"
+            },
+            {
+              "text": "T t",
+              "say": "tee",
+              "note": "âm: gần “th” trong “thỏ” (không “tờ”) · tiger – con hổ",
+              "picture": "tiger"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Cho bố mẹ: tên chữ và âm (đọc gần đúng)",
+          "head": [
+            "Chữ",
+            "Tên chữ",
+            "Âm trong từ",
+            "Từ khoá"
+          ],
+          "rows": [
+            [
+              "Q q",
+              "kiu",
+              "qu đọc “kw”",
+              "queen (nữ hoàng – hình vương miện)"
+            ],
+            [
+              "R r",
+              "a-r (cong lưỡi)",
+              "cong lưỡi về sau, không rung lưỡi",
+              "rabbit (con thỏ)"
+            ],
+            [
+              "S s",
+              "ét-s",
+              "giống “x” tiếng Việt, xì hơi “sss”",
+              "sun (mặt trời)"
+            ],
+            [
+              "T t",
+              "thi",
+              "gần “th” trong “thỏ” (không “tờ”)",
+              "tiger (con hổ)"
+            ]
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "Q is for queen.",
+              "vi": "Q là chữ đầu của queen (nữ hoàng – hình vương miện).",
+              "picture": "crown"
+            },
+            {
+              "en": "R is for rabbit.",
+              "vi": "R là chữ đầu của rabbit (con thỏ).",
+              "picture": "rabbit"
+            },
+            {
+              "en": "S is for sun.",
+              "vi": "S là chữ đầu của sun (mặt trời).",
+              "picture": "sun"
+            },
+            {
+              "en": "T is for tiger.",
+              "vi": "T là chữ đầu của tiger (con hổ).",
+              "picture": "tiger"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "Make a snake sound: hiss!",
+              "vi": "Con làm tiếng rắn kêu nào: sss!",
+              "picture": "sun"
+            },
+            {
+              "en": "Where is the letter T?",
+              "vi": "Chữ T ở đâu nhỉ?",
+              "picture": "tiger"
+            },
+            {
+              "en": "Let's hop like a rabbit.",
+              "vi": "Mình nhảy như con thỏ nào.",
+              "picture": "rabbit"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "Look! The queen has a crown.",
+              "vi": "Nhìn này! Nữ hoàng có vương miện."
+            },
+            {
+              "speaker": "B",
+              "en": "Queen!",
+              "vi": "Nữ hoàng!"
+            },
+            {
+              "speaker": "A",
+              "en": "Yes! Q is for queen. What starts with S?",
+              "vi": "Đúng rồi! Q là chữ đầu của queen. Cái gì bắt đầu bằng chữ S?"
+            },
+            {
+              "speaker": "B",
+              "en": "Sun!",
+              "vi": "Mặt trời!"
+            },
+            {
+              "speaker": "A",
+              "en": "Great job!",
+              "vi": "Con giỏi lắm!"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Trò chơi 1 phút cùng con.** Bố mẹ gọi tên chữ, bé làm động tác: R – nhảy như thỏ, S – kêu “sss” như rắn, T – gầm như hổ, Q – đội vương miện tưởng tượng và đi như nữ hoàng."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "rabbit",
+          "listen": true,
+          "choices": [
+            "rabbit",
+            "sun",
+            "tiger"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "sun",
+          "listen": true,
+          "choices": [
+            "rabbit",
+            "octopus",
+            "sun"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "tiger",
+          "listen": true,
+          "choices": [
+            "lion",
+            "tiger",
+            "sun"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "The queen has a crown.",
+          "listen": true,
+          "choices": [
+            "hat",
+            "kite",
+            "crown"
+          ],
+          "answer": 2,
+          "explain": "queen là nữ hoàng; hình vương miện (crown) của nữ hoàng."
+        },
+        {
+          "type": "listen",
+          "say": "queen",
+          "prompt": "Nghe từ. Từ này bắt đầu bằng chữ nào?",
+          "choices": [
+            "Q q",
+            "O o",
+            "P p"
+          ],
+          "answer": 0,
+          "explain": "queen bắt đầu bằng chữ Q (Q giống O nhưng có thêm một nét nhỏ)."
+        },
+        {
+          "type": "listen",
+          "say": "sun",
+          "prompt": "Nghe từ. Từ này bắt đầu bằng chữ nào?",
+          "choices": [
+            "C c",
+            "S s",
+            "T t"
+          ],
+          "answer": 1,
+          "explain": "sun bắt đầu bằng chữ S."
+        },
+        {
+          "type": "picture",
+          "word": "What starts with the letter R?",
+          "listen": true,
+          "choices": [
+            "monkey",
+            "rabbit",
+            "pig"
+          ],
+          "answer": 1,
+          "explain": "rabbit bắt đầu bằng chữ R."
+        },
+        {
+          "type": "picture",
+          "word": "What starts with the letter T?",
+          "listen": true,
+          "choices": [
+            "tiger",
+            "rabbit",
+            "goat"
+          ],
+          "answer": 0,
+          "explain": "tiger bắt đầu bằng chữ T."
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép chữ với từ khoá (bố mẹ đọc to từng từ cho bé)",
+          "pairs": [
+            {
+              "left": "Q q",
+              "right": "queen"
+            },
+            {
+              "left": "R r",
+              "right": "rabbit"
+            },
+            {
+              "left": "S s",
+              "right": "sun"
+            },
+            {
+              "left": "T t",
+              "right": "tiger"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "S is for sun.",
+          "prompt": "Bé nói theo: tên chữ và từ khoá"
+        }
+      ]
+    },
+    {
+      "id": "kidsletters.u-z",
+      "title": "Chữ U–Z",
+      "summary": "Bé học chữ U, V, W, X, Y, Z với từ khoá có hình: umbrella, van, watermelon, fox, yogurt, zebra.",
+      "level": "PA1_1",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Chủ đề: **chữ U, V, W, X, Y, Z**. Mỗi chữ có tên chữ (đọc khi đánh vần), một âm hay gặp và một từ khoá có hình: U – umbrella, V – van, W – watermelon, X – fox, Y – yogurt, Z – zebra.\n\nRất ít từ bắt đầu bằng `x`, nên dùng `fox`: x thường đứng **cuối** từ và đọc “ks” (fox, six). `u` có đáy tròn, `v` có đáy nhọn.\n\n- Bấm ô chữ để nghe **tên chữ**, đọc câu mẫu để nghe **từ khoá**; bé nói theo.\n- Đọc âm thật gọn, không thêm “ờ” sau phụ âm: `b` chứ không phải “bờ”.\n- Bài tập: bé nghe rồi chọn hình hoặc chọn chữ; bố mẹ làm phần ghép và cùng bé nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm chữ để nghe tên chữ",
+          "items": [
+            {
+              "text": "U u",
+              "say": "you",
+              "note": "âm: â ngắn như trong “ấm” · umbrella – cái ô",
+              "picture": "umbrella"
+            },
+            {
+              "text": "V v",
+              "say": "vee",
+              "note": "âm: răng trên chạm môi dưới, rung cổ “vvv” · van – xe tải nhỏ",
+              "picture": "van"
+            },
+            {
+              "text": "W w",
+              "say": "double-you",
+              "note": "âm: chu môi như “u” rồi mở ra (“oa”) · watermelon – dưa hấu",
+              "picture": "watermelon"
+            },
+            {
+              "text": "X x",
+              "say": "ex",
+              "note": "âm: thường đứng cuối từ, đọc “ks” · fox – con cáo",
+              "picture": "fox"
+            },
+            {
+              "text": "Y y",
+              "say": "why",
+              "note": "âm: i lướt nhanh như đầu chữ “yêu” · yogurt – sữa chua",
+              "picture": "yogurt"
+            },
+            {
+              "text": "Z z",
+              "say": "zee",
+              "note": "âm: “zzz” như ong bay, giống “d” giọng Bắc · zebra – ngựa vằn",
+              "picture": "zebra"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Cho bố mẹ: tên chữ và âm (đọc gần đúng)",
+          "head": [
+            "Chữ",
+            "Tên chữ",
+            "Âm trong từ",
+            "Từ khoá"
+          ],
+          "rows": [
+            [
+              "U u",
+              "iu",
+              "â ngắn như trong “ấm”",
+              "umbrella (cái ô)"
+            ],
+            [
+              "V v",
+              "vi",
+              "răng trên chạm môi dưới, rung cổ “vvv”",
+              "van (xe tải nhỏ)"
+            ],
+            [
+              "W w",
+              "đắp-bồ-iu",
+              "chu môi như “u” rồi mở ra (“oa”)",
+              "watermelon (dưa hấu)"
+            ],
+            [
+              "X x",
+              "éc-s",
+              "thường đứng cuối từ, đọc “ks”",
+              "fox (con cáo)"
+            ],
+            [
+              "Y y",
+              "oai",
+              "i lướt nhanh như đầu chữ “yêu”",
+              "yogurt (sữa chua)"
+            ],
+            [
+              "Z z",
+              "zi",
+              "“zzz” như ong bay, giống “d” giọng Bắc",
+              "zebra (ngựa vằn)"
+            ]
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "U is for umbrella.",
+              "vi": "U là chữ đầu của umbrella (cái ô).",
+              "picture": "umbrella"
+            },
+            {
+              "en": "V is for van.",
+              "vi": "V là chữ đầu của van (xe tải nhỏ).",
+              "picture": "van"
+            },
+            {
+              "en": "W is for watermelon.",
+              "vi": "W là chữ đầu của watermelon (dưa hấu).",
+              "picture": "watermelon"
+            },
+            {
+              "en": "Fox ends with X.",
+              "vi": "fox kết thúc bằng chữ X (con cáo).",
+              "picture": "fox"
+            },
+            {
+              "en": "Y is for yogurt.",
+              "vi": "Y là chữ đầu của yogurt (sữa chua).",
+              "picture": "yogurt"
+            },
+            {
+              "en": "Z is for zebra.",
+              "vi": "Z là chữ đầu của zebra (ngựa vằn).",
+              "picture": "zebra"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "Let's buzz like a bee: buzz, buzz!",
+              "vi": "Mình kêu vo ve như con ong nào: zzz!",
+              "picture": "zebra"
+            },
+            {
+              "en": "Point to the letter Y.",
+              "vi": "Con chỉ vào chữ Y nào.",
+              "picture": "yogurt"
+            },
+            {
+              "en": "X is at the end of fox.",
+              "vi": "Chữ X nằm ở cuối từ fox.",
+              "picture": "fox"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "Look at that sign. Can you see a Z?",
+              "vi": "Nhìn tấm biển kia. Con có thấy chữ Z không?"
+            },
+            {
+              "speaker": "B",
+              "en": "Yes! Z is for zebra!",
+              "vi": "Có ạ! Z là chữ đầu của zebra!"
+            },
+            {
+              "speaker": "A",
+              "en": "Great! Is there a Y?",
+              "vi": "Giỏi quá! Có chữ Y không?"
+            },
+            {
+              "speaker": "B",
+              "en": "No, I don't see a Y.",
+              "vi": "Không có chữ Y ạ."
+            },
+            {
+              "speaker": "A",
+              "en": "Okay. Let's look for a Y at home.",
+              "vi": "Ừ. Về nhà mình tìm chữ Y nhé."
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Trò chơi 1 phút cùng con.** Bố mẹ viết to sáu chữ U, V, W, X, Y, Z ra giấy và đặt trên sàn. Bố mẹ nói một từ khoá (“zebra!”), bé nhảy tới đúng chữ. Riêng `fox`, bé nhảy tới chữ X vì x ở cuối từ."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "What starts with the letter U?",
+          "listen": true,
+          "choices": [
+            "van",
+            "umbrella",
+            "apple"
+          ],
+          "answer": 1,
+          "explain": "umbrella bắt đầu bằng chữ U."
+        },
+        {
+          "type": "picture",
+          "word": "van",
+          "listen": true,
+          "choices": [
+            "van",
+            "watermelon",
+            "fox"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "watermelon",
+          "listen": true,
+          "choices": [
+            "yogurt",
+            "umbrella",
+            "watermelon"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "fox",
+          "listen": true,
+          "choices": [
+            "zebra",
+            "fox",
+            "dog"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "What starts with the letter Y?",
+          "listen": true,
+          "choices": [
+            "yogurt",
+            "fox",
+            "jam"
+          ],
+          "answer": 0,
+          "explain": "yogurt bắt đầu bằng chữ Y."
+        },
+        {
+          "type": "picture",
+          "word": "zebra",
+          "listen": true,
+          "choices": [
+            "tiger",
+            "yogurt",
+            "zebra"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "listen",
+          "say": "zebra",
+          "prompt": "Nghe từ. Từ này bắt đầu bằng chữ nào?",
+          "choices": [
+            "S s",
+            "Z z",
+            "X x"
+          ],
+          "answer": 1,
+          "explain": "zebra bắt đầu bằng chữ Z."
+        },
+        {
+          "type": "listen",
+          "say": "fox",
+          "prompt": "Nghe từ. Chữ nào đứng ở cuối từ này?",
+          "choices": [
+            "X x",
+            "V v",
+            "Y y"
+          ],
+          "answer": 0,
+          "explain": "fox kết thúc bằng chữ X (đọc “ks”)."
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép chữ với từ khoá (bố mẹ đọc to từng từ cho bé)",
+          "pairs": [
+            {
+              "left": "U u",
+              "right": "umbrella"
+            },
+            {
+              "left": "V v",
+              "right": "van"
+            },
+            {
+              "left": "W w",
+              "right": "watermelon"
+            },
+            {
+              "left": "X x",
+              "right": "fox"
+            },
+            {
+              "left": "Y y",
+              "right": "yogurt"
+            },
+            {
+              "left": "Z z",
+              "right": "zebra"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "V is for van.",
+          "prompt": "Bé nói theo: tên chữ và từ khoá"
+        }
+      ]
+    },
+    {
+      "id": "kidsletters.review-a-h",
+      "title": "Ôn tập: chữ A–H",
+      "summary": "Ôn lại chữ A–H và từ khoá, không có chữ mới.",
+      "level": "PA1_1",
+      "minutes": 10,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Ôn lại **8 chữ đầu tiên**: A, B, C, D, E, F, G, H. Không có chữ mới. Hôm nay bé nghe tên chữ, chọn hình và chọn chữ.\n\n- Bấm từng ô để nghe lại tên chữ; bé chỉ vào hình và nói từ khoá.\n- Nhắc lại cách đọc âm gọn, không thêm “ờ”.\n- Bài tập: bé nghe rồi chọn hình hoặc chọn chữ; bố mẹ làm phần ghép."
+        },
+        {
+          "type": "sounds",
+          "title": "Nghe lại các chữ",
+          "items": [
+            {
+              "text": "A a",
+              "say": "A",
+              "note": "âm: a bẹt, miệng mở rộng như cười · apple – quả táo",
+              "picture": "apple"
+            },
+            {
+              "text": "B b",
+              "say": "bee",
+              "note": "âm: b gọn, mím môi rồi bật (không “bờ”) · ball – quả bóng",
+              "picture": "ball"
+            },
+            {
+              "text": "C c",
+              "say": "see",
+              "note": "âm: k gọn như “c” trong “cá” (không “cờ”) · cat – con mèo",
+              "picture": "cat"
+            },
+            {
+              "text": "D d",
+              "say": "dee",
+              "note": "âm: d gọn, đầu lưỡi chạm lợi trên (không “đờ”) · dog – con chó",
+              "picture": "dog"
+            },
+            {
+              "text": "E e",
+              "say": "ee",
+              "note": "âm: e ngắn như trong “em” · egg – quả trứng",
+              "picture": "egg"
+            },
+            {
+              "text": "F f",
+              "say": "ef",
+              "note": "âm: ph: răng trên chạm môi dưới, thổi hơi · fish – con cá",
+              "picture": "fish"
+            },
+            {
+              "text": "G g",
+              "say": "gee",
+              "note": "âm: g gọn như trong “ga” (không “gờ”) · goat – con dê",
+              "picture": "goat"
+            },
+            {
+              "text": "H h",
+              "say": "aitch",
+              "note": "âm: chỉ là hơi thở ra nhẹ, như hà hơi · hat – cái mũ",
+              "picture": "hat"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "Let's sing the ABC song.",
+              "vi": "Mình hát bài ABC nào."
+            },
+            {
+              "en": "What letter comes next?",
+              "vi": "Chữ tiếp theo là chữ gì?"
+            },
+            {
+              "en": "You know eight letters now!",
+              "vi": "Giờ con đã biết tám chữ cái rồi đấy!"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "A, B, C… What letter comes next?",
+              "vi": "A, B, C… Chữ tiếp theo là chữ gì?"
+            },
+            {
+              "speaker": "B",
+              "en": "D!",
+              "vi": "Chữ D!"
+            },
+            {
+              "speaker": "A",
+              "en": "Yes! D is for dog. Woof!",
+              "vi": "Đúng rồi! D là chữ đầu của dog. Gâu gâu!"
+            },
+            {
+              "speaker": "B",
+              "en": "Woof, woof!",
+              "vi": "Gâu gâu!"
+            },
+            {
+              "speaker": "A",
+              "en": "You know eight letters now!",
+              "vi": "Giờ con đã biết tám chữ cái rồi đấy!"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Trò chơi 1 phút cùng con.** Bố mẹ viết 8 chữ A–H lên 8 mẩu giấy và úp xuống. Bé lật một mẩu, đọc tên chữ và nói từ khoá (B – ball). Đúng thì bé giữ mẩu giấy đó."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "What starts with the letter D?",
+          "listen": true,
+          "choices": [
+            "dog",
+            "ball",
+            "fish",
+            "goat"
+          ],
+          "answer": 0,
+          "explain": "dog bắt đầu bằng chữ D."
+        },
+        {
+          "type": "picture",
+          "word": "What starts with the letter F?",
+          "listen": true,
+          "choices": [
+            "egg",
+            "hat",
+            "fish",
+            "cat"
+          ],
+          "answer": 2,
+          "explain": "fish bắt đầu bằng chữ F."
+        },
+        {
+          "type": "picture",
+          "word": "What starts with the letter H?",
+          "listen": true,
+          "choices": [
+            "cat",
+            "hat",
+            "goat",
+            "apple"
+          ],
+          "answer": 1,
+          "explain": "hat bắt đầu bằng chữ H."
+        },
+        {
+          "type": "picture",
+          "word": "What starts with the letter C?",
+          "listen": true,
+          "choices": [
+            "dog",
+            "apple",
+            "egg",
+            "cat"
+          ],
+          "answer": 3,
+          "explain": "cat bắt đầu bằng chữ C."
+        },
+        {
+          "type": "listen",
+          "say": "apple",
+          "prompt": "Nghe từ. Từ này bắt đầu bằng chữ nào?",
+          "choices": [
+            "A a",
+            "E e",
+            "H h"
+          ],
+          "answer": 0,
+          "explain": "apple bắt đầu bằng chữ A."
+        },
+        {
+          "type": "listen",
+          "say": "goat",
+          "prompt": "Nghe từ. Từ này bắt đầu bằng chữ nào?",
+          "choices": [
+            "C c",
+            "D d",
+            "G g"
+          ],
+          "answer": 2,
+          "explain": "goat bắt đầu bằng chữ G."
+        },
+        {
+          "type": "listen",
+          "say": "ball",
+          "prompt": "Nghe từ. Từ này bắt đầu bằng chữ nào?",
+          "choices": [
+            "D d",
+            "B b",
+            "E e"
+          ],
+          "answer": 1,
+          "explain": "ball bắt đầu bằng chữ B."
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép chữ với từ khoá (bố mẹ đọc to từng từ cho bé)",
+          "pairs": [
+            {
+              "left": "A a",
+              "right": "apple"
+            },
+            {
+              "left": "B b",
+              "right": "ball"
+            },
+            {
+              "left": "C c",
+              "right": "cat"
+            },
+            {
+              "left": "D d",
+              "right": "dog"
+            }
+          ]
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép chữ với từ khoá (bố mẹ đọc to từng từ cho bé)",
+          "pairs": [
+            {
+              "left": "E e",
+              "right": "egg"
+            },
+            {
+              "left": "F f",
+              "right": "fish"
+            },
+            {
+              "left": "G g",
+              "right": "goat"
+            },
+            {
+              "left": "H h",
+              "right": "hat"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "E is for egg.",
+          "prompt": "Bé nói theo: tên chữ và từ khoá"
+        }
+      ]
+    },
+    {
+      "id": "kidsletters.review-i-p",
+      "title": "Ôn tập: chữ I–P",
+      "summary": "Ôn lại chữ I–P và từ khoá, không có chữ mới.",
+      "level": "PA1_1",
+      "minutes": 10,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Ôn lại **8 chữ**: I, J, K, L, M, N, O, P. Không có chữ mới. Chú ý hai cặp dễ nhầm: `I` hoa với `l` thường, `b` với `p`.\n\n- Bấm từng ô để nghe lại tên chữ; bé chỉ vào hình và nói từ khoá.\n- Nhắc lại cách đọc âm gọn, không thêm “ờ”.\n- Bài tập: bé nghe rồi chọn hình hoặc chọn chữ; bố mẹ làm phần ghép."
+        },
+        {
+          "type": "sounds",
+          "title": "Nghe lại các chữ",
+          "items": [
+            {
+              "text": "I i",
+              "say": "eye",
+              "note": "âm: trong ice cream đọc “ai”; âm ngắn là “i” cụt như trong it · ice cream – kem",
+              "picture": "icecream"
+            },
+            {
+              "text": "J j",
+              "say": "jay",
+              "note": "âm: gần “ch” nhưng rung cổ · jam – mứt",
+              "picture": "jam"
+            },
+            {
+              "text": "K k",
+              "say": "kay",
+              "note": "âm: k gọn như “c” trong “cá” · kite – con diều",
+              "picture": "kite"
+            },
+            {
+              "text": "L l",
+              "say": "ell",
+              "note": "âm: l như tiếng Việt · lion – con sư tử",
+              "picture": "lion"
+            },
+            {
+              "text": "M m",
+              "say": "em",
+              "note": "âm: mím môi ngân “mmm” · monkey – con khỉ",
+              "picture": "monkey"
+            },
+            {
+              "text": "N n",
+              "say": "en",
+              "note": "âm: ngân “nnn”, đầu lưỡi chạm lợi trên · nose – cái mũi",
+              "picture": "nose"
+            },
+            {
+              "text": "O o",
+              "say": "oh",
+              "note": "âm: gần “a”, miệng mở to · octopus – con bạch tuộc",
+              "picture": "octopus"
+            },
+            {
+              "text": "P p",
+              "say": "pee",
+              "note": "âm: p bật hơi mạnh (không “pờ”) · pig – con heo",
+              "picture": "pig"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "I'm drawing a letter on your back. Guess!",
+              "vi": "Bố mẹ đang vẽ một chữ lên lưng con. Đoán xem!"
+            },
+            {
+              "en": "Is it a big M or a little m?",
+              "vi": "Đây là chữ M hoa hay chữ m thường?"
+            },
+            {
+              "en": "Great job! You remembered them all!",
+              "vi": "Giỏi quá! Con nhớ hết rồi."
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "I'm drawing a letter on your back. Guess!",
+              "vi": "Bố mẹ đang vẽ một chữ lên lưng con. Đoán xem!"
+            },
+            {
+              "speaker": "B",
+              "en": "O!",
+              "vi": "Chữ O!"
+            },
+            {
+              "speaker": "A",
+              "en": "Yes! O is for octopus.",
+              "vi": "Đúng rồi! O là chữ đầu của octopus."
+            },
+            {
+              "speaker": "B",
+              "en": "My turn! Guess!",
+              "vi": "Đến lượt con! Bố mẹ đoán đi!"
+            },
+            {
+              "speaker": "A",
+              "en": "Hmm… M? M is for monkey!",
+              "vi": "Hừm… chữ M? M là chữ đầu của monkey!"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Trò chơi 1 phút cùng con.** Bố mẹ dùng ngón tay vẽ một chữ (I–P) lên lưng bé, bé đoán chữ và nói từ khoá. Rồi đổi vai: bé vẽ lên lưng bố mẹ."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "What starts with the letter J?",
+          "listen": true,
+          "choices": [
+            "jam",
+            "kite",
+            "lion",
+            "hat"
+          ],
+          "answer": 0,
+          "explain": "jam bắt đầu bằng chữ J."
+        },
+        {
+          "type": "picture",
+          "word": "What starts with the letter M?",
+          "listen": true,
+          "choices": [
+            "nose",
+            "pig",
+            "monkey",
+            "dog"
+          ],
+          "answer": 2,
+          "explain": "monkey bắt đầu bằng chữ M."
+        },
+        {
+          "type": "picture",
+          "word": "What starts with the letter O?",
+          "listen": true,
+          "choices": [
+            "icecream",
+            "octopus",
+            "jam",
+            "egg"
+          ],
+          "answer": 1,
+          "explain": "octopus bắt đầu bằng chữ O."
+        },
+        {
+          "type": "picture",
+          "word": "What starts with the letter K?",
+          "listen": true,
+          "choices": [
+            "pig",
+            "octopus",
+            "fish",
+            "kite"
+          ],
+          "answer": 3,
+          "explain": "kite bắt đầu bằng chữ K."
+        },
+        {
+          "type": "listen",
+          "say": "lion",
+          "prompt": "Nghe từ. Từ này bắt đầu bằng chữ nào?",
+          "choices": [
+            "I i",
+            "J j",
+            "L l"
+          ],
+          "answer": 2,
+          "explain": "lion bắt đầu bằng chữ L."
+        },
+        {
+          "type": "listen",
+          "say": "nose",
+          "prompt": "Nghe từ. Từ này bắt đầu bằng chữ nào?",
+          "choices": [
+            "M m",
+            "N n",
+            "P p"
+          ],
+          "answer": 1,
+          "explain": "nose bắt đầu bằng chữ N."
+        },
+        {
+          "type": "listen",
+          "say": "pig",
+          "prompt": "Nghe từ. Từ này bắt đầu bằng chữ nào?",
+          "choices": [
+            "P p",
+            "K k",
+            "O o"
+          ],
+          "answer": 0,
+          "explain": "pig bắt đầu bằng chữ P."
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép chữ với từ khoá (bố mẹ đọc to từng từ cho bé)",
+          "pairs": [
+            {
+              "left": "I i",
+              "right": "ice cream"
+            },
+            {
+              "left": "J j",
+              "right": "jam"
+            },
+            {
+              "left": "K k",
+              "right": "kite"
+            },
+            {
+              "left": "L l",
+              "right": "lion"
+            }
+          ]
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép chữ với từ khoá (bố mẹ đọc to từng từ cho bé)",
+          "pairs": [
+            {
+              "left": "M m",
+              "right": "monkey"
+            },
+            {
+              "left": "N n",
+              "right": "nose"
+            },
+            {
+              "left": "O o",
+              "right": "octopus"
+            },
+            {
+              "left": "P p",
+              "right": "pig"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "I is for ice cream.",
+          "prompt": "Bé nói theo: tên chữ và từ khoá"
+        }
+      ]
+    },
+    {
+      "id": "kidsletters.review-q-z",
+      "title": "Ôn tập: chữ Q–Z",
+      "summary": "Ôn lại chữ Q–Z và từ khoá, không có chữ mới.",
+      "level": "PA1_1",
+      "minutes": 10,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Ôn lại **10 chữ cuối**: Q, R, S, T, U, V, W, X, Y, Z. Không có chữ mới. Nhắc bé: `x` thường đứng cuối từ (fox), `qu` đọc “kw” (queen).\n\n- Bấm từng ô để nghe lại tên chữ; bé chỉ vào hình và nói từ khoá.\n- Nhắc lại cách đọc âm gọn, không thêm “ờ”.\n- Bài tập: bé nghe rồi chọn hình hoặc chọn chữ; bố mẹ làm phần ghép."
+        },
+        {
+          "type": "sounds",
+          "title": "Nghe lại các chữ",
+          "items": [
+            {
+              "text": "Q q",
+              "say": "cue",
+              "note": "âm: qu đọc “kw” · queen – nữ hoàng – hình vương miện",
+              "picture": "crown"
+            },
+            {
+              "text": "R r",
+              "say": "are",
+              "note": "âm: cong lưỡi về sau, không rung lưỡi · rabbit – con thỏ",
+              "picture": "rabbit"
+            },
+            {
+              "text": "S s",
+              "say": "ess",
+              "note": "âm: giống “x” tiếng Việt, xì hơi “sss” · sun – mặt trời",
+              "picture": "sun"
+            },
+            {
+              "text": "T t",
+              "say": "tee",
+              "note": "âm: gần “th” trong “thỏ” (không “tờ”) · tiger – con hổ",
+              "picture": "tiger"
+            },
+            {
+              "text": "U u",
+              "say": "you",
+              "note": "âm: â ngắn như trong “ấm” · umbrella – cái ô",
+              "picture": "umbrella"
+            },
+            {
+              "text": "V v",
+              "say": "vee",
+              "note": "âm: răng trên chạm môi dưới, rung cổ “vvv” · van – xe tải nhỏ",
+              "picture": "van"
+            },
+            {
+              "text": "W w",
+              "say": "double-you",
+              "note": "âm: chu môi như “u” rồi mở ra (“oa”) · watermelon – dưa hấu",
+              "picture": "watermelon"
+            },
+            {
+              "text": "X x",
+              "say": "ex",
+              "note": "âm: thường đứng cuối từ, đọc “ks” · fox – con cáo",
+              "picture": "fox"
+            },
+            {
+              "text": "Y y",
+              "say": "why",
+              "note": "âm: i lướt nhanh như đầu chữ “yêu” · yogurt – sữa chua",
+              "picture": "yogurt"
+            },
+            {
+              "text": "Z z",
+              "say": "zee",
+              "note": "âm: “zzz” như ong bay, giống “d” giọng Bắc · zebra – ngựa vằn",
+              "picture": "zebra"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "Can you find a Z in this book?",
+              "vi": "Con tìm chữ Z trong quyển sách này được không?"
+            },
+            {
+              "en": "Which one is the V?",
+              "vi": "Chữ nào là chữ V?"
+            },
+            {
+              "en": "Let's say them slowly.",
+              "vi": "Mình đọc chậm từng chữ nào."
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "Let's match the cards. Which one is the V?",
+              "vi": "Mình chơi ghép thẻ nhé. Thẻ nào là chữ V?"
+            },
+            {
+              "speaker": "B",
+              "en": "This one!",
+              "vi": "Thẻ này ạ!"
+            },
+            {
+              "speaker": "A",
+              "en": "Yes! V is for van. Now find the van picture.",
+              "vi": "Đúng rồi! V là chữ đầu của van. Giờ con tìm hình xe tải nhỏ nhé."
+            },
+            {
+              "speaker": "B",
+              "en": "Here! A match!",
+              "vi": "Đây ạ! Ghép được rồi!"
+            },
+            {
+              "speaker": "A",
+              "en": "Wonderful!",
+              "vi": "Tuyệt vời!"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Trò chơi 1 phút cùng con.** Bố mẹ làm 10 thẻ chữ (Q–Z) và 10 thẻ hình (vẽ hoặc in), úp tất cả xuống. Hai người lần lượt lật hai thẻ: chữ và hình khớp nhau (V – van) thì giữ lại."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "What starts with the letter T?",
+          "listen": true,
+          "choices": [
+            "tiger",
+            "zebra",
+            "rabbit",
+            "lion"
+          ],
+          "answer": 0,
+          "explain": "tiger bắt đầu bằng chữ T."
+        },
+        {
+          "type": "picture",
+          "word": "What starts with the letter U?",
+          "listen": true,
+          "choices": [
+            "watermelon",
+            "umbrella",
+            "sun",
+            "kite"
+          ],
+          "answer": 1,
+          "explain": "umbrella bắt đầu bằng chữ U."
+        },
+        {
+          "type": "picture",
+          "word": "What starts with the letter W?",
+          "listen": true,
+          "choices": [
+            "yogurt",
+            "van",
+            "apple",
+            "watermelon"
+          ],
+          "answer": 3,
+          "explain": "watermelon bắt đầu bằng chữ W."
+        },
+        {
+          "type": "picture",
+          "word": "The queen has a crown.",
+          "listen": true,
+          "choices": [
+            "fox",
+            "tiger",
+            "crown",
+            "hat"
+          ],
+          "answer": 2,
+          "explain": "queen là nữ hoàng; hình vương miện (crown) của nữ hoàng."
+        },
+        {
+          "type": "listen",
+          "say": "rabbit",
+          "prompt": "Nghe từ. Từ này bắt đầu bằng chữ nào?",
+          "choices": [
+            "R r",
+            "W w",
+            "Y y"
+          ],
+          "answer": 0,
+          "explain": "rabbit bắt đầu bằng chữ R."
+        },
+        {
+          "type": "listen",
+          "say": "yogurt",
+          "prompt": "Nghe từ. Từ này bắt đầu bằng chữ nào?",
+          "choices": [
+            "V v",
+            "U u",
+            "Y y"
+          ],
+          "answer": 2,
+          "explain": "yogurt bắt đầu bằng chữ Y."
+        },
+        {
+          "type": "listen",
+          "say": "van",
+          "prompt": "Nghe từ. Từ này bắt đầu bằng chữ nào?",
+          "choices": [
+            "U u",
+            "V v",
+            "W w"
+          ],
+          "answer": 1,
+          "explain": "van bắt đầu bằng chữ V (u có đáy tròn, v có đáy nhọn)."
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép chữ với từ khoá (bố mẹ đọc to từng từ cho bé)",
+          "pairs": [
+            {
+              "left": "Q q",
+              "right": "queen"
+            },
+            {
+              "left": "R r",
+              "right": "rabbit"
+            },
+            {
+              "left": "S s",
+              "right": "sun"
+            },
+            {
+              "left": "T t",
+              "right": "tiger"
+            },
+            {
+              "left": "U u",
+              "right": "umbrella"
+            }
+          ]
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép chữ với từ khoá (bố mẹ đọc to từng từ cho bé)",
+          "pairs": [
+            {
+              "left": "V v",
+              "right": "van"
+            },
+            {
+              "left": "W w",
+              "right": "watermelon"
+            },
+            {
+              "left": "X x",
+              "right": "fox"
+            },
+            {
+              "left": "Y y",
+              "right": "yogurt"
+            },
+            {
+              "left": "Z z",
+              "right": "zebra"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "S is for sun.",
+          "prompt": "Bé nói theo: tên chữ và từ khoá"
+        }
+      ]
+    },
+    {
+      "id": "kidsletters.review-all",
+      "title": "Ôn tập: cả bảng chữ cái",
+      "summary": "Ôn lại cả 26 chữ cái và từ khoá, không có chữ mới.",
+      "level": "PA1_1",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Ôn lại **cả 26 chữ cái**. Không có chữ mới. Mỗi ngày chỉ cần ôn vài chữ; bé nhớ chữ nhờ từ khoá và hình, không cần thuộc lòng một lần.\n\n- Bấm từng ô để nghe lại tên chữ; bé chỉ vào hình và nói từ khoá.\n- Nhắc lại cách đọc âm gọn, không thêm “ờ”.\n- Bài tập: bé nghe rồi chọn hình hoặc chọn chữ; bố mẹ làm phần ghép."
+        },
+        {
+          "type": "sounds",
+          "title": "Nghe lại các chữ",
+          "items": [
+            {
+              "text": "A a",
+              "say": "A",
+              "note": "âm: a bẹt, miệng mở rộng như cười · apple – quả táo",
+              "picture": "apple"
+            },
+            {
+              "text": "B b",
+              "say": "bee",
+              "note": "âm: b gọn, mím môi rồi bật (không “bờ”) · ball – quả bóng",
+              "picture": "ball"
+            },
+            {
+              "text": "C c",
+              "say": "see",
+              "note": "âm: k gọn như “c” trong “cá” (không “cờ”) · cat – con mèo",
+              "picture": "cat"
+            },
+            {
+              "text": "D d",
+              "say": "dee",
+              "note": "âm: d gọn, đầu lưỡi chạm lợi trên (không “đờ”) · dog – con chó",
+              "picture": "dog"
+            },
+            {
+              "text": "E e",
+              "say": "ee",
+              "note": "âm: e ngắn như trong “em” · egg – quả trứng",
+              "picture": "egg"
+            },
+            {
+              "text": "F f",
+              "say": "ef",
+              "note": "âm: ph: răng trên chạm môi dưới, thổi hơi · fish – con cá",
+              "picture": "fish"
+            },
+            {
+              "text": "G g",
+              "say": "gee",
+              "note": "âm: g gọn như trong “ga” (không “gờ”) · goat – con dê",
+              "picture": "goat"
+            },
+            {
+              "text": "H h",
+              "say": "aitch",
+              "note": "âm: chỉ là hơi thở ra nhẹ, như hà hơi · hat – cái mũ",
+              "picture": "hat"
+            },
+            {
+              "text": "I i",
+              "say": "eye",
+              "note": "âm: trong ice cream đọc “ai”; âm ngắn là “i” cụt như trong it · ice cream – kem",
+              "picture": "icecream"
+            },
+            {
+              "text": "J j",
+              "say": "jay",
+              "note": "âm: gần “ch” nhưng rung cổ · jam – mứt",
+              "picture": "jam"
+            },
+            {
+              "text": "K k",
+              "say": "kay",
+              "note": "âm: k gọn như “c” trong “cá” · kite – con diều",
+              "picture": "kite"
+            },
+            {
+              "text": "L l",
+              "say": "ell",
+              "note": "âm: l như tiếng Việt · lion – con sư tử",
+              "picture": "lion"
+            },
+            {
+              "text": "M m",
+              "say": "em",
+              "note": "âm: mím môi ngân “mmm” · monkey – con khỉ",
+              "picture": "monkey"
+            },
+            {
+              "text": "N n",
+              "say": "en",
+              "note": "âm: ngân “nnn”, đầu lưỡi chạm lợi trên · nose – cái mũi",
+              "picture": "nose"
+            },
+            {
+              "text": "O o",
+              "say": "oh",
+              "note": "âm: gần “a”, miệng mở to · octopus – con bạch tuộc",
+              "picture": "octopus"
+            },
+            {
+              "text": "P p",
+              "say": "pee",
+              "note": "âm: p bật hơi mạnh (không “pờ”) · pig – con heo",
+              "picture": "pig"
+            },
+            {
+              "text": "Q q",
+              "say": "cue",
+              "note": "âm: qu đọc “kw” · queen – nữ hoàng – hình vương miện",
+              "picture": "crown"
+            },
+            {
+              "text": "R r",
+              "say": "are",
+              "note": "âm: cong lưỡi về sau, không rung lưỡi · rabbit – con thỏ",
+              "picture": "rabbit"
+            },
+            {
+              "text": "S s",
+              "say": "ess",
+              "note": "âm: giống “x” tiếng Việt, xì hơi “sss” · sun – mặt trời",
+              "picture": "sun"
+            },
+            {
+              "text": "T t",
+              "say": "tee",
+              "note": "âm: gần “th” trong “thỏ” (không “tờ”) · tiger – con hổ",
+              "picture": "tiger"
+            },
+            {
+              "text": "U u",
+              "say": "you",
+              "note": "âm: â ngắn như trong “ấm” · umbrella – cái ô",
+              "picture": "umbrella"
+            },
+            {
+              "text": "V v",
+              "say": "vee",
+              "note": "âm: răng trên chạm môi dưới, rung cổ “vvv” · van – xe tải nhỏ",
+              "picture": "van"
+            },
+            {
+              "text": "W w",
+              "say": "double-you",
+              "note": "âm: chu môi như “u” rồi mở ra (“oa”) · watermelon – dưa hấu",
+              "picture": "watermelon"
+            },
+            {
+              "text": "X x",
+              "say": "ex",
+              "note": "âm: thường đứng cuối từ, đọc “ks” · fox – con cáo",
+              "picture": "fox"
+            },
+            {
+              "text": "Y y",
+              "say": "why",
+              "note": "âm: i lướt nhanh như đầu chữ “yêu” · yogurt – sữa chua",
+              "picture": "yogurt"
+            },
+            {
+              "text": "Z z",
+              "say": "zee",
+              "note": "âm: “zzz” như ong bay, giống “d” giọng Bắc · zebra – ngựa vằn",
+              "picture": "zebra"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "Let's sing the ABC song together.",
+              "vi": "Cả nhà mình cùng hát bài ABC nào."
+            },
+            {
+              "en": "What letter does your name start with?",
+              "vi": "Tên con bắt đầu bằng chữ gì?"
+            },
+            {
+              "en": "You know all 26 letters!",
+              "vi": "Con biết cả 26 chữ cái rồi!"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "What letter does your name start with?",
+              "vi": "Tên con bắt đầu bằng chữ gì?"
+            },
+            {
+              "speaker": "B",
+              "en": "M!",
+              "vi": "Chữ M!"
+            },
+            {
+              "speaker": "A",
+              "en": "Yes! And my name starts with H.",
+              "vi": "Đúng rồi! Còn tên bố mẹ bắt đầu bằng chữ H."
+            },
+            {
+              "speaker": "B",
+              "en": "H is for hat!",
+              "vi": "H là chữ đầu của hat!"
+            },
+            {
+              "speaker": "A",
+              "en": "You know all 26 letters!",
+              "vi": "Con biết cả 26 chữ cái rồi!"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Trò chơi 1 phút cùng con.** Cả nhà nói lần lượt bảng chữ cái: bố mẹ nói A, bé nói B, bố mẹ nói C… Ai quên chữ thì nói từ khoá của chữ đó để được đi tiếp. Thêm: tìm chữ đầu tên của mỗi người trong nhà."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "What starts with the letter D?",
+          "listen": true,
+          "choices": [
+            "ball",
+            "pig",
+            "dog",
+            "octopus"
+          ],
+          "answer": 2,
+          "explain": "dog bắt đầu bằng chữ D."
+        },
+        {
+          "type": "picture",
+          "word": "What starts with the letter N?",
+          "listen": true,
+          "choices": [
+            "nose",
+            "monkey",
+            "umbrella",
+            "egg"
+          ],
+          "answer": 0,
+          "explain": "nose bắt đầu bằng chữ N."
+        },
+        {
+          "type": "picture",
+          "word": "What starts with the letter Y?",
+          "listen": true,
+          "choices": [
+            "icecream",
+            "jam",
+            "apple",
+            "yogurt"
+          ],
+          "answer": 3,
+          "explain": "yogurt bắt đầu bằng chữ Y."
+        },
+        {
+          "type": "listen",
+          "say": "queen",
+          "prompt": "Nghe từ. Từ này bắt đầu bằng chữ nào?",
+          "choices": [
+            "O o",
+            "Q q",
+            "G g"
+          ],
+          "answer": 1,
+          "explain": "queen bắt đầu bằng chữ Q."
+        },
+        {
+          "type": "listen",
+          "say": "kite",
+          "prompt": "Nghe từ. Từ này bắt đầu bằng chữ nào?",
+          "choices": [
+            "K k",
+            "H h",
+            "X x"
+          ],
+          "answer": 0,
+          "explain": "kite bắt đầu bằng chữ K."
+        },
+        {
+          "type": "listen",
+          "say": "van",
+          "prompt": "Nghe từ. Từ này bắt đầu bằng chữ nào?",
+          "choices": [
+            "W w",
+            "U u",
+            "V v"
+          ],
+          "answer": 2,
+          "explain": "van bắt đầu bằng chữ V."
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép chữ hoa với chữ thường (b, d, p, q rất dễ nhầm)",
+          "pairs": [
+            {
+              "left": "B",
+              "right": "b"
+            },
+            {
+              "left": "D",
+              "right": "d"
+            },
+            {
+              "left": "P",
+              "right": "p"
+            },
+            {
+              "left": "Q",
+              "right": "q"
+            }
+          ]
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép chữ hoa với chữ thường",
+          "pairs": [
+            {
+              "left": "A",
+              "right": "a"
+            },
+            {
+              "left": "E",
+              "right": "e"
+            },
+            {
+              "left": "G",
+              "right": "g"
+            },
+            {
+              "left": "H",
+              "right": "h"
+            },
+            {
+              "left": "R",
+              "right": "r"
+            },
+            {
+              "left": "Y",
+              "right": "y"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "T is for tiger.",
+          "prompt": "Bé nói theo: tên chữ và từ khoá"
+        },
+        {
+          "type": "speak",
+          "say": "Z is for zebra.",
+          "prompt": "Bé nói theo: tên chữ và từ khoá"
+        }
+      ]
+    }
+  ]
+}

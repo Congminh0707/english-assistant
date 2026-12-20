@@ -36,6 +36,7 @@ const WEAK_SKILLS = ['grammar', 'reading', 'listening'] as const satisfies reado
  * thêm bài của khoá cho tới khi đủ phút mục tiêu. Suy ra hoàn toàn từ dữ liệu sẵn có, không ghi DB.
  * Một mục bài học "xong" khi `lesson_progress.completedAt` nằm trong hôm nay (ngày cục bộ).
  * Hồ sơ chọn mục tiêu TOEIC (track = toeic) có thêm một mục luyện TOEIC ngay sau bài của khoá.
+ * Hồ sơ trẻ em: chỉ ôn thẻ + bài của khoá dành cho bé (không mục kỹ năng yếu, luyện tập hay TOEIC).
  */
 export class DailyPlanService {
   constructor(
@@ -65,23 +66,27 @@ export class DailyPlanService {
     )
     const doneToday = (id: string): boolean => (completedAt.get(id) ?? -1) >= since
 
+    const isChild = profiles.active().isChild
     const items: DailyPlanItem[] = []
     const review = this.review(profileId)
     if (review) items.push(review)
 
-    const course = this.followedCourse(doneToday)
+    const course = this.followedCourse(doneToday, isChild)
     const steps = course ? this.deps.courses.get(course.id).units.flatMap((u) => u.steps) : []
     // Bước đang làm: bước đầu tiên chưa xong, hoặc đã xong trong hôm nay (vẫn hiện để thấy dấu ✓)
     const mainIndex = steps.findIndex((s) => !s.done || doneToday(s.id))
     const main = mainIndex >= 0 ? steps[mainIndex] : null
     if (course && main) items.push(this.lessonItem(main, course.title, doneToday(main.id)))
 
-    // Mục tiêu học chọn lúc làm quen phải có tác dụng: người luyện TOEIC có một mục luyện TOEIC mỗi ngày
-    if (profiles.active().track === 'toeic') items.push(this.toeic(profileId, since))
+    // Hồ sơ trẻ em: chỉ ôn thẻ + các bước của khoá (không TOEIC, không kỹ năng yếu/luyện tập — docs/07 §13)
+    if (!isChild) {
+      // Mục tiêu học chọn lúc làm quen phải có tác dụng: người luyện TOEIC có một mục luyện TOEIC mỗi ngày
+      if (profiles.active().track === 'toeic') items.push(this.toeic(profileId, since))
 
-    // Mục kỹ năng yếu/luyện tập chỉ thêm khi còn chỗ (không để lộ trình vượt MAX_ITEMS)
-    if (items.length < MAX_ITEMS)
-      items.push(this.weakSkill(main?.id ?? null, doneToday) ?? this.practice(profileId, since))
+      // Mục kỹ năng yếu/luyện tập chỉ thêm khi còn chỗ (không để lộ trình vượt MAX_ITEMS)
+      if (items.length < MAX_ITEMS)
+        items.push(this.weakSkill(main?.id ?? null, doneToday) ?? this.practice(profileId, since))
+    }
 
     // Chưa đủ phút mục tiêu → thêm các bước tiếp theo trong cùng khoá (chưa xong, hoặc xong hôm nay để giữ dấu ✓)
     const used = new Set(items.map((i) => i.lessonId).filter(Boolean))
@@ -121,8 +126,13 @@ export class DailyPlanService {
    * Khoá đang theo: khoá đã học dở (có bước xong, còn bước chưa xong) với tỉ lệ hoàn thành cao nhất;
    * khoá vừa xong bước cuối trong hôm nay vẫn tính (để giữ dấu ✓ tới hết ngày).
    * Chưa học khoá nào thì khoá đầu tiên có trình độ bắt đầu ≤ trình độ người học.
+   * Hồ sơ trẻ em (danh sách đã lọc, khoá `child` đứng trước): nếu trình độ của bé thấp hơn mọi khoá còn bước thì vẫn
+   * chọn khoá đầu tiên còn bước, để bé luôn có bài để học.
    */
-  private followedCourse(doneToday: (id: string) => boolean): CourseSummary | null {
+  private followedCourse(
+    doneToday: (id: string) => boolean,
+    isChild: boolean
+  ): CourseSummary | null {
     const { courses } = this.deps
     const list = courses.list()
     const finishedToday = (c: CourseSummary): boolean =>
@@ -134,7 +144,9 @@ export class DailyPlanService {
     }
     if (best) return best
     const level = levelIndex(this.deps.settings.get('learning.level'))
-    return list.find((c) => c.next && levelIndex(c.levelFrom) <= level) ?? null
+    const fit = list.find((c) => c.next && levelIndex(c.levelFrom) <= level)
+    if (fit || !isChild) return fit ?? null
+    return list.find((c) => c.next) ?? null
   }
 
   private lessonItem(step: CourseStepState, courseTitle: string, done: boolean): DailyPlanItem {

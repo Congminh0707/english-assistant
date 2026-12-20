@@ -14,7 +14,7 @@ import { PhrasebookFileSchema } from '@shared/schemas/phrasebook'
 import { CourseFileSchema } from '@shared/schemas/course'
 import { KidsFileSchema } from '@shared/schemas/kids'
 import { LEVEL_CODES } from '@shared/schemas/content/level'
-import { PICTURE_IDS } from '@shared/pictures'
+import { ALL_PICTURE_IDS, PICTURE_IDS } from '@shared/pictures'
 import { PlacementBankFileSchema } from '@shared/schemas/placement'
 import { translationForms } from '@shared/translationMatch'
 import { writingWordCount } from '@shared/writing'
@@ -213,6 +213,14 @@ describe('nội dung bài học', () => {
           if (types.size < 2) errors.push(`${lesson.id}: nên trộn ít nhất 2 dạng bài tập`)
           errors.push(...tfNgErrors(lesson))
           errors.push(...passageExerciseErrors(lesson))
+          // Hình minh hoạ ở khối sounds/examples (bài học cùng con) phải là id hình có thật
+          for (const block of lesson.blocks) {
+            if (block.type !== 'sounds' && block.type !== 'examples') continue
+            for (const item of block.items) {
+              if (item.picture && !ALL_PICTURE_IDS.includes(item.picture))
+                errors.push(`${lesson.id}: hình ${item.picture} không tồn tại`)
+            }
+          }
         }
         errors.push(...levelBandErrors(parsed.unit.title, parsed.lessons))
         expect(errors).toEqual([])

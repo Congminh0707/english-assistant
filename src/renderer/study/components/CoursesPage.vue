@@ -4,6 +4,7 @@ import type { Component } from 'vue'
 import { useI18n } from 'vue-i18n'
 import {
   BookOpen,
+  Baby,
   BookText,
   ChevronDown,
   ChevronRight,
@@ -12,7 +13,8 @@ import {
   MessageSquare,
   PenLine,
   Rocket,
-  Sprout
+  Sprout,
+  Users
 } from 'lucide-vue-next'
 import { cefrLabel } from '@shared/placement'
 import type { CourseDetail, CourseStepState, CourseSummary } from '@shared/schemas/course'
@@ -27,6 +29,8 @@ const emit = defineEmits<{ changed: [] }>()
 const { t } = useI18n()
 
 const courses = ref<CourseSummary[]>([])
+/** Đã nạp danh sách khoá (tránh nháy thông báo "chưa có khoá" trước khi có dữ liệu) */
+const listLoaded = ref(false)
 const detail = ref<CourseDetail | null>(null)
 const running = ref<CourseStepState | null>(null)
 /** Chương đang mở; mặc định mở chương có bài kế tiếp */
@@ -42,7 +46,9 @@ const KIND_ICON: Record<CourseStepState['kind'], Component> = {
 const COURSE_ICON: Record<string, Component> = {
   '🌱': Sprout,
   '💬': MessageSquare,
-  '🚀': Rocket
+  '🚀': Rocket,
+  '🐣': Baby,
+  '👨‍👩‍👧': Users
 }
 function courseIcon(emoji: string): Component {
   return COURSE_ICON[emoji] ?? GraduationCap
@@ -52,6 +58,7 @@ const nextId = computed(() => detail.value?.next?.id ?? null)
 
 async function loadList(): Promise<void> {
   courses.value = (await invoke('course:list')).courses
+  listLoaded.value = true
   // Chưa chọn khoá nào thì mở khoá đang học dở (hoặc khoá đầu tiên)
   if (!detail.value && courses.value.length) {
     const cur =
@@ -71,6 +78,13 @@ function toggleUnit(id: string): void {
   if (next.has(id)) next.delete(id)
   else next.add(id)
   openUnits.value = next
+}
+
+/** "Từ A1 đến A2"; khoá cho bé (Pre-A1 → Pre-A1) chỉ hiện một bậc */
+function levelRange(c: CourseSummary): string {
+  const from = cefrLabel(c.levelFrom)
+  const to = cefrLabel(c.levelTo)
+  return from === to ? from : t('study.courses.levels', { from, to })
 }
 
 function unitDone(steps: CourseStepState[]): number {
@@ -106,7 +120,11 @@ onMounted(loadList)
     <template v-else>
       <h1 class="page-title">{{ t('study.courses.title') }}</h1>
       <p class="intro">{{ t('study.courses.intro') }}</p>
-      <div class="cols">
+      <!-- Hồ sơ trẻ em chỉ thấy khoá dành cho bé: có thể chưa có khoá nào -->
+      <p v-if="listLoaded && !courses.length" class="card empty">
+        <UiIcon name="hint" /> {{ t('study.courses.empty') }}
+      </p>
+      <div v-else class="cols">
         <ul class="list">
           <li v-for="c in courses" :key="c.id">
             <button
@@ -121,12 +139,7 @@ onMounted(loadList)
               <span class="main">
                 <strong>{{ c.title }}</strong>
                 <span class="muted">
-                  {{
-                    t('study.courses.levels', {
-                      from: cefrLabel(c.levelFrom),
-                      to: cefrLabel(c.levelTo)
-                    })
-                  }}
+                  {{ levelRange(c) }}
                 </span>
               </span>
               <progress class="bar" :value="c.stepsDone" :max="Math.max(1, c.stepsTotal)" />
@@ -226,6 +239,14 @@ onMounted(loadList)
 }
 .page-title {
   margin: 0;
+}
+.empty {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: var(--sp-4);
+  color: var(--c-ink-soft);
 }
 .intro {
   margin: calc(-1 * var(--sp-2)) 0 var(--sp-2);

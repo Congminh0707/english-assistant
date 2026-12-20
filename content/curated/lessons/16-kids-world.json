@@ -1,0 +1,5047 @@
+{
+  "license": "proprietary-own",
+  "unit": {
+    "id": "kidsworld",
+    "title": "Bé học từ: Vòng quanh thế giới",
+    "summary": "Từ vựng có hình cho bé 4–8 tuổi qua 6 nước (Nhật Bản, Trung Quốc, Úc, Kê-ni-a, Pháp, Hoa Kỳ) và 9 kỳ quan thế giới. Mỗi bài một buổi 10–12 phút học cùng bố mẹ, có bài ôn tập.",
+    "icon": "🌍",
+    "order": 16
+  },
+  "lessons": [
+    {
+      "id": "kidsworld.japan-1",
+      "title": "Nhật Bản (1): món ngon",
+      "summary": "Bé học 4 từ có hình: sushi, cherry, pear, kiwi.",
+      "level": "PA1_2",
+      "minutes": 11,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Hôm nay mình đến **Nhật Bản** (Japan), một quốc đảo ở châu Á có núi Phú Sĩ. Mùa xuân, các gia đình ở đây hay ngồi ngắm hoa anh đào (cherry blossom).\n\nHôm nay bé học: món sushi, quả anh đào, quả lê, quả kiwi.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi.\n- Bài tập: bé nghe rồi chọn hình (không cần biết đọc); bố mẹ làm phần chọn nghĩa và ghép từ, rồi cùng bé nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "sushi",
+              "note": "món sushi",
+              "picture": "sushi"
+            },
+            {
+              "text": "cherry",
+              "note": "quả anh đào",
+              "picture": "cherry"
+            },
+            {
+              "text": "pear",
+              "note": "quả lê",
+              "picture": "pear"
+            },
+            {
+              "text": "kiwi",
+              "note": "quả kiwi",
+              "picture": "kiwi"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "I see sushi.",
+              "vi": "Bé thấy món sushi.",
+              "picture": "sushi"
+            },
+            {
+              "en": "I see a cherry.",
+              "vi": "Bé thấy một quả anh đào.",
+              "picture": "cherry"
+            },
+            {
+              "en": "I have a pear.",
+              "vi": "Bé có một quả lê.",
+              "picture": "pear"
+            },
+            {
+              "en": "I see a kiwi.",
+              "vi": "Bé thấy một quả kiwi.",
+              "picture": "kiwi"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: lên đường đi Nhật Bản (A: bố mẹ, B: bé)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "Let's go to Japan today!",
+              "vi": "Hôm nay mình đi Nhật Bản nhé!"
+            },
+            {
+              "speaker": "B",
+              "en": "Yay! Japan!",
+              "vi": "Hoan hô! Nhật Bản!"
+            },
+            {
+              "speaker": "A",
+              "en": "Look, cherries! Do you like cherries?",
+              "vi": "Nhìn kìa, quả anh đào! Con có thích quả anh đào không?"
+            },
+            {
+              "speaker": "B",
+              "en": "Yes, I do!",
+              "vi": "Có ạ!"
+            },
+            {
+              "speaker": "A",
+              "en": "Me too! Let's share.",
+              "vi": "Bố mẹ cũng thích! Mình chia nhau nhé."
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "Do you like cherries?",
+              "vi": "Con có thích quả anh đào không?",
+              "picture": "cherry"
+            },
+            {
+              "en": "Let's share this pear.",
+              "vi": "Mình chia nhau quả lê này nhé.",
+              "picture": "pear"
+            },
+            {
+              "en": "Is it a kiwi or a pear?",
+              "vi": "Đây là quả kiwi hay quả lê?",
+              "picture": "kiwi"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Trò chơi 1 phút cùng con: Chỉ và nói.** Bố mẹ nói nhanh một từ (`kiwi!`), bé chỉ vào hình đúng trên màn hình. Sau 4 lượt thì đổi vai: bé nói, bố mẹ chỉ. Thỉnh thoảng bố mẹ cố ý chỉ sai để bé sửa, bé sẽ rất thích."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "sushi",
+          "listen": true,
+          "choices": [
+            "pear",
+            "sushi",
+            "cherry"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "cherry",
+          "listen": true,
+          "choices": [
+            "kiwi",
+            "sushi",
+            "cherry"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "pear",
+          "listen": true,
+          "choices": [
+            "pear",
+            "sushi",
+            "cherry"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Show me the sushi.",
+          "listen": true,
+          "choices": [
+            "sushi",
+            "kiwi",
+            "egg"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "kiwi",
+          "listen": true,
+          "choices": [
+            "cherry",
+            "sushi",
+            "kiwi"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "listen",
+          "say": "Let's share this pear.",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Con đi đánh răng ngay đi nhé.",
+            "Mình chia nhau quả lê này nhé.",
+            "Quả lê này to và ngon quá nhỉ."
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "Where is the pear?",
+          "listen": true,
+          "choices": [
+            "egg",
+            "pear",
+            "tshirt",
+            "shoe"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "Can you find the kiwi?",
+          "listen": true,
+          "choices": [
+            "kiwi",
+            "shoe",
+            "egg"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "sushi",
+              "right": "món sushi"
+            },
+            {
+              "left": "cherry",
+              "right": "quả anh đào"
+            },
+            {
+              "left": "pear",
+              "right": "quả lê"
+            },
+            {
+              "left": "kiwi",
+              "right": "quả kiwi"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "I see a cherry.",
+          "prompt": "Bé nói theo câu mẫu"
+        }
+      ]
+    },
+    {
+      "id": "kidsworld.japan-2",
+      "title": "Nhật Bản (2): ăn ngon, răng sạch",
+      "summary": "Bé học 3 từ mới có hình (avocado, salad, toothbrush) và ôn lại kiwi.",
+      "level": "PA1_2",
+      "minutes": 11,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Mình vẫn ở **Nhật Bản**. Ăn xong món ngon thì nhớ đánh răng nhé!\n\nHôm nay bé học: quả bơ, món salad, bàn chải đánh răng. Ôn lại: quả kiwi.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi.\n- Bài tập: bé nghe rồi chọn hình (không cần biết đọc); bố mẹ làm phần chọn nghĩa và ghép từ, rồi cùng bé nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "avocado",
+              "note": "quả bơ",
+              "picture": "avocado"
+            },
+            {
+              "text": "salad",
+              "note": "món salad",
+              "picture": "salad"
+            },
+            {
+              "text": "toothbrush",
+              "note": "bàn chải đánh răng",
+              "picture": "toothbrush"
+            },
+            {
+              "text": "kiwi",
+              "note": "quả kiwi (ôn)",
+              "picture": "kiwi"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "It's an avocado.",
+              "vi": "Đó là một quả bơ.",
+              "picture": "avocado"
+            },
+            {
+              "en": "This is my salad.",
+              "vi": "Đây là món salad của bé.",
+              "picture": "salad"
+            },
+            {
+              "en": "I have a toothbrush.",
+              "vi": "Bé có một cái bàn chải đánh răng.",
+              "picture": "toothbrush"
+            },
+            {
+              "en": "I see a kiwi.",
+              "vi": "Bé thấy một quả kiwi.",
+              "picture": "kiwi"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bữa trưa (A: bố mẹ, B: bé)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "What's in the salad?",
+              "vi": "Trong món salad có gì nhỉ?"
+            },
+            {
+              "speaker": "B",
+              "en": "Avocado!",
+              "vi": "Quả bơ!"
+            },
+            {
+              "speaker": "A",
+              "en": "Yes! Is it yummy?",
+              "vi": "Đúng rồi! Có ngon không con?"
+            },
+            {
+              "speaker": "B",
+              "en": "Yes, yummy!",
+              "vi": "Ngon ạ!"
+            },
+            {
+              "speaker": "A",
+              "en": "Now, time to brush your teeth.",
+              "vi": "Giờ thì đến giờ đánh răng rồi."
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "Eat your salad, please.",
+              "vi": "Con ăn salad đi nào.",
+              "picture": "salad"
+            },
+            {
+              "en": "The avocado is soft.",
+              "vi": "Quả bơ mềm lắm.",
+              "picture": "avocado"
+            },
+            {
+              "en": "Time to brush your teeth.",
+              "vi": "Đến giờ đánh răng rồi.",
+              "picture": "toothbrush"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Trò chơi 1 phút cùng con: Đánh răng và đếm.** Tối nay khi đánh răng, bố mẹ cầm bàn chải hỏi `What is this?`, bé trả lời `A toothbrush!`. Rồi cả hai cùng đếm `one, two, three…` tới `ten` trong lúc chải răng."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "avocado",
+          "listen": true,
+          "choices": [
+            "avocado",
+            "toothbrush",
+            "salad"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "salad",
+          "listen": true,
+          "choices": [
+            "kiwi",
+            "toothbrush",
+            "salad"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "toothbrush",
+          "listen": true,
+          "choices": [
+            "toothbrush",
+            "avocado",
+            "salad"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Where is the avocado?",
+          "listen": true,
+          "choices": [
+            "avocado",
+            "tshirt",
+            "shoe"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "kiwi",
+          "listen": true,
+          "choices": [
+            "salad",
+            "kiwi",
+            "toothbrush"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "listen",
+          "say": "Time to brush your teeth.",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Đến giờ đánh răng rồi.",
+            "Đến giờ ăn trưa rồi.",
+            "Đến giờ đi ngủ rồi con."
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Show me the salad.",
+          "listen": true,
+          "choices": [
+            "cherry",
+            "egg",
+            "salad",
+            "pear"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "Point to the toothbrush.",
+          "listen": true,
+          "choices": [
+            "kiwi",
+            "toothbrush",
+            "shoe"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "avocado",
+              "right": "quả bơ"
+            },
+            {
+              "left": "salad",
+              "right": "món salad"
+            },
+            {
+              "left": "toothbrush",
+              "right": "bàn chải đánh răng"
+            },
+            {
+              "left": "kiwi",
+              "right": "quả kiwi"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "I see a kiwi.",
+          "prompt": "Bé nói theo câu mẫu"
+        }
+      ]
+    },
+    {
+      "id": "kidsworld.china-1",
+      "title": "Trung Quốc (1): bạn thú trong rừng",
+      "summary": "Bé học 4 từ có hình: panda, tiger, deer, fox.",
+      "level": "PA1_2",
+      "minutes": 11,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Hôm nay mình đến **Trung Quốc** (China), một đất nước rất rộng ở châu Á. Đây là quê hương của gấu trúc.\n\nHôm nay bé học: gấu trúc, con hổ, con nai, con cáo.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi.\n- Bài tập: bé nghe rồi chọn hình (không cần biết đọc); bố mẹ làm phần chọn nghĩa và ghép từ, rồi cùng bé nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "panda",
+              "note": "gấu trúc",
+              "picture": "panda"
+            },
+            {
+              "text": "tiger",
+              "note": "con hổ",
+              "picture": "tiger"
+            },
+            {
+              "text": "deer",
+              "note": "con nai",
+              "picture": "deer"
+            },
+            {
+              "text": "fox",
+              "note": "con cáo",
+              "picture": "fox"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "I see a big panda.",
+              "vi": "Bé thấy một con gấu trúc to.",
+              "picture": "panda"
+            },
+            {
+              "en": "It's a tiger.",
+              "vi": "Đó là một con hổ.",
+              "picture": "tiger"
+            },
+            {
+              "en": "I see a deer.",
+              "vi": "Bé thấy một con nai.",
+              "picture": "deer"
+            },
+            {
+              "en": "I see a fox.",
+              "vi": "Bé thấy một con cáo.",
+              "picture": "fox"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: cùng xem ảnh (A: bố mẹ, B: bé)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "Look at this photo. It's a panda.",
+              "vi": "Con xem ảnh này. Gấu trúc đấy."
+            },
+            {
+              "speaker": "B",
+              "en": "A panda!",
+              "vi": "Gấu trúc!"
+            },
+            {
+              "speaker": "A",
+              "en": "Pandas live in China.",
+              "vi": "Gấu trúc sống ở Trung Quốc."
+            },
+            {
+              "speaker": "B",
+              "en": "I like pandas!",
+              "vi": "Con thích gấu trúc!"
+            },
+            {
+              "speaker": "A",
+              "en": "Me too! Next photo… a fox!",
+              "vi": "Bố mẹ cũng thích! Ảnh tiếp theo… con cáo!"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "Let's roar like a tiger!",
+              "vi": "Mình gầm như con hổ nào!",
+              "picture": "tiger"
+            },
+            {
+              "en": "The panda is black and white.",
+              "vi": "Gấu trúc có màu đen và trắng.",
+              "picture": "panda"
+            },
+            {
+              "en": "The deer can run fast.",
+              "vi": "Con nai chạy nhanh lắm.",
+              "picture": "deer"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Trò chơi 1 phút cùng con: Đoán con vật.** Bố mẹ làm động tác một con vật (giơ móng vuốt và gầm `Roar!`, chạy nhẹ như nai…) rồi hỏi `What is it?`. Bé nói tên con vật bằng tiếng Anh. Sau đó đổi vai."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "panda",
+          "listen": true,
+          "choices": [
+            "panda",
+            "deer",
+            "fox"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "tiger",
+          "listen": true,
+          "choices": [
+            "fox",
+            "tiger",
+            "panda"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "deer",
+          "listen": true,
+          "choices": [
+            "deer",
+            "panda",
+            "tiger"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Show me the panda.",
+          "listen": true,
+          "choices": [
+            "tiger",
+            "panda",
+            "tshirt"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "fox",
+          "listen": true,
+          "choices": [
+            "tiger",
+            "deer",
+            "fox"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "listen",
+          "say": "Let's roar like a tiger!",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Nhìn con hổ ở đằng kia kìa!",
+            "Con hổ đang ngủ trên cây.",
+            "Mình gầm như con hổ nào!"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "Where is the tiger?",
+          "listen": true,
+          "choices": [
+            "pear",
+            "tiger",
+            "deer",
+            "salad"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "Can you find the fox?",
+          "listen": true,
+          "choices": [
+            "fox",
+            "panda",
+            "salad"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "panda",
+              "right": "gấu trúc"
+            },
+            {
+              "left": "tiger",
+              "right": "con hổ"
+            },
+            {
+              "left": "deer",
+              "right": "con nai"
+            },
+            {
+              "left": "fox",
+              "right": "con cáo"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "I see a deer.",
+          "prompt": "Bé nói theo câu mẫu"
+        }
+      ]
+    },
+    {
+      "id": "kidsworld.china-2",
+      "title": "Trung Quốc (2): núi và rừng",
+      "summary": "Bé học 3 từ mới có hình (wolf, bear, mountain) và ôn lại tiger.",
+      "level": "PA1_2",
+      "minutes": 11,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Mình vẫn ở **Trung Quốc**, nơi có rừng và rất nhiều núi cao.\n\nHôm nay bé học: con sói, con gấu, ngọn núi. Ôn lại: con hổ.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi.\n- Bài tập: bé nghe rồi chọn hình (không cần biết đọc); bố mẹ làm phần chọn nghĩa và ghép từ, rồi cùng bé nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "wolf",
+              "note": "con sói",
+              "picture": "wolf"
+            },
+            {
+              "text": "bear",
+              "note": "con gấu",
+              "picture": "bear"
+            },
+            {
+              "text": "mountain",
+              "note": "ngọn núi",
+              "picture": "mountain"
+            },
+            {
+              "text": "tiger",
+              "note": "con hổ (ôn)",
+              "picture": "tiger"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "I see a big wolf.",
+              "vi": "Bé thấy một con sói to.",
+              "picture": "wolf"
+            },
+            {
+              "en": "It's a bear.",
+              "vi": "Đó là một con gấu.",
+              "picture": "bear"
+            },
+            {
+              "en": "I see a mountain.",
+              "vi": "Bé thấy một ngọn núi.",
+              "picture": "mountain"
+            },
+            {
+              "en": "It's a tiger.",
+              "vi": "Đó là một con hổ.",
+              "picture": "tiger"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bắt chước tiếng kêu (A: bố mẹ, B: bé)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "What animal is this?",
+              "vi": "Con vật gì đây?"
+            },
+            {
+              "speaker": "B",
+              "en": "A wolf!",
+              "vi": "Con sói!"
+            },
+            {
+              "speaker": "A",
+              "en": "Yes! Can you howl like a wolf?",
+              "vi": "Đúng rồi! Con hú như con sói được không?"
+            },
+            {
+              "speaker": "B",
+              "en": "Awoo!",
+              "vi": "Hú!"
+            },
+            {
+              "speaker": "A",
+              "en": "Ha ha! Great job!",
+              "vi": "Ha ha! Con giỏi lắm!"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "The bear is so big!",
+              "vi": "Con gấu to quá!",
+              "picture": "bear"
+            },
+            {
+              "en": "Let's climb the mountain!",
+              "vi": "Mình leo núi nào!",
+              "picture": "mountain"
+            },
+            {
+              "en": "Can you howl like a wolf?",
+              "vi": "Con hú như con sói được không?",
+              "picture": "wolf"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Trò chơi 1 phút cùng con: Leo núi.** Bố mẹ nói `Let's climb the mountain!`, bé giả vờ leo lên cao (giơ tay, bước chân thật cao). Lên tới đỉnh, bố mẹ nói tên một con vật (`bear`, `wolf`, `tiger`), bé làm tiếng kêu của con vật đó."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "wolf",
+          "listen": true,
+          "choices": [
+            "wolf",
+            "mountain",
+            "tiger"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "bear",
+          "listen": true,
+          "choices": [
+            "tiger",
+            "wolf",
+            "bear"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "mountain",
+          "listen": true,
+          "choices": [
+            "wolf",
+            "mountain",
+            "bear"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "Where is the wolf?",
+          "listen": true,
+          "choices": [
+            "wolf",
+            "bear",
+            "sushi"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "tiger",
+          "listen": true,
+          "choices": [
+            "bear",
+            "tiger",
+            "mountain"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "listen",
+          "say": "Let's climb the mountain!",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Nhìn ngọn núi kìa!",
+            "Mình leo núi nào!",
+            "Núi cao quá nhỉ!"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "Show me the bear.",
+          "listen": true,
+          "choices": [
+            "kiwi",
+            "mountain",
+            "bear",
+            "salad"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "Point to the mountain.",
+          "listen": true,
+          "choices": [
+            "tiger",
+            "mountain",
+            "toothbrush"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "wolf",
+              "right": "con sói"
+            },
+            {
+              "left": "bear",
+              "right": "con gấu"
+            },
+            {
+              "left": "mountain",
+              "right": "ngọn núi"
+            },
+            {
+              "left": "tiger",
+              "right": "con hổ"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "It's a tiger.",
+          "prompt": "Bé nói theo câu mẫu"
+        }
+      ]
+    },
+    {
+      "id": "kidsworld.review-japan-china",
+      "title": "Ôn tập: Nhật Bản và Trung Quốc",
+      "summary": "Ôn 14 từ đã học (Nhật Bản và Trung Quốc) qua trò nghe chọn hình, không có từ mới.",
+      "level": "PA1_2",
+      "minutes": 8,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Bài ôn, **không có từ mới**. Bé nghe lại 14 từ đã học rồi làm bài tập nghe chọn hình.\n\n- Bấm từng hình để bé nghe và nói lại.\n- Khen ngay mỗi lần bé chọn đúng; chọn sai thì cho bé nghe lại rồi thử lần nữa.\n- Cuối bài chơi trò 1 phút bên dưới."
+        },
+        {
+          "type": "sounds",
+          "title": "Nghe lại các từ đã học",
+          "items": [
+            {
+              "text": "sushi",
+              "note": "món sushi",
+              "picture": "sushi"
+            },
+            {
+              "text": "cherry",
+              "note": "quả anh đào",
+              "picture": "cherry"
+            },
+            {
+              "text": "pear",
+              "note": "quả lê",
+              "picture": "pear"
+            },
+            {
+              "text": "kiwi",
+              "note": "quả kiwi",
+              "picture": "kiwi"
+            },
+            {
+              "text": "avocado",
+              "note": "quả bơ",
+              "picture": "avocado"
+            },
+            {
+              "text": "salad",
+              "note": "món salad",
+              "picture": "salad"
+            },
+            {
+              "text": "toothbrush",
+              "note": "bàn chải đánh răng",
+              "picture": "toothbrush"
+            },
+            {
+              "text": "panda",
+              "note": "gấu trúc",
+              "picture": "panda"
+            },
+            {
+              "text": "tiger",
+              "note": "con hổ",
+              "picture": "tiger"
+            },
+            {
+              "text": "deer",
+              "note": "con nai",
+              "picture": "deer"
+            },
+            {
+              "text": "fox",
+              "note": "con cáo",
+              "picture": "fox"
+            },
+            {
+              "text": "wolf",
+              "note": "con sói",
+              "picture": "wolf"
+            },
+            {
+              "text": "bear",
+              "note": "con gấu",
+              "picture": "bear"
+            },
+            {
+              "text": "mountain",
+              "note": "ngọn núi",
+              "picture": "mountain"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Trò chơi 1 phút cùng con: Ăn được hay không?** Bố mẹ nói một từ vừa ôn. Đồ ăn (`pear`, `sushi`…) thì bé xoa bụng nói `Yummy!`. Con vật (`tiger`, `wolf`…) thì bé làm tiếng kêu hoặc dáng của con vật đó. Không phải hai loại đó (`toothbrush`, `mountain`) thì bé lắc đầu."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "cherry",
+          "listen": true,
+          "choices": [
+            "pear",
+            "cherry",
+            "salad"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "wolf",
+          "listen": true,
+          "choices": [
+            "pear",
+            "wolf",
+            "salad"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "salad",
+          "listen": true,
+          "choices": [
+            "salad",
+            "kiwi",
+            "toothbrush"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Show me the kiwi.",
+          "listen": true,
+          "choices": [
+            "salad",
+            "kiwi",
+            "shoe"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "deer",
+          "listen": true,
+          "choices": [
+            "avocado",
+            "salad",
+            "deer"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "listen",
+          "say": "Eat your salad, please.",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Salad của con đây này.",
+            "Con thích salad không?",
+            "Con ăn salad đi nào."
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "Where is the tiger?",
+          "listen": true,
+          "choices": [
+            "shoe",
+            "kiwi",
+            "tiger",
+            "tshirt"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "Can you find the toothbrush?",
+          "listen": true,
+          "choices": [
+            "toothbrush",
+            "avocado",
+            "shoe"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "sushi",
+              "right": "món sushi"
+            },
+            {
+              "left": "fox",
+              "right": "con cáo"
+            },
+            {
+              "left": "avocado",
+              "right": "quả bơ"
+            },
+            {
+              "left": "mountain",
+              "right": "ngọn núi"
+            },
+            {
+              "left": "pear",
+              "right": "quả lê"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "I see a big panda.",
+          "prompt": "Bé nói theo câu mẫu"
+        }
+      ]
+    },
+    {
+      "id": "kidsworld.australia-1",
+      "title": "Úc (1): chuột túi và bạn bè",
+      "summary": "Bé học 4 từ có hình: kangaroo, koala, swan, frog.",
+      "level": "PA1_2",
+      "minutes": 11,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Hôm nay mình đến **nước Úc** (Australia), vừa là một đất nước vừa là một lục địa. Ở đây có chuột túi và gấu koala.\n\nHôm nay bé học: chuột túi, gấu koala, thiên nga, con ếch.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi.\n- Bài tập: bé nghe rồi chọn hình (không cần biết đọc); bố mẹ làm phần chọn nghĩa và ghép từ, rồi cùng bé nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "kangaroo",
+              "note": "chuột túi",
+              "picture": "kangaroo"
+            },
+            {
+              "text": "koala",
+              "note": "gấu koala",
+              "picture": "koala"
+            },
+            {
+              "text": "swan",
+              "note": "thiên nga",
+              "picture": "swan"
+            },
+            {
+              "text": "frog",
+              "note": "con ếch",
+              "picture": "frog"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "I see a big kangaroo.",
+              "vi": "Bé thấy một con chuột túi to.",
+              "picture": "kangaroo"
+            },
+            {
+              "en": "It's a koala.",
+              "vi": "Đó là một con gấu koala.",
+              "picture": "koala"
+            },
+            {
+              "en": "I see a swan.",
+              "vi": "Bé thấy một con thiên nga.",
+              "picture": "swan"
+            },
+            {
+              "en": "I see a frog.",
+              "vi": "Bé thấy một con ếch.",
+              "picture": "frog"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: con vật ở đâu? (A: bố mẹ, B: bé)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "Where is the koala?",
+              "vi": "Gấu koala ở đâu nhỉ?"
+            },
+            {
+              "speaker": "B",
+              "en": "In the tree!",
+              "vi": "Trên cây ạ!"
+            },
+            {
+              "speaker": "A",
+              "en": "Yes! And where is the kangaroo?",
+              "vi": "Đúng rồi! Còn chuột túi ở đâu?"
+            },
+            {
+              "speaker": "B",
+              "en": "Here! Jump, jump!",
+              "vi": "Đây ạ! Nhảy, nhảy!"
+            },
+            {
+              "speaker": "A",
+              "en": "Let's jump like a kangaroo!",
+              "vi": "Mình cùng nhảy như chuột túi nào!"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "Jump like a kangaroo!",
+              "vi": "Nhảy như chuột túi nào!",
+              "picture": "kangaroo"
+            },
+            {
+              "en": "The koala is sleepy.",
+              "vi": "Gấu koala buồn ngủ rồi.",
+              "picture": "koala"
+            },
+            {
+              "en": "The swan can swim.",
+              "vi": "Thiên nga biết bơi.",
+              "picture": "swan"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Trò chơi 1 phút cùng con: Nhảy theo con vật.** Bố mẹ nói tên con vật, bé làm theo: `kangaroo` thì nhảy bằng hai chân, `frog` thì ngồi xổm rồi bật nhảy, `swan` thì dang tay như đôi cánh, `koala` thì ôm chặt bố mẹ như ôm cây."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "kangaroo",
+          "listen": true,
+          "choices": [
+            "kangaroo",
+            "swan",
+            "frog"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "koala",
+          "listen": true,
+          "choices": [
+            "frog",
+            "kangaroo",
+            "koala"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "swan",
+          "listen": true,
+          "choices": [
+            "kangaroo",
+            "swan",
+            "koala"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "Show me the kangaroo.",
+          "listen": true,
+          "choices": [
+            "kangaroo",
+            "koala",
+            "pear"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "frog",
+          "listen": true,
+          "choices": [
+            "koala",
+            "swan",
+            "frog"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "listen",
+          "say": "Jump like a kangaroo!",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Nhảy như chuột túi nào!",
+            "Nhìn con chuột túi kìa!",
+            "Chuột túi đang ngủ rồi."
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Where is the koala?",
+          "listen": true,
+          "choices": [
+            "salad",
+            "swan",
+            "koala",
+            "toothbrush"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "Can you find the swan?",
+          "listen": true,
+          "choices": [
+            "swan",
+            "frog",
+            "tiger"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "kangaroo",
+              "right": "chuột túi"
+            },
+            {
+              "left": "koala",
+              "right": "gấu koala"
+            },
+            {
+              "left": "swan",
+              "right": "thiên nga"
+            },
+            {
+              "left": "frog",
+              "right": "con ếch"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "I see a frog.",
+          "prompt": "Bé nói theo câu mẫu"
+        }
+      ]
+    },
+    {
+      "id": "kidsworld.australia-2",
+      "title": "Úc (2): những bạn nhỏ xíu",
+      "summary": "Bé học 3 từ mới có hình (ant, bee, snail) và ôn lại frog.",
+      "level": "PA1_2",
+      "minutes": 11,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Mình vẫn ở **nước Úc**. Hôm nay mình tìm những con vật nhỏ trong vườn.\n\nHôm nay bé học: con kiến, con ong, con ốc sên. Ôn lại: con ếch.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi.\n- Bài tập: bé nghe rồi chọn hình (không cần biết đọc); bố mẹ làm phần chọn nghĩa và ghép từ, rồi cùng bé nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "ant",
+              "note": "con kiến",
+              "picture": "ant"
+            },
+            {
+              "text": "bee",
+              "note": "con ong",
+              "picture": "bee"
+            },
+            {
+              "text": "snail",
+              "note": "con ốc sên",
+              "picture": "snail"
+            },
+            {
+              "text": "frog",
+              "note": "con ếch (ôn)",
+              "picture": "frog"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "I see a small ant.",
+              "vi": "Bé thấy một con kiến nhỏ.",
+              "picture": "ant"
+            },
+            {
+              "en": "I see a big bee.",
+              "vi": "Bé thấy một con ong to.",
+              "picture": "bee"
+            },
+            {
+              "en": "It's a snail.",
+              "vi": "Đó là một con ốc sên.",
+              "picture": "snail"
+            },
+            {
+              "en": "I see a frog.",
+              "vi": "Bé thấy một con ếch.",
+              "picture": "frog"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: đi dạo trong vườn (A: bố mẹ, B: bé)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "Shush! Look at the snail.",
+              "vi": "Suỵt! Nhìn con ốc sên kìa."
+            },
+            {
+              "speaker": "B",
+              "en": "It's so slow!",
+              "vi": "Nó chậm quá!"
+            },
+            {
+              "speaker": "A",
+              "en": "Yes, it is. And what's this?",
+              "vi": "Ừ, chậm thật. Còn đây là gì?"
+            },
+            {
+              "speaker": "B",
+              "en": "A bee! Buzz!",
+              "vi": "Con ong! Vo ve!"
+            },
+            {
+              "speaker": "A",
+              "en": "Good job! Don't touch the bee.",
+              "vi": "Giỏi lắm! Đừng chạm vào con ong nhé."
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "The snail is so slow.",
+              "vi": "Con ốc sên chậm quá.",
+              "picture": "snail"
+            },
+            {
+              "en": "Don't touch the bee.",
+              "vi": "Con đừng chạm vào con ong nhé.",
+              "picture": "bee"
+            },
+            {
+              "en": "Let's count the ants.",
+              "vi": "Mình đếm kiến nào.",
+              "picture": "ant"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Trò chơi 1 phút cùng con: Nhanh hay chậm.** Bố mẹ nói `snail`: cả nhà bò thật chậm. Nói `bee`: chạy nhanh và kêu `buzz`. Nói `frog`: bật nhảy. Nói `ant`: đi những bước tí xíu. Đổi thật nhanh để bé cười."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "ant",
+          "listen": true,
+          "choices": [
+            "snail",
+            "ant",
+            "frog"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "bee",
+          "listen": true,
+          "choices": [
+            "frog",
+            "ant",
+            "bee"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "snail",
+          "listen": true,
+          "choices": [
+            "snail",
+            "ant",
+            "bee"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Where is the ant?",
+          "listen": true,
+          "choices": [
+            "ant",
+            "bee",
+            "kiwi"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "frog",
+          "listen": true,
+          "choices": [
+            "bee",
+            "snail",
+            "frog"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "listen",
+          "say": "Don't touch the bee.",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Con nhìn con ong ở đằng kia kìa.",
+            "Con ong bay đi mất rồi.",
+            "Con đừng chạm vào con ong nhé."
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "Show me the snail.",
+          "listen": true,
+          "choices": [
+            "toothbrush",
+            "snail",
+            "frog",
+            "panda"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "Can you find the frog?",
+          "listen": true,
+          "choices": [
+            "frog",
+            "ant",
+            "deer"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "ant",
+              "right": "con kiến"
+            },
+            {
+              "left": "bee",
+              "right": "con ong"
+            },
+            {
+              "left": "snail",
+              "right": "con ốc sên"
+            },
+            {
+              "left": "frog",
+              "right": "con ếch"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "I see a big bee.",
+          "prompt": "Bé nói theo câu mẫu"
+        }
+      ]
+    },
+    {
+      "id": "kidsworld.kenya-1",
+      "title": "Kê-ni-a (1): đi xem thú",
+      "summary": "Bé học 4 từ có hình: elephant, giraffe, zebra, lion.",
+      "level": "PA1_2",
+      "minutes": 11,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Hôm nay mình đến **Kê-ni-a** (Kenya) ở châu Phi. Sư tử, ngựa vằn và voi sống trên đồng cỏ rộng.\n\nHôm nay bé học: con voi, hươu cao cổ, ngựa vằn, con sư tử.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi.\n- Bài tập: bé nghe rồi chọn hình (không cần biết đọc); bố mẹ làm phần chọn nghĩa và ghép từ, rồi cùng bé nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "elephant",
+              "note": "con voi",
+              "picture": "elephant"
+            },
+            {
+              "text": "giraffe",
+              "note": "hươu cao cổ",
+              "picture": "giraffe"
+            },
+            {
+              "text": "zebra",
+              "note": "ngựa vằn",
+              "picture": "zebra"
+            },
+            {
+              "text": "lion",
+              "note": "con sư tử",
+              "picture": "lion"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "I see a big elephant.",
+              "vi": "Bé thấy một con voi to.",
+              "picture": "elephant"
+            },
+            {
+              "en": "It's a giraffe.",
+              "vi": "Đó là một con hươu cao cổ.",
+              "picture": "giraffe"
+            },
+            {
+              "en": "I see a zebra.",
+              "vi": "Bé thấy một con ngựa vằn.",
+              "picture": "zebra"
+            },
+            {
+              "en": "I see a lion.",
+              "vi": "Bé thấy một con sư tử.",
+              "picture": "lion"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: nhìn qua ống nhòm (A: bố mẹ, B: bé)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "What can you see?",
+              "vi": "Con thấy gì nào?"
+            },
+            {
+              "speaker": "B",
+              "en": "An elephant!",
+              "vi": "Con voi!"
+            },
+            {
+              "speaker": "A",
+              "en": "Wow! What else?",
+              "vi": "Ồ! Còn gì nữa?"
+            },
+            {
+              "speaker": "B",
+              "en": "A zebra!",
+              "vi": "Ngựa vằn!"
+            },
+            {
+              "speaker": "A",
+              "en": "Great! Zebras live in Kenya.",
+              "vi": "Giỏi lắm! Ngựa vằn sống ở Kê-ni-a."
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "The giraffe has a long neck.",
+              "vi": "Hươu cao cổ có cái cổ dài.",
+              "picture": "giraffe"
+            },
+            {
+              "en": "The elephant has big ears.",
+              "vi": "Con voi có đôi tai to.",
+              "picture": "elephant"
+            },
+            {
+              "en": "Can you roar like a lion?",
+              "vi": "Con gầm như sư tử được không?",
+              "picture": "lion"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Trò chơi 1 phút cùng con: Ống nhòm.** Bé khum hai bàn tay làm ống nhòm. Bố mẹ hỏi `What can you see?`, bé nhìn màn hình và nói tên một con vật. Mỗi lần bé nói đúng, bố mẹ nói `Wow!` và làm tiếng kêu của con vật đó."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "elephant",
+          "listen": true,
+          "choices": [
+            "elephant",
+            "zebra",
+            "lion"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "giraffe",
+          "listen": true,
+          "choices": [
+            "lion",
+            "elephant",
+            "giraffe"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "zebra",
+          "listen": true,
+          "choices": [
+            "zebra",
+            "elephant",
+            "giraffe"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Where is the elephant?",
+          "listen": true,
+          "choices": [
+            "elephant",
+            "giraffe",
+            "avocado"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "lion",
+          "listen": true,
+          "choices": [
+            "giraffe",
+            "lion",
+            "zebra"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "listen",
+          "say": "The giraffe has a long neck.",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Hươu cao cổ đang ăn lá cây.",
+            "Hươu cao cổ có cái cổ dài.",
+            "Con voi có cái vòi dài."
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "Show me the giraffe.",
+          "listen": true,
+          "choices": [
+            "panda",
+            "zebra",
+            "giraffe",
+            "tiger"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "Point to the zebra.",
+          "listen": true,
+          "choices": [
+            "lion",
+            "zebra",
+            "fox"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "elephant",
+              "right": "con voi"
+            },
+            {
+              "left": "giraffe",
+              "right": "hươu cao cổ"
+            },
+            {
+              "left": "zebra",
+              "right": "ngựa vằn"
+            },
+            {
+              "left": "lion",
+              "right": "con sư tử"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "I see a lion.",
+          "prompt": "Bé nói theo câu mẫu"
+        }
+      ]
+    },
+    {
+      "id": "kidsworld.kenya-2",
+      "title": "Kê-ni-a (2): ai kêu thế nhỉ?",
+      "summary": "Bé học 3 từ mới có hình (monkey, snake, owl) và ôn lại lion.",
+      "level": "PA1_2",
+      "minutes": 11,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Mình vẫn ở **Kê-ni-a**. Hôm nay bé nghe tiếng kêu và đoán con vật.\n\nHôm nay bé học: con khỉ, con rắn, con cú. Ôn lại: con sư tử.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi.\n- Bài tập: bé nghe rồi chọn hình (không cần biết đọc); bố mẹ làm phần chọn nghĩa và ghép từ, rồi cùng bé nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "monkey",
+              "note": "con khỉ",
+              "picture": "monkey"
+            },
+            {
+              "text": "snake",
+              "note": "con rắn",
+              "picture": "snake"
+            },
+            {
+              "text": "owl",
+              "note": "con cú",
+              "picture": "owl"
+            },
+            {
+              "text": "lion",
+              "note": "con sư tử (ôn)",
+              "picture": "lion"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "I see a big monkey.",
+              "vi": "Bé thấy một con khỉ to.",
+              "picture": "monkey"
+            },
+            {
+              "en": "It's a snake.",
+              "vi": "Đó là một con rắn.",
+              "picture": "snake"
+            },
+            {
+              "en": "I see an owl.",
+              "vi": "Bé thấy một con cú.",
+              "picture": "owl"
+            },
+            {
+              "en": "I see a lion.",
+              "vi": "Bé thấy một con sư tử.",
+              "picture": "lion"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: đoán tiếng kêu (A: bố mẹ, B: bé)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "Listen! Hoot, hoot! Who is it?",
+              "vi": "Nghe này! Hú hú! Ai đấy nhỉ?"
+            },
+            {
+              "speaker": "B",
+              "en": "An owl!",
+              "vi": "Con cú!"
+            },
+            {
+              "speaker": "A",
+              "en": "Yes! And who says hiss?",
+              "vi": "Đúng rồi! Còn ai kêu xì xì?"
+            },
+            {
+              "speaker": "B",
+              "en": "A snake!",
+              "vi": "Con rắn!"
+            },
+            {
+              "speaker": "A",
+              "en": "Well done!",
+              "vi": "Giỏi lắm!"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "The monkey is in the tree.",
+              "vi": "Con khỉ ở trên cây.",
+              "picture": "monkey"
+            },
+            {
+              "en": "The owl says hoot, hoot.",
+              "vi": "Con cú kêu hú hú.",
+              "picture": "owl"
+            },
+            {
+              "en": "The snake says hiss, hiss.",
+              "vi": "Con rắn kêu xì xì.",
+              "picture": "snake"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Trò chơi 1 phút cùng con: Tiếng kêu bí mật.** Bố mẹ giả tiếng kêu (`ooh ooh aah aah`, `sss`, `hoot hoot`, `roar`), bé nói tên con vật bằng tiếng Anh: `monkey`, `snake`, `owl`, `lion`. Rồi đổi vai: bé giả tiếng, bố mẹ đoán."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "monkey",
+          "listen": true,
+          "choices": [
+            "monkey",
+            "owl",
+            "lion"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "snake",
+          "listen": true,
+          "choices": [
+            "lion",
+            "snake",
+            "monkey"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "owl",
+          "listen": true,
+          "choices": [
+            "owl",
+            "monkey",
+            "snake"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Can you find the monkey?",
+          "listen": true,
+          "choices": [
+            "snake",
+            "monkey",
+            "salad"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "lion",
+          "listen": true,
+          "choices": [
+            "snake",
+            "owl",
+            "lion"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "listen",
+          "say": "The monkey is in the tree.",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Con khỉ ở trên cây.",
+            "Con khỉ đang ăn chuối.",
+            "Con cú ở trên cây."
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Where is the snake?",
+          "listen": true,
+          "choices": [
+            "tiger",
+            "snake",
+            "owl",
+            "deer"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "Show me the lion.",
+          "listen": true,
+          "choices": [
+            "lion",
+            "monkey",
+            "wolf"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "monkey",
+              "right": "con khỉ"
+            },
+            {
+              "left": "snake",
+              "right": "con rắn"
+            },
+            {
+              "left": "owl",
+              "right": "con cú"
+            },
+            {
+              "left": "lion",
+              "right": "con sư tử"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "I see an owl.",
+          "prompt": "Bé nói theo câu mẫu"
+        }
+      ]
+    },
+    {
+      "id": "kidsworld.review-australia-kenya",
+      "title": "Ôn tập: Úc và Kê-ni-a",
+      "summary": "Ôn 14 từ đã học (Úc và Kê-ni-a) qua trò nghe chọn hình, không có từ mới.",
+      "level": "PA1_2",
+      "minutes": 8,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Bài ôn, **không có từ mới**. Bé nghe lại 14 từ đã học rồi làm bài tập nghe chọn hình.\n\n- Bấm từng hình để bé nghe và nói lại.\n- Khen ngay mỗi lần bé chọn đúng; chọn sai thì cho bé nghe lại rồi thử lần nữa.\n- Cuối bài chơi trò 1 phút bên dưới."
+        },
+        {
+          "type": "sounds",
+          "title": "Nghe lại các từ đã học",
+          "items": [
+            {
+              "text": "kangaroo",
+              "note": "chuột túi",
+              "picture": "kangaroo"
+            },
+            {
+              "text": "koala",
+              "note": "gấu koala",
+              "picture": "koala"
+            },
+            {
+              "text": "ant",
+              "note": "con kiến",
+              "picture": "ant"
+            },
+            {
+              "text": "frog",
+              "note": "con ếch",
+              "picture": "frog"
+            },
+            {
+              "text": "bee",
+              "note": "con ong",
+              "picture": "bee"
+            },
+            {
+              "text": "snail",
+              "note": "con ốc sên",
+              "picture": "snail"
+            },
+            {
+              "text": "swan",
+              "note": "thiên nga",
+              "picture": "swan"
+            },
+            {
+              "text": "elephant",
+              "note": "con voi",
+              "picture": "elephant"
+            },
+            {
+              "text": "giraffe",
+              "note": "hươu cao cổ",
+              "picture": "giraffe"
+            },
+            {
+              "text": "zebra",
+              "note": "ngựa vằn",
+              "picture": "zebra"
+            },
+            {
+              "text": "lion",
+              "note": "con sư tử",
+              "picture": "lion"
+            },
+            {
+              "text": "monkey",
+              "note": "con khỉ",
+              "picture": "monkey"
+            },
+            {
+              "text": "snake",
+              "note": "con rắn",
+              "picture": "snake"
+            },
+            {
+              "text": "owl",
+              "note": "con cú",
+              "picture": "owl"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Trò chơi 1 phút cùng con: Làm theo con vật.** Bố mẹ nói `Jump like a frog!`, `Walk like an elephant!`, `Fly like a bee!`, `Swim like a swan!`. Bé làm theo. Lượt sau bé ra lệnh, bố mẹ làm theo."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "koala",
+          "listen": true,
+          "choices": [
+            "koala",
+            "ant",
+            "frog"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "zebra",
+          "listen": true,
+          "choices": [
+            "ant",
+            "frog",
+            "zebra"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "ant",
+          "listen": true,
+          "choices": [
+            "bee",
+            "ant",
+            "snail"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "Show me the snail.",
+          "listen": true,
+          "choices": [
+            "snail",
+            "ant",
+            "toothbrush"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "owl",
+          "listen": true,
+          "choices": [
+            "bee",
+            "owl",
+            "snail"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "listen",
+          "say": "Walk like an elephant!",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Nhìn con voi kia kìa!",
+            "Đi như con voi nào!",
+            "Con voi to quá nhỉ!"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "Where is the elephant?",
+          "listen": true,
+          "choices": [
+            "deer",
+            "frog",
+            "elephant",
+            "fox"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "Can you find the swan?",
+          "listen": true,
+          "choices": [
+            "bee",
+            "swan",
+            "bear"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "kangaroo",
+              "right": "chuột túi"
+            },
+            {
+              "left": "bee",
+              "right": "con ong"
+            },
+            {
+              "left": "giraffe",
+              "right": "hươu cao cổ"
+            },
+            {
+              "left": "snake",
+              "right": "con rắn"
+            },
+            {
+              "left": "monkey",
+              "right": "con khỉ"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "It's a koala.",
+          "prompt": "Bé nói theo câu mẫu"
+        }
+      ]
+    },
+    {
+      "id": "kidsworld.france-1",
+      "title": "Pháp (1): quán cà phê nhỏ",
+      "summary": "Bé học 4 từ có hình: cheese, jam, pancake, sandwich.",
+      "level": "PA1_2",
+      "minutes": 11,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Hôm nay mình đến **nước Pháp** (France) ở châu Âu. Thủ đô Paris có tháp Eiffel. Người Pháp nói `bonjour` để chào nhau.\n\nHôm nay bé học: phô mai, mứt, bánh kếp, bánh sandwich.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi.\n- Bài tập: bé nghe rồi chọn hình (không cần biết đọc); bố mẹ làm phần chọn nghĩa và ghép từ, rồi cùng bé nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "cheese",
+              "note": "phô mai",
+              "picture": "cheese"
+            },
+            {
+              "text": "jam",
+              "note": "mứt",
+              "picture": "jam"
+            },
+            {
+              "text": "pancake",
+              "note": "bánh kếp",
+              "picture": "pancake"
+            },
+            {
+              "text": "sandwich",
+              "note": "bánh sandwich",
+              "picture": "sandwich"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "I see cheese.",
+              "vi": "Bé thấy phô mai.",
+              "picture": "cheese"
+            },
+            {
+              "en": "I like jam.",
+              "vi": "Bé thích mứt.",
+              "picture": "jam"
+            },
+            {
+              "en": "I see a pancake.",
+              "vi": "Bé thấy một cái bánh kếp.",
+              "picture": "pancake"
+            },
+            {
+              "en": "It's a sandwich.",
+              "vi": "Đó là một cái bánh sandwich.",
+              "picture": "sandwich"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: chơi bán quán cà phê (A: bố mẹ, B: bé)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "Welcome to my café! What would you like?",
+              "vi": "Chào mừng đến quán của bố mẹ! Con muốn ăn gì?"
+            },
+            {
+              "speaker": "B",
+              "en": "A pancake, please!",
+              "vi": "Cho con bánh kếp ạ!"
+            },
+            {
+              "speaker": "A",
+              "en": "Here you are. Jam or cheese?",
+              "vi": "Của con đây. Mứt hay phô mai?"
+            },
+            {
+              "speaker": "B",
+              "en": "Jam, please!",
+              "vi": "Mứt ạ!"
+            },
+            {
+              "speaker": "A",
+              "en": "Good choice! Enjoy!",
+              "vi": "Chọn hay lắm! Ăn ngon nhé!"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "Would you like some cheese?",
+              "vi": "Con ăn chút phô mai không?",
+              "picture": "cheese"
+            },
+            {
+              "en": "Let's make a sandwich.",
+              "vi": "Mình làm bánh sandwich nào.",
+              "picture": "sandwich"
+            },
+            {
+              "en": "Put some jam on your pancake.",
+              "vi": "Con phết mứt lên bánh kếp đi.",
+              "picture": "pancake"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Trò chơi 1 phút cùng con: Quán cà phê.** Bố mẹ làm người bán, hỏi `What would you like?`. Bé chỉ vào một hình và nói `A sandwich, please!`. Bố mẹ giả vờ đưa món và nói `Here you are!`. Rồi đổi vai."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "cheese",
+          "listen": true,
+          "choices": [
+            "pancake",
+            "cheese",
+            "sandwich"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "jam",
+          "listen": true,
+          "choices": [
+            "sandwich",
+            "jam",
+            "cheese"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "pancake",
+          "listen": true,
+          "choices": [
+            "pancake",
+            "cheese",
+            "jam"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Where is the cheese?",
+          "listen": true,
+          "choices": [
+            "jam",
+            "cheese",
+            "panda"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "sandwich",
+          "listen": true,
+          "choices": [
+            "jam",
+            "pancake",
+            "sandwich"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "listen",
+          "say": "Let's make a sandwich.",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Con ăn bánh sandwich đi.",
+            "Bánh sandwich ngon quá nhỉ.",
+            "Mình làm bánh sandwich nào."
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "Show me the pancake.",
+          "listen": true,
+          "choices": [
+            "fox",
+            "sandwich",
+            "pancake",
+            "bear"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "Can you find the sandwich?",
+          "listen": true,
+          "choices": [
+            "sandwich",
+            "cheese",
+            "mountain"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "cheese",
+              "right": "phô mai"
+            },
+            {
+              "left": "jam",
+              "right": "mứt"
+            },
+            {
+              "left": "pancake",
+              "right": "bánh kếp"
+            },
+            {
+              "left": "sandwich",
+              "right": "bánh sandwich"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "I like jam.",
+          "prompt": "Bé nói theo câu mẫu"
+        }
+      ]
+    },
+    {
+      "id": "kidsworld.france-2",
+      "title": "Pháp (2): nóng hay lạnh?",
+      "summary": "Bé học 3 từ mới có hình (coffee, ice cream, chocolate) và ôn lại jam.",
+      "level": "PA1_2",
+      "minutes": 11,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Mình vẫn ở **nước Pháp**. Hôm nay có đồ uống nóng và món ngọt lạnh.\n\nHôm nay bé học: cà phê, kem, sô cô la. Ôn lại: mứt.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi.\n- Bài tập: bé nghe rồi chọn hình (không cần biết đọc); bố mẹ làm phần chọn nghĩa và ghép từ, rồi cùng bé nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "coffee",
+              "note": "cà phê",
+              "picture": "coffee"
+            },
+            {
+              "text": "ice cream",
+              "note": "kem",
+              "picture": "icecream"
+            },
+            {
+              "text": "chocolate",
+              "note": "sô cô la",
+              "picture": "chocolate"
+            },
+            {
+              "text": "jam",
+              "note": "mứt (ôn)",
+              "picture": "jam"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "It's coffee.",
+              "vi": "Đó là cà phê.",
+              "picture": "coffee"
+            },
+            {
+              "en": "I have ice cream.",
+              "vi": "Bé có kem.",
+              "picture": "icecream"
+            },
+            {
+              "en": "This is my chocolate.",
+              "vi": "Đây là sô cô la của bé.",
+              "picture": "chocolate"
+            },
+            {
+              "en": "I like jam.",
+              "vi": "Bé thích mứt.",
+              "picture": "jam"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: con xin uống cà phê (A: bố mẹ, B: bé)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "Ooh, my coffee is hot.",
+              "vi": "Ôi, cà phê của bố mẹ nóng quá."
+            },
+            {
+              "speaker": "B",
+              "en": "Can I have some?",
+              "vi": "Con uống với được không?"
+            },
+            {
+              "speaker": "A",
+              "en": "No, coffee is for grown-ups. Here's some milk.",
+              "vi": "Không con ạ, cà phê là của người lớn. Con uống sữa nhé."
+            },
+            {
+              "speaker": "B",
+              "en": "And ice cream?",
+              "vi": "Còn kem thì sao ạ?"
+            },
+            {
+              "speaker": "A",
+              "en": "Okay, after lunch!",
+              "vi": "Được, sau bữa trưa nhé!"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "Coffee is for grown-ups.",
+              "vi": "Cà phê là đồ uống của người lớn.",
+              "picture": "coffee"
+            },
+            {
+              "en": "Your ice cream is melting!",
+              "vi": "Kem của con đang chảy kìa!",
+              "picture": "icecream"
+            },
+            {
+              "en": "Just one piece of chocolate.",
+              "vi": "Chỉ một miếng sô cô la thôi nhé.",
+              "picture": "chocolate"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Trò chơi 1 phút cùng con: Nóng hay lạnh?** Bố mẹ nói tên một món: `coffee`, `ice cream`, `pancake`… Món nóng thì bé thổi phù phù và nói `It's hot!`. Món lạnh thì bé run người và nói `It's cold!`."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "coffee",
+          "listen": true,
+          "choices": [
+            "coffee",
+            "chocolate",
+            "jam"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "ice cream",
+          "listen": true,
+          "choices": [
+            "jam",
+            "coffee",
+            "icecream"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "chocolate",
+          "listen": true,
+          "choices": [
+            "coffee",
+            "chocolate",
+            "icecream"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "Show me the coffee.",
+          "listen": true,
+          "choices": [
+            "coffee",
+            "icecream",
+            "tiger"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "jam",
+          "listen": true,
+          "choices": [
+            "icecream",
+            "chocolate",
+            "jam"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "listen",
+          "say": "Your ice cream is melting!",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Kem của con đang chảy kìa!",
+            "Bố mẹ mua kem cho con này!",
+            "Con có ăn kem không?"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Where is the ice cream?",
+          "listen": true,
+          "choices": [
+            "wolf",
+            "chocolate",
+            "icecream",
+            "bear"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "Point to the jam.",
+          "listen": true,
+          "choices": [
+            "jam",
+            "coffee",
+            "kangaroo"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "coffee",
+              "right": "cà phê"
+            },
+            {
+              "left": "ice cream",
+              "right": "kem"
+            },
+            {
+              "left": "chocolate",
+              "right": "sô cô la"
+            },
+            {
+              "left": "jam",
+              "right": "mứt"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "This is my chocolate.",
+          "prompt": "Bé nói theo câu mẫu"
+        }
+      ]
+    },
+    {
+      "id": "kidsworld.usa-1",
+      "title": "Hoa Kỳ (1): món ăn nhanh",
+      "summary": "Bé học 4 từ có hình: pizza, hamburger, hot dog, fries.",
+      "level": "PA1_2",
+      "minutes": 11,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Hôm nay mình đến **Hoa Kỳ** (the USA), một đất nước rất rộng ở Bắc Mỹ. Thành phố New York có tượng Nữ thần Tự do.\n\nHôm nay bé học: bánh pizza, bánh hamburger, bánh mì xúc xích, khoai tây chiên.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi.\n- Bài tập: bé nghe rồi chọn hình (không cần biết đọc); bố mẹ làm phần chọn nghĩa và ghép từ, rồi cùng bé nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "pizza",
+              "note": "bánh pizza",
+              "picture": "pizza"
+            },
+            {
+              "text": "hamburger",
+              "note": "bánh hamburger",
+              "picture": "hamburger"
+            },
+            {
+              "text": "hot dog",
+              "note": "bánh mì xúc xích",
+              "picture": "hotdog"
+            },
+            {
+              "text": "fries",
+              "note": "khoai tây chiên",
+              "picture": "fries"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "I see a big pizza.",
+              "vi": "Bé thấy một cái bánh pizza to.",
+              "picture": "pizza"
+            },
+            {
+              "en": "It's a hamburger.",
+              "vi": "Đó là một cái bánh hamburger.",
+              "picture": "hamburger"
+            },
+            {
+              "en": "This is my hot dog.",
+              "vi": "Đây là bánh mì xúc xích của bé.",
+              "picture": "hotdog"
+            },
+            {
+              "en": "I have fries.",
+              "vi": "Bé có khoai tây chiên.",
+              "picture": "fries"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: chọn món (A: bố mẹ, B: bé)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "Do you want a hot dog or a hamburger?",
+              "vi": "Con muốn ăn bánh mì xúc xích hay hamburger?"
+            },
+            {
+              "speaker": "B",
+              "en": "A hamburger!",
+              "vi": "Hamburger ạ!"
+            },
+            {
+              "speaker": "A",
+              "en": "Okay. And some fries?",
+              "vi": "Được. Thêm khoai tây chiên nhé?"
+            },
+            {
+              "speaker": "B",
+              "en": "Yes, please!",
+              "vi": "Vâng ạ!"
+            },
+            {
+              "speaker": "A",
+              "en": "First, wash your hands.",
+              "vi": "Trước hết, con đi rửa tay đã."
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "Let's share the pizza.",
+              "vi": "Mình chia nhau bánh pizza nhé.",
+              "picture": "pizza"
+            },
+            {
+              "en": "Are the fries hot?",
+              "vi": "Khoai tây chiên có nóng không con?",
+              "picture": "fries"
+            },
+            {
+              "en": "Wash your hands before you eat.",
+              "vi": "Rửa tay trước khi ăn nhé.",
+              "picture": "hand"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Trò chơi 1 phút cùng con: Chọn một trong hai.** Bố mẹ giơ hai tay, mỗi tay là một món: `Pizza or fries?`. Bé chạm vào một tay và nói tên món mình chọn. Lặp lại với các cặp khác. Bé quen dần với kiểu hỏi `A or B?`."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "pizza",
+          "listen": true,
+          "choices": [
+            "hotdog",
+            "pizza",
+            "fries"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "hamburger",
+          "listen": true,
+          "choices": [
+            "fries",
+            "pizza",
+            "hamburger"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "hot dog",
+          "listen": true,
+          "choices": [
+            "hotdog",
+            "pizza",
+            "fries"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Show me the pizza.",
+          "listen": true,
+          "choices": [
+            "pizza",
+            "hamburger",
+            "deer"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "fries",
+          "listen": true,
+          "choices": [
+            "hamburger",
+            "pizza",
+            "fries"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "listen",
+          "say": "Wash your hands before you eat.",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Con ăn nhanh lên một chút nào.",
+            "Rửa tay trước khi ăn nhé.",
+            "Con đi rửa mặt cho sạch nhé."
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "Where is the hamburger?",
+          "listen": true,
+          "choices": [
+            "bear",
+            "hamburger",
+            "kangaroo",
+            "mountain"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "Where are the fries?",
+          "listen": true,
+          "choices": [
+            "fries",
+            "hotdog",
+            "koala"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "pizza",
+              "right": "bánh pizza"
+            },
+            {
+              "left": "hamburger",
+              "right": "bánh hamburger"
+            },
+            {
+              "left": "hot dog",
+              "right": "bánh mì xúc xích"
+            },
+            {
+              "left": "fries",
+              "right": "khoai tây chiên"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "This is my hot dog.",
+          "prompt": "Bé nói theo câu mẫu"
+        }
+      ]
+    },
+    {
+      "id": "kidsworld.usa-2",
+      "title": "Hoa Kỳ (2): tên lửa và bắp rang",
+      "summary": "Bé học 3 từ mới có hình (popcorn, donut, rocket) và ôn lại hot dog.",
+      "level": "PA1_2",
+      "minutes": 11,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Mình vẫn ở **Hoa Kỳ**. Hôm nay có món ăn vặt và một chiếc tên lửa!\n\nHôm nay bé học: bắp rang, bánh vòng, tên lửa. Ôn lại: bánh mì xúc xích.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi.\n- Bài tập: bé nghe rồi chọn hình (không cần biết đọc); bố mẹ làm phần chọn nghĩa và ghép từ, rồi cùng bé nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "popcorn",
+              "note": "bắp rang",
+              "picture": "popcorn"
+            },
+            {
+              "text": "donut",
+              "note": "bánh vòng",
+              "picture": "donut"
+            },
+            {
+              "text": "rocket",
+              "note": "tên lửa",
+              "picture": "rocket"
+            },
+            {
+              "text": "hot dog",
+              "note": "bánh mì xúc xích (ôn)",
+              "picture": "hotdog"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "I see popcorn.",
+              "vi": "Bé thấy bắp rang.",
+              "picture": "popcorn"
+            },
+            {
+              "en": "It's a donut.",
+              "vi": "Đó là một cái bánh vòng.",
+              "picture": "donut"
+            },
+            {
+              "en": "I see a big rocket.",
+              "vi": "Bé thấy một chiếc tên lửa to.",
+              "picture": "rocket"
+            },
+            {
+              "en": "This is my hot dog.",
+              "vi": "Đây là bánh mì xúc xích của bé.",
+              "picture": "hotdog"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: đếm ngược phóng tên lửa (A: bố mẹ, B: bé)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "Look at the rocket! Where is it going?",
+              "vi": "Nhìn tên lửa kìa! Nó bay đi đâu nhỉ?"
+            },
+            {
+              "speaker": "B",
+              "en": "To the moon!",
+              "vi": "Lên mặt trăng!"
+            },
+            {
+              "speaker": "A",
+              "en": "Wow! Let's count. Three, two, one…",
+              "vi": "Ồ! Mình đếm nào. Ba, hai, một…"
+            },
+            {
+              "speaker": "B",
+              "en": "Blast off!",
+              "vi": "Phóng!"
+            },
+            {
+              "speaker": "A",
+              "en": "Great job!",
+              "vi": "Giỏi lắm!"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "Let's watch a movie and eat popcorn.",
+              "vi": "Mình xem phim và ăn bắp rang nhé.",
+              "picture": "popcorn"
+            },
+            {
+              "en": "Ready? Three, two, one, blast off!",
+              "vi": "Sẵn sàng chưa? Ba, hai, một, phóng!",
+              "picture": "rocket"
+            },
+            {
+              "en": "The donut has a hole.",
+              "vi": "Bánh vòng có một cái lỗ.",
+              "picture": "donut"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Trò chơi 1 phút cùng con: Phóng tên lửa.** Bé ngồi thụp xuống làm tên lửa. Cả nhà đếm ngược `five, four, three, two, one…` rồi hô `Blast off!`, bé bật nhảy lên thật cao. Lần sau để bé tự đếm."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "popcorn",
+          "listen": true,
+          "choices": [
+            "popcorn",
+            "rocket",
+            "hotdog"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "donut",
+          "listen": true,
+          "choices": [
+            "hotdog",
+            "popcorn",
+            "donut"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "rocket",
+          "listen": true,
+          "choices": [
+            "rocket",
+            "popcorn",
+            "donut"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Show me the popcorn.",
+          "listen": true,
+          "choices": [
+            "popcorn",
+            "donut",
+            "fox"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "hot dog",
+          "listen": true,
+          "choices": [
+            "donut",
+            "hotdog",
+            "rocket"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "listen",
+          "say": "The donut has a hole.",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Bánh vòng ngọt quá.",
+            "Con có muốn ăn bánh vòng không?",
+            "Bánh vòng có một cái lỗ."
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "Where is the rocket?",
+          "listen": true,
+          "choices": [
+            "mountain",
+            "hotdog",
+            "rocket",
+            "kangaroo"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "Can you find the hot dog?",
+          "listen": true,
+          "choices": [
+            "popcorn",
+            "hotdog",
+            "swan"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "popcorn",
+              "right": "bắp rang"
+            },
+            {
+              "left": "donut",
+              "right": "bánh vòng"
+            },
+            {
+              "left": "rocket",
+              "right": "tên lửa"
+            },
+            {
+              "left": "hot dog",
+              "right": "bánh mì xúc xích"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "It's a donut.",
+          "prompt": "Bé nói theo câu mẫu"
+        }
+      ]
+    },
+    {
+      "id": "kidsworld.review-france-usa",
+      "title": "Ôn tập: Pháp và Hoa Kỳ",
+      "summary": "Ôn 14 từ đã học (Pháp và Hoa Kỳ) qua trò nghe chọn hình, không có từ mới.",
+      "level": "PA1_2",
+      "minutes": 8,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Bài ôn, **không có từ mới**. Bé nghe lại 14 từ đã học rồi làm bài tập nghe chọn hình.\n\n- Bấm từng hình để bé nghe và nói lại.\n- Khen ngay mỗi lần bé chọn đúng; chọn sai thì cho bé nghe lại rồi thử lần nữa.\n- Cuối bài chơi trò 1 phút bên dưới."
+        },
+        {
+          "type": "sounds",
+          "title": "Nghe lại các từ đã học",
+          "items": [
+            {
+              "text": "cheese",
+              "note": "phô mai",
+              "picture": "cheese"
+            },
+            {
+              "text": "coffee",
+              "note": "cà phê",
+              "picture": "coffee"
+            },
+            {
+              "text": "jam",
+              "note": "mứt",
+              "picture": "jam"
+            },
+            {
+              "text": "ice cream",
+              "note": "kem",
+              "picture": "icecream"
+            },
+            {
+              "text": "pancake",
+              "note": "bánh kếp",
+              "picture": "pancake"
+            },
+            {
+              "text": "sandwich",
+              "note": "bánh sandwich",
+              "picture": "sandwich"
+            },
+            {
+              "text": "chocolate",
+              "note": "sô cô la",
+              "picture": "chocolate"
+            },
+            {
+              "text": "pizza",
+              "note": "bánh pizza",
+              "picture": "pizza"
+            },
+            {
+              "text": "hamburger",
+              "note": "bánh hamburger",
+              "picture": "hamburger"
+            },
+            {
+              "text": "hot dog",
+              "note": "bánh mì xúc xích",
+              "picture": "hotdog"
+            },
+            {
+              "text": "fries",
+              "note": "khoai tây chiên",
+              "picture": "fries"
+            },
+            {
+              "text": "popcorn",
+              "note": "bắp rang",
+              "picture": "popcorn"
+            },
+            {
+              "text": "donut",
+              "note": "bánh vòng",
+              "picture": "donut"
+            },
+            {
+              "text": "rocket",
+              "note": "tên lửa",
+              "picture": "rocket"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Trò chơi 1 phút cùng con: Gọi món.** Bố mẹ làm người bán, hỏi `What would you like?`. Bé gọi một món vừa ôn: `Pizza, please!`. Bố mẹ đáp `Here you are!` và giả vờ đưa món. Bé nhớ nói `Thank you!`."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "cheese",
+          "listen": true,
+          "choices": [
+            "cheese",
+            "jam",
+            "icecream"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "fries",
+          "listen": true,
+          "choices": [
+            "jam",
+            "fries",
+            "icecream"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "chocolate",
+          "listen": true,
+          "choices": [
+            "chocolate",
+            "icecream",
+            "pancake"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Show me the sandwich.",
+          "listen": true,
+          "choices": [
+            "jam",
+            "sandwich",
+            "wolf"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "rocket",
+          "listen": true,
+          "choices": [
+            "pancake",
+            "sandwich",
+            "rocket"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "listen",
+          "say": "Would you like some cheese?",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Con ăn chút phô mai không?",
+            "Phô mai của con ở đây này.",
+            "Phô mai ở đâu rồi nhỉ?"
+          ],
+          "answer": 0,
+          "explain": "`Would you like…?` là câu mời con dùng món gì đó."
+        },
+        {
+          "type": "picture",
+          "word": "Where is the donut?",
+          "listen": true,
+          "choices": [
+            "kangaroo",
+            "donut",
+            "icecream",
+            "koala"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "Can you find the ice cream?",
+          "listen": true,
+          "choices": [
+            "icecream",
+            "sandwich",
+            "frog"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "pizza",
+              "right": "bánh pizza"
+            },
+            {
+              "left": "coffee",
+              "right": "cà phê"
+            },
+            {
+              "left": "pancake",
+              "right": "bánh kếp"
+            },
+            {
+              "left": "popcorn",
+              "right": "bắp rang"
+            },
+            {
+              "left": "hamburger",
+              "right": "bánh hamburger"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "I see a big pizza.",
+          "prompt": "Bé nói theo câu mẫu"
+        }
+      ]
+    },
+    {
+      "id": "kidsworld.wonders-1",
+      "title": "Kỳ quan (1): Tượng Nữ thần Tự do và Chichén Itzá",
+      "summary": "Bé học 6 từ có hình: torch, flag, books, cactus, scissors, pencil.",
+      "level": "PA1_2",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Hôm nay mình đến hai kỳ quan ở châu Mỹ. **Tượng Nữ thần Tự do** (the Statue of Liberty) đứng trên một hòn đảo ở New York (Hoa Kỳ), tay giơ cao ngọn đuốc. **Chichén Itzá** là một thành phố cổ của người Maya ở Mexico, có một kim tự tháp bậc thang bằng đá rất nổi tiếng.\n\nHôm nay bé học: ngọn đuốc, lá cờ, sách, cây xương rồng, cái kéo, bút chì.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi.\n- Bài tập: bé nghe rồi chọn hình (không cần biết đọc); bố mẹ làm phần chọn nghĩa và ghép từ, rồi cùng bé nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "torch",
+              "note": "ngọn đuốc",
+              "picture": "torch"
+            },
+            {
+              "text": "flag",
+              "note": "lá cờ",
+              "picture": "flag"
+            },
+            {
+              "text": "books",
+              "note": "sách",
+              "picture": "books"
+            },
+            {
+              "text": "cactus",
+              "note": "cây xương rồng",
+              "picture": "cactus"
+            },
+            {
+              "text": "scissors",
+              "note": "cái kéo",
+              "picture": "scissors"
+            },
+            {
+              "text": "pencil",
+              "note": "bút chì",
+              "picture": "pencil"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "Look at the torch!",
+              "vi": "Nhìn ngọn đuốc kìa!",
+              "picture": "torch"
+            },
+            {
+              "en": "I see a big flag.",
+              "vi": "Bé thấy một lá cờ to.",
+              "picture": "flag"
+            },
+            {
+              "en": "Look at the books!",
+              "vi": "Nhìn những quyển sách kìa!",
+              "picture": "books"
+            },
+            {
+              "en": "It is a big cactus.",
+              "vi": "Đó là một cây xương rồng to.",
+              "picture": "cactus"
+            },
+            {
+              "en": "They are my scissors.",
+              "vi": "Đó là cái kéo của bé.",
+              "picture": "scissors"
+            },
+            {
+              "en": "I have a pencil.",
+              "vi": "Bé có một cây bút chì.",
+              "picture": "pencil"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: đóng vai bức tượng (A: bố mẹ, B: bé)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "Look! This is the Statue of Liberty.",
+              "vi": "Nhìn này! Đây là tượng Nữ thần Tự do."
+            },
+            {
+              "speaker": "B",
+              "en": "What's in her hand?",
+              "vi": "Trong tay bà ấy là gì ạ?"
+            },
+            {
+              "speaker": "A",
+              "en": "A torch. Can you hold a torch like her?",
+              "vi": "Ngọn đuốc. Con giơ đuốc như bà ấy được không?"
+            },
+            {
+              "speaker": "B",
+              "en": "Like this?",
+              "vi": "Thế này ạ?"
+            },
+            {
+              "speaker": "A",
+              "en": "Yes! Now stand still like a statue.",
+              "vi": "Đúng rồi! Giờ con đứng im như bức tượng nhé."
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "Hold your pencil like this.",
+              "vi": "Con cầm bút chì thế này nhé.",
+              "picture": "pencil"
+            },
+            {
+              "en": "Be careful with the scissors.",
+              "vi": "Cẩn thận với cái kéo nhé.",
+              "picture": "scissors"
+            },
+            {
+              "en": "Don't touch the cactus. Ouch!",
+              "vi": "Đừng chạm vào cây xương rồng. Đau đấy!",
+              "picture": "cactus"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Trò chơi 1 phút cùng con: Làm tượng.** Bé đứng thẳng, giơ một tay cao như cầm ngọn đuốc và đứng im như tượng. Bố mẹ nói tên một đồ vật (`pencil`, `books`, `scissors`), bé chạy chạm vào đồ thật trong nhà hoặc hình trên màn hình, rồi về làm tượng tiếp."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "torch",
+          "listen": true,
+          "choices": [
+            "torch",
+            "books",
+            "cactus"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "flag",
+          "listen": true,
+          "choices": [
+            "cactus",
+            "scissors",
+            "flag"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "books",
+          "listen": true,
+          "choices": [
+            "scissors",
+            "books",
+            "pencil"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "Show me the torch.",
+          "listen": true,
+          "choices": [
+            "scissors",
+            "torch",
+            "bear"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "cactus",
+          "listen": true,
+          "choices": [
+            "pencil",
+            "cactus",
+            "torch"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "scissors",
+          "listen": true,
+          "choices": [
+            "scissors",
+            "torch",
+            "flag"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "pencil",
+          "listen": true,
+          "choices": [
+            "flag",
+            "books",
+            "pencil"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "listen",
+          "say": "Be careful with the scissors.",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Đưa cái kéo cho bố mẹ nhé.",
+            "Cẩn thận với cái kéo nhé.",
+            "Cái kéo của con đâu rồi?"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "torch",
+              "right": "ngọn đuốc"
+            },
+            {
+              "left": "flag",
+              "right": "lá cờ"
+            },
+            {
+              "left": "books",
+              "right": "sách"
+            },
+            {
+              "left": "cactus",
+              "right": "cây xương rồng"
+            },
+            {
+              "left": "scissors",
+              "right": "cái kéo"
+            },
+            {
+              "left": "pencil",
+              "right": "bút chì"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "I have a pencil.",
+          "prompt": "Bé nói theo câu mẫu"
+        }
+      ]
+    },
+    {
+      "id": "kidsworld.wonders-2",
+      "title": "Kỳ quan (2): Machu Picchu và tượng Chúa Cứu Thế",
+      "summary": "Bé học 6 từ có hình: llama, volcano, mouse, heart, tree, earth.",
+      "level": "PA1_2",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Hôm nay mình đến Nam Mỹ. **Machu Picchu** là một thành phố bằng đá của người Inca, nằm cao trên núi ở Peru; ngày nay lạc đà không bướu vẫn đi lại trên những bậc ruộng xanh. **Tượng Chúa Cứu Thế** (Christ the Redeemer) là một bức tượng lớn dang rộng hai tay trên đỉnh núi Corcovado, nhìn xuống thành phố Rio de Janeiro ở Brazil.\n\nHôm nay bé học: con lạc đà không bướu, núi lửa, con chuột, trái tim, cái cây, trái đất.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi.\n- Bài tập: bé nghe rồi chọn hình (không cần biết đọc); bố mẹ làm phần chọn nghĩa và ghép từ, rồi cùng bé nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "llama",
+              "note": "con lạc đà không bướu",
+              "picture": "llama"
+            },
+            {
+              "text": "volcano",
+              "note": "núi lửa",
+              "picture": "volcano"
+            },
+            {
+              "text": "mouse",
+              "note": "con chuột",
+              "picture": "mouse"
+            },
+            {
+              "text": "heart",
+              "note": "trái tim",
+              "picture": "heart"
+            },
+            {
+              "text": "tree",
+              "note": "cái cây",
+              "picture": "tree"
+            },
+            {
+              "text": "earth",
+              "note": "trái đất",
+              "picture": "earth"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "Look at the llama!",
+              "vi": "Nhìn con lạc đà không bướu kìa!",
+              "picture": "llama"
+            },
+            {
+              "en": "I see a volcano.",
+              "vi": "Bé thấy một ngọn núi lửa.",
+              "picture": "volcano"
+            },
+            {
+              "en": "It is a small mouse.",
+              "vi": "Đó là một con chuột nhỏ.",
+              "picture": "mouse"
+            },
+            {
+              "en": "I see a big heart.",
+              "vi": "Bé thấy một trái tim to.",
+              "picture": "heart"
+            },
+            {
+              "en": "Look at the tree!",
+              "vi": "Nhìn cái cây kìa!",
+              "picture": "tree"
+            },
+            {
+              "en": "The Earth is big.",
+              "vi": "Trái đất thật to.",
+              "picture": "earth"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: làm quen với bạn lạc đà (A: bố mẹ, B: bé)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "Hello! I'm a llama from Peru.",
+              "vi": "Xin chào! Tớ là lạc đà không bướu đến từ Peru."
+            },
+            {
+              "speaker": "B",
+              "en": "Hello, llama! I like your fur.",
+              "vi": "Chào lạc đà! Tớ thích bộ lông của cậu."
+            },
+            {
+              "speaker": "A",
+              "en": "Thank you! I live in the mountains.",
+              "vi": "Cảm ơn cậu! Tớ sống ở trên núi."
+            },
+            {
+              "speaker": "B",
+              "en": "Can I come too?",
+              "vi": "Tớ đi cùng được không?"
+            },
+            {
+              "speaker": "A",
+              "en": "Yes! Let's go!",
+              "vi": "Được chứ! Mình đi thôi!"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "Open your arms wide, like the big statue!",
+              "vi": "Con dang rộng hai tay ra, như bức tượng lớn nhé!"
+            },
+            {
+              "en": "Let's draw a big heart.",
+              "vi": "Mình vẽ một trái tim to nào.",
+              "picture": "heart"
+            },
+            {
+              "en": "Can you find Brazil on the globe?",
+              "vi": "Con tìm nước Brazil trên quả địa cầu được không?",
+              "picture": "globe"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Trò chơi 1 phút cùng con: Vẽ nhanh.** Bố mẹ nói một từ (`heart`, `tree`, `mouse`), bé vẽ thật nhanh lên giấy trong 10 giây. Vẽ xong, cả hai cùng nói lại tên hình bé vừa vẽ."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "llama",
+          "listen": true,
+          "choices": [
+            "mouse",
+            "llama",
+            "heart"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "volcano",
+          "listen": true,
+          "choices": [
+            "heart",
+            "volcano",
+            "tree"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "mouse",
+          "listen": true,
+          "choices": [
+            "mouse",
+            "tree",
+            "earth"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Where is the llama?",
+          "listen": true,
+          "choices": [
+            "llama",
+            "tree",
+            "mountain"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "heart",
+          "listen": true,
+          "choices": [
+            "earth",
+            "llama",
+            "heart"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "tree",
+          "listen": true,
+          "choices": [
+            "llama",
+            "tree",
+            "volcano"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "earth",
+          "listen": true,
+          "choices": [
+            "volcano",
+            "mouse",
+            "earth"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "listen",
+          "say": "Let's draw a big heart.",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Trái tim của con to quá.",
+            "Con có thích vẽ cái cây này không?",
+            "Mình vẽ một trái tim to nào."
+          ],
+          "answer": 2
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "llama",
+              "right": "con lạc đà không bướu"
+            },
+            {
+              "left": "volcano",
+              "right": "núi lửa"
+            },
+            {
+              "left": "mouse",
+              "right": "con chuột"
+            },
+            {
+              "left": "heart",
+              "right": "trái tim"
+            },
+            {
+              "left": "tree",
+              "right": "cái cây"
+            },
+            {
+              "left": "earth",
+              "right": "trái đất"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "Look at the tree!",
+          "prompt": "Bé nói theo câu mẫu"
+        }
+      ]
+    },
+    {
+      "id": "kidsworld.wonders-3",
+      "title": "Kỳ quan (3): Đấu trường La Mã và Kim tự tháp Giza",
+      "summary": "Bé học 6 từ có hình: hammer, fire, trophy, pyramid, sand, camel.",
+      "level": "PA1_2",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Đấu trường La Mã** (the Colosseum) là một toà nhà tròn rất lớn ở Rome (nước Ý), được xây gần hai nghìn năm trước để mọi người đến xem các buổi biểu diễn lớn. **Kim tự tháp Giza** (the Pyramids of Giza) là những kim tự tháp đá khổng lồ giữa sa mạc ở Ai Cập.\n\nHôm nay bé học: cái búa, ngọn lửa, cúp vô địch, kim tự tháp, cát, con lạc đà.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi.\n- Bài tập: bé nghe rồi chọn hình (không cần biết đọc); bố mẹ làm phần chọn nghĩa và ghép từ, rồi cùng bé nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "hammer",
+              "note": "cái búa",
+              "picture": "hammer"
+            },
+            {
+              "text": "fire",
+              "note": "ngọn lửa",
+              "picture": "fire"
+            },
+            {
+              "text": "trophy",
+              "note": "cúp vô địch",
+              "picture": "trophy"
+            },
+            {
+              "text": "pyramid",
+              "note": "kim tự tháp",
+              "picture": "pyramid"
+            },
+            {
+              "text": "sand",
+              "note": "cát",
+              "picture": "sand"
+            },
+            {
+              "text": "camel",
+              "note": "con lạc đà",
+              "picture": "camel"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "I can see a hammer.",
+              "vi": "Bé thấy một cái búa.",
+              "picture": "hammer"
+            },
+            {
+              "en": "Look at the fire!",
+              "vi": "Nhìn ngọn lửa kìa!",
+              "picture": "fire"
+            },
+            {
+              "en": "It is a big trophy.",
+              "vi": "Đó là một chiếc cúp to.",
+              "picture": "trophy"
+            },
+            {
+              "en": "It is a big pyramid.",
+              "vi": "Đó là một kim tự tháp to.",
+              "picture": "pyramid"
+            },
+            {
+              "en": "Look at the sand!",
+              "vi": "Nhìn cát kìa!",
+              "picture": "sand"
+            },
+            {
+              "en": "Look at the camel!",
+              "vi": "Nhìn con lạc đà kìa!",
+              "picture": "camel"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: đi qua sa mạc (A: bố mẹ, B: bé)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "Look! A big pyramid in the desert.",
+              "vi": "Nhìn này! Một kim tự tháp to giữa sa mạc."
+            },
+            {
+              "speaker": "B",
+              "en": "So much sand!",
+              "vi": "Nhiều cát quá!"
+            },
+            {
+              "speaker": "A",
+              "en": "Yes! And look, a camel!",
+              "vi": "Đúng rồi! Nhìn kìa, một con lạc đà!"
+            },
+            {
+              "speaker": "B",
+              "en": "Hello, camel!",
+              "vi": "Chào lạc đà!"
+            },
+            {
+              "speaker": "A",
+              "en": "Let's build a pyramid with blocks!",
+              "vi": "Mình xếp kim tự tháp bằng khối gỗ nào!"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "Fire is hot. Don't touch!",
+              "vi": "Lửa nóng lắm. Đừng chạm vào!",
+              "picture": "fire"
+            },
+            {
+              "en": "Let's build a pyramid with blocks.",
+              "vi": "Mình xếp kim tự tháp bằng khối gỗ nào.",
+              "picture": "pyramid"
+            },
+            {
+              "en": "You win! Here is your trophy!",
+              "vi": "Con thắng rồi! Cúp của con đây!",
+              "picture": "trophy"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Trò chơi 1 phút cùng con: Xếp kim tự tháp.** Dùng khối gỗ, hộp giấy hoặc cốc nhựa xếp thành hình tam giác. Mỗi lần đặt một khối, bé nói một từ vừa học (`hammer`, `sand`, `camel`…). Xếp xong, bố mẹ trao chiếc cúp tưởng tượng: `You win! Here is your trophy!`"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "hammer",
+          "listen": true,
+          "choices": [
+            "hammer",
+            "trophy",
+            "pyramid"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "fire",
+          "listen": true,
+          "choices": [
+            "pyramid",
+            "sand",
+            "fire"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "trophy",
+          "listen": true,
+          "choices": [
+            "sand",
+            "trophy",
+            "camel"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "pyramid",
+          "listen": true,
+          "choices": [
+            "camel",
+            "hammer",
+            "pyramid"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "sand",
+          "listen": true,
+          "choices": [
+            "sand",
+            "hammer",
+            "fire"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "camel",
+          "listen": true,
+          "choices": [
+            "fire",
+            "trophy",
+            "camel"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "listen",
+          "say": "Fire is hot. Don't touch!",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Lửa nóng lắm. Đừng chạm vào!",
+            "Lửa đẹp quá. Con nhìn này!",
+            "Trời nóng quá. Bật quạt lên!"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Show me the pyramid.",
+          "listen": true,
+          "choices": [
+            "pyramid",
+            "trophy",
+            "kangaroo"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "hammer",
+              "right": "cái búa"
+            },
+            {
+              "left": "fire",
+              "right": "ngọn lửa"
+            },
+            {
+              "left": "trophy",
+              "right": "cúp vô địch"
+            },
+            {
+              "left": "pyramid",
+              "right": "kim tự tháp"
+            },
+            {
+              "left": "sand",
+              "right": "cát"
+            },
+            {
+              "left": "camel",
+              "right": "con lạc đà"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "Look at the camel!",
+          "prompt": "Bé nói theo câu mẫu"
+        }
+      ]
+    },
+    {
+      "id": "kidsworld.wonders-4",
+      "title": "Kỳ quan (4): Taj Mahal và Vạn Lý Trường Thành",
+      "summary": "Bé học 6 từ có hình: dome, tulip, tea, brick, snowman, snowflake.",
+      "level": "PA1_2",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Hôm nay mình đến châu Á. **Taj Mahal** là một toà nhà bằng đá cẩm thạch trắng ở Ấn Độ, có hồ nước và khu vườn đẹp. **Vạn Lý Trường Thành** (the Great Wall) là bức tường rất dài chạy qua đồi núi ở Trung Quốc. Mùa đông, tuyết có thể phủ trắng bức tường.\n\nHôm nay bé học: mái vòm, hoa tulip, trà, viên gạch, người tuyết, bông tuyết.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi.\n- Bài tập: bé nghe rồi chọn hình (không cần biết đọc); bố mẹ làm phần chọn nghĩa và ghép từ, rồi cùng bé nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "dome",
+              "note": "mái vòm",
+              "picture": "dome"
+            },
+            {
+              "text": "tulip",
+              "note": "hoa tulip",
+              "picture": "tulip"
+            },
+            {
+              "text": "tea",
+              "note": "trà",
+              "picture": "tea"
+            },
+            {
+              "text": "brick",
+              "note": "viên gạch",
+              "picture": "brick"
+            },
+            {
+              "text": "snowman",
+              "note": "người tuyết",
+              "picture": "snowman"
+            },
+            {
+              "text": "snowflake",
+              "note": "bông tuyết",
+              "picture": "snowflake"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "Look at the big dome!",
+              "vi": "Nhìn mái vòm to kìa!",
+              "picture": "dome"
+            },
+            {
+              "en": "This is my tulip.",
+              "vi": "Đây là hoa tulip của bé.",
+              "picture": "tulip"
+            },
+            {
+              "en": "I like tea.",
+              "vi": "Bé thích trà.",
+              "picture": "tea"
+            },
+            {
+              "en": "It is a big brick.",
+              "vi": "Đó là một viên gạch to.",
+              "picture": "brick"
+            },
+            {
+              "en": "I see a snowman.",
+              "vi": "Bé thấy một người tuyết.",
+              "picture": "snowman"
+            },
+            {
+              "en": "Look at the snowflake!",
+              "vi": "Nhìn bông tuyết kìa!",
+              "picture": "snowflake"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: đếm gạch trên tường thành (A: bố mẹ, B: bé)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "Look! The Great Wall is very long.",
+              "vi": "Nhìn này! Vạn Lý Trường Thành dài lắm."
+            },
+            {
+              "speaker": "B",
+              "en": "So long!",
+              "vi": "Dài quá!"
+            },
+            {
+              "speaker": "A",
+              "en": "It has many, many bricks.",
+              "vi": "Có rất, rất nhiều viên gạch."
+            },
+            {
+              "speaker": "B",
+              "en": "Let's count!",
+              "vi": "Mình đếm đi!"
+            },
+            {
+              "speaker": "A",
+              "en": "One brick, two bricks, three bricks…",
+              "vi": "Một viên, hai viên, ba viên…"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "Let's have a tea party!",
+              "vi": "Mình chơi tiệc trà nào!",
+              "picture": "tea"
+            },
+            {
+              "en": "Smell the tulip. Ahh!",
+              "vi": "Con ngửi hoa tulip đi. Thơm quá!",
+              "picture": "tulip"
+            },
+            {
+              "en": "Let's make a snowman!",
+              "vi": "Mình làm người tuyết nào!",
+              "picture": "snowman"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Trò chơi 1 phút cùng con: Tiệc trà.** Bày cốc đồ chơi. Bố mẹ rót trà tưởng tượng và hỏi `Tea?`, bé trả lời `Yes, please!` hoặc `No, thank you!`. Mỗi lượt bé chọn một hình trên màn hình làm \"bánh\" và nói tên hình đó."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "dome",
+          "listen": true,
+          "choices": [
+            "tea",
+            "dome",
+            "brick"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "tulip",
+          "listen": true,
+          "choices": [
+            "brick",
+            "snowman",
+            "tulip"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "tea",
+          "listen": true,
+          "choices": [
+            "tea",
+            "snowman",
+            "dome"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "brick",
+          "listen": true,
+          "choices": [
+            "snowflake",
+            "dome",
+            "brick"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "snowman",
+          "listen": true,
+          "choices": [
+            "snowman",
+            "dome",
+            "tulip"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "snowflake",
+          "listen": true,
+          "choices": [
+            "tulip",
+            "snowflake",
+            "tea"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "listen",
+          "say": "Let's have a tea party!",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Mình đi uống nước nào!",
+            "Mình chơi tiệc trà nào!",
+            "Mình dự tiệc sinh nhật nhé!"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "Show me the snowman.",
+          "listen": true,
+          "choices": [
+            "snowman",
+            "tea",
+            "koala"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "dome",
+              "right": "mái vòm"
+            },
+            {
+              "left": "tulip",
+              "right": "hoa tulip"
+            },
+            {
+              "left": "tea",
+              "right": "trà"
+            },
+            {
+              "left": "brick",
+              "right": "viên gạch"
+            },
+            {
+              "left": "snowman",
+              "right": "người tuyết"
+            },
+            {
+              "left": "snowflake",
+              "right": "bông tuyết"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "It is a big brick.",
+          "prompt": "Bé nói theo câu mẫu"
+        }
+      ]
+    },
+    {
+      "id": "kidsworld.wonders-5",
+      "title": "Kỳ quan (5): Nhà hát Opera Sydney",
+      "summary": "Bé học 3 từ mới có hình (piano, penguin, light bulb) và ôn lại kangaroo, koala.",
+      "level": "PA1_2",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Nhà hát Opera Sydney** (the Sydney Opera House) nằm bên bến cảng ở nước Úc, mái nhà trông như những cánh buồm. Ca sĩ, vũ công và ban nhạc biểu diễn bên trong; buổi tối, đèn nhiều màu chiếu lên mái nhà.\n\nHôm nay bé học: đàn piano, chim cánh cụt, bóng đèn. Bé cũng ôn lại hai con vật của nước Úc: chuột túi và gấu koala.\n\n- Bấm từng hình để nghe, rồi cho bé nói theo.\n- Đọc câu mẫu và chỉ vào hình.\n- Dùng các câu ở mục **Bố mẹ nói với con** trong lúc chơi.\n- Bài tập: bé nghe rồi chọn hình (không cần biết đọc); bố mẹ làm phần chọn nghĩa và ghép từ, rồi cùng bé nói theo."
+        },
+        {
+          "type": "sounds",
+          "title": "Bấm hình để nghe",
+          "items": [
+            {
+              "text": "piano",
+              "note": "đàn piano",
+              "picture": "piano"
+            },
+            {
+              "text": "penguin",
+              "note": "chim cánh cụt",
+              "picture": "penguin"
+            },
+            {
+              "text": "light bulb",
+              "note": "bóng đèn",
+              "picture": "lightbulb"
+            },
+            {
+              "text": "kangaroo",
+              "note": "chuột túi (ôn)",
+              "picture": "kangaroo"
+            },
+            {
+              "text": "koala",
+              "note": "gấu koala (ôn)",
+              "picture": "koala"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Câu mẫu cho bé",
+          "items": [
+            {
+              "en": "I can see a piano.",
+              "vi": "Bé thấy một cây đàn piano.",
+              "picture": "piano"
+            },
+            {
+              "en": "It is a small penguin.",
+              "vi": "Đó là một chú chim cánh cụt nhỏ.",
+              "picture": "penguin"
+            },
+            {
+              "en": "I see a big light bulb.",
+              "vi": "Bé thấy một cái bóng đèn to.",
+              "picture": "lightbulb"
+            },
+            {
+              "en": "I see a big kangaroo.",
+              "vi": "Bé thấy một con chuột túi to.",
+              "picture": "kangaroo"
+            },
+            {
+              "en": "It's a koala.",
+              "vi": "Đó là một con gấu koala.",
+              "picture": "koala"
+            }
+          ]
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: buổi biểu diễn ở nhà (A: bố mẹ, B: bé)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "People sing and dance in this building.",
+              "vi": "Mọi người hát và múa trong toà nhà này."
+            },
+            {
+              "speaker": "B",
+              "en": "Can I sing too?",
+              "vi": "Con hát được không ạ?"
+            },
+            {
+              "speaker": "A",
+              "en": "Sure! I'll play the piano.",
+              "vi": "Được chứ! Bố mẹ sẽ đánh đàn piano."
+            },
+            {
+              "speaker": "B",
+              "en": "La la la!",
+              "vi": "La la la!"
+            },
+            {
+              "speaker": "A",
+              "en": "Beautiful! Well done!",
+              "vi": "Hay quá! Con giỏi lắm!"
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "title": "Bố mẹ nói với con",
+          "items": [
+            {
+              "en": "Let's play the piano!",
+              "vi": "Mình chơi đàn piano nào!",
+              "picture": "piano"
+            },
+            {
+              "en": "Turn off the light, please.",
+              "vi": "Con tắt đèn giúp bố mẹ nhé.",
+              "picture": "lightbulb"
+            },
+            {
+              "en": "Walk like a penguin!",
+              "vi": "Đi như chim cánh cụt nào!",
+              "picture": "penguin"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Trò chơi 1 phút cùng con: Đi như chim cánh cụt.** Bé khép tay sát người, đi lạch bạch. Khi bố mẹ vỗ tay hoặc hát, bé đi; khi bố mẹ nói `Stop!`, bé đứng im. Ai cử động thì phải nói một từ vừa học."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "piano",
+          "listen": true,
+          "choices": [
+            "piano",
+            "lightbulb",
+            "kangaroo"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "penguin",
+          "listen": true,
+          "choices": [
+            "kangaroo",
+            "koala",
+            "penguin"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "light bulb",
+          "listen": true,
+          "choices": [
+            "lightbulb",
+            "koala",
+            "piano"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Where is the penguin?",
+          "listen": true,
+          "choices": [
+            "piano",
+            "ant",
+            "penguin"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "kangaroo",
+          "listen": true,
+          "choices": [
+            "piano",
+            "kangaroo",
+            "penguin"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "koala",
+          "listen": true,
+          "choices": [
+            "koala",
+            "penguin",
+            "lightbulb"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "listen",
+          "say": "Turn off the light, please.",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Con tắt đèn giúp bố mẹ nhé.",
+            "Con bật đèn lên giúp bố mẹ.",
+            "Con đi ngủ sớm đi nhé."
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Show me the piano.",
+          "listen": true,
+          "choices": [
+            "elephant",
+            "piano",
+            "koala",
+            "giraffe"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "piano",
+              "right": "đàn piano"
+            },
+            {
+              "left": "penguin",
+              "right": "chim cánh cụt"
+            },
+            {
+              "left": "light bulb",
+              "right": "bóng đèn"
+            },
+            {
+              "left": "kangaroo",
+              "right": "chuột túi"
+            },
+            {
+              "left": "koala",
+              "right": "gấu koala"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "I can see a piano.",
+          "prompt": "Bé nói theo câu mẫu"
+        }
+      ]
+    },
+    {
+      "id": "kidsworld.review-world",
+      "title": "Ôn tập: vòng quanh thế giới",
+      "summary": "Ôn 12 từ đã học (vòng quanh thế giới) qua trò nghe chọn hình, không có từ mới.",
+      "level": "PA1_2",
+      "minutes": 8,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "Bài ôn, **không có từ mới**. Bé nghe lại 12 từ đã học rồi làm bài tập nghe chọn hình.\n\n- Bấm từng hình để bé nghe và nói lại.\n- Khen ngay mỗi lần bé chọn đúng; chọn sai thì cho bé nghe lại rồi thử lần nữa.\n- Cuối bài chơi trò 1 phút bên dưới."
+        },
+        {
+          "type": "sounds",
+          "title": "Nghe lại các từ đã học",
+          "items": [
+            {
+              "text": "sushi",
+              "note": "món sushi",
+              "picture": "sushi"
+            },
+            {
+              "text": "panda",
+              "note": "gấu trúc",
+              "picture": "panda"
+            },
+            {
+              "text": "kangaroo",
+              "note": "chuột túi",
+              "picture": "kangaroo"
+            },
+            {
+              "text": "elephant",
+              "note": "con voi",
+              "picture": "elephant"
+            },
+            {
+              "text": "cheese",
+              "note": "phô mai",
+              "picture": "cheese"
+            },
+            {
+              "text": "pizza",
+              "note": "bánh pizza",
+              "picture": "pizza"
+            },
+            {
+              "text": "torch",
+              "note": "ngọn đuốc",
+              "picture": "torch"
+            },
+            {
+              "text": "llama",
+              "note": "con lạc đà không bướu",
+              "picture": "llama"
+            },
+            {
+              "text": "pyramid",
+              "note": "kim tự tháp",
+              "picture": "pyramid"
+            },
+            {
+              "text": "camel",
+              "note": "con lạc đà",
+              "picture": "camel"
+            },
+            {
+              "text": "snowman",
+              "note": "người tuyết",
+              "picture": "snowman"
+            },
+            {
+              "text": "penguin",
+              "note": "chim cánh cụt",
+              "picture": "penguin"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "**Trò chơi 1 phút cùng con: Máy bay vòng quanh thế giới.** Bé dang tay làm máy bay \"bay\" quanh phòng. Bố mẹ hô tên một nơi: `Japan!`, `Kenya!`, `Egypt!`… Bé \"hạ cánh\" và nói một từ của nơi đó (`sushi`, `elephant`, `pyramid`)."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "picture",
+          "word": "kangaroo",
+          "listen": true,
+          "choices": [
+            "kangaroo",
+            "panda",
+            "elephant"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "cheese",
+          "listen": true,
+          "choices": [
+            "kangaroo",
+            "cheese",
+            "elephant"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "pyramid",
+          "listen": true,
+          "choices": [
+            "pyramid",
+            "elephant",
+            "cheese"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "Show me the panda.",
+          "listen": true,
+          "choices": [
+            "elephant",
+            "panda",
+            "snail"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "penguin",
+          "listen": true,
+          "choices": [
+            "cheese",
+            "pizza",
+            "penguin"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "listen",
+          "say": "Walk like a penguin!",
+          "prompt": "Câu bố mẹ nói này nghĩa là gì?",
+          "choices": [
+            "Nhìn chim cánh cụt kia kìa!",
+            "Chim cánh cụt đi đâu rồi?",
+            "Đi như chim cánh cụt nào!"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "Where is the torch?",
+          "listen": true,
+          "choices": [
+            "lion",
+            "torch",
+            "elephant",
+            "monkey"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "Can you find the elephant?",
+          "listen": true,
+          "choices": [
+            "elephant",
+            "pizza",
+            "owl"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép từ tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "sushi",
+              "right": "món sushi"
+            },
+            {
+              "left": "pizza",
+              "right": "bánh pizza"
+            },
+            {
+              "left": "llama",
+              "right": "con lạc đà không bướu"
+            },
+            {
+              "left": "snowman",
+              "right": "người tuyết"
+            },
+            {
+              "left": "camel",
+              "right": "con lạc đà"
+            }
+          ]
+        },
+        {
+          "type": "speak",
+          "say": "Look at the camel!",
+          "prompt": "Bé nói theo câu mẫu"
+        }
+      ]
+    }
+  ]
+}

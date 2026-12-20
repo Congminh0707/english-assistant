@@ -1,0 +1,166 @@
+{
+  "license": "proprietary-own",
+  "course": {
+    "id": "kids-world",
+    "title": "Vòng quanh thế giới (cho bé)",
+    "summary": "Bé đi qua 6 nước và 9 kỳ quan, học từ qua hình; bố mẹ học thêm câu nói với con khi chơi, buổi sáng, sau giờ học và giờ đi ngủ. Mỗi bài một buổi 10–12 phút.",
+    "icon": "🌍",
+    "levelFrom": "PA1_1",
+    "levelTo": "PA1_2",
+    "order": 13,
+    "audience": "child"
+  },
+  "units": [
+    {
+      "id": "japan-china",
+      "title": "Nhật Bản & Trung Quốc",
+      "summary": "Món ngon, bàn chải đánh răng và bạn thú trong rừng.",
+      "steps": [
+        {
+          "kind": "lesson",
+          "id": "parenting2.morning"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsworld.japan-1"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsworld.japan-2"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsworld.china-1"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsworld.china-2"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsworld.review-japan-china"
+        }
+      ]
+    },
+    {
+      "id": "australia-kenya",
+      "title": "Úc & Kê-ni-a",
+      "summary": "Chuột túi, côn trùng nhỏ và các con vật trên đồng cỏ châu Phi.",
+      "steps": [
+        {
+          "kind": "lesson",
+          "id": "parenting2.simon-says"
+        },
+        {
+          "kind": "lesson",
+          "id": "parenting2.i-spy"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsworld.australia-1"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsworld.australia-2"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsworld.kenya-1"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsworld.kenya-2"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsworld.review-australia-kenya"
+        }
+      ]
+    },
+    {
+      "id": "france-usa",
+      "title": "Pháp & Hoa Kỳ",
+      "summary": "Quán cà phê nhỏ, món ăn nhanh và tên lửa.",
+      "steps": [
+        {
+          "kind": "lesson",
+          "id": "parenting.your-day"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsworld.france-1"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsworld.france-2"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsworld.usa-1"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsworld.usa-2"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsworld.review-france-usa"
+        }
+      ]
+    },
+    {
+      "id": "wonders-americas",
+      "title": "Kỳ quan châu Mỹ",
+      "summary": "Tượng Nữ thần Tự do, Chichén Itzá, Machu Picchu và tượng Chúa Cứu Thế.",
+      "steps": [
+        {
+          "kind": "lesson",
+          "id": "parenting2.after-school"
+        },
+        {
+          "kind": "lesson",
+          "id": "parenting.story-time"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsworld.wonders-1"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsworld.wonders-2"
+        }
+      ]
+    },
+    {
+      "id": "wonders-world",
+      "title": "Kỳ quan châu Âu, châu Phi, châu Á, châu Đại Dương",
+      "summary": "Đấu trường La Mã, Kim tự tháp Giza, Taj Mahal, Vạn Lý Trường Thành, Nhà hát Opera Sydney và bài ôn cuối khoá.",
+      "steps": [
+        {
+          "kind": "lesson",
+          "id": "parenting.outdoor"
+        },
+        {
+          "kind": "lesson",
+          "id": "parenting.bedtime"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsworld.wonders-3"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsworld.wonders-4"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsworld.wonders-5"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsworld.review-world"
+        }
+      ]
+    }
+  ]
+}

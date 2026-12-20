@@ -120,8 +120,8 @@ english-assistant/
 │  │  │  ├─ DictionaryService.ts
 │  │  │  ├─ TranslateService.ts
 │  │  │  ├─ LessonService.ts       # bài học/ngữ pháp/đọc/nghe dùng chung (theo `kind`); bài đọc lần đầu đạt → `onFirstPass` tự lưu ≤ 8 từ khó (`content/hardWords.ts`)
-│  │  │  ├─ CourseService.ts       # khoá học Course → Unit → Lesson
-│  │  │  ├─ DailyPlanService.ts    # lộ trình hôm nay (kênh `study:plan`): ôn thẻ → bài kế tiếp của khoá → kỹ năng yếu nhất; suy ra, không ghi DB
+│  │  │  ├─ CourseService.ts       # khoá học Course → Unit → Lesson; lọc theo `course.audience` và `isChild` của hồ sơ đang dùng
+│  │  │  ├─ DailyPlanService.ts    # lộ trình hôm nay (kênh `study:plan`): ôn thẻ → bài kế tiếp của khoá → kỹ năng yếu nhất (hồ sơ trẻ em: chỉ ôn thẻ + khoá của bé); suy ra, không ghi DB
 │  │  │  ├─ DiaryService.ts        # nhật ký tiếng Anh (kênh `diary:today|save|correct|list`, bảng `diary_entries`, AI sửa qua `AiService.correctDiary`, chỉ người lớn — docs/07 §14)
 │  │  │  ├─ FreeWritingService.ts  # viết tự do theo đề (kênh `free-writing:view|create|update|get|delete|list|feedback`, bảng `free_writing_entries`, đề từ `FreeWritingTopics` (content/curated/free-writing), nhận xét qua `AiService.writingFeedback`, lưu trước rồi mới gọi AI, thưởng ngày `free-writing.written`, nhận xét mới đầu tiên mỗi bài ghi Elo kỹ năng Viết một lần qua `ProgressService` (`rated_at`, decisions #62), chỉ người lớn — docs/07 "Viết tự do")
 │  │  │  ├─ WritingService.ts      # chấm dạng bài luyện viết trong bài học (kênh `writing:check-translation|feedback`): lấy đề/đáp án từ nội dung theo `kind + lessonId + index`, so khớp câu dịch (`shared/translationMatch.ts`) rồi mới gọi `AiService.checkTranslation`; bài viết gọi `AiService.writingFeedback`; lỗi AI → chấm không AI kèm `aiReason`, không ném — docs/07 "Luyện viết", #59
@@ -267,3 +267,5 @@ Mẹo: cửa sổ Study chỉ tạo khi mở và có thể huỷ khi đóng (gi�
 
 Cập nhật 2026-11-12 ([decisions #65](decisions.md)): trang `videos` bỏ khỏi `StudyPage`/`PLACE_GROUPS`; trang Nghe là `ListeningPage.vue` (khung "Bài nghe" = `LessonsPage kind="listening"`, khung "Video" = `VideoLibrary.vue`, đổi bằng hàng tab kiểu `ShopPage`; ẩn khi đang học bài/đang xem video). `resolveStudyPage()` (`places.ts`) đổi tên trang main gửi qua `study:open-page`: `'videos'` cũ → Nghe + khung Video, tên lạ → bỏ qua. Kênh `pron:remove` mới (xoá model âm vị đã tải).
 nCửa sổ Học tập luôn mở **phóng to** (`StudyWindow.open` gọi `maximize()`, thanh tác vụ vẫn hiện); cỡ 900×640 chỉ là cỡ khi người dùng bấm thu nhỏ lại.
+
+Cập nhật 2026-12-20 ([decisions #71](decisions.md)): hồ sơ trẻ em mở thẳng giao diện Học tập. `src/renderer/study/App.vue` giữ `kidsPlay` (đang ở KidsApp) và `parentUnlocked` (đã nhập PIN trong phiên); `kidsMode = isChild && kidsPlay`. `parentGate.ts` (`needsParentGate(page, isChild, unlocked)`) chặn tab Phụ huynh và Cài đặt của hồ sơ trẻ em bằng `ParentGate` (kênh có sẵn `parent:status`, `parent:verify`), chặn ở một chỗ duy nhất đầu hàm `go()`. Không thêm kênh IPC, bảng hay migration.

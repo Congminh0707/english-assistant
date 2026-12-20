@@ -1,0 +1,284 @@
+{
+  "license": "proprietary-own",
+  "course": {
+    "id": "kids-explore",
+    "title": "Màu sắc, con số và Việt Nam (cho bé)",
+    "summary": "Bé đi một vòng 12 nơi ở Việt Nam để học từ qua hình, rồi học thêm màu, số đến 100 và các hình. Bố mẹ học câu nói với con lúc ăn, tắm và khi hỏi cảm xúc. Mỗi bài một buổi 10–12 phút.",
+    "icon": "🌈",
+    "levelFrom": "PA1_1",
+    "levelTo": "PA1_2",
+    "order": 12,
+    "audience": "child"
+  },
+  "units": [
+    {
+      "id": "hanoi",
+      "title": "Hà Nội: Gia đình & ở nhà",
+      "summary": "Gia đình và đồ trong nhà: mẹ, bố, ông, bà, giường, ghế…",
+      "steps": [
+        {
+          "kind": "lesson",
+          "id": "parenting.feelings"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsvn.hanoi-1"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsvn.hanoi-2"
+        }
+      ]
+    },
+    {
+      "id": "halong",
+      "title": "Hạ Long: Biển",
+      "summary": "Biển và con vật dưới nước: thuyền, cá, cua, cá heo, rùa…",
+      "steps": [
+        {
+          "kind": "lesson",
+          "id": "parenting.bathtime"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsvn.halong-1"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsvn.halong-2"
+        }
+      ]
+    },
+    {
+      "id": "sapa",
+      "title": "Sa Pa: Nông trại",
+      "summary": "Con vật ở nông trại và thú cưng: ngựa, bò, gà, chó, mèo…",
+      "steps": [
+        {
+          "kind": "lesson",
+          "id": "kidsvn.sapa-1"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsvn.sapa-2"
+        }
+      ]
+    },
+    {
+      "id": "ninhbinh",
+      "title": "Ninh Bình: Số đếm 1–10",
+      "summary": "Số đếm từ 1 đến 10.",
+      "steps": [
+        {
+          "kind": "lesson",
+          "id": "parenting.colors-numbers"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsvn.ninhbinh-1"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsvn.ninhbinh-2"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsvn.review-north"
+        }
+      ]
+    },
+    {
+      "id": "hue",
+      "title": "Huế: Màu sắc & hoa",
+      "summary": "Màu cơ bản, hoa, bướm và cầu vồng.",
+      "steps": [
+        {
+          "kind": "lesson",
+          "id": "kidsvn.hue-1"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsvn.hue-2"
+        }
+      ]
+    },
+    {
+      "id": "danang",
+      "title": "Đà Nẵng: Bầu trời & thời tiết",
+      "summary": "Bầu trời và thời tiết: mặt trời, mây, trăng, ô, diều…",
+      "steps": [
+        {
+          "kind": "lesson",
+          "id": "kidsvn.danang-1"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsvn.danang-2"
+        }
+      ]
+    },
+    {
+      "id": "hoian",
+      "title": "Hội An: Lễ hội & đồ chơi",
+      "summary": "Lễ hội và đồ chơi: đèn lồng, bóng bay, trống, bánh kem…",
+      "steps": [
+        {
+          "kind": "lesson",
+          "id": "kidsvn.hoian-1"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsvn.hoian-2"
+        }
+      ]
+    },
+    {
+      "id": "nhatrang",
+      "title": "Nha Trang: Quần áo & đồ mang theo",
+      "summary": "Quần áo và đồ mang theo: mũ, kính, giày, ba lô…",
+      "steps": [
+        {
+          "kind": "lesson",
+          "id": "kidsvn.nhatrang-1"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsvn.nhatrang-2"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsvn.review-central"
+        }
+      ]
+    },
+    {
+      "id": "dalat",
+      "title": "Đà Lạt: Vườn rau",
+      "summary": "Rau quả: dâu tây, cà rốt, cà chua, nấm, ngô…",
+      "steps": [
+        {
+          "kind": "lesson",
+          "id": "kidsvn.dalat-1"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsvn.dalat-2"
+        }
+      ]
+    },
+    {
+      "id": "hcmc",
+      "title": "TP. Hồ Chí Minh: Phố & xe",
+      "summary": "Xe cộ và đồ dùng: xe buýt, xe máy, điện thoại, chìa khoá…",
+      "steps": [
+        {
+          "kind": "lesson",
+          "id": "kidsvn.hcmc-1"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsvn.hcmc-2"
+        }
+      ]
+    },
+    {
+      "id": "cantho",
+      "title": "Cần Thơ: Trái cây",
+      "summary": "Trái cây: chuối, xoài, dưa hấu, dừa, táo…",
+      "steps": [
+        {
+          "kind": "lesson",
+          "id": "kidsvn.cantho-1"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsvn.cantho-2"
+        }
+      ]
+    },
+    {
+      "id": "phuquoc",
+      "title": "Phú Quốc: Bữa ăn",
+      "summary": "Bữa ăn: cơm, mì, trứng, sữa, thìa, nĩa…",
+      "steps": [
+        {
+          "kind": "lesson",
+          "id": "parenting.mealtime"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsvn.phuquoc-1"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsvn.phuquoc-2"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsvn.review-south"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsvn.review-vietnam"
+        }
+      ]
+    },
+    {
+      "id": "colors",
+      "title": "Thêm màu sắc",
+      "summary": "Thêm màu: cam, tím, nâu, đen, trắng, vàng kim, bạc…",
+      "steps": [
+        {
+          "kind": "lesson",
+          "id": "kidsbasics.colors-1"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsbasics.colors-2"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsbasics.colors-review"
+        }
+      ]
+    },
+    {
+      "id": "numbers",
+      "title": "Số đến 100",
+      "summary": "Số 0 và số từ 11 đến 20, số 100.",
+      "steps": [
+        {
+          "kind": "lesson",
+          "id": "kidsbasics.numbers-1"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsbasics.numbers-2"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsbasics.numbers-review"
+        }
+      ]
+    },
+    {
+      "id": "shapes",
+      "title": "Các hình",
+      "summary": "Hình tròn, vuông, tam giác… và hình khối.",
+      "steps": [
+        {
+          "kind": "lesson",
+          "id": "kidsbasics.shapes-1"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsbasics.shapes-2"
+        },
+        {
+          "kind": "lesson",
+          "id": "kidsbasics.shapes-review"
+        }
+      ]
+    }
+  ]
+}

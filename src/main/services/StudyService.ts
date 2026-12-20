@@ -1,5 +1,7 @@
 import { createEmptyCard } from 'ts-fsrs'
 import { isPhraseId, makeCloze } from '@shared/cards'
+import { isPictureContentId, pickChoices, pictureIdOf } from '@shared/kids'
+import { PICTURE_WORDS } from '@shared/pictures'
 import type { SaveWordResult } from '@shared/schemas/dictionary'
 import type {
   SaveManyResult,
@@ -253,6 +255,8 @@ export class StudyService {
       }
     }
 
+    if (isPictureContentId(row.contentId)) return this.toPictureCard(row, base)
+
     const entry = dictionary.entryById(row.contentId)
     if (!entry) return null
     let direction = asCloze ? 'cloze' : toDirection(row.direction)
@@ -301,6 +305,55 @@ export class StudyService {
     }
   }
 
+  /**
+   * Thẻ hình của bé ('pic:<id>', hướng audio_picture — tạo ở bài học cùng phụ huynh / bản đồ thế giới): ôn như thẻ
+   * nhận diện (thấy từ + hình → chọn nghĩa). Giao diện ôn tự hiện hình qua pictureForWord(lemma).
+   * Lựa chọn nghĩa lấy từ các hình bé đã học (thiếu thì hình bất kỳ). null nếu hình không còn trong PICTURE_WORDS.
+   */
+  private toPictureCard(
+    row: SrsCardRow,
+    base: Pick<StudyCard, 'cardId' | 'context' | 'isNew' | 'intervals'>
+  ): StudyCard | null {
+    const pictureId = pictureIdOf(row.contentId)
+    const word = PICTURE_WORDS[pictureId]
+    if (!word) return null
+    let choices: string[] | null = null
+    let choiceAnswer: number | null = null
+    if (this.deps.settings.get('review.choices')) {
+      const learned = this.deps.vocab
+        .contentIdsByDirection(this.deps.profiles.activeId(), 'audio_picture')
+        .map(pictureIdOf)
+      const random = this.deps.random ?? Math.random
+      const options = [
+        ...new Set(pickChoices(pictureId, learned, 4, random).map((id) => PICTURE_WORDS[id]?.vi))
+      ].filter((vi): vi is string => !!vi)
+      if (options.length === 4 && options.includes(word.vi)) {
+        choices = options
+        choiceAnswer = options.indexOf(word.vi)
+      }
+    }
+    return {
+      ...base,
+      direction: 'en_vi',
+      lemma: word.en,
+      ipaUs: null,
+      ipaUk: null,
+      pos: [],
+      level: 'PA1_1',
+      vi: [word.vi],
+      viGenerated: false,
+      senses: [],
+      examples: [],
+      context: null,
+      cloze: null,
+      answers: [word.en],
+      hint: null,
+      isPhrase: false,
+      choices,
+      choiceAnswer
+    }
+  }
+
   /** 4 lựa chọn nghĩa (đã xáo) + chỉ số đáp án đúng; null nếu không dựng được (từ không có nghĩa / ít từ nhiễu) */
   private buildChoices(contentId: string): { choices: string[]; choiceAnswer: number } | null {
     const { dictionary, profiles } = this.deps
@@ -335,6 +388,16 @@ export class StudyService {
         vi: phrase?.vi ?? null,
         level: phrase?.level ?? null,
         isPhrase: true
+      }
+    }
+    if (isPictureContentId(row.contentId)) {
+      const word = PICTURE_WORDS[pictureIdOf(row.contentId)]
+      return {
+        ...common,
+        lemma: word?.en ?? pictureIdOf(row.contentId),
+        vi: word?.vi ?? null,
+        level: null,
+        isPhrase: false
       }
     }
     const entry = dictionary.entryById(row.contentId)

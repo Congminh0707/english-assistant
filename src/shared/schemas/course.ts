@@ -21,7 +21,9 @@ export const CourseFileSchema = z.object({
     icon: Text,
     levelFrom: LevelCode,
     levelTo: LevelCode,
-    order: z.number().int().min(1)
+    order: z.number().int().min(1),
+    /** Ai thấy khoá này: hồ sơ người lớn (`adult`), hồ sơ trẻ em (`child`) hoặc cả hai (`all`) */
+    audience: z.enum(['adult', 'child', 'all']).default('adult')
   }),
   units: z
     .array(

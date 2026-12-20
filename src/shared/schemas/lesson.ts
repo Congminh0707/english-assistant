@@ -21,7 +21,17 @@ export const LessonBlockSchema = z.discriminatedUnion('type', [
   z.object({
     type: z.literal('examples'),
     title: Text.optional(),
-    items: z.array(z.object({ en: Text, vi: Text, note: Text.optional() })).min(1)
+    items: z
+      .array(
+        z.object({
+          en: Text,
+          vi: Text,
+          note: Text.optional(),
+          /** Id hình minh hoạ (một id trong ALL_PICTURE_IDS), hiện cạnh câu */
+          picture: Text.optional()
+        })
+      )
+      .min(1)
   }),
   z.object({
     type: z.literal('table'),
@@ -43,7 +53,9 @@ export const LessonBlockSchema = z.discriminatedUnion('type', [
           /** Ghi chú ngắn (vd mẹo phát âm, từ ví dụ) */
           note: Text.optional(),
           /** Chuỗi đưa cho TTS đọc nếu khác `text` (vd chữ cái "A" đọc là "ay") */
-          say: Text.optional()
+          say: Text.optional(),
+          /** Id hình minh hoạ (một id trong ALL_PICTURE_IDS) thay cho hình suy ra từ `text` */
+          picture: Text.optional()
         })
       )
       .min(1)

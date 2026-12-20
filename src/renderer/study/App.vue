@@ -35,8 +35,11 @@ import SettingsPage from './components/SettingsPage.vue'
 import Onboarding from './components/Onboarding.vue'
 import ParentReport from './components/ParentReport.vue'
 import KidsApp from './kids/KidsApp.vue'
+import ParentGate from './kids/ParentGate.vue'
+import { needsParentGate } from './parentGate'
 import PetPage from './components/PetPage.vue'
 import TtsIndicator from '@renderer/shared/components/TtsIndicator.vue'
+import UiIcon from '@renderer/shared/components/UiIcon.vue'
 import EvolutionOverlay from './components/EvolutionOverlay.vue'
 import { useEvolution } from './useEvolution'
 import { isDark } from '@renderer/shared/theme'
@@ -52,18 +55,35 @@ const { evolution, dismiss: dismissEvolution } = useEvolution(computed(() => pet
 
 const page = ref<StudyPage>('home')
 const overview = ref<StudyOverview | null>(null)
-/** Hồ sơ đang dùng; hồ sơ trẻ em thấy giao diện của bé, phụ huynh vào bằng PIN (parentMode) */
+/**
+ * Hồ sơ đang dùng. Hồ sơ trẻ em mở thẳng giao diện Học tập (học cùng phụ huynh); giao diện của bé (KidsApp) chỉ mở
+ * bằng nút "Cho bé chơi" (kidsPlay), thoát ra bằng PIN. Trang Phụ huynh / Cài đặt hỏi PIN một lần mỗi phiên (parentUnlocked).
+ */
 const activeProfile = ref<ProfileInfo | null>(null)
-const parentMode = ref(false)
+const isChild = computed(() => !!activeProfile.value?.isChild)
+const kidsPlay = ref(false)
+const parentUnlocked = ref(false)
 let timeTimer = 0
-const kidsMode = computed(() => !!activeProfile.value?.isChild && !parentMode.value)
-// Đổi sang hồ sơ khác (hoặc hồ sơ người lớn) thì thoát chế độ phụ huynh, không còn nút "quay lại màn hình bé"
+const kidsMode = computed(() => isChild.value && kidsPlay.value)
+type GoTarget = {
+  next: StudyPage
+  start: { kind: LessonKind; id: string } | null
+  view: ListeningView
+}
+/** Cổng PIN đang mở và trang sẽ vào khi nhập đúng */
+const gate = ref<{ mode: 'enter' | 'set'; target: GoTarget } | null>(null)
+// Đổi sang hồ sơ khác (hoặc hồ sơ người lớn) thì quên PIN đã nhập và thoát giao diện của bé; đang ở trang chỉ dành
+// cho phụ huynh (hoặc trang Phụ huynh mà hồ sơ người lớn không có) thì về trang chủ
 watch(
   () => [activeProfile.value?.id, activeProfile.value?.isChild] as const,
   ([id], [prevId]) => {
-    if (id !== prevId || !activeProfile.value?.isChild) {
-      parentMode.value = false
-      if (page.value === 'parent') page.value = 'home'
+    if (id !== prevId || !isChild.value) {
+      kidsPlay.value = false
+      parentUnlocked.value = false
+      gate.value = null
+      if (page.value === 'parent' || needsParentGate(page.value, isChild.value, false)) {
+        page.value = 'home'
+      }
     }
   }
 )
@@ -112,6 +132,11 @@ function go(
   start: { kind: LessonKind; id: string } | null = null,
   view: ListeningView = 'lessons'
 ): void {
+  // Mọi đường tới trang Phụ huynh / Cài đặt (tab, bản đồ, study:open-page...) đều qua đây: hồ sơ trẻ em phải nhập PIN
+  if (needsParentGate(next, isChild.value, parentUnlocked.value)) {
+    void openParentGate({ next, start, view })
+    return
+  }
   // Đang làm dở một phiên thì hỏi trước; không có gì dở thì đi ngay (không await) để thứ tự gọi cũ không đổi
   if (isLeaveGuarded()) {
     void confirmLeave().then((ok) => {
@@ -135,8 +160,38 @@ function goNow(
   void refresh()
 }
 
-async function backToKid(): Promise<void> {
-  if (await confirmLeave()) parentMode.value = false
+/** Mở cổng PIN; hỏi lại mỗi lần vì PIN có thể vừa được đặt trong giao diện của bé. Chưa có PIN thì đặt PIN */
+async function openParentGate(target: GoTarget): Promise<void> {
+  // Bé đang ở giao diện của bé (vd main yêu cầu mở trang): không bật cổng chồng lên, KidsApp có ổ khoá riêng
+  if (kidsMode.value) return
+  let pinSet = true
+  try {
+    pinSet = (await invoke('parent:status')).pinSet
+  } catch (err) {
+    console.warn('[study] parent status failed', err)
+  }
+  gate.value = { mode: pinSet ? 'enter' : 'set', target }
+}
+
+function gateOk(): void {
+  const target = gate.value?.target
+  gate.value = null
+  parentUnlocked.value = true
+  if (target) go(target.next, target.start, target.view)
+}
+
+/** Bé ra giao diện của bé (không cần PIN); quay lại đây phải nhập PIN nên quên PIN đã nhập */
+async function letKidPlay(): Promise<void> {
+  if (!(await confirmLeave())) return
+  parentUnlocked.value = false
+  if (needsParentGate(page.value, isChild.value, false)) page.value = 'home'
+  kidsPlay.value = true
+}
+
+/** Phụ huynh nhập đúng PIN ở giao diện của bé: về giao diện Học tập, đã mở khoá trong phiên */
+function onKidsParent(): void {
+  kidsPlay.value = false
+  parentUnlocked.value = true
 }
 
 /** Xong màn hình chào: vào bài kiểm tra (tự bắt đầu) hoặc trang chủ */
@@ -228,7 +283,8 @@ onMounted(async () => {
   )
   window.addEventListener('focus', onFocus)
   window.addEventListener('keydown', onGlobalKey)
-  // Thời gian học (người lớn): báo định kỳ khi cửa sổ đang hiện và được chọn; trẻ em đếm riêng ở KidsApp
+  // Thời gian học (người lớn): báo định kỳ khi cửa sổ đang hiện và được chọn. Hồ sơ trẻ em không báo ở đây: thời gian
+  // học cùng phụ huynh trong giao diện Học tập không tính vào giới hạn phút/ngày của bé; KidsApp tự đếm khi bé chơi
   timeTimer = window.setInterval(() => {
     if (activeProfile.value?.isChild) return
     if (document.visibilityState !== 'visible' || !document.hasFocus()) return
@@ -248,7 +304,15 @@ onUnmounted(() => {
 
 <template>
   <div class="study modern">
-    <KidsApp v-if="kidsMode" class="kids-fill" @parent="parentMode = true" @changed="refresh" />
+    <KidsApp v-if="kidsMode" class="kids-fill" @parent="onKidsParent" @changed="refresh" />
+
+    <!-- Trang chủ của hồ sơ trẻ em: thanh nhỏ giữa đỉnh bản đồ (hai góc trên là HUD của bản đồ) -->
+    <p v-if="loaded && isChild && !kidsMode && page === 'home'" class="parent-banner home-banner">
+      <span class="home-banner-text">{{ t('study.parent.banner') }}</span>
+      <button type="button" class="btn btn--sm" @click="letKidPlay">
+        <UiIcon name="play" /> {{ t('study.parent.letKidPlay') }}
+      </button>
+    </p>
 
     <VillageMap
       v-if="loaded && !kidsMode && page === 'home'"
@@ -278,10 +342,10 @@ onUnmounted(() => {
       @home="go('home')"
       @go="go"
     >
-      <p v-if="parentMode" class="parent-banner">
+      <p v-if="isChild" class="parent-banner">
         {{ t('study.parent.banner') }}
-        <button type="button" class="btn btn--sm" @click="backToKid">
-          {{ t('study.parent.backToKid') }}
+        <button type="button" class="btn btn--sm" @click="letKidPlay">
+          <UiIcon name="play" /> {{ t('study.parent.letKidPlay') }}
         </button>
       </p>
       <ParentReport v-if="page === 'parent'" />
@@ -333,6 +397,7 @@ onUnmounted(() => {
     <QuickSearch v-if="searching && !kidsMode" @close="searching = false" @words="openWords" />
     <TtsIndicator />
     <LeaveConfirm v-if="leavePrompt" />
+    <ParentGate v-if="gate" :mode="gate.mode" @ok="gateOk" @close="gate = null" />
 
     <EvolutionOverlay
       v-if="loaded && evolution"
@@ -364,6 +429,27 @@ onUnmounted(() => {
   background: var(--c-warning-soft);
   color: var(--c-warning);
   font-weight: 600;
+}
+.home-banner {
+  position: fixed;
+  top: var(--sp-4);
+  left: 50%;
+  z-index: 3;
+  margin: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+/* Cửa sổ hẹp (mặc định 900px): giữa đỉnh không đủ chỗ giữa hai cụm HUD → nằm dưới cụm trái, chỉ còn nút */
+@media (max-width: 1080px) {
+  .home-banner {
+    top: calc(var(--sp-4) + 44px);
+    left: var(--sp-5);
+    transform: none;
+    padding: var(--sp-1);
+  }
+  .home-banner-text {
+    display: none;
+  }
 }
 .study {
   display: flex;

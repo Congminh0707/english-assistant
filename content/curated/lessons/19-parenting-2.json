@@ -1,0 +1,820 @@
+{
+  "license": "proprietary-own",
+  "unit": {
+    "id": "parenting2",
+    "title": "Học cùng con (2)",
+    "summary": "Thêm câu bố mẹ nói với con: trò chơi vận động \"Simon says\", trò đoán \"I spy\", buổi sáng, sau giờ học và động viên con.",
+    "icon": "🧩",
+    "order": 19
+  },
+  "lessons": [
+    {
+      "id": "parenting2.simon-says",
+      "title": "Trò chơi \"Simon says\"",
+      "summary": "Simon says jump!, Clap your hands, Touch your nose, Stop! — trò chơi vận động giữa buổi học.",
+      "level": "PA1_2",
+      "minutes": 12,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Khi nào dùng:** khi bé ngồi lâu đã mỏi, cần vận động 2–3 phút giữa buổi học.\n\n**Luật chơi:** bố mẹ nói `Simon says jump!` thì bé nhảy. Nếu bố mẹ chỉ nói `Jump!` (không có `Simon says`) thì bé phải đứng yên.\n\n- Lúc đầu chỉ chơi phần làm theo, chưa cần luật bẫy.\n- Bố mẹ vừa nói vừa làm động tác mẫu cùng bé.\n- Bé 4–5 tuổi: không loại ai. Bé làm sai thì cả hai cùng cười rồi chơi tiếp."
+        },
+        {
+          "type": "examples",
+          "title": "Câu nói với con",
+          "items": [
+            {
+              "en": "Simon says jump!",
+              "vi": "Simon bảo nhảy lên!",
+              "note": "Câu mở đầu của mỗi lệnh. `Simon` là tên một người; có thể đổi thành `Mommy says` hoặc `Daddy says`."
+            },
+            {
+              "en": "Clap your hands.",
+              "vi": "Vỗ tay nào.",
+              "note": "`hands` có **s** vì hai bàn tay. Có thể thêm số lần: `Clap two times.`",
+              "picture": "hand"
+            },
+            {
+              "en": "Touch your nose.",
+              "vi": "Chạm vào mũi nào.",
+              "note": "Đổi `nose` thành bộ phận khác: `ear`, `head`, `knee`.",
+              "picture": "nose"
+            },
+            {
+              "en": "Stop!",
+              "vi": "Dừng lại!",
+              "note": "Nói to, rõ, kèm giơ bàn tay ra phía trước."
+            },
+            {
+              "en": "Let's play again!",
+              "vi": "Mình chơi lại nào!",
+              "note": "Bé hay đòi `Again!` (nữa đi!). Bố mẹ đáp: `Okay, one more time!`"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "Người Việt hay nói `Touch you nose` hoặc `Touch the nose`. Nói đúng: `Touch your nose.` (`your` = của con). Cũng đừng quên **s** trong `Clap your hands`, và đọc rõ âm cuối /z/ của `hands`."
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "Let's play Simon Says!",
+              "vi": "Mình chơi Simon says nào!"
+            },
+            {
+              "speaker": "B",
+              "en": "Yay!",
+              "vi": "Hoan hô!"
+            },
+            {
+              "speaker": "A",
+              "en": "Simon says jump!",
+              "vi": "Simon bảo nhảy lên!"
+            },
+            {
+              "speaker": "B",
+              "en": "Jump, jump!",
+              "vi": "Nhảy, nhảy!"
+            },
+            {
+              "speaker": "A",
+              "en": "Simon says touch your nose.",
+              "vi": "Simon bảo chạm vào mũi."
+            },
+            {
+              "speaker": "B",
+              "en": "Done!",
+              "vi": "Xong rồi ạ!"
+            },
+            {
+              "speaker": "A",
+              "en": "Clap your hands!",
+              "vi": "Vỗ tay nào!"
+            },
+            {
+              "speaker": "B",
+              "en": "No! You didn't say Simon says!",
+              "vi": "Không! Bố mẹ chưa nói Simon says!"
+            },
+            {
+              "speaker": "A",
+              "en": "You're right! Good listening!",
+              "vi": "Con nói đúng! Con nghe giỏi lắm!"
+            },
+            {
+              "speaker": "B",
+              "en": "Again!",
+              "vi": "Nữa đi!"
+            },
+            {
+              "speaker": "A",
+              "en": "Okay, one more time!",
+              "vi": "Được, chơi thêm lần nữa!"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "listen",
+          "say": "Clap your hands.",
+          "prompt": "Câu này nghĩa là gì?",
+          "choices": [
+            "Giơ tay lên nào.",
+            "Vỗ tay nào.",
+            "Rửa tay nào."
+          ],
+          "answer": 1
+        },
+        {
+          "type": "picture",
+          "word": "Touch your ear.",
+          "listen": true,
+          "choices": [
+            "nose",
+            "hand",
+            "ear"
+          ],
+          "answer": 2,
+          "explain": "Bé nghe và chọn đúng bộ phận được nhắc tới."
+        },
+        {
+          "type": "picture",
+          "word": "Clap your hands.",
+          "listen": true,
+          "choices": [
+            "hand",
+            "foot",
+            "head"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép câu tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "Jump!",
+              "right": "Nhảy lên!"
+            },
+            {
+              "left": "Stop!",
+              "right": "Dừng lại!"
+            },
+            {
+              "left": "Clap your hands.",
+              "right": "Vỗ tay nào."
+            },
+            {
+              "left": "Again!",
+              "right": "Nữa đi!"
+            }
+          ]
+        },
+        {
+          "type": "listen",
+          "say": "Simon says jump!",
+          "prompt": "Nghe lệnh này, bé phải làm gì?",
+          "choices": [
+            "Ngồi xuống",
+            "Đứng yên",
+            "Nhảy lên"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "listen",
+          "say": "Jump!",
+          "prompt": "Bố mẹ không nói `Simon says`. Theo luật chơi, bé phải làm gì?",
+          "choices": [
+            "Đứng yên, không nhảy",
+            "Nhảy lên thật là cao nhé",
+            "Vỗ tay hai cái thật to"
+          ],
+          "answer": 0,
+          "explain": "Lệnh không có `Simon says` là lệnh bẫy: bé đứng yên."
+        },
+        {
+          "type": "order",
+          "hint": "Chạm vào mũi nào.",
+          "answer": "Touch your nose."
+        },
+        {
+          "type": "speak",
+          "say": "Simon says clap your hands.",
+          "prompt": "Nói theo câu mẫu"
+        },
+        {
+          "type": "respond",
+          "question": "What games do you play with your child?",
+          "vi": "Bạn chơi những trò gì với con?",
+          "minWords": 5,
+          "sample": "I play Simon Says and hide and seek with my child.",
+          "explain": "Bạn tự trả lời bằng giọng nói (như khi bé trả lời). Nghe câu mẫu, rồi hỏi con đúng câu này trong buổi học."
+        }
+      ]
+    },
+    {
+      "id": "parenting2.i-spy",
+      "title": "Trò chơi đoán: \"I spy…\"",
+      "summary": "I spy with my little eye…, Is it a…?, Yes, it is. / No, it isn't. — trò chơi đoán đồ vật.",
+      "level": "A1_1",
+      "minutes": 13,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Khi nào dùng:** cuối buổi học, khi ngồi trên xe, khi chờ đồ ăn. Bố mẹ chọn một thứ cả hai đều nhìn thấy, nói gợi ý; bé đoán bằng câu hỏi `Is it a …?`.\n\n- Mở đầu: `I spy with my little eye something red.` (Bố mẹ thấy một thứ màu đỏ.)\n- Bé đoán: `Is it a ball?`\n- Trả lời: `Yes, it is!` hoặc `No, it isn't.`\n- Bé chưa biết màu thì gợi ý bằng chỗ: `It's on the table.` (Nó ở trên bàn.)"
+        },
+        {
+          "type": "examples",
+          "title": "Câu nói với con",
+          "items": [
+            {
+              "en": "I spy with my little eye something red.",
+              "vi": "Bố mẹ nhìn thấy một thứ màu đỏ.",
+              "note": "Câu mở đầu cố định của trò chơi. `spy` = nhìn thấy (như thám tử), `little eye` = con mắt nhỏ.",
+              "picture": "red"
+            },
+            {
+              "en": "Is it a ball?",
+              "vi": "Có phải quả bóng không?",
+              "note": "Câu đoán: `Is it a` + tên đồ vật. Trước nguyên âm dùng `an`: `Is it an apple?`",
+              "picture": "ball"
+            },
+            {
+              "en": "Yes, it is!",
+              "vi": "Đúng rồi!",
+              "note": "Trả lời ngắn khi bé đoán đúng."
+            },
+            {
+              "en": "No, it isn't. Try again!",
+              "vi": "Không phải. Con đoán lại đi!",
+              "note": "`isn't` = `is not`."
+            },
+            {
+              "en": "What color is it?",
+              "vi": "Nó màu gì?",
+              "note": "Bé cũng có thể hỏi lại câu này để xin thêm gợi ý."
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "Người Việt hay trả lời `Yes, it's.` Câu này sai: khi trả lời ngắn phải nói đủ `Yes, it is.` Còn phủ định thì rút gọn được: `No, it isn't.` Câu hỏi cũng đừng bỏ `a`: nói `Is it a cat?`, không nói `Is it cat?`."
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "I spy with my little eye something yellow.",
+              "vi": "Bố mẹ nhìn thấy một thứ màu vàng."
+            },
+            {
+              "speaker": "B",
+              "en": "Is it a banana?",
+              "vi": "Có phải quả chuối không?"
+            },
+            {
+              "speaker": "A",
+              "en": "No, it isn't. Try again!",
+              "vi": "Không phải. Con đoán lại đi!"
+            },
+            {
+              "speaker": "B",
+              "en": "Is it a lemon?",
+              "vi": "Có phải quả chanh vàng không?"
+            },
+            {
+              "speaker": "A",
+              "en": "Yes, it is! Well done!",
+              "vi": "Đúng rồi! Giỏi lắm!"
+            },
+            {
+              "speaker": "B",
+              "en": "My turn! I spy something green.",
+              "vi": "Đến lượt con! Con thấy một thứ màu xanh lá."
+            },
+            {
+              "speaker": "A",
+              "en": "Is it a tree?",
+              "vi": "Có phải cái cây không?"
+            },
+            {
+              "speaker": "B",
+              "en": "Yes, it is!",
+              "vi": "Đúng rồi!"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "listen",
+          "say": "Is it a ball?",
+          "prompt": "Câu này nghĩa là gì?",
+          "choices": [
+            "Quả bóng ở đâu rồi?",
+            "Con thích quả bóng không?",
+            "Có phải quả bóng không?"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "listen",
+          "say": "No, it isn't. Try again!",
+          "prompt": "Câu này nghĩa là gì?",
+          "choices": [
+            "Không phải. Con đoán lại đi!",
+            "Đúng rồi! Con đoán giỏi quá!",
+            "Hết giờ rồi. Mình nghỉ nhé!"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "picture",
+          "word": "I spy with my little eye something red.",
+          "listen": true,
+          "choices": [
+            "banana",
+            "apple",
+            "broccoli"
+          ],
+          "answer": 1,
+          "explain": "Bé nghe `red` (màu đỏ) và chọn quả táo."
+        },
+        {
+          "type": "picture",
+          "word": "Is it a frog? Yes, it is!",
+          "listen": true,
+          "choices": [
+            "pig",
+            "sun",
+            "frog"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép câu tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "Yes, it is.",
+              "right": "Đúng rồi."
+            },
+            {
+              "left": "No, it isn't.",
+              "right": "Không phải."
+            },
+            {
+              "left": "Is it a cat?",
+              "right": "Có phải con mèo không?"
+            },
+            {
+              "left": "What color is it?",
+              "right": "Nó màu gì?"
+            }
+          ]
+        },
+        {
+          "type": "gap",
+          "prompt": "Is it ___ apple?",
+          "answers": [
+            "an"
+          ],
+          "choices": [
+            "a",
+            "an"
+          ],
+          "explain": "`apple` bắt đầu bằng nguyên âm nên dùng `an`."
+        },
+        {
+          "type": "order",
+          "hint": "Nó màu gì?",
+          "answer": "What color is it?"
+        },
+        {
+          "type": "speak",
+          "say": "I spy with my little eye something blue.",
+          "prompt": "Nói theo câu mẫu"
+        },
+        {
+          "type": "respond",
+          "question": "What can you see in your room?",
+          "vi": "Bạn nhìn thấy gì trong phòng mình?",
+          "minWords": 5,
+          "sample": "I can see a bed, a lamp and a clock.",
+          "explain": "Bạn tự trả lời bằng giọng nói (như khi bé trả lời). Nghe câu mẫu, rồi hỏi con đúng câu này trong buổi học."
+        }
+      ]
+    },
+    {
+      "id": "parenting2.morning",
+      "title": "Buổi sáng",
+      "summary": "Wake up!, Brush your teeth, Get dressed, Eat your breakfast, Hurry up! — nói tiếng Anh mỗi sáng.",
+      "level": "A1_1",
+      "minutes": 13,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Khi nào dùng:** mỗi sáng, từ lúc gọi bé dậy tới lúc ra khỏi nhà. Việc buổi sáng lặp lại mỗi ngày, nên bé nghe cùng một câu nhiều lần và nhớ rất nhanh.\n\n- Gọi dậy: `Wake up, sleepyhead!`\n- Việc cần làm: `Brush your teeth.`, `Get dressed.`, `Eat your breakfast.`\n- Khi trễ giờ: `Hurry up, please!`, `Where are your shoes?`\n- Mỗi sáng chỉ cần chọn 2–3 câu, đừng nói hết một lúc."
+        },
+        {
+          "type": "examples",
+          "title": "Câu nói với con",
+          "items": [
+            {
+              "en": "Wake up, sleepyhead!",
+              "vi": "Dậy thôi nào, con sâu ngủ!",
+              "note": "`sleepyhead` là cách gọi yêu bé còn ngái ngủ."
+            },
+            {
+              "en": "Brush your teeth, please.",
+              "vi": "Con đánh răng đi nào.",
+              "note": "`teeth` là số nhiều của `tooth` (cái răng).",
+              "picture": "toothbrush"
+            },
+            {
+              "en": "Get dressed.",
+              "vi": "Con thay quần áo đi.",
+              "note": "Có thể nói cụ thể hơn: `Put on your T-shirt.`",
+              "picture": "tshirt"
+            },
+            {
+              "en": "Eat your breakfast.",
+              "vi": "Con ăn sáng đi.",
+              "note": "`breakfast` = bữa sáng, `lunch` = bữa trưa, `dinner` = bữa tối.",
+              "picture": "egg"
+            },
+            {
+              "en": "Hurry up! Where are your shoes?",
+              "vi": "Nhanh lên con! Giày của con đâu rồi?",
+              "note": "`shoes` là số nhiều nên dùng `are`.",
+              "picture": "shoe"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "Người Việt hay nói `Where is your shoes?`. Vì `shoes` là số nhiều nên phải dùng `are`: `Where are your shoes?`. Một chiếc thì nói `Where is your shoe?`. Tương tự: `Where are your socks?`. Nhớ đọc rõ âm cuối của `shoes` (/z/) và `socks` (/s/)."
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "Good morning! Wake up, sleepyhead!",
+              "vi": "Chào buổi sáng! Dậy thôi nào, con sâu ngủ!"
+            },
+            {
+              "speaker": "B",
+              "en": "Five more minutes…",
+              "vi": "Thêm năm phút nữa ạ…"
+            },
+            {
+              "speaker": "A",
+              "en": "No, it's time for school. Brush your teeth, please.",
+              "vi": "Không được, đến giờ đi học rồi. Con đánh răng đi nào."
+            },
+            {
+              "speaker": "B",
+              "en": "Okay.",
+              "vi": "Vâng ạ."
+            },
+            {
+              "speaker": "A",
+              "en": "Now get dressed and eat your breakfast.",
+              "vi": "Giờ con thay quần áo rồi ăn sáng nhé."
+            },
+            {
+              "speaker": "B",
+              "en": "Done!",
+              "vi": "Xong rồi ạ!"
+            },
+            {
+              "speaker": "A",
+              "en": "Great! Hurry up! Where are your shoes?",
+              "vi": "Giỏi lắm! Nhanh lên! Giày của con đâu rồi?"
+            },
+            {
+              "speaker": "B",
+              "en": "Here they are!",
+              "vi": "Đây rồi ạ!"
+            },
+            {
+              "speaker": "A",
+              "en": "Let's go!",
+              "vi": "Mình đi thôi!"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "listen",
+          "say": "Get dressed.",
+          "prompt": "Câu này nghĩa là gì?",
+          "choices": [
+            "Con đi ngủ đi.",
+            "Con rửa mặt đi.",
+            "Con thay đồ đi."
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "Brush your teeth, please.",
+          "listen": true,
+          "choices": [
+            "spoon",
+            "toothbrush",
+            "towel"
+          ],
+          "answer": 1,
+          "explain": "Bé nghe `brush your teeth` và chọn bàn chải đánh răng."
+        },
+        {
+          "type": "picture",
+          "word": "Where are your shoes?",
+          "listen": true,
+          "choices": [
+            "shoe",
+            "hat",
+            "socks"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "listen",
+          "say": "Hurry up, please!",
+          "prompt": "Câu này nghĩa là gì?",
+          "choices": [
+            "Nhanh lên con!",
+            "Từ từ thôi con!",
+            "Đợi bố mẹ nhé!"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép câu tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "Wake up!",
+              "right": "Dậy thôi!"
+            },
+            {
+              "left": "Get dressed.",
+              "right": "Thay quần áo đi."
+            },
+            {
+              "left": "Eat your breakfast.",
+              "right": "Ăn sáng đi."
+            },
+            {
+              "left": "Hurry up!",
+              "right": "Nhanh lên!"
+            }
+          ]
+        },
+        {
+          "type": "gap",
+          "prompt": "Where ___ your shoes?",
+          "answers": [
+            "are"
+          ],
+          "choices": [
+            "is",
+            "are",
+            "am"
+          ],
+          "explain": "`shoes` là số nhiều nên dùng `are`."
+        },
+        {
+          "type": "order",
+          "hint": "Con ăn sáng đi.",
+          "answer": "Eat your breakfast."
+        },
+        {
+          "type": "speak",
+          "say": "Wake up, sleepyhead!",
+          "prompt": "Nói theo câu mẫu"
+        },
+        {
+          "type": "respond",
+          "question": "What do you eat for breakfast?",
+          "vi": "Bạn ăn gì vào bữa sáng?",
+          "minWords": 5,
+          "sample": "I usually eat bread and eggs for breakfast.",
+          "explain": "Bạn tự trả lời bằng giọng nói (như khi bé trả lời). Nghe câu mẫu, rồi hỏi con đúng câu này trong buổi học."
+        }
+      ]
+    },
+    {
+      "id": "parenting2.after-school",
+      "title": "Sau giờ học và động viên con",
+      "summary": "How was school?, What did you learn today?, I'm proud of you, It's okay. Try again, Take a deep breath.",
+      "level": "A1_2",
+      "minutes": 14,
+      "blocks": [
+        {
+          "type": "text",
+          "md": "**Khi nào dùng:** khi đón con hoặc khi con vừa về nhà; và khi con gặp việc khó, buồn hay tức giận.\n\n- Hỏi chuyện ở trường: `How was school?`, `What did you learn today?`\n- Khen sự cố gắng: `I'm proud of you.`\n- Khi con làm sai hoặc thua: `It's okay. Try again.`\n- Khi con khóc hay giận: `Take a deep breath.` rồi thở cùng con."
+        },
+        {
+          "type": "examples",
+          "title": "Câu nói với con",
+          "items": [
+            {
+              "en": "How was school?",
+              "vi": "Hôm nay ở trường thế nào con?",
+              "note": "Hỏi ngay khi đón con. Bé có thể trả lời `Good!` hoặc `Fun!`",
+              "picture": "school"
+            },
+            {
+              "en": "What did you learn today?",
+              "vi": "Hôm nay con học được gì?",
+              "note": "Sau `did` dùng động từ nguyên mẫu: `learn`."
+            },
+            {
+              "en": "I'm proud of you.",
+              "vi": "Bố mẹ tự hào về con.",
+              "note": "Nói khi con cố gắng, không chỉ khi con được điểm cao."
+            },
+            {
+              "en": "It's okay. Try again.",
+              "vi": "Không sao đâu. Con thử lại nhé.",
+              "note": "Nói nhẹ nhàng khi con làm sai hoặc làm hỏng việc gì đó."
+            },
+            {
+              "en": "Take a deep breath.",
+              "vi": "Con hít một hơi thật sâu nào.",
+              "note": "Thở cùng con: hít vào đếm 1–2–3, rồi thở ra thật chậm."
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "md": "Người Việt hay hỏi `What did you learned today?`. Sau `did` động từ giữ nguyên mẫu: `What did you learn today?`. Khi khen thì nói `I'm proud of you` (tự hào **về** con = `of`), không nói `proud with you`."
+        },
+        {
+          "type": "audio",
+          "title": "Hội thoại mẫu: bố mẹ (A) và bé (B)",
+          "lines": [
+            {
+              "speaker": "A",
+              "en": "Hi, sweetie! How was school?",
+              "vi": "Chào con yêu! Hôm nay ở trường thế nào?"
+            },
+            {
+              "speaker": "B",
+              "en": "Not good.",
+              "vi": "Không tốt ạ."
+            },
+            {
+              "speaker": "A",
+              "en": "Oh no. What happened?",
+              "vi": "Ôi. Có chuyện gì thế con?"
+            },
+            {
+              "speaker": "B",
+              "en": "I can't draw a cat.",
+              "vi": "Con không vẽ được con mèo."
+            },
+            {
+              "speaker": "A",
+              "en": "It's okay. Take a deep breath.",
+              "vi": "Không sao đâu. Con hít một hơi thật sâu nào."
+            },
+            {
+              "speaker": "B",
+              "en": "Okay…",
+              "vi": "Vâng…"
+            },
+            {
+              "speaker": "A",
+              "en": "Let's try again together.",
+              "vi": "Mình cùng thử lại nhé."
+            },
+            {
+              "speaker": "B",
+              "en": "Look! A cat!",
+              "vi": "Nhìn này! Con mèo!"
+            },
+            {
+              "speaker": "A",
+              "en": "Wow! I'm proud of you!",
+              "vi": "Ồ! Bố mẹ tự hào về con!"
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "type": "listen",
+          "say": "How was school?",
+          "prompt": "Câu này nghĩa là gì?",
+          "choices": [
+            "Con học trường nào thế?",
+            "Ở trường thế nào con?",
+            "Trường con có xa không?"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "listen",
+          "say": "Take a deep breath.",
+          "prompt": "Câu này nghĩa là gì?",
+          "choices": [
+            "Con uống nước đi nào.",
+            "Con đi nghỉ một lát đi.",
+            "Con hít thật sâu nào."
+          ],
+          "answer": 2
+        },
+        {
+          "type": "picture",
+          "word": "How was school?",
+          "listen": true,
+          "choices": [
+            "park",
+            "hospital",
+            "school"
+          ],
+          "answer": 2,
+          "explain": "Bé nghe `school` và chọn hình trường học."
+        },
+        {
+          "type": "match",
+          "prompt": "Ghép câu tiếng Anh với nghĩa",
+          "pairs": [
+            {
+              "left": "I'm proud of you.",
+              "right": "Bố mẹ tự hào về con."
+            },
+            {
+              "left": "It's okay.",
+              "right": "Không sao đâu."
+            },
+            {
+              "left": "Try again.",
+              "right": "Thử lại nhé."
+            },
+            {
+              "left": "How was school?",
+              "right": "Ở trường thế nào?"
+            }
+          ]
+        },
+        {
+          "type": "gap",
+          "prompt": "What did you ___ today?",
+          "answers": [
+            "learn"
+          ],
+          "choices": [
+            "learn",
+            "learned",
+            "learns"
+          ],
+          "explain": "Sau `did` dùng động từ nguyên mẫu."
+        },
+        {
+          "type": "order",
+          "hint": "Bố mẹ tự hào về con.",
+          "answer": "I'm proud of you."
+        },
+        {
+          "type": "listen",
+          "say": "It's okay. Try again.",
+          "prompt": "Bố mẹ nói câu này khi nào?",
+          "choices": [
+            "Khi con làm sai một việc",
+            "Khi con thấy đói bụng quá",
+            "Khi đã đến giờ đi học rồi"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "speak",
+          "say": "I'm proud of you.",
+          "prompt": "Nói theo câu mẫu"
+        },
+        {
+          "type": "respond",
+          "question": "How was your day today?",
+          "vi": "Hôm nay của bạn thế nào?",
+          "minWords": 6,
+          "sample": "My day was good. I worked, and then I played with my child.",
+          "explain": "Bạn tự trả lời bằng giọng nói (như khi bé trả lời). Nghe câu mẫu, rồi hỏi con đúng câu này trong buổi học."
+        }
+      ]
+    }
+  ]
+}

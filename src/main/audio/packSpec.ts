@@ -18,7 +18,14 @@ const BASE: AudioPackPart = {
 }
 
 /** Gói bổ sung đã phát hành, cũ → mới. Thêm mục mới ở cuối: `{ version, url: packUrl(version), size, sha256 }` */
-const ADDONS: AudioPackPart[] = []
+const ADDONS: AudioPackPart[] = [
+  {
+    version: '1.9.1',
+    url: packUrl('1.9.1'),
+    size: 9217,
+    sha256: '6124975131e5c2079111ee22675d26ca5e40ca850fcd30c33f97d5c41416266e'
+  }
+]
 
 export const LISTENING_AUDIO_PACK: AudioPackSpec = {
   id: LISTENING_PACK_ID,

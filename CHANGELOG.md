@@ -2,6 +2,15 @@
 
 Mỗi lần phát hành ghi một mục (tiếng Việt). `scripts/release/check-version.mjs` yêu cầu mục cho phiên bản mới nếu file này tồn tại.
 
+## 2.8.0 — 2026-12-21
+
+- Bảng "Câu nói với con": khi học cùng bé, bấm nút cạnh "Cho bé chơi" để mở 40 câu tiếng Anh thường dùng (khen con, hướng dẫn, hỏi, động viên…), bấm một câu để nghe rồi nói lại với bé
+- Bài cho bố mẹ có nhãn "Bài cho bố mẹ"; khoá "Tiếng Anh cùng con" hiện ở cả hồ sơ bé và đứng thứ 2 ở hồ sơ người lớn
+- Ôn thẻ hình của bé đổi sang "nghe rồi chạm vào hình đúng"; thẻ hình luôn hiện đúng hình (màu cam không còn hiện quả cam)
+- Bé học xong các khoá của bé thì chờ bố mẹ nhập PIN mới học tiếp Tiếng Anh nền tảng (A1); bé đã học A1 từ trước thì không bị chặn
+- Kho bài của hồ sơ người lớn không còn lẫn các chương của bé
+- Gói âm thanh cập nhật theo phần: từ nay chỉ tải phần mới (lần này 9 KB) thay vì tải lại cả gói 360 MB
+
 ## 2.7.1 — 2026-12-21
 
 - Sửa hồ sơ trẻ em: trang Lộ trình và lộ trình hằng ngày bắt đầu từ khoá đầu tiên của bé, không còn bị chọn sẵn khoá Tiếng Anh nền tảng (A1) khi bé từng học dở bài ở khoá đó; các khoá của bé đi lần lượt, hết thì sang khoá kế

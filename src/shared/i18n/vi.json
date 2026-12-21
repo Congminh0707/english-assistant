@@ -657,12 +657,16 @@
       "typeHere": "Gõ đáp án…",
       "typeEnglish": "Gõ từ tiếng Anh có nghĩa này:",
       "typeWhatYouHear": "Nghe và gõ lại từ bạn nghe được:",
+      "tapPicture": "Nghe rồi chạm vào hình đúng:",
+      "listenAgain": "Nghe lại",
+      "pictureOption": "Hình {n}",
       "fillBlank": "Điền từ còn thiếu vào chỗ trống:",
       "kind": {
         "en_vi": "Nhận diện",
         "vi_en": "Việt → Anh",
         "audio_en": "Nghe – gõ",
-        "cloze": "Điền từ"
+        "cloze": "Điền từ",
+        "picture": "Nghe – chọn hình"
       },
       "result": {
         "correct": "Chính xác! ✓",
@@ -674,6 +678,7 @@
       "hearSentence": "Nghe câu",
       "moreHint": "Gợi ý thêm 1 chữ",
       "hintChoice": "Chọn nghĩa đúng (phím 1–4) · Enter: xem đáp án · R: nói to",
+      "hintPicture": "Chạm hình đúng (phím 1–4) · R: nói to · Z: hoàn tác",
       "hintType": "Gõ đáp án rồi Enter · Enter tiếp: chấm mức gợi ý · Z: hoàn tác",
       "hintFlip": "Enter: xem đáp án · R: nói to · Z: hoàn tác",
       "hintRate": "Tự chấm mức nhớ: 1 Quên · 2 Khó · 3 Được · 4 Dễ — Enter: chọn mức gợi ý · Z: hoàn tác",

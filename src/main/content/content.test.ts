@@ -9,7 +9,6 @@ import { CONTENT_DB_SCHEMA } from '../../../scripts/content/build/schema'
 import { normalizeQuery } from '@shared/schemas/dictionary'
 import { LessonCompleteInputSchema } from '@shared/schemas/lesson'
 import type { PlacementResult } from '@shared/schemas/placement'
-import { pictureForWord } from '@shared/pictures'
 import { StudyNextSchema } from '@shared/schemas/study'
 import type { Exercise, PracticeAnswer, PracticeSummary } from '@shared/schemas/practice'
 import { FakeClock } from '../core/Clock'
@@ -2253,7 +2252,7 @@ describe('Bài học cùng phụ huynh: hình ở khối sounds thành thẻ ôn
     expect(review?.count).toBeGreaterThan(0)
     const next = StudyNextSchema.parse(c.study.next())
     expect(next.card?.direction).toBe('en_vi')
-    expect(expected()).toContain(`pic:${pictureForWord(next.card!.lemma)}`)
+    expect(expected()).toContain(`pic:${next.card!.pictureId}`)
   })
 
   it('điểm dưới 70% không tạo thẻ', () => {
@@ -2269,5 +2268,45 @@ describe('Bài học cùng phụ huynh: hình ở khối sounds thành thẻ ôn
     expect(result.savedWords ?? 0).toBe(0)
     expect(picCards()).toEqual([])
     expect(c.srs.dueCount()).toBe(before)
+  })
+})
+
+describe('Thẻ hình của bé trong phiên ôn: nghe → chạm hình, hình cùng từ, đặt lại', () => {
+  const asChild = (): string => {
+    const kid = c.profiles.create({ name: 'Bé', track: 'primary', isChild: true })
+    c.profiles.switchTo(kid.id)
+    legacyReview(c)
+    return kid.id
+  }
+
+  it('thẻ pic:orangecolor mang đúng id hình (không phải quả cam) và lựa chọn hình không trùng, không có hình cùng từ', () => {
+    const kid = asChild()
+    const now = c.clock.now()
+    c.kids.introducePicture(kid, 'orange', now)
+    c.kids.introducePicture(kid, 'orangecolor', now)
+    c.study.setSuspended('pic:orange', true) // quả cam đã học nhưng không đến hạn → chỉ còn thẻ màu cam
+    for (let i = 0; i < 20; i++) {
+      const card = StudyNextSchema.parse(c.study.next()).card!
+      expect(card.pictureId).toBe('orangecolor')
+      expect(card.lemma).toBe('orange')
+      const choices = card.pictureChoices!
+      expect(choices).toHaveLength(4)
+      expect(choices).toContain('orangecolor')
+      expect(new Set(choices).size).toBe(choices.length)
+      expect(choices).not.toContain('orange') // nghe "orange" không phân biệt được với màu cam
+    }
+  })
+
+  it('đặt lại thẻ hình: về "mới", trả true, thẻ vẫn còn trong phiên ôn', () => {
+    const kid = asChild()
+    c.kids.introducePicture(kid, 'dog', c.clock.now())
+    const card = c.study.next().card!
+    c.study.rate(card.cardId, 4, 1000)
+    expect(c.study.next().card).toBeNull()
+
+    expect(c.study.resetWord('pic:dog')).toBe(true)
+    const again = c.study.next().card
+    expect(again).toMatchObject({ cardId: card.cardId, isNew: true, pictureId: 'dog' })
+    expect(c.study.resetWord('pic:cat')).toBe(false) // chưa có thẻ
   })
 })

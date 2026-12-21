@@ -153,12 +153,16 @@ export class StudyService {
     return vocab.setSuspended(profiles.activeId(), contentId, suspended, clock.now())
   }
 
-  /** Đặt lại tiến độ của từ: thẻ gốc về "mới", các thẻ phụ bị gỡ (sẽ tạo lại khi từ thuộc lần nữa) */
+  /**
+   * Đặt lại tiến độ của từ: thẻ gốc về "mới", các thẻ phụ bị gỡ (sẽ tạo lại khi từ thuộc lần nữa).
+   * Thẻ hình của bé ('pic:<id>') chỉ có một thẻ audio_picture: đặt lại thẻ đó, không gỡ gì thêm.
+   */
   resetWord(contentId: string): boolean {
     const { vocab, profiles, clock, transaction } = this.deps
+    const picture = isPictureContentId(contentId)
     return transaction(() => {
       const profileId = profiles.activeId()
-      const row = vocab.findCardByContent(profileId, contentId, 'en_vi')
+      const row = vocab.findCardByContent(profileId, contentId, picture ? 'audio_picture' : 'en_vi')
       if (!row || row.deletedAt) return false
       const now = clock.now()
       const fresh = createEmptyCard(new Date(now))
@@ -178,7 +182,8 @@ export class StudyService {
         },
         now
       )
-      vocab.softDeleteSiblings(profileId, contentId, now)
+      // softDeleteSiblings gỡ mọi thẻ không phải en_vi của contentId — với thẻ hình sẽ gỡ chính thẻ vừa đặt lại
+      if (!picture) vocab.softDeleteSiblings(profileId, contentId, now)
       return true
     })
   }
@@ -306,9 +311,10 @@ export class StudyService {
   }
 
   /**
-   * Thẻ hình của bé ('pic:<id>', hướng audio_picture — tạo ở bài học cùng phụ huynh / bản đồ thế giới): ôn như thẻ
-   * nhận diện (thấy từ + hình → chọn nghĩa). Giao diện ôn tự hiện hình qua pictureForWord(lemma).
-   * Lựa chọn nghĩa lấy từ các hình bé đã học (thiếu thì hình bất kỳ). null nếu hình không còn trong PICTURE_WORDS.
+   * Thẻ hình của bé ('pic:<id>', hướng audio_picture — tạo ở bài học cùng phụ huynh / bản đồ thế giới): ôn kiểu
+   * "nghe → chạm hình" như KidsReview. Thẻ mang `pictureId` (giao diện hiện đúng hình này, không tra theo lemma vì hai
+   * hình có thể cùng từ) và `pictureChoices`: 4 hình, ưu tiên hình bé đã học, thiếu thì hình bất kỳ; bỏ hình đọc giống
+   * đáp án (nghe "orange" không phân biệt được quả cam với màu cam). null nếu hình không còn trong PICTURE_WORDS.
    */
   private toPictureCard(
     row: SrsCardRow,
@@ -317,20 +323,22 @@ export class StudyService {
     const pictureId = pictureIdOf(row.contentId)
     const word = PICTURE_WORDS[pictureId]
     if (!word) return null
-    let choices: string[] | null = null
-    let choiceAnswer: number | null = null
-    if (this.deps.settings.get('review.choices')) {
-      const learned = this.deps.vocab
-        .contentIdsByDirection(this.deps.profiles.activeId(), 'audio_picture')
-        .map(pictureIdOf)
-      const random = this.deps.random ?? Math.random
-      const options = [
-        ...new Set(pickChoices(pictureId, learned, 4, random).map((id) => PICTURE_WORDS[id]?.vi))
-      ].filter((vi): vi is string => !!vi)
-      if (options.length === 4 && options.includes(word.vi)) {
-        choices = options
-        choiceAnswer = options.indexOf(word.vi)
-      }
+    const sound = word.en.toLowerCase()
+    const sameSound = (id: string): boolean =>
+      id !== pictureId && PICTURE_WORDS[id]?.en.toLowerCase() === sound
+    const learned = this.deps.vocab
+      .contentIdsByDirection(this.deps.profiles.activeId(), 'audio_picture')
+      .map(pictureIdOf)
+      .filter((id) => PICTURE_WORDS[id] && !sameSound(id))
+    const random = this.deps.random ?? Math.random
+    // Lấy dư rồi lọc: nhóm dự phòng của pickChoices có thể đưa lại hình cùng từ; giữ đáp án + 3 hình khác
+    const others = pickChoices(pictureId, learned, 8, random).filter(
+      (id) => id !== pictureId && PICTURE_WORDS[id] && !sameSound(id)
+    )
+    const pictureChoices = [pictureId, ...others.slice(0, 3)]
+    for (let i = pictureChoices.length - 1; i > 0; i--) {
+      const j = Math.floor(random() * (i + 1))
+      ;[pictureChoices[i], pictureChoices[j]] = [pictureChoices[j], pictureChoices[i]]
     }
     return {
       ...base,
@@ -349,8 +357,10 @@ export class StudyService {
       answers: [word.en],
       hint: null,
       isPhrase: false,
-      choices,
-      choiceAnswer
+      choices: null,
+      choiceAnswer: null,
+      pictureId,
+      pictureChoices
     }
   }
 

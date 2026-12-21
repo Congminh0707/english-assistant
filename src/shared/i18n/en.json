@@ -657,12 +657,16 @@
       "typeHere": "Type your answer…",
       "typeEnglish": "Type the English word for this meaning:",
       "typeWhatYouHear": "Listen and type the word you hear:",
+      "tapPicture": "Listen, then tap the right picture:",
+      "listenAgain": "Listen again",
+      "pictureOption": "Picture {n}",
       "fillBlank": "Fill in the missing word:",
       "kind": {
         "en_vi": "Recognition",
         "vi_en": "Vietnamese → English",
         "audio_en": "Listen & type",
-        "cloze": "Fill the blank"
+        "cloze": "Fill the blank",
+        "picture": "Listen – pick picture"
       },
       "result": {
         "correct": "Correct! ✓",
@@ -674,6 +678,7 @@
       "hearSentence": "Hear the sentence",
       "moreHint": "Reveal one more letter",
       "hintChoice": "Pick the right meaning (keys 1–4) · Enter: show answer · R: say aloud",
+      "hintPicture": "Tap the right picture (keys 1–4) · R: say aloud · Z: undo",
       "hintType": "Type the answer, then Enter · Enter again: suggested rating · Z: undo",
       "hintFlip": "Enter: show answer · R: say aloud · Z: undo",
       "hintRate": "Rate how well you remembered: 1 Again · 2 Hard · 3 Good · 4 Easy — Enter: suggested · Z: undo",

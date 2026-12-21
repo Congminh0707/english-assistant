@@ -93,6 +93,8 @@ Tuỳ chọn người dùng: giọng US/UK, tốc độ 0.5x–1.5x.
 
 > ✅ **Gói âm thanh bài nghe tạo sẵn (2026-10-21, [decisions #26](decisions.md))** — tải thêm (MP3; gói 1.9.0 360,0 MB (359.983.378 byte, 19 085 đoạn, build 2026-12-21; gói 1.8.0 cũ 274,4 MB, 12 176 đoạn)) trong Cài đặt hoặc ở trang Nghe; có gói thì mọi câu có trong gói (bảng nguồn bên dưới) phát tức thì bằng giọng tự nhiên, không cần model Kokoro. Thứ tự phát: **gói tạo sẵn → giọng tự nhiên (Kokoro) → giọng Windows**. Khi chờ Kokoro tạo âm thanh, giao diện hiện vòng xoay "Đang tạo giọng đọc…" (cửa sổ Học tập, popup và cả mascot). Mã: `src/main/audio/`, `src/main/services/AudioPackService.ts`, `src/shared/audioPack.ts`, `useTts.ts` (`tryPack`).
 
+> ✅ **Gói bổ sung — add-on (2026-12-21, [decisions #72](decisions.md))** — `packSpec.ts` gồm `base` (gói đầy đủ, hiện 1.9.0) + `addons` (danh sách gói bổ sung theo thứ tự phát hành, hiện rỗng). Gói bổ sung là zip cùng định dạng, manifest thêm `base` (phiên bản gói gốc nó nối tiếp) và `remove` (khoá bỏ, tuỳ chọn), `clips/` chỉ chứa clip mới. `AudioPackManager`: chưa cài hoặc gói gốc đã cài khác `base.version` → tải gói gốc rồi mọi gói bổ sung; cùng gói gốc → chỉ tải các gói bổ sung còn thiếu (các gói đã áp dụng phải là phần đầu đúng thứ tự của `addons`, lệch thì cài lại cả gói). Mỗi zip kiểm kích thước + sha256 trước khi áp dụng; gói bổ sung ghi clip vào `clips/`, manifest gộp ghi file tạm rồi đổi tên (tắt máy giữa chừng thì còn manifest cũ hoặc mới đầy đủ). Marker `installed.json` = `{version, base, addons[], installedAt}` (`version` = gói gốc, để bản app cũ vẫn đọc được); marker cũ `{version}` của 2.7.x được đọc là gói gốc chưa có gói bổ sung. Trạng thái "Có bản mới" khi khác gói gốc hoặc thiếu gói bổ sung; `sizeBytes` của trạng thái = tổng dung lượng các phần sẽ tải (nút "Cập nhật (… MB)" hiện đúng số này), tiến trình cộng dồn qua các phần. Không đổi kênh IPC. Cách build/đăng: [15 §6b](15-packaging-and-release.md).
+
 > ✅ **Gói phủ mọi câu tĩnh app đọc to (2026-11-10; gói 1.9.0 đã build 2026-12-21)** — `scripts/audio/build-listening-audio.mjs` gom theo từng nguồn (mỗi nguồn một bộ gom, `--list` in bảng số câu/clip/dung lượng ước lượng):
 >
 > | Nguồn | Chỗ gọi | Giọng × tốc độ |
@@ -110,6 +112,7 @@ Tuỳ chọn người dùng: giọng US/UK, tốc độ 0.5x–1.5x.
 > | Bài kiểm tra trình độ — câu nghe `say` | `PlacementTest` | Mỹ × 0,9 / 0,6 |
 > | Sổ tay mẫu câu `p.en` | `PhrasebookPage` | cả hai × 0,9 |
 > | Câu thử giọng `tts.testText` | Cài đặt → Giọng đọc | Mỹ + Anh × 0,9 |
+> | "Câu nói với con" (`src/shared/parentPhrases.ts`, 40 câu) | `ParentPhrases.vue` (thanh "Đang học cùng bé") | Mỹ × 0,9 |
 > | Bản thu thật VOA (`realAudioText(id)`) | `RealAudioPlayer` | MP3 nguyên bản |
 >
 > "Cả hai" = chỗ gọi để giọng mặc định (theo cài đặt `tts.accent`) nên tạo cả giọng Mỹ lẫn Anh. Khoá clip = `packClipKey(giọng, tốc độ, clipForTts(văn bản))`: đổi văn bản/tốc độ/giọng ở chỗ gọi thì phải sửa bộ gom tương ứng trong script, không thì câu đó rơi về Kokoro/giọng Windows. **Không** gồm từ điển (lemma + ví dụ ở ôn từ, luyện tập, danh sách từ, popup, QuizCard; lemma câu từ vựng của bài kiểm tra trình độ; từ tra trong `ReadingPassage`) — quá lớn và phụ thuộc kết quả tra từ lúc chạy. Đo `--list` ngày 2026-11-10: 11 870 clip (gồm 12 bản thu thật), ước lượng ~305 MB (24 KB/clip); gói 1.5.0 hiện phát hành có 6 074 clip (chỉ bài nghe + trẻ em).

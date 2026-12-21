@@ -123,6 +123,14 @@ Không nằm trong bộ cài. Gói chứa mọi câu tĩnh app đọc to (bài n
 4. Điền `size` + `sha256` thật vào `src/main/audio/packSpec.ts` (bắt buộc: app từ chối gói sai kích thước/sha256), rồi phát hành app như bình thường.
    Đổi nội dung: build lại, tăng `VERSION` trong `packSpec.ts` và tag release mới.
 
+**Gói bổ sung (add-on) — cách phát hành thường dùng khi chỉ thêm nội dung** (từ 2026-12-21, [decisions #72](decisions.md)). Người đã có gói gốc chỉ tải phần mới thay vì tải lại ~360 MB:
+
+1. Xem trước: `node scripts/audio/build-listening-audio.mjs <ver> --list --addon-from content/.build/audio/listening-audio-<gốc>.zip [--addons <zip bổ sung trước>,<...>]` — in số clip mới và số khoá bỏ. `--addons` liệt kê **mọi** gói bổ sung đã phát hành, đúng thứ tự trong `packSpec.ts`.
+2. Build: cùng lệnh, bỏ `--list`, thêm `--cache content/.build/audio/cache-<ver>` → `content/.build/audio/listening-audio-<ver>.zip` + `.sha256`. Zip chỉ chứa clip có khoá chưa nằm trong gói gốc + các gói bổ sung trước; manifest có `base` = phiên bản gói gốc và `remove` = khoá không còn dùng (clip cũ vẫn nằm trên đĩa người dùng, chỉ bỏ khỏi manifest). `--addon-from` không dùng chung với `--base`.
+3. Đăng release phụ `listening-audio-<ver>` như bước 3 ở trên.
+4. Thêm một mục **vào cuối** `ADDONS` trong `src/main/audio/packSpec.ts`: `{ version: '<ver>', url: packUrl('<ver>'), size: <byte thật>, sha256: '<thật>' }`. Không sửa `BASE`, không đổi thứ tự hay xoá mục cũ (lệch thứ tự thì app cài lại cả gói). Rồi phát hành app như bình thường.
+5. Khi tổng các gói bổ sung lớn dần (ví dụ > 20–25% gói gốc) hoặc có nhiều `remove`: cắt **gói gốc mới** bằng chế độ đầy đủ (`--base <zip gốc cũ>` để dùng lại clip), đổi `BASE_VERSION`/`size`/`sha256` và làm rỗng `ADDONS`. Người dùng cũ khi đó tải lại cả gói một lần.
+
 ## 6c. Gói sprite thú cưng 288px (tải thêm) — đã bỏ 2026-11-01
 
 > Không còn gói này (decisions #45); phần dưới chỉ là lịch sử. Release `pet-sprites-hires-*` có thể để nguyên hoặc xoá.

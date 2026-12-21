@@ -56,6 +56,8 @@ Ký hiệu: ✅ dùng được (đóng gói vào app) · ⚠️ dùng được n
 | English Vocabulary Profile (Cambridge)                          | Không mở                                                                                    | Reference / ❌ | Đối chiếu                                                |                                                                                                                                                                       |
 | Cambridge YLE wordlists (Starters/Movers/Flyers)                | Bản quyền Cambridge (PDF công khai)                                                         | Reference      | Đối chiếu độ phủ khi tự soạn bộ từ trẻ em                | Không sao chép nguyên văn                                                                                                                                             |
 
+> ✅ **Câu nói với con (2026-12-21)**: `src/shared/parentPhrases.ts` — 40 câu tiếng Anh ngắn (6 nhóm: khen, hướng dẫn, hỏi, động viên, bắt đầu, kết thúc) + nghĩa tiếng Việt, **tự soạn** (`proprietary-own`); 39 câu lấy nguyên văn từ các bài `parenting` / `parenting2` / `parenting3` (cùng nguồn tự soạn), thêm "Time to stop.". Chưa có người thật duyệt. Hiện ở bảng "Câu nói với con" trên thanh "Đang học cùng bé" ([07](07-learning-modules.md)).
+
 > ✅ **Đề viết tự do (2026-11-11)**: `content/curated/free-writing/topics.json` — 30 đề A1–B2 (tên, yêu cầu, gợi ý), **tự soạn** (`license: proprietary-own`), không chép đề thi hay sách nào; chưa có giáo viên duyệt. Xem [07 "Viết tự do"](07-learning-modules.md).
 
 **Bộ từ trẻ em** (mầm non, tiểu học) nên **tự soạn** theo chủ đề (màu sắc, con vật, gia đình, đồ ăn, trường học, cơ thể, số đếm...) — vừa sạch bản quyền vừa đúng văn hoá Việt Nam.

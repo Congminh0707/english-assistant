@@ -1,5 +1,6 @@
 // Tạo gói âm thanh tạo sẵn (MP3, giọng Kokoro) để người dùng tải thêm — không nhét vào bộ cài.
 // Chạy: node scripts/audio/build-listening-audio.mjs [phiên bản=1.0.0] [--base <zip cũ>] [--cache <thư mục>] [--jobs <n>] [--list]
+//       node scripts/audio/build-listening-audio.mjs <phiên bản> --addon-from <zip gói gốc> [--addons <zip,zip,...>] [--cache ...] [--jobs ...] [--list]
 // Cần: model Kokoro đã tải trong %APPDATA%/english-assistant/models (bật "Giọng tự nhiên" trong app một lần),
 //      devDependency @breezystack/lamejs (bộ mã hoá MP3, LGPL — chỉ dùng lúc build, không đóng vào app).
 // Gói gồm mọi câu tĩnh (biết trước) mà app đọc to: bài nghe, bài học/ngữ pháp/bài đọc (ví dụ, lưới âm, đoạn đọc,
@@ -8,7 +9,10 @@
 // mà chỗ gọi trong renderer dùng (khoá clip = packClipKey(giọng, tốc độ, clipForTts(văn bản))); chỗ gọi để giọng mặc định
 // (theo cài đặt `tts.accent`) thì tạo cả hai giọng. `--list` chỉ đếm + in bảng theo nguồn, không tạo âm thanh.
 // `--base <zip>`: dùng lại clip đã có trong gói cũ (cùng khoá), chỉ tạo phần còn thiếu — nhanh hơn nhiều khi chỉ thêm nội dung.
-// Đầu ra: content/.build/audio/listening-audio-<ver>.zip (+ .sha256) → đưa lên GitHub Release (docs/15 §7).
+// `--addon-from <zip gói gốc> [--addons <zip,...>]`: tạo GÓI BỔ SUNG chỉ chứa clip có khoá chưa nằm trong gói gốc (+ các gói
+// bổ sung trước, theo thứ tự) và danh sách `remove` cho khoá không còn dùng. Manifest có thêm `base` = phiên bản gói gốc.
+// App tải gói gốc một lần rồi chỉ tải các gói bổ sung còn thiếu (src/main/audio/AudioPackManager.ts, docs/15 §6b).
+// Đầu ra: content/.build/audio/listening-audio-<ver>.zip (+ .sha256) → đưa lên GitHub Release (docs/15 §6b).
 import { createHash } from 'node:crypto'
 import {
   existsSync,
@@ -33,6 +37,11 @@ import {
 import { clipForTts } from '../../src/shared/tts.ts'
 import { splitSentences } from '../../src/shared/sentences.ts'
 import { TOEIC_TTS_RATE, toeicAudioLines } from '../../src/shared/toeicAudio.ts'
+import {
+  PARENT_PHRASES,
+  PARENT_PHRASE_ACCENT,
+  PARENT_PHRASE_RATE
+} from '../../src/shared/parentPhrases.ts'
 
 const listOnly = process.argv.includes('--list')
 const version = process.argv.find((a, i) => i >= 2 && /^\d+\.\d+\.\d+$/.test(a)) ?? '1.0.0'
@@ -248,6 +257,12 @@ collector('ui (tts.testText)', (add) => {
   }
 })
 
+// 8) "Câu nói với con" ở thanh hồ sơ trẻ em (ParentPhrases.vue: speak(en, 'us', 0,9))
+collector('parent phrases', (add) => {
+  for (const group of PARENT_PHRASES)
+    for (const p of group.phrases) add(p.en, PARENT_PHRASE_ACCENT, PARENT_PHRASE_RATE)
+})
+
 // Bản thu thật (VOA, public domain): MP3 nguyên bản trong content/curated/listening-audio, đưa vào gói y nguyên
 const REAL_DIR = join(CURATED, 'listening-audio')
 const realRecordings = new Map() // id → đường dẫn file
@@ -291,6 +306,52 @@ console.log(
     `Ước lượng ${EST_CLIP_BYTES / 1000} KB/clip TTS; bản thu thật tính dung lượng thật. Tốc độ quen dùng: ${PACK_RATES.join(', ')}`
 )
 
+const argAfter = (flag) => {
+  const i = process.argv.indexOf(flag)
+  return i > 0 ? process.argv[i + 1] : undefined
+}
+const realKey = (id) => packClipKey('us', 1, realAudioText(id))
+
+// --- Gói bổ sung (`--addon-from`): khoá đã có = gói gốc + các gói bổ sung trước (sau khi áp `remove` của chúng) ---
+const addonFrom = argAfter('--addon-from')
+/** Khoá đã có ở người dùng (null = chế độ gói đầy đủ) */
+let addonKnown = null
+let addonBase = null
+let addonRemove = []
+if (addonFrom) {
+  if (process.argv.includes('--base')) {
+    console.error('--addon-from và --base không dùng chung được')
+    process.exit(1)
+  }
+  const { unzipSync } = await import('fflate')
+  const readManifest = (file) => {
+    const files = unzipSync(new Uint8Array(readFileSync(resolve(file))), {
+      filter: (f) => f.name === 'manifest.json'
+    })
+    if (!files['manifest.json']) throw new Error(`Không có manifest.json trong ${file}`)
+    return JSON.parse(new TextDecoder().decode(files['manifest.json']))
+  }
+  const baseManifest = readManifest(addonFrom)
+  if (baseManifest.base) throw new Error(`${addonFrom} là gói bổ sung, cần gói gốc`)
+  addonBase = baseManifest.version
+  addonKnown = new Set(Object.keys(baseManifest.clips))
+  for (const file of (argAfter('--addons') ?? '').split(',').filter(Boolean)) {
+    const m = readManifest(file)
+    if (m.base !== addonBase)
+      throw new Error(`${file} nối tiếp gói gốc ${m.base}, không phải ${addonBase}`)
+    for (const key of Object.keys(m.clips)) addonKnown.add(key)
+    for (const key of m.remove ?? []) addonKnown.delete(key)
+  }
+  if (version === addonBase)
+    throw new Error(`Gói bổ sung phải có phiên bản khác gói gốc (${addonBase})`)
+  const allKeys = new Set([...wanted.keys(), ...[...realRecordings.keys()].map(realKey)])
+  const fresh = [...allKeys].filter((key) => !addonKnown.has(key)).length
+  addonRemove = [...addonKnown].filter((key) => !allKeys.has(key))
+  console.log(
+    `Gói bổ sung ${version} nối tiếp gói gốc ${addonBase}: ${fresh} clip mới, bỏ ${addonRemove.length} khoá không còn dùng`
+  )
+}
+
 if (listOnly) process.exit(0)
 
 // Thư viện nặng chỉ nạp khi thật sự tạo âm thanh (`--list` không cần model)
@@ -331,7 +392,7 @@ const clips = {}
 // Dùng lại clip của gói cũ (`--base <zip>`): khoá = giọng + tốc độ + văn bản nên clip trùng khoá là cùng âm thanh
 const baseArg = process.argv.indexOf('--base')
 let reused = 0
-if (baseArg > 0) {
+if (baseArg > 0 && !addonKnown) {
   const base = unzipSync(new Uint8Array(readFileSync(resolve(process.argv[baseArg + 1]))))
   const baseManifest = JSON.parse(new TextDecoder().decode(base['manifest.json']))
   for (const key of wanted.keys()) {
@@ -348,14 +409,10 @@ let n = 0
 const t0 = Date.now()
 // Giọng Anh (bf_emma) tạo trước: nếu build bị ngắt thì phần dở dang vẫn là giọng Mỹ, không mất giọng mặc định
 const queue = [...wanted]
-  .filter(([key]) => !clips[key])
+  .filter(([key]) => !clips[key] && !addonKnown?.has(key))
   .sort(([, a], [, b]) => Number(b.accent === 'uk') - Number(a.accent === 'uk'))
 // `--cache <thư mục>`: mỗi clip tạo xong được ghi ra đó ngay (ghi tạm rồi đổi tên), chạy lại thì dùng clip đã có — build dài bị ngắt vẫn làm tiếp được.
 // `--jobs <n>`: tạo n clip song song (mặc định 1; 3 nhanh hơn rõ trên CPU nhiều nhân).
-const argAfter = (flag) => {
-  const i = process.argv.indexOf(flag)
-  return i > 0 ? process.argv[i + 1] : undefined
-}
 const cacheDir = argAfter('--cache') ? resolve(argAfter('--cache')) : null
 const jobs = Math.max(1, Number(argAfter('--jobs')) || 1)
 if (cacheDir) mkdirSync(cacheDir, { recursive: true })
@@ -387,13 +444,26 @@ await Promise.all(
   })
 )
 for (const [id, path] of realRecordings) {
-  const key = packClipKey('us', 1, realAudioText(id))
+  const key = realKey(id)
+  if (addonKnown?.has(key)) continue
   const name = `${key}.mp3`
   files[`clips/${name}`] = [new Uint8Array(readFileSync(path)), { level: 0 }]
   clips[key] = name
 }
 files['manifest.json'] = [
-  new TextEncoder().encode(JSON.stringify({ id: LISTENING_PACK_ID, version, clips })),
+  new TextEncoder().encode(
+    JSON.stringify(
+      addonKnown
+        ? {
+            id: LISTENING_PACK_ID,
+            version,
+            base: addonBase,
+            clips,
+            ...(addonRemove.length ? { remove: addonRemove } : {})
+          }
+        : { id: LISTENING_PACK_ID, version, clips }
+    )
+  ),
   { level: 6 }
 ]
 

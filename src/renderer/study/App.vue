@@ -34,6 +34,7 @@ import FreeWritingPage from './components/FreeWritingPage.vue'
 import SettingsPage from './components/SettingsPage.vue'
 import Onboarding from './components/Onboarding.vue'
 import ParentReport from './components/ParentReport.vue'
+import ParentPhrases from './components/ParentPhrases.vue'
 import KidsApp from './kids/KidsApp.vue'
 import ParentGate from './kids/ParentGate.vue'
 import { needsParentGate } from './parentGate'
@@ -65,6 +66,8 @@ const kidsPlay = ref(false)
 const parentUnlocked = ref(false)
 let timeTimer = 0
 const kidsMode = computed(() => isChild.value && kidsPlay.value)
+/** Bảng "Câu nói với con" (hồ sơ trẻ em, giao diện Học tập): mở từ thanh "Đang học cùng bé", không chặn bài đang học */
+const phrasesOpen = ref(false)
 type GoTarget = {
   next: StudyPage
   start: { kind: LessonKind; id: string } | null
@@ -309,10 +312,24 @@ onUnmounted(() => {
     <!-- Trang chủ của hồ sơ trẻ em: thanh nhỏ giữa đỉnh bản đồ (hai góc trên là HUD của bản đồ) -->
     <p v-if="loaded && isChild && !kidsMode && page === 'home'" class="parent-banner home-banner">
       <span class="home-banner-text">{{ t('study.parent.banner') }}</span>
-      <button type="button" class="btn btn--sm" @click="letKidPlay">
-        <UiIcon name="play" /> {{ t('study.parent.letKidPlay') }}
-      </button>
+      <span class="banner-actions">
+        <button
+          type="button"
+          class="btn btn--sm"
+          :aria-pressed="phrasesOpen"
+          @click="phrasesOpen = !phrasesOpen"
+        >
+          <UiIcon name="chat" /> {{ t('study.parent.phrases.open') }}
+        </button>
+        <button type="button" class="btn btn--sm" @click="letKidPlay">
+          <UiIcon name="play" /> {{ t('study.parent.letKidPlay') }}
+        </button>
+      </span>
     </p>
+    <ParentPhrases
+      v-if="loaded && isChild && !kidsMode && phrasesOpen"
+      @close="phrasesOpen = false"
+    />
 
     <VillageMap
       v-if="loaded && !kidsMode && page === 'home'"
@@ -344,9 +361,19 @@ onUnmounted(() => {
     >
       <p v-if="isChild" class="parent-banner">
         {{ t('study.parent.banner') }}
-        <button type="button" class="btn btn--sm" @click="letKidPlay">
-          <UiIcon name="play" /> {{ t('study.parent.letKidPlay') }}
-        </button>
+        <span class="banner-actions">
+          <button
+            type="button"
+            class="btn btn--sm"
+            :aria-pressed="phrasesOpen"
+            @click="phrasesOpen = !phrasesOpen"
+          >
+            <UiIcon name="chat" /> {{ t('study.parent.phrases.open') }}
+          </button>
+          <button type="button" class="btn btn--sm" @click="letKidPlay">
+            <UiIcon name="play" /> {{ t('study.parent.letKidPlay') }}
+          </button>
+        </span>
       </p>
       <ParentReport v-if="page === 'parent'" />
       <CoursesPage v-else-if="page === 'courses'" @changed="refresh" />
@@ -429,6 +456,11 @@ onUnmounted(() => {
   background: var(--c-warning-soft);
   color: var(--c-warning);
   font-weight: 600;
+}
+.banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
 }
 .home-banner {
   position: fixed;

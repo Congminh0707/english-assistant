@@ -1,16 +1,21 @@
+import { childPathCourses } from '@shared/coursePath'
 import type { CourseSummary } from '@shared/schemas/course'
 
 /**
  * Khoá mở sẵn ở trang Lộ trình.
- * Khoá dành cho bé (`audience: 'child'`) đi lần lượt: khoá đầu tiên còn bài được mở, dù bé từng học dở khoá khác
- * (vd Nền tảng A1) — tiến độ ở đó không kéo bé qua khoá của bé. Hết khoá của bé, hoặc hồ sơ người lớn (không thấy
- * khoá `child`): khoá đang học dở, rồi khoá đầu tiên còn bài, rồi khoá đầu tiên.
+ * Hồ sơ trẻ em (danh sách có khoá `child` — hồ sơ người lớn không thấy khoá này): khoá đi lần lượt theo
+ * `childPathCourses` — khoá của bé trước, khoá chung chỉ khi phụ huynh đã cho phép (`awaitingParent` = false), không
+ * bao giờ khoá cho bố mẹ; tiến độ ở khoá chung (vd Nền tảng A1) không kéo bé qua khoá của bé. Hết khoá được theo thì mở
+ * khoá cuối cùng của bé (đã xong). Hồ sơ người lớn: khoá đang học dở, rồi khoá đầu tiên còn bài, rồi khoá đầu tiên.
  */
-export function defaultCourseId(courses: CourseSummary[]): string | null {
+export function defaultCourseId(courses: CourseSummary[], awaitingParent = false): string | null {
+  if (courses.some((c) => c.audience === 'child')) {
+    const path = childPathCourses(courses, !awaitingParent)
+    const pick =
+      path.find((c) => c.next) ?? path.filter((c) => c.audience === 'child').at(-1) ?? courses[0]
+    return pick.id
+  }
   const pick =
-    courses.find((c) => c.audience === 'child' && c.next) ??
-    courses.find((c) => c.next && c.stepsDone > 0) ??
-    courses.find((c) => c.next) ??
-    courses[0]
+    courses.find((c) => c.next && c.stepsDone > 0) ?? courses.find((c) => c.next) ?? courses[0]
   return pick?.id ?? null
 }

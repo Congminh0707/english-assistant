@@ -287,6 +287,8 @@ export const invokeContract = {
   'update:install': { input: z.void(), output: z.void() },
   'course:list': { input: z.void(), output: CourseListSchema },
   'course:get': { input: z.object({ id: z.string().min(1) }), output: CourseDetailSchema },
+  // Phụ huynh (đã qua cổng PIN ở giao diện) cho hồ sơ trẻ em học tiếp khoá chung sau các khoá của bé
+  'course:approve-shared': { input: z.void(), output: CourseListSchema },
   // Chế độ trẻ em và khu vực phụ huynh
   'kids:home': { input: z.void(), output: KidsHomeSchema },
   'kids:units': { input: z.void(), output: KidsUnitsSchema },

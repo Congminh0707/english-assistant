@@ -145,3 +145,32 @@ describe('LessonService', () => {
     expect(service.catalog().doneCount).toBe(0)
   })
 })
+
+describe('Kho bài theo hồ sơ (chương `audience`)', () => {
+  const unitIds = (): string[] => c.lessons.catalog().units.map((u) => u.id)
+  const useKid = (): void => {
+    c.profiles.switchTo(c.profiles.create({ name: 'Bé', track: 'primary', isChild: true }).id)
+  }
+
+  it('người lớn không thấy chương của bé nhưng vẫn mở được bài của chương đó theo id', () => {
+    expect(unitIds()).not.toContain('kidsletters')
+    expect(unitIds()).toContain('parenting')
+    expect(c.lessons.get('kidsletters.a-d').id).toBe('kidsletters.a-d')
+    const catalog = c.lessons.catalog()
+    expect(catalog.totalCount).toBe(catalog.units.reduce((n, u) => n + u.lessons.length, 0))
+  })
+
+  it('trẻ em thấy chương của bé', () => {
+    useKid()
+    expect(unitIds()).toContain('kidsletters')
+  })
+
+  it('người lớn học xong bài cuối "Học cùng con": bài kế tiếp bỏ qua chương của bé', () => {
+    const parenting = c.lessons.catalog().units.find((u) => u.id === 'parenting')!
+    const last = parenting.lessons.at(-1)!.id
+    const n = c.lessons.get(last).exercises.length
+    const next = c.lessons.complete(last, n, n).nextLessonId
+    expect(next).not.toBeNull()
+    expect(next).not.toMatch(/^kids/)
+  })
+})

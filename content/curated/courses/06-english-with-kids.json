@@ -7,8 +7,8 @@
     "icon": "👨‍👩‍👧",
     "levelFrom": "PA1_1",
     "levelTo": "A1_2",
-    "order": 6,
-    "audience": "adult"
+    "order": 2,
+    "audience": "all"
   },
   "units": [
     {

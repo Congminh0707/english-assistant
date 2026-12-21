@@ -76,6 +76,9 @@ const itemSubtitle = (item: DailyPlanItem): string | undefined => planItemSubtit
               <div class="plan-name">{{ itemTitle(item) }}</div>
               <div v-if="itemSubtitle(item)" class="plan-sub">{{ itemSubtitle(item) }}</div>
             </div>
+            <span v-if="item.forParent" class="chip chip--primary">{{
+              t('study.courses.forParent')
+            }}</span>
             <span class="chip">{{ t('study.plan.minutes', { n: item.minutes }) }}</span>
             <!-- Ôn thẻ đã xong mà không còn thẻ đến hạn: không có gì để làm lại, chỉ giữ dấu hoàn thành -->
             <button

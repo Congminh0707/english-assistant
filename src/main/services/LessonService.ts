@@ -6,7 +6,7 @@ import {
 } from '@shared/schemas/lesson'
 import { AppError } from '../core/AppError'
 import type { Clock } from '../core/Clock'
-import type { LessonLibrary } from '../content/LessonLibrary'
+import type { LessonLibrary, LibraryUnit } from '../content/LessonLibrary'
 import type { LessonRepository } from '../db/repositories/LessonRepository'
 import type { XpRepository } from '../db/repositories/XpRepository'
 import { lessonExerciseSkill, type ProgressSource } from '@shared/progress'
@@ -47,27 +47,42 @@ export class LessonService {
     const { library, repo, profiles } = this.deps
     const progress = new Map(repo.list(profiles.activeId()).map((r) => [r.lessonId, r]))
     let doneCount = 0
-    const units = library.units().map((unit) => ({
-      id: unit.id,
-      title: unit.title,
-      summary: unit.summary,
-      icon: unit.icon,
-      lessons: unit.lessons.map((lesson) => {
-        const row = progress.get(lesson.id)
-        const done = !!row?.completedAt
-        if (done) doneCount++
-        return {
-          id: lesson.id,
-          title: lesson.title,
-          summary: lesson.summary,
-          level: lesson.level,
-          minutes: lesson.minutes,
-          exerciseCount: lesson.exercises.length,
-          progress: { best: row ? row.best : null, done }
-        }
-      })
-    }))
-    return { units, doneCount, totalCount: library.lessonCount }
+    let totalCount = 0
+    const visible = this.unitVisible()
+    const units = library
+      .units()
+      .filter(visible)
+      .map((unit) => ({
+        id: unit.id,
+        title: unit.title,
+        summary: unit.summary,
+        icon: unit.icon,
+        lessons: unit.lessons.map((lesson) => {
+          const row = progress.get(lesson.id)
+          const done = !!row?.completedAt
+          if (done) doneCount++
+          totalCount++
+          return {
+            id: lesson.id,
+            title: lesson.title,
+            summary: lesson.summary,
+            level: lesson.level,
+            minutes: lesson.minutes,
+            exerciseCount: lesson.exercises.length,
+            progress: { best: row ? row.best : null, done }
+          }
+        })
+      }))
+    return { units, doneCount, totalCount }
+  }
+
+  /**
+   * Chương hồ sơ đang dùng thấy trong Kho bài: người lớn không thấy chương `child`, trẻ em không thấy chương `adult`.
+   * Chỉ lọc danh mục — `get(id)` vẫn mở được mọi bài (khoá học trỏ tới bài trong chương ẩn).
+   */
+  private unitVisible(): (unit: LibraryUnit) => boolean {
+    const hidden = this.deps.profiles.active().isChild ? 'adult' : 'child'
+    return (unit) => unit.audience !== hidden
   }
 
   get(id: string): Lesson {
@@ -111,7 +126,7 @@ export class LessonService {
         firstCompletion,
         xp: gainedXp,
         coins: gainedCoins,
-        nextLessonId: library.nextLessonId(lessonId)
+        nextLessonId: library.nextLessonId(lessonId, this.unitVisible())
       }
     })
     // Ngoài transaction: việc lưu từ (có transaction, XP, sự kiện riêng) không ảnh hưởng kết quả bài đã ghi

@@ -55,6 +55,7 @@ erDiagram
 | daily_goal_minutes | INTEGER | 10/20/30/60 |
 | new_words_per_day | INTEGER | |
 | is_child | INTEGER | Bật hạn chế trẻ em |
+| shared_courses_approved | INTEGER (bool, mặc định 0) | **Migration 0013** (2026-12-21): hồ sơ trẻ em — phụ huynh (qua cổng PIN) đã cho bé học tiếp khoá chung (Nền tảng A1) sau khi xong mọi khoá `child`. Chưa bật thì lộ trình hằng ngày của bé chỉ còn ôn thẻ và trang Lộ trình hiện thẻ xin phép ([07 §13](07-learning-modules.md), [decisions #72](decisions.md)). Ghi bằng `ProfileService.approveSharedCourses()` (kênh `course:approve-shared`) |
 | parent_pin_hash | TEXT NULL | Hash PIN phụ huynh (scrypt) |
 | target_exam | TEXT NULL | `toeic:750`, `ielts:6.5` |
 | placement_done_at | INTEGER NULL | |

@@ -5,7 +5,8 @@
     "title": "Bé học từ: Việt Nam",
     "summary": "Từ vựng có hình cho bé 4–8 tuổi qua 12 nơi ở Việt Nam: gia đình, biển, nông trại, số đếm, màu sắc, bầu trời, lễ hội, quần áo, rau quả, xe cộ, bữa ăn. Mỗi bài một buổi 10–12 phút học cùng bố mẹ.",
     "icon": "🗺️",
-    "order": 15
+    "order": 15,
+    "audience": "child"
   },
   "lessons": [
     {

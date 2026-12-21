@@ -1499,6 +1499,10 @@
       "levels": "From {from} to {to}",
       "minutes": "{n} min",
       "next": "Up next",
+      "forParent": "For parents",
+      "kidsDone": "Your child has finished all the kids' courses",
+      "kidsDoneHint": "The next course is the shared one for everyone. Enter the parent PIN to let your child continue.",
+      "allowShared": "Let my child continue with English Foundations (A1)",
       "kind": {
         "lesson": "Lesson",
         "grammar": "Grammar",

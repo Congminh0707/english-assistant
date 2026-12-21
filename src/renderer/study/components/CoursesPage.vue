@@ -17,9 +17,15 @@ import {
   Users
 } from 'lucide-vue-next'
 import { cefrLabel } from '@shared/placement'
-import type { CourseDetail, CourseStepState, CourseSummary } from '@shared/schemas/course'
+import type {
+  CourseDetail,
+  CourseList,
+  CourseStepState,
+  CourseSummary
+} from '@shared/schemas/course'
 import { invoke } from '@renderer/shared/ipc'
 import { defaultCourseId } from '../courseDefault'
+import ParentGate from '../kids/ParentGate.vue'
 import LessonsPage from './LessonsPage.vue'
 import UiIcon from '@renderer/shared/components/UiIcon.vue'
 
@@ -30,6 +36,10 @@ const emit = defineEmits<{ changed: [] }>()
 const { t } = useI18n()
 
 const courses = ref<CourseSummary[]>([])
+/** Hồ sơ trẻ em đã xong các khoá của bé, chờ phụ huynh cho học tiếp khoá chung */
+const awaitingParent = ref(false)
+/** Cổng PIN đang mở (cho bé học tiếp khoá chung): nhập PIN, hoặc đặt PIN nếu chưa có */
+const gate = ref<'enter' | 'set' | null>(null)
 /** Đã nạp danh sách khoá (tránh nháy thông báo "chưa có khoá" trước khi có dữ liệu) */
 const listLoaded = ref(false)
 const detail = ref<CourseDetail | null>(null)
@@ -57,12 +67,37 @@ function courseIcon(emoji: string): Component {
 
 const nextId = computed(() => detail.value?.next?.id ?? null)
 
+function applyList(list: CourseList): void {
+  courses.value = list.courses
+  awaitingParent.value = list.awaitingParent
+}
+
 async function loadList(): Promise<void> {
-  courses.value = (await invoke('course:list')).courses
+  applyList(await invoke('course:list'))
   listLoaded.value = true
   // Chưa chọn khoá nào thì mở khoá đang học (hồ sơ bé: khoá của bé đầu tiên còn bài)
-  const first = detail.value ? null : defaultCourseId(courses.value)
+  const first = detail.value ? null : defaultCourseId(courses.value, awaitingParent.value)
   if (first) await openCourse(first)
+}
+
+/** Cho bé học tiếp khoá chung: hỏi PIN phụ huynh trước (chưa có PIN thì đặt PIN) */
+async function askParent(): Promise<void> {
+  let pinSet = true
+  try {
+    pinSet = (await invoke('parent:status')).pinSet
+  } catch (err) {
+    console.warn('[courses] parent status failed', err)
+  }
+  gate.value = pinSet ? 'enter' : 'set'
+}
+
+/** Phụ huynh nhập đúng PIN: lưu lựa chọn cho hồ sơ này rồi mở khoá chung kế tiếp */
+async function parentApproved(): Promise<void> {
+  gate.value = null
+  applyList(await invoke('course:approve-shared'))
+  const next = defaultCourseId(courses.value, awaitingParent.value)
+  if (next) await openCourse(next)
+  emit('changed')
 }
 
 async function openCourse(id: string): Promise<void> {
@@ -96,7 +131,7 @@ function start(step: CourseStepState): void {
 async function backFromLesson(): Promise<void> {
   running.value = null
   if (detail.value) await openCourse(detail.value.id)
-  courses.value = (await invoke('course:list')).courses
+  applyList(await invoke('course:list'))
   emit('changed')
 }
 
@@ -122,7 +157,18 @@ onMounted(loadList)
       <p v-if="listLoaded && !courses.length" class="card empty">
         <UiIcon name="hint" /> {{ t('study.courses.empty') }}
       </p>
-      <div v-else class="cols">
+      <!-- Hồ sơ trẻ em xong các khoá của bé: khoá chung (Nền tảng A1) chỉ mở khi phụ huynh nhập PIN cho phép -->
+      <div v-if="awaitingParent" class="card ask-parent">
+        <UiIcon name="lock" />
+        <div class="ask-text">
+          <strong>{{ t('study.courses.kidsDone') }}</strong>
+          <span class="muted">{{ t('study.courses.kidsDoneHint') }}</span>
+        </div>
+        <button type="button" class="btn btn--primary" @click="askParent">
+          {{ t('study.courses.allowShared') }}
+        </button>
+      </div>
+      <div v-if="listLoaded && courses.length" class="cols">
         <ul class="list">
           <li v-for="c in courses" :key="c.id">
             <button
@@ -215,6 +261,9 @@ onMounted(loadList)
                     ><component :is="KIND_ICON[s.kind]" :size="16" :stroke-width="2.2"
                   /></span>
                   <span class="title">{{ s.title }}</span>
+                  <span v-if="s.forParent" class="chip chip--primary">{{
+                    t('study.courses.forParent')
+                  }}</span>
                   <span class="meta muted">
                     {{ t('study.courses.minutes', { n: s.minutes }) }}
                   </span>
@@ -226,6 +275,7 @@ onMounted(loadList)
         </div>
       </div>
     </template>
+    <ParentGate v-if="gate" :mode="gate" @ok="parentApproved" @close="gate = null" />
   </section>
 </template>
 
@@ -237,6 +287,19 @@ onMounted(loadList)
 }
 .page-title {
   margin: 0;
+}
+.ask-parent {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+}
+.ask-text {
+  display: grid;
+  flex: 1;
+  gap: var(--sp-1);
+  min-width: 200px;
 }
 .empty {
   display: flex;

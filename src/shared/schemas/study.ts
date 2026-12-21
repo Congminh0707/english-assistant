@@ -116,7 +116,9 @@ export const DailyPlanItemSchema = z.object({
   /** Số thẻ đến hạn (chỉ kind review) */
   count: z.number().int().optional(),
   /** Kỹ năng (chỉ kind skill/practice) */
-  skill: z.enum(['vocab', 'grammar', 'reading', 'listening']).optional()
+  skill: z.enum(['vocab', 'grammar', 'reading', 'listening']).optional(),
+  /** Bài cho bố mẹ (chỉ kind lesson, bước của khoá) — giao diện gắn nhãn "Bài cho bố mẹ" */
+  forParent: z.boolean().optional()
 })
 export type DailyPlanItem = z.infer<typeof DailyPlanItemSchema>
 /** Lộ trình hôm nay: suy ra từ dữ liệu mỗi lần hỏi, không lưu bảng riêng */

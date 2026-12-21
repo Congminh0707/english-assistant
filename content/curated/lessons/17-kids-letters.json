@@ -5,7 +5,8 @@
     "title": "Bé học chữ cái",
     "summary": "Bảng chữ cái cho bé 4–8 tuổi học cùng bố mẹ: tên chữ, âm hay gặp và một từ khoá có hình cho mỗi chữ. 6 bài chữ và 4 bài ôn tập, mỗi bài một buổi 10–12 phút.",
     "icon": "🔤",
-    "order": 17
+    "order": 17,
+    "audience": "child"
   },
   "lessons": [
     {

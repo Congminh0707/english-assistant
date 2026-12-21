@@ -88,6 +88,7 @@ export class CourseService {
       icon: course.course.icon,
       levelFrom: course.course.levelFrom,
       levelTo: course.course.levelTo,
+      audience: course.course.audience,
       stepsDone: steps.filter((s) => s.done).length,
       stepsTotal: steps.length,
       next: steps.find((s) => !s.done) ?? null

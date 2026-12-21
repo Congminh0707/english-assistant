@@ -19,6 +19,7 @@ import {
 import { cefrLabel } from '@shared/placement'
 import type { CourseDetail, CourseStepState, CourseSummary } from '@shared/schemas/course'
 import { invoke } from '@renderer/shared/ipc'
+import { defaultCourseId } from '../courseDefault'
 import LessonsPage from './LessonsPage.vue'
 import UiIcon from '@renderer/shared/components/UiIcon.vue'
 
@@ -59,12 +60,9 @@ const nextId = computed(() => detail.value?.next?.id ?? null)
 async function loadList(): Promise<void> {
   courses.value = (await invoke('course:list')).courses
   listLoaded.value = true
-  // Chưa chọn khoá nào thì mở khoá đang học dở (hoặc khoá đầu tiên)
-  if (!detail.value && courses.value.length) {
-    const cur =
-      courses.value.find((c) => c.next && c.stepsDone > 0) ?? courses.value.find((c) => c.next)
-    await openCourse((cur ?? courses.value[0]).id)
-  }
+  // Chưa chọn khoá nào thì mở khoá đang học (hồ sơ bé: khoá của bé đầu tiên còn bài)
+  const first = detail.value ? null : defaultCourseId(courses.value)
+  if (first) await openCourse(first)
 }
 
 async function openCourse(id: string): Promise<void> {

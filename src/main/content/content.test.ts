@@ -2122,6 +2122,13 @@ describe('khoá học theo hồ sơ (người lớn / trẻ em)', () => {
     }
   )
 
+  it('bé đã học dở khoá chung (vd Nền tảng A1): lộ trình hằng ngày vẫn bắt đầu từ khoá của bé, không bị kéo sang khoá chung', () => {
+    useKid()
+    finish(stepsOf['k-all'][0]) // 1/4 khoá chung: tỉ lệ xong cao hơn khoá của bé (0/4)
+    const lesson = plan.plan().items.find((i) => i.kind === 'lesson')
+    expect(lesson).toMatchObject({ lessonId: stepsOf['k-child-a'][0], subtitle: 'k-child-a' })
+  })
+
   it('lộ trình hằng ngày của bé: chỉ bước của khoá bé (không kỹ năng/luyện tập/TOEIC); xong khoá thì sang khoá kế', () => {
     // Hồ sơ trẻ em gắn mục tiêu TOEIC (giao diện không cho chọn, dựng thẳng để thử chốt chặn) vẫn không có mục TOEIC.
     // Bé ở dưới trình độ bắt đầu của mọi khoá vẫn có khoá để học; 60 phút để lộ trình thêm bước.

@@ -126,8 +126,8 @@ export class DailyPlanService {
    * Khoá đang theo: khoá đã học dở (có bước xong, còn bước chưa xong) với tỉ lệ hoàn thành cao nhất;
    * khoá vừa xong bước cuối trong hôm nay vẫn tính (để giữ dấu ✓ tới hết ngày).
    * Chưa học khoá nào thì khoá đầu tiên có trình độ bắt đầu ≤ trình độ người học.
-   * Hồ sơ trẻ em (danh sách đã lọc, khoá `child` đứng trước): nếu trình độ của bé thấp hơn mọi khoá còn bước thì vẫn
-   * chọn khoá đầu tiên còn bước, để bé luôn có bài để học.
+   * Hồ sơ trẻ em (danh sách đã lọc, khoá `child` đứng trước): khoá đi lần lượt theo thứ tự danh sách — khoá đầu tiên
+   * còn bước (hoặc vừa xong hôm nay), bất kể tiến độ ở khoá khác; trình độ của bé không chặn khoá nào, để bé luôn có bài.
    */
   private followedCourse(
     doneToday: (id: string) => boolean,
@@ -137,6 +137,12 @@ export class DailyPlanService {
     const list = courses.list()
     const finishedToday = (c: CourseSummary): boolean =>
       courses.get(c.id).units.some((u) => u.steps.some((s) => doneToday(s.id)))
+    if (isChild) {
+      // Khoá của bé đi lần lượt theo thứ tự trong danh sách (khoá `child` trước): khoá đầu tiên còn bước, hoặc khoá vừa
+      // xong bước cuối hôm nay. Tiến độ ở khoá khác (vd Nền tảng A1) không kéo bé qua khoá của bé.
+      const inOrder = list.find((c) => c.next || (c.stepsDone > 0 && finishedToday(c)))
+      if (inOrder) return inOrder
+    }
     let best: CourseSummary | null = null
     for (const c of list) {
       if (c.stepsDone === 0 || (!c.next && !finishedToday(c))) continue

@@ -1,0 +1,74 @@
+import { describe, expect, it } from 'vitest'
+import type { CourseSummary } from '@shared/schemas/course'
+import { defaultCourseId } from './courseDefault'
+
+const step = {
+  kind: 'lesson',
+  id: 'x',
+  title: 'x',
+  minutes: 5,
+  level: 'A1_1',
+  done: false,
+  best: null
+} as const
+
+function course(
+  id: string,
+  audience: CourseSummary['audience'],
+  stepsDone: number,
+  stepsTotal = 4
+): CourseSummary {
+  return {
+    id,
+    title: id,
+    summary: id,
+    icon: '',
+    levelFrom: 'A1_1',
+    levelTo: 'A1_2',
+    audience,
+    stepsDone,
+    stepsTotal,
+    next: stepsDone < stepsTotal ? step : null
+  }
+}
+
+describe('defaultCourseId: khoá mở sẵn ở trang Lộ trình', () => {
+  it.each([
+    {
+      name: 'hồ sơ bé: bé đã học dở khoá chung (A1) vẫn mở khoá đầu tiên của bé',
+      courses: [course('kids-a', 'child', 0), course('kids-b', 'child', 0), course('a1', 'all', 2)],
+      expected: 'kids-a'
+    },
+    {
+      name: 'hồ sơ bé: khoá của bé xong thì mở khoá kế của bé, không nhảy sang khoá chung đã học dở',
+      courses: [course('kids-a', 'child', 4), course('kids-b', 'child', 0), course('a1', 'all', 2)],
+      expected: 'kids-b'
+    },
+    {
+      name: 'hồ sơ bé: hết khoá của bé thì sang khoá chung',
+      courses: [course('kids-a', 'child', 4), course('a1', 'all', 0)],
+      expected: 'a1'
+    },
+    {
+      name: 'hồ sơ người lớn: mở khoá đang học dở',
+      courses: [course('a1', 'all', 0), course('a2', 'adult', 3)],
+      expected: 'a2'
+    },
+    {
+      name: 'hồ sơ người lớn chưa học gì: khoá đầu tiên',
+      courses: [course('a1', 'all', 0), course('a2', 'adult', 0)],
+      expected: 'a1'
+    },
+    {
+      name: 'mọi khoá đã xong: khoá đầu tiên',
+      courses: [course('a1', 'all', 4), course('a2', 'adult', 4)],
+      expected: 'a1'
+    }
+  ])('$name', ({ courses, expected }) => {
+    expect(defaultCourseId(courses)).toBe(expected)
+  })
+
+  it('không có khoá nào: null', () => {
+    expect(defaultCourseId([])).toBeNull()
+  })
+})

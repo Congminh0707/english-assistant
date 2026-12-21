@@ -57,6 +57,8 @@ export const CourseSummarySchema = z.object({
   icon: z.string(),
   levelFrom: LevelCode,
   levelTo: LevelCode,
+  /** Nhóm của khoá (xem `CourseFileSchema`): giao diện dùng để chọn khoá mở sẵn cho hồ sơ trẻ em */
+  audience: z.enum(['adult', 'child', 'all']),
   stepsDone: z.number().int(),
   stepsTotal: z.number().int(),
   /** Bước kế tiếp chưa làm (null nếu đã xong cả khoá) */

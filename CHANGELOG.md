@@ -2,6 +2,10 @@
 
 Mỗi lần phát hành ghi một mục (tiếng Việt). `scripts/release/check-version.mjs` yêu cầu mục cho phiên bản mới nếu file này tồn tại.
 
+## 2.7.1 — 2026-12-21
+
+- Sửa hồ sơ trẻ em: trang Lộ trình và lộ trình hằng ngày bắt đầu từ khoá đầu tiên của bé, không còn bị chọn sẵn khoá Tiếng Anh nền tảng (A1) khi bé từng học dở bài ở khoá đó; các khoá của bé đi lần lượt, hết thì sang khoá kế
+
 ## 2.7.0 — 2026-12-21
 
 - Hồ sơ trẻ em có lộ trình học riêng trong cửa sổ Học tập: 4 khoá (chữ cái, bắt đầu, khám phá, thế giới), 96 bài, học xong tự sang khoá Nền tảng A1; bài học có hình minh hoạ và tạo thẻ ôn hình cho bé

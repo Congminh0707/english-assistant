@@ -44,4 +44,8 @@ export interface PackManifest {
   version: string
   /** key → tên file trong thư mục `clips/` */
   clips: Record<string, string>
+  /** Chỉ có ở gói bổ sung (add-on): phiên bản gói gốc mà gói này nối tiếp */
+  base?: string
+  /** Chỉ có ở gói bổ sung: khoá clip bỏ khỏi manifest sau khi áp dụng */
+  remove?: string[]
 }

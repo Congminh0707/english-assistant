@@ -1353,7 +1353,21 @@
     },
     "parent": {
       "banner": "Đang học cùng bé",
-      "letKidPlay": "Cho bé chơi"
+      "letKidPlay": "Cho bé chơi",
+      "phrases": {
+        "open": "Câu nói với con",
+        "title": "Câu nói với con",
+        "hint": "Bấm một câu để nghe cách nói, rồi nói lại với bé.",
+        "close": "Đóng",
+        "groups": {
+          "praise": "Khen con",
+          "instruct": "Hướng dẫn",
+          "ask": "Hỏi con",
+          "encourage": "Động viên",
+          "start": "Bắt đầu buổi học",
+          "finish": "Kết thúc buổi học"
+        }
+      }
     },
     "lessons": {
       "title": "Bài học nền tảng",

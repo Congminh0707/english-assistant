@@ -1353,7 +1353,21 @@
     },
     "parent": {
       "banner": "Learning together with your child",
-      "letKidPlay": "Let your child play"
+      "letKidPlay": "Let your child play",
+      "phrases": {
+        "open": "Phrases for your child",
+        "title": "Phrases for your child",
+        "hint": "Tap a phrase to hear it, then say it to your child.",
+        "close": "Close",
+        "groups": {
+          "praise": "Praise",
+          "instruct": "Instructions",
+          "ask": "Questions",
+          "encourage": "Encouragement",
+          "start": "Starting a session",
+          "finish": "Ending a session"
+        }
+      }
     },
     "lessons": {
       "title": "Foundation lessons",

@@ -1,12 +1,17 @@
 import { createHash } from 'node:crypto'
-import { mkdtempSync, rmSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { zipSync } from 'fflate'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { LISTENING_PACK_ID, packClipKey, realAudioText } from '@shared/audioPack'
 import { AudioPackService } from '../services/AudioPackService'
-import { AudioPackManager, type AudioPackSpec } from './AudioPackManager'
+import {
+  AudioPackManager,
+  type AudioPackPart,
+  type AudioPackSpec,
+  type LegacyAudioPackSpec
+} from './AudioPackManager'
 
 const enc = (s: string): Uint8Array => new TextEncoder().encode(s)
 
@@ -47,7 +52,7 @@ describe('packClipKey', () => {
 })
 
 describe('AudioPackManager', () => {
-  const spec = (zip: { zip: Uint8Array; sha256: string }): AudioPackSpec => ({
+  const spec = (zip: { zip: Uint8Array; sha256: string }): LegacyAudioPackSpec => ({
     id: LISTENING_PACK_ID,
     version: '1.0.0',
     url: 'https://example.test/pack.zip',
@@ -84,7 +89,11 @@ describe('AudioPackManager', () => {
       [`clips/${key}.mp3`]: enc('REAL')
     })
     const built = { zip, sha256: createHash('sha256').update(zip).digest('hex') }
-    const manager = new AudioPackManager({ packsDir: dir, spec: spec(built), fetch: fakeFetch(zip) })
+    const manager = new AudioPackManager({
+      packsDir: dir,
+      spec: spec(built),
+      fetch: fakeFetch(zip)
+    })
     await manager.install(() => undefined)
     expect(new TextDecoder().decode(manager.clip('us', 1, realAudioText('voa-test'))!)).toBe('REAL')
     expect(manager.clip('us', 1, realAudioText('voa-khac'))).toBeNull()
@@ -112,6 +121,187 @@ describe('AudioPackManager', () => {
     manager.remove()
     expect(manager.isInstalled()).toBe(false)
     expect(manager.clip('us', 0.8, 'Hello there.')).toBeNull()
+  })
+})
+
+describe('AudioPackManager — gói bổ sung (add-on)', () => {
+  const BASE_URL = 'https://example.test/base.zip'
+  const ADDON_URL = 'https://example.test/addon.zip'
+  const keyA = packClipKey('us', 0.8, 'Hello there.')
+  const keyB = packClipKey('uk', 1, 'How are you?')
+  const keyC = packClipKey('us', 0.9, 'Good job!')
+
+  type Built = { zip: Uint8Array; sha256: string }
+  const built = (files: Record<string, Uint8Array>): Built => {
+    const zip = zipSync(files)
+    return { zip, sha256: createHash('sha256').update(zip).digest('hex') }
+  }
+  const part = (version: string, url: string, b: Built): AudioPackPart => ({
+    version,
+    url,
+    size: b.zip.length,
+    sha256: b.sha256
+  })
+
+  /** Gói gốc 1.0.0: A + B */
+  const baseZip = built({
+    'manifest.json': enc(
+      JSON.stringify({
+        id: LISTENING_PACK_ID,
+        version: '1.0.0',
+        clips: { [keyA]: `${keyA}.mp3`, [keyB]: `${keyB}.mp3` }
+      })
+    ),
+    [`clips/${keyA}.mp3`]: enc('MP3-A'),
+    [`clips/${keyB}.mp3`]: enc('MP3-B')
+  })
+  /** Gói bổ sung 1.1.0 nối tiếp 1.0.0: thêm C, bỏ B */
+  const addonZip = built({
+    'manifest.json': enc(
+      JSON.stringify({
+        id: LISTENING_PACK_ID,
+        version: '1.1.0',
+        base: '1.0.0',
+        clips: { [keyC]: `${keyC}.mp3` },
+        remove: [keyB]
+      })
+    ),
+    [`clips/${keyC}.mp3`]: enc('MP3-C')
+  })
+
+  /** fetch giả theo URL, ghi lại URL đã tải */
+  const routedFetch = (routes: Record<string, Uint8Array>, calls: string[]): typeof fetch =>
+    (async (url: string) => {
+      calls.push(url)
+      const body = routes[url]
+      return body
+        ? new Response(Buffer.from(body), { status: 200 })
+        : new Response(null, { status: 404 })
+    }) as unknown as typeof fetch
+
+  const routes = { [BASE_URL]: baseZip.zip, [ADDON_URL]: addonZip.zip }
+  const fullSpec = (addon = addonZip): AudioPackSpec => ({
+    id: LISTENING_PACK_ID,
+    base: part('1.0.0', BASE_URL, baseZip),
+    addons: [part('1.1.0', ADDON_URL, addon)]
+  })
+  const text = (b: Uint8Array | null): string | null => (b ? new TextDecoder().decode(b) : null)
+  const marker = (): { version: string; base: string; addons: string[] } =>
+    JSON.parse(readFileSync(join(dir, LISTENING_PACK_ID, 'installed.json'), 'utf8'))
+
+  /** Cài sẵn gói gốc 1.0.0 (spec chưa có gói bổ sung) */
+  async function installBaseOnly(): Promise<void> {
+    const m = new AudioPackManager({
+      packsDir: dir,
+      spec: { id: LISTENING_PACK_ID, base: part('1.0.0', BASE_URL, baseZip), addons: [] },
+      fetch: routedFetch(routes, [])
+    })
+    await m.install(() => undefined)
+  }
+
+  it('chưa cài: tải gói gốc rồi gói bổ sung, tra được clip của cả hai, tiến trình cộng dồn', async () => {
+    const calls: string[] = []
+    const m = new AudioPackManager({
+      packsDir: dir,
+      spec: fullSpec(),
+      fetch: routedFetch(routes, calls)
+    })
+    const total = baseZip.zip.length + addonZip.zip.length
+    expect(m.sizeBytes).toBe(total)
+    const progress: number[] = []
+    await m.install((n) => progress.push(n))
+    expect(calls).toEqual([BASE_URL, ADDON_URL])
+    expect(progress.at(-1)).toBe(total)
+    expect(progress.every((n, i) => i === 0 || n >= progress[i - 1]!)).toBe(true)
+    expect(text(m.clip('us', 0.8, 'Hello there.'))).toBe('MP3-A')
+    expect(text(m.clip('us', 0.9, 'Good job!'))).toBe('MP3-C')
+    expect(m.clip('uk', 1, 'How are you?')).toBeNull() // gói bổ sung bỏ khoá B
+    expect(m.updateAvailable()).toBe(false)
+    expect(marker()).toMatchObject({ version: '1.0.0', base: '1.0.0', addons: ['1.1.0'] })
+  })
+
+  it('đã có gói gốc cùng phiên bản: chỉ tải gói bổ sung, báo dung lượng đúng phần đó', async () => {
+    await installBaseOnly()
+    const calls: string[] = []
+    const m = new AudioPackManager({
+      packsDir: dir,
+      spec: fullSpec(),
+      fetch: routedFetch(routes, calls)
+    })
+    expect(m.updateAvailable()).toBe(true)
+    expect(m.sizeBytes).toBe(addonZip.zip.length)
+    await m.install(() => undefined)
+    expect(calls).toEqual([ADDON_URL])
+    expect(text(m.clip('us', 0.8, 'Hello there.'))).toBe('MP3-A')
+    expect(text(m.clip('us', 0.9, 'Good job!'))).toBe('MP3-C')
+    expect(m.updateAvailable()).toBe(false)
+  })
+
+  it('gói gốc đã cài khác phiên bản: cài lại cả gói gốc lẫn gói bổ sung', async () => {
+    const oldBase = buildZip() // manifest phiên bản 1.0.0 nhưng spec ghi 0.9.0
+    const old = new AudioPackManager({
+      packsDir: dir,
+      spec: {
+        id: LISTENING_PACK_ID,
+        base: part('0.9.0', 'https://example.test/old.zip', oldBase),
+        addons: []
+      },
+      fetch: routedFetch({ 'https://example.test/old.zip': oldBase.zip }, [])
+    })
+    await old.install(() => undefined)
+    const calls: string[] = []
+    const m = new AudioPackManager({
+      packsDir: dir,
+      spec: fullSpec(),
+      fetch: routedFetch(routes, calls)
+    })
+    expect(m.updateAvailable()).toBe(true)
+    await m.install(() => undefined)
+    expect(calls).toEqual([BASE_URL, ADDON_URL])
+    expect(marker()).toMatchObject({ base: '1.0.0', addons: ['1.1.0'] })
+  })
+
+  it('gói bổ sung sai sha256: không áp dụng gì, gói đang có giữ nguyên', async () => {
+    await installBaseOnly()
+    const m = new AudioPackManager({
+      packsDir: dir,
+      spec: {
+        ...fullSpec(),
+        addons: [{ ...part('1.1.0', ADDON_URL, addonZip), sha256: '0'.repeat(64) }]
+      },
+      fetch: routedFetch(routes, [])
+    })
+    await expect(m.install(() => undefined)).rejects.toThrow(/MODEL_CORRUPT/)
+    expect(marker()).toMatchObject({ base: '1.0.0', addons: [] })
+    expect(text(m.clip('uk', 1, 'How are you?'))).toBe('MP3-B')
+    expect(m.clip('us', 0.9, 'Good job!')).toBeNull()
+    expect(m.updateAvailable()).toBe(true)
+  })
+
+  it('đọc marker cũ {version} của bản 2.7.x như gói gốc chưa có gói bổ sung', async () => {
+    const packDir = join(dir, LISTENING_PACK_ID)
+    mkdirSync(join(packDir, 'clips'), { recursive: true })
+    writeFileSync(
+      join(packDir, 'installed.json'),
+      JSON.stringify({ version: '1.0.0', installedAt: 'x' })
+    )
+    writeFileSync(
+      join(packDir, 'manifest.json'),
+      JSON.stringify({ id: LISTENING_PACK_ID, version: '1.0.0', clips: { [keyA]: `${keyA}.mp3` } })
+    )
+    writeFileSync(join(packDir, 'clips', `${keyA}.mp3`), 'MP3-A')
+    const calls: string[] = []
+    const m = new AudioPackManager({
+      packsDir: dir,
+      spec: fullSpec(),
+      fetch: routedFetch(routes, calls)
+    })
+    expect(m.isInstalled()).toBe(true)
+    expect(m.sizeBytes).toBe(addonZip.zip.length)
+    await m.install(() => undefined)
+    expect(calls).toEqual([ADDON_URL])
+    expect(text(m.clip('us', 0.8, 'Hello there.'))).toBe('MP3-A')
+    expect(text(m.clip('us', 0.9, 'Good job!'))).toBe('MP3-C')
   })
 })
 

@@ -126,7 +126,8 @@ export class DailyPlanService {
   /**
    * Khoá đang theo: khoá đã học dở (có bước xong, còn bước chưa xong) với tỉ lệ hoàn thành cao nhất;
    * khoá vừa xong bước cuối trong hôm nay vẫn tính (để giữ dấu ✓ tới hết ngày).
-   * Chưa học khoá nào thì khoá đầu tiên có trình độ bắt đầu ≤ trình độ người học.
+   * Chưa học khoá nào thì khoá đầu tiên có trình độ bắt đầu ≤ trình độ người học, bỏ qua khoá cho bố mẹ (`forParent`;
+   * khoá đó chỉ được theo khi người lớn đã học dở).
    * Hồ sơ trẻ em (danh sách đã lọc, khoá `child` đứng trước): khoá đi lần lượt theo thứ tự danh sách — khoá đầu tiên
    * còn bước (hoặc vừa xong hôm nay), bất kể tiến độ ở khoá khác; trình độ của bé không chặn khoá nào. Chỉ xét khoá
    * `child`, cộng khoá chung khi phụ huynh đã cho phép; khoá cho bố mẹ không bao giờ tự theo (`childPathCourses`).
@@ -152,8 +153,9 @@ export class DailyPlanService {
       if (!best || c.stepsDone / c.stepsTotal > best.stepsDone / best.stepsTotal) best = c
     }
     if (best) return best
+    // Chưa học dở khoá nào: không tự chọn khoá cho bố mẹ (`forParent`) — người lớn chỉ theo khoá đó khi đã tự bắt đầu
     const level = levelIndex(this.deps.settings.get('learning.level'))
-    return list.find((c) => c.next && levelIndex(c.levelFrom) <= level) ?? null
+    return list.find((c) => c.next && !c.forParent && levelIndex(c.levelFrom) <= level) ?? null
   }
 
   private lessonItem(step: CourseStepState, courseTitle: string, done: boolean): DailyPlanItem {

@@ -7,7 +7,7 @@ import {
   statSync,
   writeFileSync
 } from 'node:fs'
-import { join } from 'node:path'
+import { basename, join } from 'node:path'
 import { unzipSync } from 'fflate'
 import { packClipKey, type PackAccent, type PackManifest } from '@shared/audioPack'
 import { AppError } from '../core/AppError'
@@ -65,14 +65,36 @@ function writeJsonAtomic(path: string, value: unknown): void {
   renameSync(`${path}.tmp`, path)
 }
 
+/** Tên file clip hợp lệ: một tên file trần (không thư mục, không `..`, không bắt đầu bằng dấu chấm) */
+const SAFE_CLIP_NAME = /^[A-Za-z0-9._-]+$/
+function isSafeClipName(name: unknown): name is string {
+  return (
+    typeof name === 'string' &&
+    SAFE_CLIP_NAME.test(name) &&
+    basename(name) === name &&
+    !name.startsWith('.')
+  )
+}
+
 function parseManifest(files: Record<string, Uint8Array>): PackManifest {
   const raw = files['manifest.json']
   if (!raw) throw new AppError('PACK_INVALID', 'errors.packInvalid')
+  let manifest: PackManifest
   try {
-    return JSON.parse(new TextDecoder().decode(raw)) as PackManifest
+    manifest = JSON.parse(new TextDecoder().decode(raw)) as PackManifest
   } catch {
     throw new AppError('PACK_INVALID', 'errors.packInvalid')
   }
+  // Tên clip đi thẳng vào đường dẫn ghi file: chặn path traversal (`../x.mp3`) trước khi ghi bất cứ gì
+  if (
+    !manifest ||
+    typeof manifest.clips !== 'object' ||
+    manifest.clips === null ||
+    !Object.values(manifest.clips).every(isSafeClipName)
+  ) {
+    throw new AppError('PACK_INVALID', 'errors.packInvalid')
+  }
+  return manifest
 }
 
 /**
@@ -142,10 +164,14 @@ export class AudioPackManager implements Installable {
    * Chưa cài / khác gói gốc → tải lại gói gốc + mọi gói bổ sung. Cùng gói gốc → chỉ tải các gói bổ sung còn thiếu, với
    * điều kiện các gói đã áp dụng là phần đầu đúng thứ tự của danh sách; lệch (bản bổ sung bị thay) → cài lại cả gói.
    */
+  private fullPlan(): InstallPlan {
+    return { full: true, parts: [this.spec.base, ...this.spec.addons] }
+  }
+
   private plan(): InstallPlan {
     const { base, addons } = this.spec
     const state = this.installed()
-    const full: InstallPlan = { full: true, parts: [base, ...addons] }
+    const full = this.fullPlan()
     if (!state || state.base !== base.version) return full
     const prefix = state.addons.every((v, i) => addons[i]?.version === v)
     if (!prefix) return full
@@ -163,7 +189,10 @@ export class AudioPackManager implements Installable {
   }
 
   async install(onProgress: (receivedBytes: number) => void, signal?: AbortSignal): Promise<void> {
-    const plan = this.plan()
+    let plan = this.plan()
+    // Marker báo đã cài nhưng manifest.json mất/hỏng: gói bổ sung không gộp được → cài lại cả gói (gốc + bổ sung),
+    // không để lần cập nhật nào cũng lỗi PACK_INVALID
+    if (!plan.full && plan.parts.length > 0 && !this.readInstalledManifest()) plan = this.fullPlan()
     this.plannedBytes = sum(plan.parts)
     try {
       mkdirSync(this.dir, { recursive: true })
@@ -233,19 +262,35 @@ export class AudioPackManager implements Installable {
     if (names.some((name) => !files[`clips/${name}`])) {
       throw new AppError('PACK_INVALID', 'errors.packInvalid')
     }
-    const manifestPath = join(this.dir, 'manifest.json')
-    let current: PackManifest
-    try {
-      current = JSON.parse(readFileSync(manifestPath, 'utf8')) as PackManifest
-    } catch {
+    // `remove` chỉ là khoá trong manifest (không bao giờ thành đường dẫn), nhưng phải là mảng chuỗi
+    if (
+      addon.remove !== undefined &&
+      !(Array.isArray(addon.remove) && addon.remove.every((k) => typeof k === 'string'))
+    ) {
       throw new AppError('PACK_INVALID', 'errors.packInvalid')
     }
+    const manifestPath = join(this.dir, 'manifest.json')
+    // install() đã chuyển sang cài lại cả gói khi manifest mất/hỏng; tới đây vẫn hỏng thì báo lỗi
+    const current = this.readInstalledManifest()
+    if (!current) throw new AppError('PACK_INVALID', 'errors.packInvalid')
     const clipsDir = join(this.dir, 'clips')
     mkdirSync(clipsDir, { recursive: true })
     for (const name of names) writeFileSync(join(clipsDir, name), files[`clips/${name}`]!)
     const clips = { ...current.clips, ...addon.clips }
     for (const key of addon.remove ?? []) delete clips[key]
     writeJsonAtomic(manifestPath, { id: current.id, version, clips })
+  }
+
+  /** manifest.json của gói đã cài, hoặc null nếu mất/hỏng/không có `clips` */
+  private readInstalledManifest(): PackManifest | null {
+    try {
+      const m = JSON.parse(
+        readFileSync(join(this.dir, 'manifest.json'), 'utf8')
+      ) as PackManifest | null
+      return m && typeof m.clips === 'object' && m.clips !== null ? m : null
+    } catch {
+      return null
+    }
   }
 
   remove(): void {

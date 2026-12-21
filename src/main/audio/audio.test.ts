@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { zipSync } from 'fflate'
@@ -276,6 +276,56 @@ describe('AudioPackManager — gói bổ sung (add-on)', () => {
     expect(text(m.clip('uk', 1, 'How are you?'))).toBe('MP3-B')
     expect(m.clip('us', 0.9, 'Good job!')).toBeNull()
     expect(m.updateAvailable()).toBe(true)
+  })
+
+  describe('tên clip trỏ ra ngoài thư mục gói (path traversal) → PACK_INVALID, không ghi gì', () => {
+    const evil = (extra: Record<string, unknown>): Built =>
+      built({
+        'manifest.json': enc(
+          JSON.stringify({ id: LISTENING_PACK_ID, clips: { [keyC]: '../x.mp3' }, ...extra })
+        ),
+        'clips/../x.mp3': enc('EVIL')
+      })
+
+    it.each([
+      { name: 'gói gốc', addonOnly: false },
+      { name: 'gói bổ sung', addonOnly: true }
+    ])('$name', async ({ addonOnly }) => {
+      if (addonOnly) await installBaseOnly()
+      const bad = addonOnly ? evil({ version: '1.1.0', base: '1.0.0' }) : evil({ version: '1.0.0' })
+      const url = 'https://example.test/evil.zip'
+      const m = new AudioPackManager({
+        packsDir: dir,
+        spec: addonOnly
+          ? {
+              id: LISTENING_PACK_ID,
+              base: part('1.0.0', BASE_URL, baseZip),
+              addons: [part('1.1.0', url, bad)]
+            }
+          : { id: LISTENING_PACK_ID, base: part('1.0.0', url, bad), addons: [] },
+        fetch: routedFetch({ ...routes, [url]: bad.zip }, [])
+      })
+      await expect(m.install(() => undefined)).rejects.toThrow(/PACK_INVALID/)
+      // `../x.mp3` tính từ clips/ (hoặc clips.tmp/) là thư mục gói
+      expect(existsSync(join(dir, LISTENING_PACK_ID, 'x.mp3'))).toBe(false)
+      expect(existsSync(join(dir, 'x.mp3'))).toBe(false)
+    })
+  })
+
+  it('marker báo đã cài nhưng manifest.json mất/hỏng: cập nhật cài lại cả gói gốc lẫn bổ sung', async () => {
+    await installBaseOnly()
+    writeFileSync(join(dir, LISTENING_PACK_ID, 'manifest.json'), '{hỏng')
+    const calls: string[] = []
+    const m = new AudioPackManager({
+      packsDir: dir,
+      spec: fullSpec(),
+      fetch: routedFetch(routes, calls)
+    })
+    await m.install(() => undefined)
+    expect(calls).toEqual([BASE_URL, ADDON_URL])
+    expect(text(m.clip('us', 0.8, 'Hello there.'))).toBe('MP3-A')
+    expect(text(m.clip('us', 0.9, 'Good job!'))).toBe('MP3-C')
+    expect(marker()).toMatchObject({ base: '1.0.0', addons: ['1.1.0'] })
   })
 
   it('đọc marker cũ {version} của bản 2.7.x như gói gốc chưa có gói bổ sung', async () => {

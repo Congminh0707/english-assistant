@@ -80,6 +80,24 @@ describe('defaultCourseId: khoá mở sẵn ở trang Lộ trình', () => {
       expected: 'a1'
     },
     {
+      name: 'hồ sơ người lớn xong A1: mở khoá kế còn bài, bỏ qua khoá cho bố mẹ chưa bắt đầu',
+      courses: [
+        course('a1', 'all', 4),
+        course('parents', 'all', 0, 4, true),
+        course('a2', 'adult', 0)
+      ],
+      expected: 'a2'
+    },
+    {
+      name: 'hồ sơ người lớn đang học dở khoá cho bố mẹ: vẫn mở khoá đó',
+      courses: [
+        course('a1', 'all', 4),
+        course('parents', 'all', 1, 4, true),
+        course('a2', 'adult', 0)
+      ],
+      expected: 'parents'
+    },
+    {
       name: 'mọi khoá đã xong: khoá đầu tiên',
       courses: [course('a1', 'all', 4), course('a2', 'adult', 4)],
       expected: 'a1'

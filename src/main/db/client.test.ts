@@ -195,6 +195,49 @@ describe('migration 0010: bảng viết tự do', () => {
   })
 })
 
+describe('migration 0013: phụ huynh cho phép khoá chung', () => {
+  it('hồ sơ bé đã xong bài ngoài chương bé/bố mẹ được cho phép sẵn; còn lại thì không', () => {
+    const file = join(dir, 'user.db')
+    const old = openUserDb(file, partialMigrations(13))
+    const profile = (id: string, isChild: number): void => {
+      old.sqlite
+        .prepare(
+          "INSERT INTO profiles (id, name, track, is_child, created_at, updated_at) VALUES (?, 'p', 'primary', ?, 1, 1)"
+        )
+        .run(id, isChild)
+    }
+    const progress = (profileId: string, lessonId: string, completedAt: number | null): void => {
+      old.sqlite
+        .prepare(
+          'INSERT INTO lesson_progress (id, profile_id, lesson_id, best, completed_at, created_at, updated_at) VALUES (?, ?, ?, 100, ?, 1, 1)'
+        )
+        .run(`${profileId}-${lessonId}`, profileId, lessonId, completedAt)
+    }
+    profile('kid-shared', 1)
+    progress('kid-shared', 'kidsletters.a-d', 1)
+    progress('kid-shared', 'alphabet.letters', 1)
+    profile('kid-only', 1)
+    progress('kid-only', 'kidsletters.a-d', 1)
+    progress('kid-only', 'parenting.praise', 1)
+    profile('kid-unfinished', 1)
+    progress('kid-unfinished', 'alphabet.letters', null)
+    profile('adult', 0)
+    progress('adult', 'alphabet.letters', 1)
+    old.close()
+
+    const db = openUserDb(file, FULL)
+    expect(
+      db.sqlite.prepare('SELECT id, shared_courses_approved a FROM profiles ORDER BY id').all()
+    ).toEqual([
+      { id: 'adult', a: 0 },
+      { id: 'kid-only', a: 0 },
+      { id: 'kid-shared', a: 1 },
+      { id: 'kid-unfinished', a: 0 }
+    ])
+    db.close()
+  })
+})
+
 describe('migration 0011: đánh dấu bài viết tự do đã tính Elo', () => {
   it('nâng cấp từ 0010 thêm cột rated_at (null), giữ nguyên bài đã viết', () => {
     const file = join(dir, 'user.db')

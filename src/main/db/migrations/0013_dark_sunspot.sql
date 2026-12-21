@@ -1,1 +1,2 @@
-ALTER TABLE `profiles` ADD `shared_courses_approved` integer DEFAULT false NOT NULL;
+ALTER TABLE `profiles` ADD `shared_courses_approved` integer DEFAULT false NOT NULL;--> statement-breakpoint
+UPDATE `profiles` SET `shared_courses_approved` = 1 WHERE `is_child` = 1 AND EXISTS (SELECT 1 FROM `lesson_progress` WHERE `lesson_progress`.`profile_id` = `profiles`.`id` AND `lesson_progress`.`completed_at` IS NOT NULL AND `lesson_progress`.`lesson_id` NOT LIKE 'kids%' AND `lesson_progress`.`lesson_id` NOT LIKE 'parenting%');

@@ -2207,6 +2207,37 @@ describe('khoá học theo hồ sơ (người lớn / trẻ em)', () => {
     expect(adult[0].forParent).toBe(false)
   })
 
+  describe('nội dung thật: người lớn không tự theo khoá cho bố mẹ', () => {
+    const svc = (kind: string): Container['lessons'] =>
+      ({ lesson: c.lessons, grammar: c.grammar, reading: c.readings, listening: c.listening })[
+        kind as 'lesson'
+      ]
+    const finishCourse = (id: string): void => {
+      for (const s of c.courses.get(id).units.flatMap((u) => u.steps)) {
+        const n = svc(s.kind).get(s.id).exercises.length
+        svc(s.kind).complete(s.id, n, n)
+      }
+    }
+    const followedSubtitle = (): string | undefined =>
+      c.dailyPlan.plan().items.find((i) => i.kind === 'lesson')?.subtitle
+
+    it('xong Nền tảng A1 → hôm sau theo "Giao tiếp A2", không phải "Tiếng Anh cùng con"', () => {
+      finishCourse('foundation-a1')
+      clock.advance(24 * 3_600_000)
+      const a2 = c.courses.get('communication-a2').title
+      expect(followedSubtitle()).toBe(a2)
+    })
+
+    it('người lớn đã học dở "Tiếng Anh cùng con" vẫn theo khoá đó', () => {
+      finishCourse('foundation-a1')
+      const step = c.courses.get('english-with-kids').units[0].steps[0]
+      const n = svc(step.kind).get(step.id).exercises.length
+      svc(step.kind).complete(step.id, n, n)
+      clock.advance(24 * 3_600_000)
+      expect(followedSubtitle()).toBe(c.courses.get('english-with-kids').title)
+    })
+  })
+
   it('bé còn khoá của bé: không chờ phụ huynh; người lớn không có gì để cho phép', () => {
     expect(courses.listState().awaitingParent).toBe(false)
     expect(() => courses.approveShared()).toThrow(/FORBIDDEN/)

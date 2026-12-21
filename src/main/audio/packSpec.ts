@@ -3,12 +3,12 @@
 import { LISTENING_PACK_ID } from '@shared/audioPack'
 import type { AudioPackSpec } from './AudioPackManager'
 
-const VERSION = '1.8.0'
+const VERSION = '1.9.0'
 
 export const LISTENING_AUDIO_PACK: AudioPackSpec = {
   id: LISTENING_PACK_ID,
   version: VERSION,
   url: `https://github.com/Congminh0707/english-assistant/releases/download/listening-audio-${VERSION}/listening-audio-${VERSION}.zip`,
-  size: 274441897,
-  sha256: 'dd46347d5b9c6270a7ca38b0f8174af444b00c7f9639c08e0f319c725cd1bb4f'
+  size: 359983378,
+  sha256: 'e3d1ed1698a2a560c6381e07caecf22ff8a9881ffa47cc95cd44c25d1246cd06'
 }

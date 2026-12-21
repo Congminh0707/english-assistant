@@ -2,6 +2,14 @@
 
 Mỗi lần phát hành ghi một mục (tiếng Việt). `scripts/release/check-version.mjs` yêu cầu mục cho phiên bản mới nếu file này tồn tại.
 
+## 2.7.0 — 2026-12-21
+
+- Hồ sơ trẻ em có lộ trình học riêng trong cửa sổ Học tập: 4 khoá (chữ cái, bắt đầu, khám phá, thế giới), 96 bài, học xong tự sang khoá Nền tảng A1; bài học có hình minh hoạ và tạo thẻ ôn hình cho bé
+- Khoá mới "Tiếng Anh cùng con" cho phụ huynh: 19 bài với câu nói thường ngày khi học cùng con (khen, hướng dẫn, chọn một cái, hỏi "cái này là gì"…), xen vào lộ trình của bé
+- Hồ sơ trẻ em mở thẳng giao diện Học tập; nút "Cho bé chơi" mở màn hình chơi của bé, thoát phải nhập mã PIN; mở Cài đặt và khu Phụ huynh cũng hỏi PIN
+- Gói âm thanh 1.9.0 (khoảng 360 MB, thêm khoảng 6 900 đoạn cho bài của bé và khoá Tiếng Anh cùng con); sửa lỗi đọc sai chữ A và F trong bài bảng chữ cái. Ai đã cài gói âm thanh cần bấm "Cập nhật" để tải lại cả gói
+- Rà soát lại câu tiếng Anh của các bài mới: sửa khoảng 100 chỗ về cách nói, chú thích tiếng Việt và cách đọc của giọng tự nhiên
+
 ## 2.6.1 — 2026-12-09
 
 - Popup học nhanh của thú cưng xoay hết từ đã lưu: mỗi từ hiện một lần rồi mới lặp; từ đang học hoặc hay quên được hỏi thêm sau khi cả sổ đã đi qua

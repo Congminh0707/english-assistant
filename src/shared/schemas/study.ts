@@ -52,6 +52,12 @@ export const StudyCardSchema = z.object({
   /** Thẻ nhận diện (en_vi) có trắc nghiệm nghĩa: 4 lựa chọn (đã xáo) và chỉ số đáp án đúng; null nếu không có */
   choices: z.array(z.string()).nullable(),
   choiceAnswer: z.number().int().nullable(),
+  /**
+   * Thẻ hình của bé ('pic:<id>'): id hình của thẻ (đúng hình kể cả khi hai hình cùng từ, vd `orange` / `orangecolor`)
+   * và các id hình để chọn (đã xáo, có đáp án) — ôn kiểu "nghe → chạm hình". Không có ở các thẻ khác.
+   */
+  pictureId: z.string().optional(),
+  pictureChoices: z.array(z.string()).optional(),
   /** Thẻ mới học lần đầu (state = New) */
   isNew: z.boolean(),
   /** Bao lâu nữa sẽ ôn lại nếu chấm 1/2/3/4 (ngày; < 1 là thẻ đang học) */

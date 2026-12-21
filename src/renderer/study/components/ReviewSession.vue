@@ -50,9 +50,15 @@ const eta = computed(() => {
 const percent = computed(() => Math.min(100, (reviewed.value / Math.max(total.value, 1)) * 100))
 const finished = computed(() => !loading.value && !card.value)
 
-/** Thẻ nhận diện đang chờ chọn nghĩa (trắc nghiệm) */
+/** Thẻ hình của bé: nghe từ → chạm hình đúng (không hiện chữ trước khi trả lời) */
+const pictureCard = computed(() => !!card.value?.pictureId && !!card.value.pictureChoices?.length)
+/** Thẻ nhận diện đang chờ chọn nghĩa (trắc nghiệm) hoặc thẻ hình đang chờ chạm hình */
 const choiceMode = computed(
-  () => !!card.value && card.value.direction === 'en_vi' && !!card.value.choices && !revealed.value
+  () =>
+    !!card.value &&
+    card.value.direction === 'en_vi' &&
+    (!!card.value.choices || pictureCard.value) &&
+    !revealed.value
 )
 /** Có hành động trả lời (gõ hoặc chọn) trước khi lộ đáp án */
 const answerable = computed(() => typing.value || choiceMode.value)
@@ -74,18 +80,29 @@ const hintText = computed(() =>
   revealed.value
     ? t('study.review.hintRate')
     : choiceMode.value
-      ? t('study.review.hintChoice')
+      ? pictureCard.value
+        ? t('study.review.hintPicture')
+        : t('study.review.hintChoice')
       : typing.value
         ? t('study.review.hintType')
         : t('study.review.hintFlip')
 )
 
-/** Hình minh hoạ nếu từ của thẻ có hình (thẻ điền từ dùng hình của từ cần điền làm gợi ý) */
+/**
+ * Hình minh hoạ nếu từ của thẻ có hình (thẻ điền từ dùng hình của từ cần điền làm gợi ý). Thẻ hình của bé không dùng
+ * hình này: hình nằm trong các lựa chọn theo `pictureId` (không tra theo lemma — hai hình có thể cùng từ, vd quả cam /
+ * màu cam), sau khi chọn thì hình đúng được tô.
+ */
 const picture = computed(() => {
   const c = card.value
-  if (!c || c.direction === 'audio_en') return undefined
+  if (!c || c.direction === 'audio_en' || c.pictureId) return undefined
   return pictureForWord(c.direction === 'cloze' && c.cloze ? c.cloze.answer : c.lemma)
 })
+
+/** Đọc từ của thẻ hình (chậm, giọng Mỹ — như KidsReview) */
+function speakPicture(): void {
+  if (card.value) speak(card.value.lemma, 'us', 0.8)
+}
 
 /** Ô chữ của thẻ điền từ: mỗi chữ cái một ô, chữ đầu (và các chữ đã xin gợi ý) hiện sẵn */
 const slots = computed(() => {
@@ -140,8 +157,9 @@ function show(next: { card: StudyCard | null; dueCount: number }): void {
   shownAt = performance.now()
   const c = next.card
   if (!c) return
-  // Thẻ nghe-gõ luôn tự đọc; thẻ nhận diện tự đọc từ nếu bật trong cài đặt
-  if (c.direction === 'audio_en') speak(c.lemma)
+  // Thẻ nghe-gõ và thẻ hình luôn tự đọc; thẻ nhận diện tự đọc từ nếu bật trong cài đặt
+  if (pictureCard.value) speakPicture()
+  else if (c.direction === 'audio_en') speak(c.lemma)
   else if (c.direction === 'en_vi' && settings.settings['review.autoPlay']) speak(c.lemma)
   if (typing.value) void nextTick(() => answerInput.value?.focus())
 }
@@ -157,10 +175,19 @@ async function loadNext(): Promise<void> {
   }
 }
 
-/** Chọn một nghĩa: lộ đáp án ngay, đúng → gợi ý "Được", sai → gợi ý "Quên" */
+/** Chọn một nghĩa (hoặc một hình ở thẻ hình): lộ đáp án ngay, đúng → gợi ý "Được", sai → gợi ý "Quên" */
 function pickChoice(i: number): void {
   const c = card.value
-  if (!c || !c.choices || revealed.value || busy.value) return
+  if (!c || revealed.value || busy.value) return
+  if (c.pictureId && c.pictureChoices) {
+    if (i < 0 || i >= c.pictureChoices.length) return
+    picked.value = i
+    checked.value = c.pictureChoices[i] === c.pictureId ? 'correct' : 'wrong'
+    revealed.value = true
+    speakPicture()
+    return
+  }
+  if (!c.choices) return
   picked.value = i
   checked.value = i === c.choiceAnswer ? 'correct' : 'wrong'
   revealed.value = true
@@ -300,12 +327,42 @@ onUnmounted(() => window.removeEventListener('keydown', onKeyDown))
         <div class="face">
           <span v-if="card.isNew" class="chip chip--success">{{ t('study.review.new') }}</span>
           <span class="chip chip--xp">{{ card.level.replace('_', '.') }}</span>
-          <span class="chip">{{ t(`study.review.kind.${card.direction}`) }}</span>
+          <span class="chip">{{
+            t(`study.review.kind.${pictureCard ? 'picture' : card.direction}`)
+          }}</span>
 
           <PictureImage v-if="picture" :id="picture" :size="96" class="pic" />
 
+          <!-- Thẻ hình của bé: nghe từ → chạm hình đúng -->
+          <template v-if="pictureCard && card.pictureChoices">
+            <p class="prompt">{{ t('study.review.tapPicture') }}</p>
+            <div class="pron">
+              <button type="button" class="btn btn--sm" @click="speakPicture">
+                <UiIcon name="volume" /> {{ t('study.review.listenAgain') }}
+              </button>
+            </div>
+            <ul class="pic-choices">
+              <li v-for="(id, i) in card.pictureChoices" :key="id">
+                <button
+                  type="button"
+                  class="pic-choice"
+                  :class="{
+                    right: revealed && id === card.pictureId,
+                    wrong: revealed && picked === i && id !== card.pictureId
+                  }"
+                  :disabled="revealed"
+                  :aria-label="t('study.review.pictureOption', { n: i + 1 })"
+                  @click="pickChoice(i)"
+                >
+                  <kbd>{{ i + 1 }}</kbd>
+                  <PictureImage :id="id" :size="96" />
+                </button>
+              </li>
+            </ul>
+          </template>
+
           <!-- Nhận diện: thấy từ → nhớ nghĩa -->
-          <template v-if="card.direction === 'en_vi'">
+          <template v-else-if="card.direction === 'en_vi'">
             <div class="lemma" :class="{ long: card.isPhrase }">{{ card.lemma }}</div>
             <div class="pron">
               <button type="button" class="btn btn--sm" @click="speak(card.lemma, 'us')">
@@ -406,7 +463,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeyDown))
         </p>
 
         <div v-if="revealed" class="back">
-          <div v-if="card.direction !== 'en_vi'" class="answer-word">
+          <div v-if="card.direction !== 'en_vi' || pictureCard" class="answer-word">
             {{ card.lemma }}
             <button type="button" class="btn btn--xs btn--icon" @click="speak(card.lemma, 'us')">
               <UiIcon name="volume" />
@@ -670,6 +727,47 @@ kbd {
   border-color: var(--c-danger);
 }
 .choice:disabled {
+  cursor: default;
+}
+/* Thẻ hình của bé: lưới hình để chạm */
+.pic-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: var(--sp-3);
+  margin: var(--sp-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pic-choice {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: var(--sp-3);
+  border: 2px solid var(--c-line);
+  background: var(--c-surface);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  border-radius: var(--r-md);
+}
+.pic-choice:hover:not(:disabled) {
+  background: var(--c-primary-soft);
+}
+.pic-choice kbd {
+  position: absolute;
+  top: var(--sp-1);
+  left: var(--sp-2);
+}
+.pic-choice.right {
+  background: var(--c-success-soft);
+  border-color: var(--c-success);
+}
+.pic-choice.wrong {
+  background: var(--c-danger-soft);
+  border-color: var(--c-danger);
+}
+.pic-choice:disabled {
   cursor: default;
 }
 .ctx {

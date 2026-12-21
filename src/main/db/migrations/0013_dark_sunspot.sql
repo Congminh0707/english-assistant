@@ -1,0 +1,1 @@
+ALTER TABLE `profiles` ADD `shared_courses_approved` integer DEFAULT false NOT NULL;

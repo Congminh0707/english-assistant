@@ -308,7 +308,12 @@ export const LessonUnitSchema = z.object({
   summary: Text,
   icon: Text,
   /** Thứ tự chương trong lộ trình */
-  order: z.number().int().min(1)
+  order: z.number().int().min(1),
+  /**
+   * Ai thấy chương này trong Kho bài: hồ sơ người lớn (`adult`), hồ sơ trẻ em (`child`) hoặc cả hai (`all`).
+   * Chỉ lọc danh mục — bài trong chương ẩn vẫn mở được theo id (khoá học trỏ tới).
+   */
+  audience: z.enum(['adult', 'child', 'all']).default('all')
 })
 
 /**

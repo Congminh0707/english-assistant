@@ -5,7 +5,8 @@
     "title": "Bé học từ: Thị trấn",
     "summary": "Từ vựng có hình cho bé 4–8 tuổi: trường học, cơ thể, đồ trong nhà, nghề nghiệp, xe cộ, con vật, món ngon. Mỗi bài một buổi 10–15 phút học cùng bố mẹ.",
     "icon": "🏘️",
-    "order": 13
+    "order": 13,
+    "audience": "child"
   },
   "lessons": [
     {

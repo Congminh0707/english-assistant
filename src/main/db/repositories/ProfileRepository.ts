@@ -28,7 +28,12 @@ export class ProfileRepository {
 
   update(
     id: string,
-    data: Partial<{ name: string; track: Track; isChild: boolean }>,
+    data: Partial<{
+      name: string
+      track: Track
+      isChild: boolean
+      sharedCoursesApproved: boolean
+    }>,
     now: number
   ): void {
     this.db
@@ -42,6 +47,7 @@ export class ProfileRepository {
     const row: ProfileRow = {
       id: uuidv7(now),
       ...data,
+      sharedCoursesApproved: false,
       createdAt: now,
       updatedAt: now,
       deletedAt: null

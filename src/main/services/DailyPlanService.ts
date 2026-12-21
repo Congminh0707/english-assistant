@@ -1,3 +1,4 @@
+import { childPathCourses } from '@shared/coursePath'
 import type { Skill } from '@shared/progress'
 import { levelIndex } from '@shared/schemas/content/level'
 import type { CourseStepState, CourseSummary } from '@shared/schemas/course'
@@ -127,7 +128,9 @@ export class DailyPlanService {
    * khoá vừa xong bước cuối trong hôm nay vẫn tính (để giữ dấu ✓ tới hết ngày).
    * Chưa học khoá nào thì khoá đầu tiên có trình độ bắt đầu ≤ trình độ người học.
    * Hồ sơ trẻ em (danh sách đã lọc, khoá `child` đứng trước): khoá đi lần lượt theo thứ tự danh sách — khoá đầu tiên
-   * còn bước (hoặc vừa xong hôm nay), bất kể tiến độ ở khoá khác; trình độ của bé không chặn khoá nào, để bé luôn có bài.
+   * còn bước (hoặc vừa xong hôm nay), bất kể tiến độ ở khoá khác; trình độ của bé không chặn khoá nào. Chỉ xét khoá
+   * `child`, cộng khoá chung khi phụ huynh đã cho phép; khoá cho bố mẹ không bao giờ tự theo (`childPathCourses`).
+   * Hết khoá của bé mà phụ huynh chưa cho phép → không có khoá (lộ trình chỉ còn ôn thẻ).
    */
   private followedCourse(
     doneToday: (id: string) => boolean,
@@ -140,8 +143,8 @@ export class DailyPlanService {
     if (isChild) {
       // Khoá của bé đi lần lượt theo thứ tự trong danh sách (khoá `child` trước): khoá đầu tiên còn bước, hoặc khoá vừa
       // xong bước cuối hôm nay. Tiến độ ở khoá khác (vd Nền tảng A1) không kéo bé qua khoá của bé.
-      const inOrder = list.find((c) => c.next || (c.stepsDone > 0 && finishedToday(c)))
-      if (inOrder) return inOrder
+      const path = childPathCourses(list, courses.sharedAllowed())
+      return path.find((c) => c.next || (c.stepsDone > 0 && finishedToday(c))) ?? null
     }
     let best: CourseSummary | null = null
     for (const c of list) {
@@ -150,9 +153,7 @@ export class DailyPlanService {
     }
     if (best) return best
     const level = levelIndex(this.deps.settings.get('learning.level'))
-    const fit = list.find((c) => c.next && levelIndex(c.levelFrom) <= level)
-    if (fit || !isChild) return fit ?? null
-    return list.find((c) => c.next) ?? null
+    return list.find((c) => c.next && levelIndex(c.levelFrom) <= level) ?? null
   }
 
   private lessonItem(step: CourseStepState, courseTitle: string, done: boolean): DailyPlanItem {
@@ -163,7 +164,8 @@ export class DailyPlanService {
       title: step.title,
       subtitle: courseTitle,
       minutes: Math.max(1, step.minutes),
-      done
+      done,
+      ...(step.forParent ? { forParent: true } : {})
     }
   }
 

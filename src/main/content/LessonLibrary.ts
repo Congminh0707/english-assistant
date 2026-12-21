@@ -7,8 +7,12 @@ export interface LibraryUnit {
   summary: string
   icon: string
   order: number
+  /** Ai thấy chương trong Kho bài (schema mặc định `all`) */
+  audience: UnitAudience
   lessons: Lesson[]
 }
+
+export type UnitAudience = 'adult' | 'child' | 'all'
 
 /**
  * Thư viện bài học nền tảng đã nạp từ content/curated/lessons/*.json (tự soạn, bundle sẵn trong app).
@@ -21,6 +25,7 @@ export class LessonLibrary {
   private readonly unitList: LibraryUnit[]
   private readonly byId = new Map<string, Lesson>()
   private readonly order: string[] = []
+  private readonly unitOf = new Map<string, LibraryUnit>()
 
   constructor(
     files: unknown[],
@@ -39,6 +44,7 @@ export class LessonLibrary {
     for (const unit of this.unitList) {
       for (const lesson of unit.lessons) {
         this.byId.set(lesson.id, lesson)
+        this.unitOf.set(lesson.id, unit)
         this.order.push(lesson.id)
       }
     }
@@ -56,9 +62,17 @@ export class LessonLibrary {
     return this.order.length
   }
 
-  /** Bài kế tiếp trong lộ trình (qua chương); null nếu là bài cuối hoặc id lạ */
-  nextLessonId(id: string): string | null {
+  /**
+   * Bài kế tiếp trong lộ trình (qua chương); null nếu là bài cuối hoặc id lạ.
+   * `visible` (nếu có) bỏ qua bài thuộc chương mà hồ sơ đang dùng không thấy (vd người lớn không bị dẫn sang chương của bé).
+   */
+  nextLessonId(id: string, visible?: (unit: LibraryUnit) => boolean): string | null {
     const i = this.order.indexOf(id)
-    return i >= 0 && i + 1 < this.order.length ? this.order[i + 1] : null
+    if (i < 0) return null
+    for (const next of this.order.slice(i + 1)) {
+      const unit = this.unitOf.get(next)
+      if (!visible || (unit && visible(unit))) return next
+    }
+    return null
   }
 }

@@ -1518,6 +1518,10 @@
       "levels": "Từ {from} đến {to}",
       "minutes": "{n} phút",
       "next": "Tiếp theo",
+      "forParent": "Bài cho bố mẹ",
+      "kidsDone": "Bé đã học xong các khoá của bé",
+      "kidsDoneHint": "Khoá tiếp theo là khoá chung cho mọi người. Bố mẹ nhập mã PIN để cho bé học tiếp.",
+      "allowShared": "Cho bé học tiếp Tiếng Anh nền tảng (A1)",
       "kind": {
         "lesson": "Bài học",
         "grammar": "Ngữ pháp",

@@ -46,7 +46,9 @@ export const CourseStepStateSchema = CourseStepSchema.extend({
   level: LevelCode,
   done: z.boolean(),
   /** Điểm cao nhất (0–100) hoặc null nếu chưa làm */
-  best: z.number().int().nullable()
+  best: z.number().int().nullable(),
+  /** Bài cho bố mẹ (chương "Học cùng con": id bắt đầu bằng `parenting`) — giao diện gắn nhãn "Bài cho bố mẹ" */
+  forParent: z.boolean()
 })
 export type CourseStepState = z.infer<typeof CourseStepStateSchema>
 
@@ -59,6 +61,8 @@ export const CourseSummarySchema = z.object({
   levelTo: LevelCode,
   /** Nhóm của khoá (xem `CourseFileSchema`): giao diện dùng để chọn khoá mở sẵn cho hồ sơ trẻ em */
   audience: z.enum(['adult', 'child', 'all']),
+  /** Khoá cho bố mẹ (mọi bước đều là bài cho bố mẹ): không bao giờ tự theo cho hồ sơ trẻ em */
+  forParent: z.boolean(),
   stepsDone: z.number().int(),
   stepsTotal: z.number().int(),
   /** Bước kế tiếp chưa làm (null nếu đã xong cả khoá) */
@@ -78,4 +82,12 @@ export const CourseDetailSchema = CourseSummarySchema.extend({
 })
 export type CourseDetail = z.infer<typeof CourseDetailSchema>
 
-export const CourseListSchema = z.object({ courses: z.array(CourseSummarySchema) })
+export const CourseListSchema = z.object({
+  courses: z.array(CourseSummarySchema),
+  /**
+   * Hồ sơ trẻ em đã xong mọi khoá dành cho bé và phụ huynh chưa cho học tiếp khoá chung (Nền tảng A1):
+   * trang Lộ trình hiện thẻ xin phép phụ huynh. Hồ sơ người lớn luôn false.
+   */
+  awaitingParent: z.boolean()
+})
+export type CourseList = z.infer<typeof CourseListSchema>

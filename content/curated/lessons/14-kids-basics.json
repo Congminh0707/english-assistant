@@ -5,7 +5,8 @@
     "title": "Bé học từ: Màu, số, hình",
     "summary": "Từ vựng có hình cho bé 4–8 tuổi: thêm màu sắc, các số 0, 11–20 và 100, các hình phẳng và hình khối. Mỗi bài một buổi 10–12 phút học cùng bố mẹ.",
     "icon": "🎨",
-    "order": 14
+    "order": 14,
+    "audience": "child"
   },
   "lessons": [
     {

@@ -5,7 +5,8 @@
     "title": "Bé học từ: Vòng quanh thế giới",
     "summary": "Từ vựng có hình cho bé 4–8 tuổi qua 6 nước (Nhật Bản, Trung Quốc, Úc, Kê-ni-a, Pháp, Hoa Kỳ) và 9 kỳ quan thế giới. Mỗi bài một buổi 10–12 phút học cùng bố mẹ, có bài ôn tập.",
     "icon": "🌍",
-    "order": 16
+    "order": 16,
+    "audience": "child"
   },
   "lessons": [
     {

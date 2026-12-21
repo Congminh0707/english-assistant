@@ -104,6 +104,7 @@ export const INVOKE_CHANNELS = [
   'update:install',
   'course:list',
   'course:get',
+  'course:approve-shared',
   'kids:home',
   'kids:units',
   'kids:next',

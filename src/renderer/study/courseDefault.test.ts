@@ -9,14 +9,16 @@ const step = {
   minutes: 5,
   level: 'A1_1',
   done: false,
-  best: null
+  best: null,
+  forParent: false
 } as const
 
 function course(
   id: string,
   audience: CourseSummary['audience'],
   stepsDone: number,
-  stepsTotal = 4
+  stepsTotal = 4,
+  forParent = false
 ): CourseSummary {
   return {
     id,
@@ -26,14 +28,22 @@ function course(
     levelFrom: 'A1_1',
     levelTo: 'A1_2',
     audience,
+    forParent,
     stepsDone,
     stepsTotal,
     next: stepsDone < stepsTotal ? step : null
   }
 }
 
+interface Case {
+  name: string
+  courses: CourseSummary[]
+  awaitingParent?: boolean
+  expected: string
+}
+
 describe('defaultCourseId: khoá mở sẵn ở trang Lộ trình', () => {
-  it.each([
+  it.each<Case>([
     {
       name: 'hồ sơ bé: bé đã học dở khoá chung (A1) vẫn mở khoá đầu tiên của bé',
       courses: [course('kids-a', 'child', 0), course('kids-b', 'child', 0), course('a1', 'all', 2)],
@@ -45,9 +55,19 @@ describe('defaultCourseId: khoá mở sẵn ở trang Lộ trình', () => {
       expected: 'kids-b'
     },
     {
-      name: 'hồ sơ bé: hết khoá của bé thì sang khoá chung',
-      courses: [course('kids-a', 'child', 4), course('a1', 'all', 0)],
+      name: 'hồ sơ bé: hết khoá của bé, phụ huynh đã cho phép → khoá chung, bỏ qua khoá cho bố mẹ',
+      courses: [
+        course('kids-a', 'child', 4),
+        course('parents', 'all', 1, 4, true),
+        course('a1', 'all', 0)
+      ],
       expected: 'a1'
+    },
+    {
+      name: 'hồ sơ bé: hết khoá của bé, chờ phụ huynh cho phép → vẫn mở khoá cuối của bé',
+      courses: [course('kids-a', 'child', 4), course('kids-b', 'child', 4), course('a1', 'all', 2)],
+      awaitingParent: true,
+      expected: 'kids-b'
     },
     {
       name: 'hồ sơ người lớn: mở khoá đang học dở',
@@ -64,8 +84,8 @@ describe('defaultCourseId: khoá mở sẵn ở trang Lộ trình', () => {
       courses: [course('a1', 'all', 4), course('a2', 'adult', 4)],
       expected: 'a1'
     }
-  ])('$name', ({ courses, expected }) => {
-    expect(defaultCourseId(courses)).toBe(expected)
+  ])('$name', ({ courses, awaitingParent, expected }) => {
+    expect(defaultCourseId(courses, awaitingParent)).toBe(expected)
   })
 
   it('không có khoá nào: null', () => {

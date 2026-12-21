@@ -5,7 +5,8 @@
     "title": "Bé ôn tập: Thị trấn",
     "summary": "Mỗi chương của khoá Bước đầu có một bài ôn tập 10 phút: nghe lại từ, chọn hình, ghép nghĩa và một trò chơi cùng bố mẹ. Không có từ mới.",
     "icon": "🔁",
-    "order": 18
+    "order": 18,
+    "audience": "child"
   },
   "lessons": [
     {

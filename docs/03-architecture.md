@@ -120,7 +120,7 @@ english-assistant/
 │  │  │  ├─ DictionaryService.ts
 │  │  │  ├─ TranslateService.ts
 │  │  │  ├─ LessonService.ts       # bài học/ngữ pháp/đọc/nghe dùng chung (theo `kind`); bài đọc lần đầu đạt → `onFirstPass` tự lưu ≤ 8 từ khó (`content/hardWords.ts`)
-│  │  │  ├─ CourseService.ts       # khoá học Course → Unit → Lesson; lọc theo `course.audience` và `isChild` của hồ sơ đang dùng
+│  │  │  ├─ CourseService.ts       # khoá học Course → Unit → Lesson; lọc theo `course.audience` và `isChild` của hồ sơ đang dùng; kênh `course:list` (kèm `awaitingParent`), `course:get`, `course:approve-shared` (2026-12-21: phụ huynh cho bé học tiếp khoá chung, lưu ở `profiles.shared_courses_approved`). Quy tắc lộ trình của bé dùng chung main/renderer ở `src/shared/coursePath.ts`
 │  │  │  ├─ DailyPlanService.ts    # lộ trình hôm nay (kênh `study:plan`): ôn thẻ → bài kế tiếp của khoá → kỹ năng yếu nhất (hồ sơ trẻ em: chỉ ôn thẻ + khoá của bé); suy ra, không ghi DB
 │  │  │  ├─ DiaryService.ts        # nhật ký tiếng Anh (kênh `diary:today|save|correct|list`, bảng `diary_entries`, AI sửa qua `AiService.correctDiary`, chỉ người lớn — docs/07 §14)
 │  │  │  ├─ FreeWritingService.ts  # viết tự do theo đề (kênh `free-writing:view|create|update|get|delete|list|feedback`, bảng `free_writing_entries`, đề từ `FreeWritingTopics` (content/curated/free-writing), nhận xét qua `AiService.writingFeedback`, lưu trước rồi mới gọi AI, thưởng ngày `free-writing.written`, nhận xét mới đầu tiên mỗi bài ghi Elo kỹ năng Viết một lần qua `ProgressService` (`rated_at`, decisions #62), chỉ người lớn — docs/07 "Viết tự do")
@@ -269,3 +269,5 @@ Cập nhật 2026-11-12 ([decisions #65](decisions.md)): trang `videos` bỏ kh�
 nCửa sổ Học tập luôn mở **phóng to** (`StudyWindow.open` gọi `maximize()`, thanh tác vụ vẫn hiện); cỡ 900×640 chỉ là cỡ khi người dùng bấm thu nhỏ lại.
 
 Cập nhật 2026-12-20 ([decisions #71](decisions.md)): hồ sơ trẻ em mở thẳng giao diện Học tập. `src/renderer/study/App.vue` giữ `kidsPlay` (đang ở KidsApp) và `parentUnlocked` (đã nhập PIN trong phiên); `kidsMode = isChild && kidsPlay`. `parentGate.ts` (`needsParentGate(page, isChild, unlocked)`) chặn tab Phụ huynh và Cài đặt của hồ sơ trẻ em bằng `ParentGate` (kênh có sẵn `parent:status`, `parent:verify`), chặn ở một chỗ duy nhất đầu hàm `go()`. Không thêm kênh IPC, bảng hay migration.
+
+Cập nhật 2026-12-21 ([decisions #73](decisions.md)): kênh mới `course:approve-shared` (không input, trả `CourseList`). Trang Lộ trình (`CoursesPage.vue`) mở `ParentGate` (chế độ `enter`, hoặc `set` khi chưa có PIN — kênh `parent:status`/`parent:verify` có sẵn) rồi gọi kênh này. `LessonService.catalog()` lọc chương theo `unit.audience` và hồ sơ đang dùng (không thêm dependency, dùng `profiles` có sẵn); `get(id)` không lọc.

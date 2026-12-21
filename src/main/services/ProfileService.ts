@@ -156,6 +156,19 @@ export class ProfileService {
     return this.info(updated)
   }
 
+  /**
+   * Phụ huynh cho hồ sơ trẻ em đang dùng học tiếp khoá chung (Nền tảng A1) sau khi bé xong các khoá dành cho bé.
+   * Lưu theo hồ sơ (cột `profiles.shared_courses_approved`). Cổng PIN nằm ở giao diện như trang Cài đặt/Phụ huynh.
+   * Hồ sơ người lớn → FORBIDDEN (không có gì để cho phép).
+   */
+  approveSharedCourses(): ProfileRow {
+    const active = this.active()
+    if (!active.isChild) throw new AppError('FORBIDDEN', 'errors.forbidden')
+    this.deps.profiles.update(active.id, { sharedCoursesApproved: true }, this.deps.clock.now())
+    this.activeCache = this.deps.profiles.find(active.id) ?? null
+    return this.active()
+  }
+
   switchTo(id: string): ProfileRow {
     const profile = this.deps.profiles.find(id)
     if (!profile) throw new AppError('NOT_FOUND', 'errors.notFound')

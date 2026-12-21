@@ -2067,18 +2067,22 @@ describe('khoá học theo hồ sơ (người lớn / trẻ em)', () => {
     c = createContainer(conn, clock, { packsDir: join(tmp, 'packs') })
     const ids = c.lessons.catalog().units.flatMap((u) => u.lessons.map((l) => l.id))
     expect(ids.length).toBeGreaterThanOrEqual(16)
+    const parenting = c.lessons.catalog().units.find((u) => u.id === 'parenting')!
     stepsOf = {
       'k-adult': ids.slice(0, 4),
       'k-all': ids.slice(4, 8),
       'k-child-b': ids.slice(8, 12),
-      'k-child-a': ids.slice(12, 16)
+      'k-child-a': ids.slice(12, 16),
+      // Khoá cho bố mẹ (mọi bước là bài "Học cùng con"), cho cả hai nhóm, đứng trước khoá chung
+      'k-parent': parenting.lessons.slice(0, 4).map((l) => l.id)
     }
     // Thứ tự `order` cố ý xen kẽ để kiểm tra khoá `child` được đưa lên trước khoá `all`
     const library = new CourseLibrary([
       courseFile('k-adult', 'adult', 1, stepsOf['k-adult']),
-      courseFile('k-all', 'all', 2, stepsOf['k-all']),
-      courseFile('k-child-b', 'child', 4, stepsOf['k-child-b']),
-      courseFile('k-child-a', 'child', 3, stepsOf['k-child-a'])
+      courseFile('k-parent', 'all', 2, stepsOf['k-parent']),
+      courseFile('k-all', 'all', 3, stepsOf['k-all']),
+      courseFile('k-child-b', 'child', 5, stepsOf['k-child-b']),
+      courseFile('k-child-a', 'child', 4, stepsOf['k-child-a'])
     ])
     const services = {
       lesson: c.lessons,
@@ -2104,11 +2108,16 @@ describe('khoá học theo hồ sơ (người lớn / trẻ em)', () => {
   })
 
   it.each([
-    { profile: 'người lớn', kid: false, visible: ['k-adult', 'k-all'], hidden: 'k-child-a' },
+    {
+      profile: 'người lớn',
+      kid: false,
+      visible: ['k-adult', 'k-parent', 'k-all'],
+      hidden: 'k-child-a'
+    },
     {
       profile: 'trẻ em',
       kid: true,
-      visible: ['k-child-a', 'k-child-b', 'k-all'],
+      visible: ['k-child-a', 'k-child-b', 'k-parent', 'k-all'],
       hidden: 'k-adult'
     }
   ])(
@@ -2149,6 +2158,60 @@ describe('khoá học theo hồ sơ (người lớn / trẻ em)', () => {
       lessonId: stepsOf['k-child-b'][0],
       subtitle: 'k-child-b'
     })
+  })
+
+  it('bài/khoá cho bố mẹ được đánh dấu forParent; mục lộ trình của người lớn mang nhãn đó', () => {
+    const parentCourse = courses.get('k-parent')
+    expect(parentCourse.forParent).toBe(true)
+    expect(parentCourse.units[0].steps.every((s) => s.forParent)).toBe(true)
+    expect(courses.get('k-all').forParent).toBe(false)
+
+    finish(stepsOf['k-parent'][0]) // người lớn học dở khoá cho bố mẹ → lộ trình theo khoá này
+    clock.advance(24 * 3_600_000)
+    expect(plan.plan().items.find((i) => i.kind === 'lesson')).toMatchObject({
+      lessonId: stepsOf['k-parent'][1],
+      forParent: true
+    })
+  })
+
+  it('bé xong mọi khoá của bé: chờ phụ huynh cho phép (chỉ ôn thẻ), cho phép rồi sang khoá chung, bỏ qua khoá cho bố mẹ', () => {
+    useKid()
+    c.vocab.save({ contentId: 'word:en:go', text: 'go' })
+    finish(stepsOf['k-parent'][0]) // phụ huynh bấm thử một bài cho bố mẹ trên hồ sơ của bé
+    for (const id of [...stepsOf['k-child-a'], ...stepsOf['k-child-b']]) finish(id)
+    clock.advance(24 * 3_600_000)
+
+    expect(courses.listState().awaitingParent).toBe(true)
+    expect(plan.plan().items.map((i) => i.kind)).toEqual(['review'])
+
+    const after = courses.approveShared()
+    expect(after.awaitingParent).toBe(false)
+    expect(plan.plan().items.find((i) => i.kind === 'lesson')).toMatchObject({
+      lessonId: stepsOf['k-all'][0],
+      subtitle: 'k-all'
+    })
+    // Lưu theo hồ sơ: hồ sơ trẻ em khác vẫn phải chờ khi xong khoá của mình
+    expect(c.profiles.active().sharedCoursesApproved).toBe(true)
+    useKid()
+    expect(c.profiles.active().sharedCoursesApproved).toBe(false)
+  })
+
+  it('nội dung thật: "Tiếng Anh cùng con" là khoá cho bố mẹ, đứng thứ 2 với người lớn', () => {
+    const adult = c.courses.list()
+    expect(adult.slice(0, 3).map((x) => x.id)).toEqual([
+      'foundation-a1',
+      'english-with-kids',
+      'communication-a2'
+    ])
+    expect(adult[1].forParent).toBe(true)
+    expect(adult[0].forParent).toBe(false)
+  })
+
+  it('bé còn khoá của bé: không chờ phụ huynh; người lớn không có gì để cho phép', () => {
+    expect(courses.listState().awaitingParent).toBe(false)
+    expect(() => courses.approveShared()).toThrow(/FORBIDDEN/)
+    useKid()
+    expect(courses.listState().awaitingParent).toBe(false)
   })
 })
 

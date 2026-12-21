@@ -1,6 +1,8 @@
+import { isParentLessonId } from '@shared/coursePath'
 import type {
   CourseDetail,
   CourseFile,
+  CourseList,
   CourseStepState,
   CourseSummary
 } from '@shared/schemas/course'
@@ -30,6 +32,33 @@ export class CourseService {
   list(): CourseSummary[] {
     const progress = this.progress()
     return this.visible().map((c) => this.summarise(c, progress))
+  }
+
+  /** Danh sách khoá kèm trạng thái chờ phụ huynh cho phép (kênh course:list) */
+  listState(): CourseList {
+    const courses = this.list()
+    return { courses, awaitingParent: this.awaitingParent(courses) }
+  }
+
+  /** Hồ sơ trẻ em đang dùng được tự theo khoá chung (`all`) chưa — phụ huynh đã nhập PIN cho phép */
+  sharedAllowed(): boolean {
+    const profile = this.deps.profiles.active()
+    return !profile.isChild || profile.sharedCoursesApproved
+  }
+
+  /** Phụ huynh cho bé học tiếp khoá chung; trả danh sách mới để giao diện cập nhật ngay */
+  approveShared(): CourseList {
+    this.deps.profiles.approveSharedCourses()
+    return this.listState()
+  }
+
+  /**
+   * Hồ sơ trẻ em, chưa được phép học khoá chung, và mọi khoá dành cho bé đã xong (không còn khoá `child` nào có bước
+   * chưa làm). Người lớn luôn false.
+   */
+  private awaitingParent(courses: CourseSummary[]): boolean {
+    if (this.sharedAllowed()) return false
+    return !courses.some((c) => c.audience === 'child' && c.next)
   }
 
   get(id: string): CourseDetail {
@@ -75,7 +104,8 @@ export class CourseService {
       minutes: lesson.minutes,
       level: lesson.level,
       done: p?.done ?? false,
-      best: p?.best ?? null
+      best: p?.best ?? null,
+      forParent: isParentLessonId(s.id)
     }
   }
 
@@ -89,6 +119,7 @@ export class CourseService {
       levelFrom: course.course.levelFrom,
       levelTo: course.course.levelTo,
       audience: course.course.audience,
+      forParent: steps.length > 0 && steps.every((s) => s.forParent),
       stepsDone: steps.filter((s) => s.done).length,
       stepsTotal: steps.length,
       next: steps.find((s) => !s.done) ?? null

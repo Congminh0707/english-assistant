@@ -17,6 +17,10 @@ export const profiles = sqliteTable('profiles', {
     enum: ['preschool', 'primary', 'teen', 'general', 'toeic', 'ielts']
   }).notNull(),
   isChild: integer('is_child', { mode: 'boolean' }).notNull().default(false),
+  /** Hồ sơ trẻ em: phụ huynh (nhập PIN) đã cho bé học tiếp khoá chung sau khi xong các khoá dành cho bé */
+  sharedCoursesApproved: integer('shared_courses_approved', { mode: 'boolean' })
+    .notNull()
+    .default(false),
   ...timestamps
 })
 

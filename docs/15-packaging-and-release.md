@@ -121,7 +121,7 @@ Không nằm trong bộ cài. Gói chứa mọi câu tĩnh app đọc to (bài n
    Tốc độ đo trên i5-12400F ngày 2026-12-20: ~1,5 giây/clip (CPU 6 nhân đã bão hoà, `--jobs` không nhanh hơn) — gói 1.9.0 thêm 6 913 clip mới mất khoảng 3 giờ. Nên thêm `--cache content/.build/audio/cache-<ver>`: mỗi clip xong được ghi ra thư mục đó, chạy lại cùng lệnh thì làm tiếp từ chỗ dừng (không có `--cache` thì ngắt giữa chừng là mất hết, vì zip chỉ ghi ở cuối). `--jobs <n>` tạo n clip song song (chỉ có ích khi CPU còn nhàn rỗi).
 3. Đăng lên release phụ (pre-release, không ảnh hưởng auto-update): `gh release create listening-audio-<ver> content/.build/audio/listening-audio-<ver>.zip content/.build/audio/listening-audio-<ver>.zip.sha256 --prerelease --title "Listening audio <ver>"`.
 4. Điền `size` + `sha256` thật vào `src/main/audio/packSpec.ts` (bắt buộc: app từ chối gói sai kích thước/sha256), rồi phát hành app như bình thường.
-   Đổi nội dung: build lại, tăng `VERSION` trong `packSpec.ts` và tag release mới.
+   Đổi nội dung: chỉ thêm câu → làm gói bổ sung (bên dưới); cắt gói gốc mới → build lại, đổi `BASE_VERSION` trong `packSpec.ts` và tag release mới.
 
 **Gói bổ sung (add-on) — cách phát hành thường dùng khi chỉ thêm nội dung** (từ 2026-12-21, [decisions #72](decisions.md)). Người đã có gói gốc chỉ tải phần mới thay vì tải lại ~360 MB:
 

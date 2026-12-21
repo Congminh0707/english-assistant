@@ -15,7 +15,6 @@ import UiIcon from '@renderer/shared/components/UiIcon.vue'
 const emit = defineEmits<{ close: [] }>()
 const { t } = useI18n()
 const { speak } = useTts()
-const panel = ref<HTMLElement | null>(null)
 const last = ref<string | null>(null)
 
 function say(p: ParentPhrase): void {
@@ -23,11 +22,13 @@ function say(p: ParentPhrase): void {
   speak(p.en, PARENT_PHRASE_ACCENT, PARENT_PHRASE_RATE)
 }
 
-/** Pha capture: chạy trước Esc của vỏ trang/bản đồ; có hộp thoại khác đang mở (hỏi rời trang…) thì để hộp đó xử lý */
+/**
+ * Pha capture: chạy trước Esc của vỏ trang/bản đồ. Có hộp thoại chặn (aria-modal: hỏi rời trang, bài đọc, tìm từ…) thì
+ * để hộp đó xử lý trước. Bảng này không mang role="dialog" để không tắt phím tắt của bản đồ/vỏ trang khi đang mở.
+ */
 function onEsc(e: KeyboardEvent): void {
   if (e.key !== 'Escape' || e.defaultPrevented) return
-  const other = [...document.querySelectorAll('[role="dialog"]')].some((d) => d !== panel.value)
-  if (other) return
+  if (document.querySelector('[role="dialog"][aria-modal="true"]')) return
   e.preventDefault()
   e.stopPropagation()
   emit('close')
@@ -37,13 +38,7 @@ onUnmounted(() => window.removeEventListener('keydown', onEsc, true))
 </script>
 
 <template>
-  <aside
-    ref="panel"
-    class="phrases"
-    role="dialog"
-    aria-modal="false"
-    :aria-label="t('study.parent.phrases.title')"
-  >
+  <aside class="phrases" :aria-label="t('study.parent.phrases.title')">
     <header class="top">
       <h2>{{ t('study.parent.phrases.title') }}</h2>
       <button

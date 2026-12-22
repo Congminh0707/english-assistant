@@ -1,16 +1,18 @@
-// Tiếng Anh Úc: bài học giữ tiếng Anh Mỹ, nhưng khi chấm bài gõ thì chấp nhận chính tả Úc (colour = color), và ở dạng
-// dịch câu / thẻ Việt → Anh thì chấp nhận cả từ Úc (holiday = vacation). Ghi chú "Ở Úc: …" bên cạnh câu tiếng Anh là
-// tuỳ chọn (cài đặt learning.auNotes). docs/decisions.md #74, docs/07-learning-modules.md.
+// Tiếng Anh Anh/Úc: bài học giữ tiếng Anh Mỹ, nhưng khi chấm bài gõ thì chấp nhận chính tả Anh/Úc (colour = color), và
+// ở dạng dịch câu / thẻ Việt → Anh thì chấp nhận cả từ Anh/Úc (holiday = vacation, flat = apartment). Ghi chú "Anh/Úc: …"
+// bên cạnh câu tiếng Anh là tuỳ chọn (cài đặt learning.auNotes). docs/decisions.md #74, docs/07-learning-modules.md.
 //
 // Danh sách liệt kê từng từ (kèm dạng chia), không dùng quy tắc chung kiểu "-ize → -ise" để không đụng size, prize,
-// seize… Chỉ gồm từ có trong content/curated. Khác biệt Anh-Anh mà người Úc không dùng (flat, football, programme) bị
-// loại cố ý. Phần thuần: không import electron/node/Vue.
+// seize… Chỉ gồm từ có trong content/curated. Chính tả Anh và Úc giống nhau, trừ "programme"
+// (Úc viết "program"): chỉ nhận khi chấm. Từ vựng: dạng Úc là chính, thêm dạng Anh khi khác (uk). Phần thuần: không import electron/node/Vue.
 
 export interface AuNote {
   /** Từ/cụm kiểu Mỹ như trong câu (chữ thường) */
   us: string
-  /** Cách viết/cách nói ở Úc; nhiều lựa chọn nối bằng " / " */
+  /** Cách viết/cách nói ở Úc; nhiều lựa chọn nối bằng " / "; rỗng = người Úc nói như Mỹ */
   au: string
+  /** Cách nói ở Anh khi khác Úc (không có = Anh và Úc giống nhau) */
+  uk?: string
   /** Giải thích ngắn bằng tiếng Việt (từ vựng; chính tả thường không cần) */
   vi?: string
   kind: 'spelling' | 'vocab'
@@ -269,6 +271,9 @@ const SPELLING: readonly SpellingPair[] = [
   ['practices', 'practises', false],
   ['practiced', 'practised', false],
   ['practicing', 'practising', false],
+  // Úc viết "program" như Mỹ, Anh viết "programme" → chỉ dùng khi chấm
+  ['program', 'programme', false],
+  ['programs', 'programmes', false],
   // Từ lẻ
   ['gray', 'grey'],
   ['pajamas', 'pyjamas'],
@@ -327,8 +332,10 @@ export function toUsSpellingText(text: string): string {
 interface VocabPair {
   /** Từ/cụm Mỹ, chữ thường, cách nhau một dấu cách */
   us: string
-  /** Lựa chọn của Úc (đầu tiên là cách nói phổ biến nhất) */
+  /** Lựa chọn của Úc (đầu tiên là cách nói phổ biến nhất); rỗng = Úc nói như Mỹ */
   au: readonly string[]
+  /** Lựa chọn của Anh khi khác Úc; không có = Anh nói như Úc */
+  uk?: readonly string[]
   vi: string
   /** Regex (đã gồm khoảng trắng) không được đứng ngay trước / ngay sau — nghĩa khác: "baking soda", "soda water" */
   skipBefore?: string
@@ -351,8 +358,18 @@ function noun(
   ]
 }
 
+/** Gắn dạng Anh (khi khác Úc) cho cặp số ít + số nhiều */
+function withUk(pairs: VocabPair[], uk: string[], ukPl = uk.map((u) => `${u}s`)): VocabPair[] {
+  return pairs.map((p, i) => ({ ...p, uk: i === 0 ? uk : ukPl }))
+}
+
+/** Các lựa chọn Úc + Anh (không lặp) để chấm */
+function alternatives(p: VocabPair): string[] {
+  return [...new Set([...p.au, ...(p.uk ?? [])])]
+}
+
 /**
- * Từ vựng Mỹ → Úc. Bỏ cố ý (mơ hồ hoặc người Úc cũng nói kiểu Mỹ): gas, pants, trash, fall, store, line, truck, soccer,
+ * Từ vựng Mỹ → Úc (và Anh khi khác Úc). Bỏ cố ý (mơ hồ hoặc người Anh/Úc cũng nói kiểu Mỹ): gas, trash, fall, store, line, truck, soccer,
  * cooler, pickup, trunk, hood, downtown, kindergarten, semester.
  */
 const VOCAB: readonly VocabPair[] = [
@@ -361,16 +378,35 @@ const VOCAB: readonly VocabPair[] = [
   { us: 'mommy', au: ['mummy'], vi: 'mẹ (trẻ con gọi)' },
   // "candy" không đếm được → "lollies" ("ate candy" = "ate lollies"); kẹo bông là "fairy floss", thanh kẹo là "chocolate bar"
   ...[
-    { us: 'candy', au: ['lollies'], vi: 'kẹo — ở Úc gọi "lollies" (một viên: "a lolly")' },
-    { us: 'candies', au: ['lollies'], vi: 'kẹo — ở Úc gọi "lollies"' }
+    {
+      us: 'candy',
+      au: ['lollies'],
+      uk: ['sweets'],
+      vi: 'kẹo — ở Úc gọi "lollies" (một viên: "a lolly"), ở Anh gọi "sweets"'
+    },
+    {
+      us: 'candies',
+      au: ['lollies'],
+      uk: ['sweets'],
+      vi: 'kẹo — ở Úc gọi "lollies", ở Anh gọi "sweets"'
+    }
   ].map((v) => ({ ...v, skipBefore: 'cotton\\s+', skipAfter: '\\s+bars?\\b' })),
   ...noun(
     'cookie',
     ['biscuit'],
     'bánh quy (đồ ăn) — ở Úc gọi "biscuit"; "cookie" thường chỉ loại bánh to, mềm kiểu Mỹ'
   ),
-  ...noun('apartment', ['unit', 'apartment'], 'căn hộ — ở Úc nói "unit" hoặc "apartment"'),
-  ...noun('sidewalk', ['footpath'], 'vỉa hè'),
+  ...withUk(
+    noun(
+      'apartment',
+      ['unit', 'apartment'],
+      'căn hộ — ở Úc nói "unit" hoặc "apartment", ở Anh nói "flat"'
+    ),
+    ['flat']
+  ),
+  ...withUk(noun('sidewalk', ['footpath'], 'vỉa hè — Úc: "footpath", Anh: "pavement"'), [
+    'pavement'
+  ]),
   ...noun('elevator', ['lift'], 'thang máy'),
   { us: 'math', au: ['maths'], vi: 'môn toán — ở Úc luôn có "s"' },
   ...noun('sweater', ['jumper'], 'áo len chui đầu'),
@@ -378,12 +414,14 @@ const VOCAB: readonly VocabPair[] = [
   {
     us: 'french fries',
     au: ['hot chips'],
-    vi: 'khoai tây chiên — ở Úc gọi "hot chips" (hay "chips")'
+    uk: ['chips'],
+    vi: 'khoai tây chiên — ở Úc gọi "hot chips" (hay "chips"), ở Anh gọi "chips"'
   },
   {
     us: 'fries',
     au: ['hot chips'],
-    vi: 'khoai tây chiên — ở Úc gọi "hot chips" (hay "chips")',
+    uk: ['chips'],
+    vi: 'khoai tây chiên — ở Úc gọi "hot chips" (hay "chips"), ở Anh gọi "chips"',
     // Động từ "fries" (She fries an egg): sau chủ ngữ hoặc trước tân ngữ
     skipBefore: '\\b(?:he|she|it|who|that|which|mom|dad|mum)\\s+',
     skipAfter: '\\s+(?:an?|the|some|it|them|his|her|my)\\b'
@@ -404,19 +442,37 @@ const VOCAB: readonly VocabPair[] = [
   ...noun('ladybug', ['ladybird'], 'con bọ rùa'),
   { us: 'shrimp', au: ['prawn', 'prawns'], vi: 'con tôm — ở Úc hầu như chỉ nói "prawn"' },
   { us: 'shrimps', au: ['prawns'], vi: 'con tôm — ở Úc hầu như chỉ nói "prawn"' },
-  ...noun('soda', ['soft drink'], 'nước ngọt có ga').map((v) => ({
+  ...withUk(
+    noun('soda', ['soft drink'], 'nước ngọt có ga — Úc: "soft drink", Anh: "fizzy drink"'),
+    ['fizzy drink']
+  ).map((v) => ({
     ...v,
     skipBefore: 'baking\\s+',
     skipAfter: '\\s+water'
   })),
   ...noun('eraser', ['rubber'], 'cục tẩy — ở trường học Úc gọi "rubber"'),
-  ...noun(
-    'appetizer',
-    ['entree'],
-    'món khai vị — ở Úc "entree" là món khai vị (ở Mỹ "entree" lại là món chính)'
+  ...withUk(
+    noun(
+      'appetizer',
+      ['entree'],
+      'món khai vị — ở Úc "entree" là món khai vị (ở Mỹ "entree" lại là món chính), ở Anh gọi "starter"'
+    ),
+    ['starter']
   ),
   ...noun('pacifier', ['dummy'], 'núm vú giả', 'pacifiers', ['dummies']),
-  { us: 'sweatpants', au: ['trackpants', 'trackies'], vi: 'quần nỉ thể thao' },
+  {
+    us: 'sweatpants',
+    au: ['trackpants', 'trackies'],
+    uk: ['joggers', 'tracksuit bottoms'],
+    vi: 'quần nỉ thể thao — Úc: "trackpants", Anh: "joggers"'
+  },
+  // Úc nói "pants" như Mỹ; chỉ Anh khác (au rỗng → ghi chú chỉ có dạng Anh)
+  {
+    us: 'pants',
+    au: [],
+    uk: ['trousers'],
+    vi: 'quần dài — ở Anh "pants" là quần lót, quần dài gọi "trousers"'
+  },
   ...noun('movie theater', ['cinema'], 'rạp chiếu phim'),
   ...noun(
     'shopping mall',
@@ -439,7 +495,7 @@ const VOCAB: readonly VocabPair[] = [
   ...noun('attorney', ['lawyer', 'solicitor'], 'luật sư — ở Úc nói "lawyer" hoặc "solicitor"').map(
     (v) => ({ ...v, skipBefore: 'power\\s+of\\s+', skipAfter: '[\\s-]+general' })
   ),
-  ...noun('undershirt', ['singlet'], 'áo lót ba lỗ — ở Úc gọi "singlet"')
+  ...withUk(noun('undershirt', ['singlet'], 'áo lót ba lỗ — Úc: "singlet", Anh: "vest"'), ['vest'])
 ]
 
 /** Regex tìm cụm Mỹ trong câu: không dính chữ cái hai bên (cho phép "Mom's"), khoảng trắng giữa cụm co giãn */
@@ -515,7 +571,7 @@ export function auSynonyms(answer: string): string[] {
   if (!matches.length) return []
   const options = matches.map((m) => {
     const original = answer.slice(m.start, m.end)
-    return [original, ...m.pair.au.map((a) => matchCase(original, a))]
+    return [original, ...alternatives(m.pair).map((a) => matchCase(original, a))]
   })
   const total = options.reduce((n, o) => n * o.length, 1)
   let picks: number[][]
@@ -552,7 +608,7 @@ export function withAuAnswers(direction: string, answers: string[]): string[] {
   return [...new Set([...answers, ...answers.flatMap(auSynonyms)])]
 }
 
-/** Ghi chú "Ở Úc: …" cho một câu tiếng Anh: từ vựng và chính tả khác kiểu Mỹ, theo thứ tự xuất hiện, không lặp */
+/** Ghi chú "Anh/Úc: …" cho một câu tiếng Anh: từ vựng và chính tả khác kiểu Mỹ, theo thứ tự xuất hiện, không lặp */
 export function findAuNotes(text: string): AuNote[] {
   const notes: AuNote[] = []
   const seen = new Set<string>()
@@ -565,7 +621,13 @@ export function findAuNotes(text: string): AuNote[] {
   const matches = vocabMatches(text)
   const found: Array<{ at: number; note: AuNote }> = matches.map((m) => ({
     at: m.start,
-    note: { us: m.pair.us, au: m.pair.au.join(' / '), vi: m.pair.vi, kind: 'vocab' }
+    note: {
+      us: m.pair.us,
+      au: m.pair.au.join(' / '),
+      ...(m.pair.uk ? { uk: m.pair.uk.join(' / ') } : {}),
+      vi: m.pair.vi,
+      kind: 'vocab'
+    }
   }))
   for (const w of text.matchAll(/[A-Za-z]+/g)) {
     // Từ nằm trong cụm từ vựng đã ghi chú thì thôi ("movie theater" → cinema, không thêm theatre)

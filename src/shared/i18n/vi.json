@@ -594,7 +594,9 @@
   },
   "study": {
     "auNote": {
-      "prefix": "Ở Úc:"
+      "both": "Anh/Úc:",
+      "au": "Úc:",
+      "uk": "Anh:"
     },
     "title": "Học tập",
     "nav": {
@@ -1017,8 +1019,8 @@
       "diaryHour": "Nhật ký: mascot nhắc viết lúc",
       "planReminderHour": "Nhắc lộ trình hôm nay",
       "planReminderHint": "Mascot nhắc một lần mỗi ngày khi lộ trình còn việc chưa xong",
-      "auNotes": "Ghi chú tiếng Anh Úc",
-      "auNotesHint": "Hiện \"Ở Úc: …\" bên cạnh câu và từ tiếng Anh (từ vựng như holiday, lift; chính tả như colour, centre). Bài học vẫn dạy tiếng Anh Mỹ; khi chấm bài gõ, chính tả Úc luôn được tính đúng.",
+      "auNotes": "Ghi chú tiếng Anh Anh/Úc",
+      "auNotesHint": "Hiện ghi chú bên cạnh câu và từ tiếng Anh khi người Anh, người Úc nói hoặc viết khác người Mỹ: \"Anh/Úc: holiday · colour\" nếu giống nhau, \"Úc: lollies · Anh: sweets\" nếu khác. Bài học vẫn dạy tiếng Anh Mỹ; khi chấm bài gõ, chính tả Anh/Úc luôn được tính đúng.",
       "characterPacks": {
         "title": "Gói nhân vật",
         "hint": "Gói nhân vật (file .eapack) thêm thú cưng mới vào Cửa hàng. Chỉ cài gói từ người bạn tin. Cài hoặc gỡ xong, các cửa sổ sẽ tải lại.",

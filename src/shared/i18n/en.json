@@ -594,7 +594,9 @@
   },
   "study": {
     "auNote": {
-      "prefix": "In Australia:"
+      "both": "UK/AU:",
+      "au": "AU:",
+      "uk": "UK:"
     },
     "title": "Study",
     "nav": {
@@ -1017,8 +1019,8 @@
       "diaryHour": "Diary: mascot reminder at",
       "planReminderHour": "Today's plan reminder",
       "planReminderHint": "The mascot reminds you once a day while the plan still has unfinished items",
-      "auNotes": "Australian English notes",
-      "auNotesHint": "Show \"In Australia: …\" next to English words and sentences (words like holiday, lift; spellings like colour, centre). Lessons still teach American English; Australian spelling is always accepted when you type answers.",
+      "auNotes": "British/Australian English notes",
+      "auNotesHint": "Show notes next to English words and sentences where British or Australian usage differs from American: \"UK/AU: holiday · colour\" when both agree, \"AU: lollies · UK: sweets\" when they differ. Lessons still teach American English; British/Australian spelling is always accepted when you type answers.",
       "characterPacks": {
         "title": "Character packs",
         "hint": "A character pack (.eapack file) adds new pets to the Shop. Only install packs from people you trust. After you install or remove a pack, the windows reload.",

@@ -37,8 +37,8 @@ export const settingDefinitions = {
     .union([z.literal(10), z.literal(20), z.literal(30), z.literal(60)])
     .default(20),
   /**
-   * Hiện ghi chú "Ở Úc: …" (từ vựng, chính tả Úc) bên cạnh câu/từ tiếng Anh. Chấm bài luôn nhận chính tả Úc, không phụ
-   * thuộc cài đặt này (docs/decisions.md #74)
+   * Hiện ghi chú "Anh/Úc: …" (từ vựng, chính tả Anh/Úc) bên cạnh câu/từ tiếng Anh. Chấm bài luôn nhận chính tả
+   * Anh/Úc, không phụ thuộc cài đặt này (docs/decisions.md #74)
    */
   'learning.auNotes': z.boolean().default(false),
   /** Mascot tự hỏi ôn/giới thiệu từ mới mỗi N phút; 0 = tắt */

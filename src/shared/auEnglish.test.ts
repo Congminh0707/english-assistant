@@ -12,6 +12,8 @@ describe('toUsSpelling', () => {
     ['travelled', 'traveled'],
     ['pyjamas', 'pajamas'],
     ['analysed', 'analyzed'],
+    ['programme', 'program'],
+    ['programmes', 'programs'],
     ['generalise', 'generalize'],
     ['practise', 'practice']
   ])('%s → %s', (au, us) => {
@@ -43,10 +45,11 @@ describe('auSynonyms', () => {
     ['I am on vacation.', ['I am on holiday.']],
     ['Mom likes cookies.', ['Mum likes cookies.', 'Mom likes biscuits.', 'Mum likes biscuits.']],
     ['Where is the parking lot?', ['Where is the car park?']],
-    ['I want french fries.', ['I want hot chips.']],
-    ['She lives in an apartment.', ['She lives in a unit.']],
+    ['I want french fries.', ['I want hot chips.', 'I want chips.']],
+    ['She lives in an apartment.', ['She lives in a unit.', 'She lives in a flat.']],
     ['I need an eraser.', ['I need a rubber.']],
-    ['They ate candy.', ['They ate lollies.']]
+    ['They ate candy.', ['They ate lollies.', 'They ate sweets.']],
+    ['I need new pants.', ['I need new trousers.']]
   ])('%s', (answer, expected) => {
     expect(auSynonyms(answer).sort()).toEqual([...expected].sort())
   })
@@ -66,6 +69,16 @@ describe('auSynonyms', () => {
 })
 
 describe('findAuNotes', () => {
+  it.each([
+    ['I like candy.', { au: 'lollies', uk: 'sweets' }],
+    ['Walk on the sidewalk.', { au: 'footpath', uk: 'pavement' }],
+    ['These pants are blue.', { au: '', uk: 'trousers' }],
+    ['Take the elevator.', { au: 'lift', uk: undefined }]
+  ])('dạng Úc / Anh: %s', (text, forms) => {
+    const [note] = findAuNotes(text)
+    expect({ au: note.au, uk: note.uk }).toEqual(forms)
+  })
+
   it('ghi chú từ vựng và chính tả theo thứ tự, không lặp', () => {
     expect(
       findAuNotes('My favorite color is gray. Mom took the elevator. Colors!').map((n) => [

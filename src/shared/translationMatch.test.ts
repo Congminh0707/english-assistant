@@ -69,7 +69,7 @@ describe('matchesTranslation', () => {
   })
 })
 
-describe('matchesTranslation: tiếng Anh Úc', () => {
+describe('matchesTranslation: tiếng Anh Anh/Úc', () => {
   it.each([
     ['My favourite colour is grey.', 'My favorite color is gray.'],
     ['I am on holiday.', 'I am on vacation.'],
@@ -77,7 +77,10 @@ describe('matchesTranslation: tiếng Anh Úc', () => {
     ['We left the car in the car park.', 'We left the car in the parking lot.'],
     ['I organised a holiday.', 'I organized a vacation.'],
     ['She lives in a unit.', 'She lives in an apartment.'],
-    ['An entrée, please.', 'An appetizer, please.']
+    ['An entrée, please.', 'An appetizer, please.'],
+    ['She lives in a flat.', 'She lives in an apartment.'],
+    ['A starter, please.', 'An appetizer, please.'],
+    ['The programme starts at nine.', 'The program starts at nine.']
   ])('%s khớp %s', (text, answer) => {
     expect(matchesTranslation(text, [answer])).toBe(true)
   })
@@ -88,7 +91,8 @@ describe('matchesTranslation: tiếng Anh Úc', () => {
 
   it.each([
     ['I eat a apple.', 'I eat an apple.'],
-    ['She lives in an unit.', 'She lives in an apartment.']
+    ['She lives in an unit.', 'She lives in an apartment.'],
+    ['She lives in an flat.', 'She lives in an apartment.']
   ])('vẫn chấm sai mạo từ: %s', (text, answer) => {
     expect(matchesTranslation(text, [answer])).toBe(false)
   })

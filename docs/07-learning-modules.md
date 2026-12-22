@@ -346,3 +346,11 @@ Viết đoạn/bài theo đề, không bị giới hạn trong 6 bài "Luyện v
 - **Từ nhiều nghĩa**: thẻ nhận diện hiện câu ngữ cảnh người dùng đã lưu (từ được tô đậm) ngay ở mặt trước để biết đang hỏi nghĩa nào; thẻ điền từ chỉ hiện "nghĩa của từ cần điền" khi từ có đúng 1 nghĩa (nhiều nghĩa thì dựa vào câu dịch).
 - **Thống nhất nghĩa giữa mascot và màn ôn**: lựa chọn của mascot trước đây chỉ lấy nghĩa đầu (ngắn), trong khi màn ôn hiện đủ nghĩa; nay cả hai dùng `formatMeanings` (tối đa 2 nghĩa đầu, cách nhau `; `).
 - Dòng gợi ý phím tắt đổi theo trạng thái (chọn nghĩa / gõ / lật / chấm 1 Quên · 2 Khó · 3 Được · 4 Dễ).
+
+## Tiếng Anh Úc — 2026-12-22
+
+Bài học vẫn dạy tiếng Anh Mỹ ([decisions #74](decisions.md)). Danh sách Mỹ ↔ Úc ở `src/shared/auEnglish.ts`.
+
+- **Chấm chính tả Úc (luôn bật)**: mọi chỗ gõ tiếng Anh nhận "colour", "favourite", "organised", "travelled", "centre"… như dạng Mỹ: thẻ ôn gõ (`checkTyped`), điền chỗ trống trong bài (`isGapCorrect`), nghe chép (`dictationAccuracy`), dịch câu (`matchesTranslation`). Chuẩn hoá cả đáp án mẫu nên chỗ nội dung viết kiểu Úc thì gõ kiểu Mỹ cũng đúng.
+- **Từ vựng Úc**: chỉ ở dạng dịch câu và thẻ ôn Việt → Anh ("holiday" = "vacation", "lift" = "elevator", "car park" = "parking lot"…). Nghe chép, điền chỗ trống, thẻ nghe-gõ, điền từ vẫn phải gõ đúng từ trong câu.
+- **Ghi chú "Ở Úc: …"**: cài đặt `learning.auNotes` (Cài đặt → Hồ sơ và học tập → khối Học tập, mặc định tắt). Hiện ở mặt sau thẻ ôn (không ở mặt trước để không lộ đáp án), ô tra từ của bài đọc, Tìm nhanh (Ctrl K), câu ví dụ của bài học và lời thoại bài nghe (chỉ khi đang hiện chữ). Từ vựng có giải thích tiếng Việt khi rê chuột.

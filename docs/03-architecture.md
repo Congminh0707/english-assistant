@@ -163,6 +163,7 @@ english-assistant/
 │     ├─ constants.ts           # level, XP table, ...
 │     ├─ progress.ts            # kỹ năng, ánh xạ dạng bài → kỹ năng, công thức Elo
 │     ├─ placement.ts, kids.ts, trace.ts   # kế hoạch kiểm tra, quy tắc chế độ trẻ em, chấm nét tô chữ
+│     ├─ auEnglish.ts           # danh sách Mỹ ↔ Úc: toUsSpelling/toUsSpellingText (chấm chính tả Úc ở cards, practice, translationMatch, renderer/study/lessonText), auSynonyms + withAuAnswers (từ Úc ở dịch câu, thẻ vi_en), findAuNotes (ghi chú AuNote.vue) — #74
 │     ├─ pixelGrid.ts, badgeArt.ts, pictures.ts   # pixel art vẽ bằng code (hình minh hoạ; huy hiệu nay là SVG ở renderer/shared/assets/badges, docs/06)
 │     ├─ i18n/                  # vi.json, en.json (+ usedKeys.test.ts kiểm tra khoá thiếu)
 │     └─ types.ts

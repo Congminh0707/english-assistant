@@ -9,6 +9,7 @@ import { useSettingsStore } from '@renderer/shared/stores/settings'
 import { useTts } from '@renderer/shared/composables/useTts'
 import { Languages } from 'lucide-vue-next'
 import UiIcon from '@renderer/shared/components/UiIcon.vue'
+import AuNote from './AuNote.vue'
 import { tokenizeWords } from '@shared/properNouns'
 
 // Trình đọc tương tác (docs/07-learning-modules.md#5): bấm từ để tra, từ trên level được gạch chân,
@@ -238,6 +239,7 @@ onMounted(async () => {
             {{ entry.vi.join('; ') || t('study.reading.noMeaning') }}
             <span v-if="entry.viGenerated" class="ai">AI</span>
           </p>
+          <AuNote :text="entry.lemma" />
           <button
             type="button"
             class="btn btn--primary btn--sm"

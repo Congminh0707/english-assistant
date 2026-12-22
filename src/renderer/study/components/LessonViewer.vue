@@ -14,6 +14,7 @@ import ListeningPlayer from './ListeningPlayer.vue'
 import RealAudioPlayer from './RealAudioPlayer.vue'
 import ReadingPassage from './ReadingPassage.vue'
 import UiIcon from '@renderer/shared/components/UiIcon.vue'
+import AuNote from './AuNote.vue'
 
 // Đọc một bài: giải thích, bảng, ví dụ có nút nghe, lưới âm bấm nghe, mẹo.
 const props = defineProps<{ lesson: Lesson }>()
@@ -191,6 +192,7 @@ onMounted(() => {
                 </button>
                 <div>
                   <div class="en">{{ ex.en }}</div>
+                  <AuNote :text="ex.en" />
                   <div class="vi">{{ ex.vi }}</div>
                   <div v-if="ex.note" class="note">{{ ex.note }}</div>
                 </div>

@@ -11,6 +11,7 @@ import SpeakPractice from '@renderer/shared/components/SpeakPractice.vue'
 import { pictureForWord } from '@shared/pictures'
 import { formatInterval } from '../format'
 import UiIcon from '@renderer/shared/components/UiIcon.vue'
+import AuNote from './AuNote.vue'
 
 // Phiên ôn thẻ SRS với 4 dạng thẻ: nhận diện (lật thẻ), Việt→Anh (gõ từ), nghe-gõ, điền từ.
 // Gõ đáp án thì gợi ý mức chấm (đúng → Được, gần đúng → Khó, sai → Quên); phím 1–4 chấm, Enter chọn mức gợi ý,
@@ -470,6 +471,8 @@ onUnmounted(() => window.removeEventListener('keydown', onKeyDown))
             </button>
             <span v-if="card.ipaUs" class="muted ipa">{{ card.ipaUs }}</span>
           </div>
+          <!-- Chỉ ở mặt sau: mặt trước thẻ Việt→Anh/nghe-gõ thì từ chính là đáp án -->
+          <AuNote :text="card.lemma" />
           <p v-if="card.direction !== 'vi_en'" class="vi">
             <template v-if="card.vi.length">{{ card.vi.join('; ') }}</template>
             <span v-else class="muted">{{ t('study.review.noAnswer') }}</span>

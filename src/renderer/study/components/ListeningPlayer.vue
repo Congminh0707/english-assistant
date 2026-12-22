@@ -5,6 +5,7 @@ import { DICTATION_PASS, dictationAccuracy } from '@shared/practice'
 import { useTts, type Accent } from '@renderer/shared/composables/useTts'
 import { SkipBack, SkipForward } from 'lucide-vue-next'
 import UiIcon from '@renderer/shared/components/UiIcon.vue'
+import AuNote from './AuNote.vue'
 
 // Trình nghe (docs/07-learning-modules.md#6): phát lần lượt từng câu bằng TTS (người nói A/B dùng hai giọng Mỹ/Anh khác
 // nhau), chỉnh tốc độ, nghe lại một câu, lặp đoạn A–B, ẩn/hiện lời thoại và bản dịch, tự chép lại câu đang nghe.
@@ -224,6 +225,7 @@ onUnmounted(pause)
               <template v-if="showText || (i === index && result)">
                 {{ line.en }}
                 <small v-if="showVi && line.vi" class="vi">{{ line.vi }}</small>
+                <AuNote :text="line.en" />
               </template>
               <span v-else class="mask">••• ••• •••</span>
             </span>

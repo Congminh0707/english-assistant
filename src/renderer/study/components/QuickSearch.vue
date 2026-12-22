@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { Search } from 'lucide-vue-next'
 import type { DictEntry, LookupResult } from '@shared/schemas/dictionary'
 import { invoke } from '@renderer/shared/ipc'
+import AuNote from './AuNote.vue'
 
 // Tìm nhanh Ctrl K: tra từ điển qua IPC có sẵn, hiện vài mục; Esc đóng, Enter mở trang Từ vựng.
 const emit = defineEmits<{ close: []; words: [] }>()
@@ -60,6 +61,7 @@ onMounted(() => void nextTick(() => input.value?.focus()))
           <span v-if="e.ipaUs" class="ipa">{{ e.ipaUs }}</span>
           <span class="chip">{{ e.level }}</span>
           <span class="vi">{{ gloss(e) }}</span>
+          <AuNote :text="e.lemma" class="au" />
         </li>
       </ul>
       <p v-else-if="result?.packMissing" class="hint">{{ t('study.home.packMissing') }}</p>
@@ -131,6 +133,9 @@ kbd {
 .vi {
   color: var(--c-ink-soft);
   font-size: var(--fs-sm);
+}
+.au {
+  margin: 0 0 0 auto;
 }
 .hint {
   margin: 0;

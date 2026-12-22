@@ -549,6 +549,15 @@ onMounted(async () => {
             </select>
           </label>
           <p v-if="!activeIsChild" class="muted">{{ t('study.settings.planReminderHint') }}</p>
+          <label class="row">
+            {{ t('study.settings.auNotes') }}
+            <input
+              type="checkbox"
+              :checked="settingsStore.settings['learning.auNotes']"
+              @change="setSetting('learning.auNotes', ($event.target as HTMLInputElement).checked)"
+            />
+          </label>
+          <p class="muted">{{ t('study.settings.auNotesHint') }}</p>
         </section>
 
         <section v-show="sect === 'translate'" class="card block">

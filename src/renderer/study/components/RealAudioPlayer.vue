@@ -6,6 +6,7 @@ import { invoke } from '@renderer/shared/ipc'
 import { useAudioPack } from '@renderer/shared/composables/useTts'
 import AudioPackPanel from '@renderer/shared/components/AudioPackPanel.vue'
 import UiIcon from '@renderer/shared/components/UiIcon.vue'
+import AuNote from './AuNote.vue'
 
 // Trình nghe bản thu thật (VOA...): file MP3 nằm trong gói âm thanh tải thêm, lấy qua kênh `audio:clip`.
 // Không căn giờ từng câu: phát cả bài, lời thoại hiện theo đoạn (ẩn/hiện, bản dịch), chỉnh tốc độ 0,6–1×.
@@ -117,6 +118,7 @@ onUnmounted(() => {
         <li v-for="(line, i) in lines" :key="i">
           {{ line.en }}
           <small v-if="showVi && line.vi" class="vi">{{ line.vi }}</small>
+          <AuNote :text="line.en" />
         </li>
       </ol>
     </div>

@@ -85,4 +85,11 @@ describe('matchesTranslation: tiếng Anh Úc', () => {
   it('từ Úc chỉ thay đúng từ Mỹ tương ứng', () => {
     expect(matchesTranslation('I am on holiday.', ['I am at home.'])).toBe(false)
   })
+
+  it.each([
+    ['I eat a apple.', 'I eat an apple.'],
+    ['She lives in an unit.', 'She lives in an apartment.']
+  ])('vẫn chấm sai mạo từ: %s', (text, answer) => {
+    expect(matchesTranslation(text, [answer])).toBe(false)
+  })
 })

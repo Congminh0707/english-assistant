@@ -2,6 +2,8 @@
 // Bỏ qua: hoa/thường, khoảng trắng thừa, dấu câu (đầu/cuối từ, kể cả dấu phẩy giữa câu), nháy cong/thẳng.
 // Dạng viết tắt phổ biến được coi như dạng đầy đủ ("I'm" = "I am", "don't" = "do not", "can't" = "cannot" = "can not").
 // "'s" sau đại từ / từ để hỏi là "is" hoặc "has"; "'d" là "would" hoặc "had" (thử cả hai). Sở hữu cách ("Lan's") giữ nguyên.
+// Chính tả Úc đã được chuẩn hoá trong normalizeWords; từ vựng Úc (holiday = vacation) thêm thành đáp án thay thế.
+import { auSynonyms } from './auEnglish'
 import { normalizeWords } from './practice'
 
 /** Từ đứng trước "'s" thì "'s" là is/has (không phải sở hữu cách) */
@@ -97,5 +99,7 @@ export function translationForms(text: string): string[] {
 export function matchesTranslation(text: string, answers: readonly string[]): boolean {
   const mine = new Set(translationForms(text))
   if (mine.size === 0) return false
-  return answers.some((a) => translationForms(a).some((f) => mine.has(f)))
+  return answers.some((a) =>
+    [a, ...auSynonyms(a)].some((variant) => translationForms(variant).some((f) => mine.has(f)))
+  )
 }

@@ -1,5 +1,6 @@
 // Cú pháp văn bản bài học (xem src/shared/schemas/lesson.ts): đoạn cách nhau bằng dòng trống, "- " là danh sách,
 // **đậm**, `cụm tiếng Anh`. Phân tích thành cấu trúc rồi dựng bằng v-for — không dùng v-html (không HTML thô).
+import { toUsSpellingText } from '@shared/auEnglish'
 
 export interface Inline {
   kind: 'text' | 'bold' | 'code'
@@ -55,14 +56,19 @@ export function parseMd(md: string): MdBlock[] {
   return blocks
 }
 
-/** Chuẩn hoá câu trả lời gõ tay để so khớp: chữ thường, bỏ khoảng trắng thừa, nháy cong → thẳng, bỏ dấu câu cuối */
+/**
+ * Chuẩn hoá câu trả lời gõ tay để so khớp: chữ thường, bỏ khoảng trắng thừa, nháy cong → thẳng, bỏ dấu câu cuối,
+ * chính tả Úc → Mỹ (colour = color; chỉ chính tả, không đổi từ vựng)
+ */
 export function normalizeAnswer(text: string): string {
-  return text
-    .toLowerCase()
-    .replace(/[’‘]/g, "'")
-    .replace(/\s+/g, ' ')
-    .trim()
-    .replace(/[.!?]+$/, '')
+  return toUsSpellingText(
+    text
+      .toLowerCase()
+      .replace(/[’‘]/g, "'")
+      .replace(/\s+/g, ' ')
+      .trim()
+      .replace(/[.!?]+$/, '')
+  )
 }
 
 export function isGapCorrect(typed: string, answers: string[]): boolean {

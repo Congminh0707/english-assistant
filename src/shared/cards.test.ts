@@ -55,3 +55,19 @@ describe('id mẫu câu', () => {
     expect(isPhraseId('word:en:go')).toBe(false)
   })
 })
+
+describe('checkTyped: chính tả Úc', () => {
+  it.each([
+    ['colour', ['color']],
+    ['favourite', ['favorite']],
+    ['organised', ['organized']],
+    ['color', ['colour']], // nội dung có chỗ viết kiểu Úc: gõ kiểu Mỹ cũng đúng
+    ['the city centre', ['the city center']]
+  ])('%s đúng với %j', (typed, answers) => {
+    expect(checkTyped(typed, answers)).toBe('correct')
+  })
+
+  it('không đổi từ vựng: holiday không thay được vacation', () => {
+    expect(checkTyped('holiday', ['vacation'])).toBe('wrong')
+  })
+})

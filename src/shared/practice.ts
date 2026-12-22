@@ -1,6 +1,10 @@
 // Chấm bài luyện tập — phần thuần (không phụ thuộc electron/DB), dùng ở main và test.
+import { toUsSpelling } from './auEnglish'
 
-/** Tách câu thành các từ chuẩn hoá để so sánh: chữ thường, bỏ dấu câu ở hai đầu, giữ ' và - ở giữa từ */
+/**
+ * Tách câu thành các từ chuẩn hoá để so sánh: chữ thường, bỏ dấu câu ở hai đầu, giữ ' và - ở giữa từ, chính tả Úc → Mỹ
+ * (colour = color; chỉ chính tả)
+ */
 export function normalizeWords(text: string): string[] {
   return text
     .toLowerCase()
@@ -8,6 +12,7 @@ export function normalizeWords(text: string): string[] {
     .split(/\s+/)
     .map((w) => w.replace(/^[^a-z0-9']+|[^a-z0-9']+$/g, ''))
     .filter(Boolean)
+    .map((w) => w.replace(/[a-z]+/g, toUsSpelling))
 }
 
 /** Hai câu giống nhau (bỏ qua hoa/thường và dấu câu)? */

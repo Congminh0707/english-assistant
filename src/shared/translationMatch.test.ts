@@ -68,3 +68,19 @@ describe('matchesTranslation', () => {
     expect(translationForms(s).length).toBeLessThanOrEqual(64)
   })
 })
+
+describe('matchesTranslation: tiếng Anh Úc', () => {
+  it.each([
+    ['My favourite colour is grey.', 'My favorite color is gray.'],
+    ['I am on holiday.', 'I am on vacation.'],
+    ["Mum's in the lift.", "Mom's in the elevator."],
+    ['We left the car in the car park.', 'We left the car in the parking lot.'],
+    ['I organised a holiday.', 'I organized a vacation.']
+  ])('%s khớp %s', (text, answer) => {
+    expect(matchesTranslation(text, [answer])).toBe(true)
+  })
+
+  it('từ Úc chỉ thay đúng từ Mỹ tương ứng', () => {
+    expect(matchesTranslation('I am on holiday.', ['I am at home.'])).toBe(false)
+  })
+})

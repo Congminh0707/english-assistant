@@ -1,4 +1,5 @@
 import { createEmptyCard } from 'ts-fsrs'
+import { withAuAnswers } from '@shared/auEnglish'
 import { isPhraseId, makeCloze } from '@shared/cards'
 import { isPictureContentId, pickChoices, pictureIdOf } from '@shared/kids'
 import { PICTURE_WORDS } from '@shared/pictures'
@@ -252,7 +253,7 @@ export class StudyService {
         examples: [],
         context: phrase.note ?? null,
         cloze: null,
-        answers: [phrase.en],
+        answers: withAuAnswers(direction, [phrase.en]),
         hint: null,
         isPhrase: true,
         choices: null,
@@ -304,7 +305,7 @@ export class StudyService {
       senses: entry.senses,
       examples: entry.examples,
       cloze,
-      answers,
+      answers: withAuAnswers(direction, answers),
       hint,
       isPhrase: false
     }

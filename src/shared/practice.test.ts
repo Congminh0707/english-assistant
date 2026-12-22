@@ -26,3 +26,16 @@ describe('practice helpers', () => {
     expect(isPermutation([0, 1], 3)).toBe(false)
   })
 })
+
+describe('chép chính tả: chính tả Úc', () => {
+  it.each([
+    ['My favorite color is gray.', 'My favourite colour is grey.'],
+    ['We traveled to the theater.', 'We travelled to the theatre.']
+  ])('%s = %s', (expected, typed) => {
+    expect(dictationAccuracy(expected, typed)).toBe(1)
+  })
+
+  it('không đổi từ vựng', () => {
+    expect(sameSentence('I am on vacation.', 'I am on holiday.')).toBe(false)
+  })
+})

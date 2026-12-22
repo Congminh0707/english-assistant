@@ -1,5 +1,6 @@
 // Thẻ ôn tập: các hướng thẻ, tạo chỗ trống cho thẻ điền từ, chấm đáp án gõ, id mẫu câu — phần thuần dùng ở main,
 // renderer và test. docs/07-learning-modules.md#3-module-từ-vựng--srs-p0
+import { toUsSpellingText } from './auEnglish'
 
 /** Hướng thẻ trong srs_cards.direction */
 export type CardDirection = 'en_vi' | 'vi_en' | 'audio_en' | 'cloze' | 'audio_picture'
@@ -25,14 +26,16 @@ export function phraseHash(en: string): string {
 export const phraseContentId = (categoryId: string, en: string): string =>
   `${PHRASE_PREFIX}${categoryId}:${phraseHash(en)}`
 
-/** Chỉ giữ chữ/số/khoảng trắng, hạ chữ thường, gộp khoảng trắng — để so đáp án gõ */
+/** Chỉ giữ chữ/số/khoảng trắng, hạ chữ thường, gộp khoảng trắng, chính tả Úc → Mỹ (colour = color) — để so đáp án gõ */
 export function normalizeAnswer(text: string): string {
-  return text
-    .toLowerCase()
-    .replace(/[’‘]/g, "'")
-    .replace(/[^a-z0-9'\s-]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
+  return toUsSpellingText(
+    text
+      .toLowerCase()
+      .replace(/[’‘]/g, "'")
+      .replace(/[^a-z0-9'\s-]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+  )
 }
 
 function editDistance(a: string, b: string): number {

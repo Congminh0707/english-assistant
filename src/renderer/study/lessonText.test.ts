@@ -39,3 +39,17 @@ describe('chấm câu trả lời gõ tay', () => {
     expect(isGapCorrect('', ['is'])).toBe(false)
   })
 })
+
+describe('chấm điền chỗ trống: chính tả Úc', () => {
+  it.each([
+    ['colours', ['colors']],
+    ['travelled', ['traveled']],
+    ['realise', ['realize']]
+  ])('%s đúng với %j', (typed, answers) => {
+    expect(isGapCorrect(typed, answers)).toBe(true)
+  })
+
+  it('không đổi từ vựng', () => {
+    expect(isGapCorrect('mum', ['mom'])).toBe(false)
+  })
+})

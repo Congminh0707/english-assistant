@@ -2,6 +2,12 @@
 
 Mỗi lần phát hành ghi một mục (tiếng Việt). `scripts/release/check-version.mjs` yêu cầu mục cho phiên bản mới nếu file này tồn tại.
 
+## 2.9.0 — 2026-12-22
+
+- Hỗ trợ tiếng Anh Anh/Úc: khi gõ đáp án, viết chính tả kiểu Anh/Úc (colour, organise, centre, travelled) vẫn được chấm đúng ở ôn thẻ, điền chỗ trống, dịch câu và nghe chép
+- Ở dịch câu và thẻ Việt → Anh, dùng từ kiểu Anh/Úc (holiday, mum, lift, flat, lollies…) cũng được tính đúng; bài học vẫn dạy tiếng Anh Mỹ
+- Ghi chú "Anh/Úc: …" cạnh câu và từ (từ hai nước nói khác thì hiện cả hai, ví dụ "Úc: lollies · Anh: sweets"); bật trong Cài đặt → Hồ sơ và học tập → Ghi chú tiếng Anh Anh/Úc
+
 ## 2.8.0 — 2026-12-21
 
 - Bảng "Câu nói với con": khi học cùng bé, bấm nút cạnh "Cho bé chơi" để mở 40 câu tiếng Anh thường dùng (khen con, hướng dẫn, hỏi, động viên…), bấm một câu để nghe rồi nói lại với bé

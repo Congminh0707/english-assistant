@@ -79,7 +79,125 @@ const IZE_STEMS = [
   'legal',
   'familiar',
   'hospital',
-  'priorit'
+  'priorit',
+  // Thêm từ content/curated (rà lại họ -ize, 2026-12-22)
+  'reorgan',
+  'disorgan',
+  'general',
+  'overgeneral',
+  'romantic',
+  'nominal',
+  'capital',
+  'recapital',
+  'normal',
+  'immun',
+  'actual',
+  'agon',
+  'anonym',
+  'antagon',
+  'atom',
+  'brutal',
+  'canon',
+  'carbon',
+  'central',
+  'decentral',
+  'commercial',
+  'computer',
+  'conceptual',
+  'contextual',
+  'criminal',
+  'decriminal',
+  'crystall',
+  'demon',
+  'demoral',
+  'desensit',
+  'destabil',
+  'digit',
+  'digital',
+  'dramat',
+  'energ',
+  'epitom',
+  'equal',
+  'evangel',
+  'fantas',
+  'federal',
+  'fertil',
+  'formal',
+  'fossil',
+  'galvan',
+  'global',
+  'harmon',
+  'human',
+  'hypnot',
+  'hypothes',
+  'ideal',
+  'immobil',
+  'immortal',
+  'individual',
+  'industrial',
+  'institutional',
+  'internal',
+  'item',
+  'jeopard',
+  'legitim',
+  'local',
+  'magnet',
+  'marginal',
+  'material',
+  'mechan',
+  'mesmer',
+  'metabol',
+  'militar',
+  'miniatur',
+  'mobil',
+  'moistur',
+  'monopol',
+  'moral',
+  'natural',
+  'neutral',
+  'ostrac',
+  'oxid',
+  'pasteur',
+  'patron',
+  'penal',
+  'philosoph',
+  'plagiar',
+  'polar',
+  'politic',
+  'popular',
+  'pressur',
+  'professional',
+  'pulver',
+  'radical',
+  'random',
+  'rational',
+  'regular',
+  'revital',
+  'revolution',
+  'sanit',
+  'scandal',
+  'scrutin',
+  'secular',
+  'sensit',
+  'serial',
+  'steril',
+  'stigmat',
+  'strateg',
+  'styl',
+  'subsid',
+  'synchron',
+  'synthes',
+  'tantal',
+  'theor',
+  'tranquil',
+  'trivial',
+  'urban',
+  'vandal',
+  'verbal',
+  'victim',
+  'vocal',
+  'weather',
+  'western'
 ] as const
 const IZE_SUFFIXES = ['e', 'es', 'ed', 'ing', 'er', 'ers', 'ation', 'ations', 'able'] as const
 
@@ -88,7 +206,10 @@ const SPELLING: readonly SpellingPair[] = [
   ...IZE_STEMS.flatMap((stem) =>
     IZE_SUFFIXES.map((s) => [`${stem}iz${s}`, `${stem}is${s}`, true] as const)
   ),
-  ...withSuffixes('analyz', 'analys', ['e', 'es', 'ed', 'ing', 'er']),
+  // -yze → -yse; không có dạng -yzes vì "analyses"/"paralyses" còn là số nhiều của danh từ
+  ...['anal', 'paral', 'catal'].flatMap((stem) =>
+    withSuffixes(`${stem}yz`, `${stem}ys`, ['e', 'ed', 'ing', 'er'])
+  ),
   // -er → -re
   ['center', 'centre'],
   ['centers', 'centres'],
@@ -103,8 +224,6 @@ const SPELLING: readonly SpellingPair[] = [
   ['centimeters', 'centimetres'],
   ['millimeter', 'millimetre'],
   ['millimeters', 'millimetres'],
-  ['meter', 'metre', false],
-  ['meters', 'metres', false],
   // Phụ âm l đôi
   ['traveled', 'travelled'],
   ['traveling', 'travelling'],
@@ -166,9 +285,10 @@ const SPELLING: readonly SpellingPair[] = [
   ['molding', 'moulding'],
   ['yogurt', 'yoghurt'],
   ['yogurts', 'yoghurts'],
-  ['donut', 'doughnut'],
-  ['donuts', 'doughnuts'],
-  ['toward', 'towards'],
+  // Người Mỹ cũng viết doughnut/towards → chỉ dùng khi chấm
+  ['donut', 'doughnut', false],
+  ['donuts', 'doughnuts', false],
+  ['toward', 'towards', false],
   ['airplane', 'aeroplane'],
   ['airplanes', 'aeroplanes'],
   ['skeptic', 'sceptic'],
@@ -179,13 +299,7 @@ const SPELLING: readonly SpellingPair[] = [
   ['mollusk', 'mollusc'],
   ['mollusks', 'molluscs'],
   ['pediatric', 'paediatric'],
-  // Từ Mỹ có nghĩa khác (tire = làm mệt, check = kiểm tra, curb = kiềm chế) → chỉ dùng khi chấm
-  ['tire', 'tyre', false],
-  ['tires', 'tyres', false],
-  ['check', 'cheque', false],
-  ['checks', 'cheques', false],
-  ['curb', 'kerb', false],
-  ['curbs', 'kerbs', false],
+  // Không đưa tyre/cheque/kerb/metre: từ Mỹ tire/check/curb/meter còn nghĩa khác, gõ "cheque" cho "kiểm tra" sẽ thành đúng
   // Quá khứ bất quy tắc kiểu Úc; người Mỹ cũng hiểu → không ghi chú
   ['learned', 'learnt', false],
   ['dreamed', 'dreamt', false],
@@ -216,9 +330,11 @@ interface VocabPair {
   /** Lựa chọn của Úc (đầu tiên là cách nói phổ biến nhất) */
   au: readonly string[]
   vi: string
-  /** Bỏ qua khi đứng sau / trước các chữ này (nghĩa khác: "baking soda", "soda water") */
-  notAfter?: string
-  notBefore?: string
+  /** Regex (đã gồm khoảng trắng) không được đứng ngay trước / ngay sau — nghĩa khác: "baking soda", "soda water" */
+  skipBefore?: string
+  skipAfter?: string
+  /** Viết hoa giữa câu là tên riêng ("Mall of America") → bỏ qua */
+  lowerOnly?: boolean
 }
 
 /** Danh từ: cặp số ít + số nhiều dùng chung một ghi chú */
@@ -243,31 +359,34 @@ const VOCAB: readonly VocabPair[] = [
   ...noun('vacation', ['holiday'], 'kỳ nghỉ — người Úc nói "holiday" (go on holiday)'),
   ...noun('mom', ['mum'], 'mẹ'),
   { us: 'mommy', au: ['mummy'], vi: 'mẹ (trẻ con gọi)' },
-  { us: 'candy', au: ['lollies', 'lolly'], vi: 'kẹo — ở Úc gọi "lollies" (một viên: "a lolly")' },
-  { us: 'candies', au: ['lollies'], vi: 'kẹo — ở Úc gọi "lollies"' },
+  // "candy" không đếm được → "lollies" ("ate candy" = "ate lollies"); kẹo bông là "fairy floss", thanh kẹo là "chocolate bar"
+  ...[
+    { us: 'candy', au: ['lollies'], vi: 'kẹo — ở Úc gọi "lollies" (một viên: "a lolly")' },
+    { us: 'candies', au: ['lollies'], vi: 'kẹo — ở Úc gọi "lollies"' }
+  ].map((v) => ({ ...v, skipBefore: 'cotton\\s+', skipAfter: '\\s+bars?\\b' })),
   ...noun(
     'cookie',
     ['biscuit'],
-    'bánh quy — ở Úc gọi "biscuit"; "cookie" thường chỉ loại bánh to, mềm kiểu Mỹ'
+    'bánh quy (đồ ăn) — ở Úc gọi "biscuit"; "cookie" thường chỉ loại bánh to, mềm kiểu Mỹ'
   ),
-  ...noun(
-    'apartment',
-    ['unit', 'apartment'],
-    'căn hộ — "unit" (khu thấp tầng) hoặc vẫn nói "apartment"; người Úc ít nói "flat"'
-  ),
+  ...noun('apartment', ['unit', 'apartment'], 'căn hộ — ở Úc nói "unit" hoặc "apartment"'),
   ...noun('sidewalk', ['footpath'], 'vỉa hè'),
   ...noun('elevator', ['lift'], 'thang máy'),
   { us: 'math', au: ['maths'], vi: 'môn toán — ở Úc luôn có "s"' },
   ...noun('sweater', ['jumper'], 'áo len chui đầu'),
+  // Chỉ "hot chips": "chips" trơn ở Úc còn là khoai tây lát đóng gói
   {
     us: 'french fries',
-    au: ['hot chips', 'chips'],
-    vi: 'khoai tây chiên — ở Úc gọi "chips" hoặc "hot chips"'
+    au: ['hot chips'],
+    vi: 'khoai tây chiên — ở Úc gọi "hot chips" (hay "chips")'
   },
   {
     us: 'fries',
-    au: ['hot chips', 'chips'],
-    vi: 'khoai tây chiên — ở Úc gọi "chips" hoặc "hot chips"'
+    au: ['hot chips'],
+    vi: 'khoai tây chiên — ở Úc gọi "hot chips" (hay "chips")',
+    // Động từ "fries" (She fries an egg): sau chủ ngữ hoặc trước tân ngữ
+    skipBefore: '\\b(?:he|she|it|who|that|which|mom|dad|mum)\\s+',
+    skipAfter: '\\s+(?:an?|the|some|it|them|his|her|my)\\b'
   },
   { us: 'gasoline', au: ['petrol'], vi: 'xăng' },
   ...noun('parking lot', ['car park'], 'bãi đỗ xe'),
@@ -283,12 +402,12 @@ const VOCAB: readonly VocabPair[] = [
   { us: 'takeout', au: ['takeaway'], vi: 'đồ ăn mang về' },
   ...noun('windshield', ['windscreen'], 'kính chắn gió ô tô'),
   ...noun('ladybug', ['ladybird'], 'con bọ rùa'),
-  { us: 'shrimp', au: ['prawns', 'prawn'], vi: 'con tôm — ở Úc hầu như chỉ nói "prawn"' },
+  { us: 'shrimp', au: ['prawn', 'prawns'], vi: 'con tôm — ở Úc hầu như chỉ nói "prawn"' },
   { us: 'shrimps', au: ['prawns'], vi: 'con tôm — ở Úc hầu như chỉ nói "prawn"' },
   ...noun('soda', ['soft drink'], 'nước ngọt có ga').map((v) => ({
     ...v,
-    notAfter: 'baking',
-    notBefore: 'water'
+    skipBefore: 'baking\\s+',
+    skipAfter: '\\s+water'
   })),
   ...noun('eraser', ['rubber'], 'cục tẩy — ở trường học Úc gọi "rubber"'),
   ...noun(
@@ -304,26 +423,30 @@ const VOCAB: readonly VocabPair[] = [
     ['shopping centre'],
     'trung tâm mua sắm — ở Úc hay nói "shopping centre"'
   ),
-  ...noun('mall', ['shopping centre'], 'trung tâm mua sắm — ở Úc hay nói "shopping centre"'),
+  ...noun('mall', ['shopping centre'], 'trung tâm mua sắm — ở Úc hay nói "shopping centre"').map(
+    (v) => ({ ...v, lowerOnly: true })
+  ),
   ...noun(
     'closet',
     ['wardrobe', 'cupboard'],
     'tủ quần áo — ở Úc gọi "wardrobe" (tủ âm tường: "robe"), tủ chứa đồ gọi "cupboard"'
-  ),
+  ).map((v) => ({ ...v, skipBefore: 'out\\s+of\\s+the\\s+' })),
   {
     us: 'jello',
     au: ['jelly'],
     vi: 'thạch — ở Úc gọi "jelly" (còn "jelly" kiểu Mỹ là mứt, ở Úc gọi "jam")'
   },
-  ...noun('attorney', ['lawyer', 'solicitor'], 'luật sư — ở Úc nói "lawyer" hoặc "solicitor"'),
+  ...noun('attorney', ['lawyer', 'solicitor'], 'luật sư — ở Úc nói "lawyer" hoặc "solicitor"').map(
+    (v) => ({ ...v, skipBefore: 'power\\s+of\\s+', skipAfter: '[\\s-]+general' })
+  ),
   ...noun('undershirt', ['singlet'], 'áo lót ba lỗ — ở Úc gọi "singlet"')
 ]
 
 /** Regex tìm cụm Mỹ trong câu: không dính chữ cái hai bên (cho phép "Mom's"), khoảng trắng giữa cụm co giãn */
 function vocabRegex(v: VocabPair): RegExp {
   const body = v.us.split(' ').join('\\s+')
-  const before = v.notAfter ? `(?<!${v.notAfter}\\s+)` : ''
-  const after = v.notBefore ? `(?!\\s+${v.notBefore})` : ''
+  const before = v.skipBefore ? `(?<!${v.skipBefore})` : ''
+  const after = v.skipAfter ? `(?!${v.skipAfter})` : ''
   return new RegExp(`${before}(?<![A-Za-z'])${body}(?![A-Za-z])${after}`, 'gi')
 }
 
@@ -335,11 +458,18 @@ interface VocabMatch {
   pair: VocabPair
 }
 
+/** Vị trí là đầu câu (đầu chuỗi hoặc sau dấu kết câu / mở ngoặc kép) */
+function atSentenceStart(text: string, index: number): boolean {
+  const before = text.slice(0, index).trimEnd()
+  return before === '' || /[.!?:"“]$/.test(before)
+}
+
 /** Các chỗ khớp từ vựng Mỹ, không chồng nhau (cụm dài thắng: "french fries" trước "fries") */
 function vocabMatches(text: string): VocabMatch[] {
   const all: VocabMatch[] = []
   for (const v of VOCAB_RE) {
     for (const m of text.matchAll(v.re)) {
+      if (v.lowerOnly && /^[A-Z]/.test(m[0]) && !atSentenceStart(text, m.index)) continue
       all.push({ start: m.index, end: m.index + m[0].length, pair: v })
     }
   }
@@ -357,33 +487,60 @@ function matchCase(original: string, replacement: string): string {
   return /^[A-Z]/.test(original) ? replacement[0].toUpperCase() + replacement.slice(1) : replacement
 }
 
+/** Mạo từ hợp với âm đầu của từ mới: "an" trước nguyên âm, trừ "u" đọc /ju/ (unit, uniform, university, usual) */
+function articleFor(word: string): 'a' | 'an' {
+  const w = word.toLowerCase()
+  if (/^u(ni|s[aeiu]|ti|ri|ku|bi)/.test(w)) return 'a'
+  return /^[aeiou]/.test(w) ? 'an' : 'a'
+}
+
+/** Đổi "a"/"an" đứng ngay trước chỗ thay cho hợp với từ mới */
+function fixArticle(before: string, word: string): string {
+  return before.replace(
+    /\b(a|an)(\s+)$/i,
+    (_m, art: string, space: string) => matchCase(art, articleFor(word)) + space
+  )
+}
+
 /** Giới hạn số câu thay thế của một đáp án */
 const MAX_SYNONYMS = 16
 
 /**
- * Các đáp án thay thế dùng từ Úc (thay từng chỗ khớp bằng mỗi lựa chọn của Úc, tổ hợp các chỗ); không gồm chính câu
- * gốc. Dùng cho dạng dịch câu và thẻ Việt → Anh.
+ * Các đáp án thay thế dùng từ Úc; không gồm chính câu gốc. Ít tổ hợp thì sinh đủ; nhiều quá giới hạn thì sinh từng chỗ
+ * thay riêng lẻ (mọi lựa chọn của mỗi chỗ) + một câu thay tất cả bằng lựa chọn đầu, để chỗ nào cũng có từ Úc.
+ * Mạo từ "a/an" ngay trước được sửa theo từ mới. Dùng cho dạng dịch câu và thẻ Việt → Anh.
  */
 export function auSynonyms(answer: string): string[] {
   const matches = vocabMatches(answer)
   if (!matches.length) return []
-  let variants: string[] = ['']
-  let last = 0
-  for (const m of matches) {
-    const between = answer.slice(last, m.start)
+  const options = matches.map((m) => {
     const original = answer.slice(m.start, m.end)
-    const options = [original, ...m.pair.au.map((a) => matchCase(original, a))]
-    const next: string[] = []
-    for (const v of variants) {
-      for (const o of options) {
-        if (next.length < MAX_SYNONYMS + 1) next.push(v + between + o)
-      }
-    }
-    variants = next
-    last = m.end
+    return [original, ...m.pair.au.map((a) => matchCase(original, a))]
+  })
+  const total = options.reduce((n, o) => n * o.length, 1)
+  let picks: number[][]
+  if (total <= MAX_SYNONYMS + 1) {
+    picks = [[]]
+    for (const o of options) picks = picks.flatMap((p) => o.map((_, i) => [...p, i]))
+  } else {
+    picks = [options.map(() => 1)]
+    options.forEach((o, k) => {
+      for (let i = 1; i < o.length; i++) picks.push(options.map((_, j) => (j === k ? i : 0)))
+    })
   }
-  const tail = answer.slice(last)
-  return [...new Set(variants.map((v) => v + tail))].filter((v) => v !== answer)
+  const build = (pick: number[]): string => {
+    let out = ''
+    let last = 0
+    matches.forEach((m, k) => {
+      const word = options[k][pick[k]]
+      const between = answer.slice(last, m.start)
+      out += pick[k] === 0 ? between : fixArticle(between, word)
+      out += word
+      last = m.end
+    })
+    return out + answer.slice(last)
+  }
+  return [...new Set(picks.map(build))].filter((v) => v !== answer)
 }
 
 /**

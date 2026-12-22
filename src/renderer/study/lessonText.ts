@@ -63,6 +63,8 @@ export function parseMd(md: string): MdBlock[] {
 export function normalizeAnswer(text: string): string {
   return toUsSpellingText(
     text
+      .normalize('NFD')
+      .replace(/\p{M}/gu, '') // entrée = entree
       .toLowerCase()
       .replace(/[’‘]/g, "'")
       .replace(/\s+/g, ' ')

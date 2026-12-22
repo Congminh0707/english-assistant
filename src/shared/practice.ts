@@ -7,6 +7,8 @@ import { toUsSpelling } from './auEnglish'
  */
 export function normalizeWords(text: string): string[] {
   return text
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '') // entrée = entree
     .toLowerCase()
     .replace(/[’‘]/g, "'")
     .split(/\s+/)

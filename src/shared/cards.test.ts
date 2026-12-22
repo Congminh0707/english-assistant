@@ -71,3 +71,12 @@ describe('checkTyped: chính tả Úc', () => {
     expect(checkTyped('holiday', ['vacation'])).toBe('wrong')
   })
 })
+
+describe('checkTyped: dấu và từ đã bỏ', () => {
+  it.each([
+    ['entrée', ['entree'], 'correct'],
+    ['cheque', ['check'], 'wrong']
+  ] as const)('%s với %j → %s', (typed, answers, expected) => {
+    expect(checkTyped(typed, [...answers])).toBe(expected)
+  })
+})

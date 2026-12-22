@@ -30,6 +30,8 @@ export const phraseContentId = (categoryId: string, en: string): string =>
 export function normalizeAnswer(text: string): string {
   return toUsSpellingText(
     text
+      .normalize('NFD')
+      .replace(/\p{M}/gu, '') // entrée = entree
       .toLowerCase()
       .replace(/[’‘]/g, "'")
       .replace(/[^a-z0-9'\s-]/g, ' ')

@@ -11,18 +11,27 @@ describe('toUsSpelling', () => {
     ['centre', 'center'],
     ['travelled', 'traveled'],
     ['pyjamas', 'pajamas'],
-    ['tyre', 'tire'],
+    ['analysed', 'analyzed'],
+    ['generalise', 'generalize'],
     ['practise', 'practice']
   ])('%s → %s', (au, us) => {
     expect(toUsSpelling(au)).toBe(us)
   })
 
-  it.each(['size', 'prize', 'seize', 'program', 'color', 'flat', 'holiday'])(
-    'giữ nguyên %s',
-    (word) => {
-      expect(toUsSpelling(word)).toBe(word)
-    }
-  )
+  it.each([
+    'size',
+    'prize',
+    'seize',
+    'program',
+    'color',
+    'flat',
+    'holiday',
+    'cheque',
+    'tyre',
+    'analyses'
+  ])('giữ nguyên %s', (word) => {
+    expect(toUsSpelling(word)).toBe(word)
+  })
 
   it('đổi trong cả câu, giữ dấu câu và sở hữu cách', () => {
     expect(toUsSpellingText("my favourite colour's grey.")).toBe("my favorite color's gray.")
@@ -34,9 +43,21 @@ describe('auSynonyms', () => {
     ['I am on vacation.', ['I am on holiday.']],
     ['Mom likes cookies.', ['Mum likes cookies.', 'Mom likes biscuits.', 'Mum likes biscuits.']],
     ['Where is the parking lot?', ['Where is the car park?']],
-    ['I want french fries.', ['I want hot chips.', 'I want chips.']]
+    ['I want french fries.', ['I want hot chips.']],
+    ['She lives in an apartment.', ['She lives in a unit.']],
+    ['I need an eraser.', ['I need a rubber.']],
+    ['They ate candy.', ['They ate lollies.']]
   ])('%s', (answer, expected) => {
     expect(auSynonyms(answer).sort()).toEqual([...expected].sort())
+  })
+
+  it('câu nhiều chỗ thay vẫn có từ Úc cho từng chỗ', () => {
+    const variants = auSynonyms(
+      'We went on vacation. Her mom and dad ate candy and cookies at the mall.'
+    )
+    for (const au of ['holiday', 'Her mum', 'lollies', 'biscuits', 'shopping centre']) {
+      expect(variants.some((v) => v.includes(au))).toBe(true)
+    }
   })
 
   it('không có từ Mỹ → rỗng', () => {
@@ -72,7 +93,12 @@ describe('findAuNotes', () => {
     'Please check the parking meter.',
     'The program has a prize of this size.',
     'Do you practice every day?',
-    'Add baking soda and soda water.'
+    'Add baking soda and soda water.',
+    'I love cotton candy.',
+    'She fries an egg.',
+    'He has power of attorney.',
+    'We met at the Mall of America.',
+    'He came out of the closet.'
   ])('không ghi chú: %s', (text) => {
     expect(findAuNotes(text)).toEqual([])
   })

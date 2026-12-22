@@ -43,6 +43,8 @@ const MAX_FORMS = 64
 
 /** Các cách khai triển một từ (mỗi cách là một dãy từ) */
 function expand(word: string): string[][] {
+  // a/an không phân biệt khi so câu dịch (đáp án thay từ Úc có thể đổi mạo từ: an apartment → a unit)
+  if (word === 'an') return [['a']]
   if (word === 'cannot') return [['can', 'not']]
   if (IRREGULAR_NT[word]) return [IRREGULAR_NT[word]]
   const m = /^(.+?)('m|'re|'ve|'ll|'d|'s|n't)$/.exec(word)

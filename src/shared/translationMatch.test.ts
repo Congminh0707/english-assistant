@@ -75,7 +75,9 @@ describe('matchesTranslation: tiếng Anh Úc', () => {
     ['I am on holiday.', 'I am on vacation.'],
     ["Mum's in the lift.", "Mom's in the elevator."],
     ['We left the car in the car park.', 'We left the car in the parking lot.'],
-    ['I organised a holiday.', 'I organized a vacation.']
+    ['I organised a holiday.', 'I organized a vacation.'],
+    ['She lives in a unit.', 'She lives in an apartment.'],
+    ['An entrée, please.', 'An appetizer, please.']
   ])('%s khớp %s', (text, answer) => {
     expect(matchesTranslation(text, [answer])).toBe(true)
   })

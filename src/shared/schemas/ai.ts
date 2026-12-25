@@ -138,3 +138,24 @@ export const SpeakingFeedbackSchema = z.object({
   tips_vi: z.array(z.string())
 })
 export type SpeakingFeedback = z.infer<typeof SpeakingFeedbackSchema>
+
+/** Đầu vào tác vụ cloze_sentences: từ cần câu luyện, loại từ và câu người học đã lưu (nơi chốt nghĩa của từ) */
+export interface ClozeSentencesInput {
+  level: string
+  words: Array<{ word: string; pos: string; saved: string }>
+}
+
+/**
+ * Kết quả tác vụ cloze_sentences: nghĩa đã chốt và các câu của từng từ. Không ràng buộc số câu, độ dài hay chuỗi rỗng ở
+ * đây: nơi gọi lọc từng câu, để một từ hỏng không làm mất cả lô
+ */
+export const ClozeSentencesSchema = z.object({
+  words: z.array(
+    z.object({
+      word: z.string(),
+      sense_vi: z.string(),
+      sentences: z.array(z.object({ en: z.string(), vi: z.string() }))
+    })
+  )
+})
+export type ClozeSentences = z.infer<typeof ClozeSentencesSchema>

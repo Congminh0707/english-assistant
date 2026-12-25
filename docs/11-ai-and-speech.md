@@ -176,6 +176,13 @@ Lỗi phát âm điển hình người Việt (dùng để soạn bài & gợi �
 
 > ✅ Đã làm (2026-11-11) — **trả lời câu hỏi bằng giọng nói** (docs/07 dạng `respond` = `speak_answer`, decisions #61): `AiService.speakingFeedback()` (`speaking_feedback`) cùng đường `run()` (thử lại 1 lần khi sai định dạng, zod `SpeakingFeedbackSchema`, cache LRU theo toàn bộ đầu vào gồm số liệu trôi chảy + provider + model, đếm lượt tháng, hạn mức ngày CLI / không giới hạn, hàng đợi CLI, tắt với hồ sơ trẻ em), `max_tokens` 4096, `effort: 'low'`, giữ tối đa 6 chỗ sửa và 3 mẹo. Prompt: câu hỏi, lời nhận dạng và số liệu chỉ nằm trong phần `user`, trong thẻ `<question>` / `<transcript>` / `<fluency>`; `neutralizeDelimiters` thêm `</transcript>`, `</fluency>`; system prompt dặn: đây là **bản ghi máy** lời nói (≤ 30 giây) của người Việt học tiếng Anh, có thể sai nhận dạng, không có dấu câu/hoa thường tin cậy → **không sửa/nhắc chính tả, dấu câu, viết hoa**, không trừ điểm từ có vẻ nghe nhầm, chỉ báo lỗi ngữ pháp/từ vựng chắc chắn người nói đã nói; **không bao giờ nhận xét/chấm phát âm** (AI không nghe âm thanh); tiêu chí trôi chảy dựa vào số liệu trong `<fluency>` (`unknown` khi quá ít từ để đo). Gọi qua `SpeakingService` (kênh `speaking:feedback`), chỉ khi người học bấm "Nhận xét bằng AI" (`useAi: true`); âm thanh không bao giờ tới AI. Không thêm nhà cung cấp, cài đặt hay lựa chọn model.
 
+> ✅ Đã làm (2026-12-25) — **câu luyện cho thẻ điền từ** ([thiết kế §4.3](superpowers/specs/2026-12-25-cloze-sentence-rotation-design.md)): `AiService.clozeSentences()` (`cloze_sentences`). Mới có tác vụ và cài đặt, **chưa có nơi nào trong app gọi**; service chạy nền và công tắc trên giao diện làm ở các việc sau.
+> - **Chỉ chạy qua Claude Code CLI**: `run()` nhận tuỳ chọn `{ provider: 'cli', retry: false }`. Máy có key API và `ai.provider = auto` thì vẫn dò và dùng CLI, không bao giờ gọi API trả tiền. AI tắt, hồ sơ trẻ em, `ai.provider = api`, `ai.cliDailyLimit = 0` hoặc CLI chưa sẵn sàng → `errors.aiOff`; các điều kiện này được xét lại khi tới lượt sau hàng đợi.
+> - **Không thử lại** khi sai định dạng: ném `AiBadReplyError` (lớp con của `AppError`, cùng mã `AI_FAILED` / `errors.aiFailed`). Các tác vụ khác vẫn thử lại 1 lần rồi cũng ném lớp này. Lỗi mạng, hết giờ, hết hạn mức, chưa đăng nhập, bị từ chối hoặc bị cắt cụt giữ kiểu lỗi cũ.
+> - `backgroundCliReady(minLeft)`: cho phép chạy nền khi đủ các điều kiện trên, không có lượt CLI nào đang chạy/chờ và hôm nay còn ít nhất `minLeft` lượt (bỏ qua khi không giới hạn). Tự dò CLI, dùng lại kết quả dò trong 10 phút; không ném lỗi.
+> - Dữ liệu gửi: từ, loại từ, câu đã lưu (JSON trong thẻ `<words>` ở phần `user`; `neutralizeDelimiters` thêm `</words>`) và trình độ. Không gửi nghĩa Việt vì thử nghiệm cho thấy danh sách nghĩa làm câu trộn nhiều nghĩa. Prompt bắt chốt `sense_vi` theo câu đã lưu trước, rồi viết 5 câu chỉ dùng nghĩa đó. Schema không ràng buộc số câu: nơi gọi lọc từng câu.
+> - Cài đặt: `review.aiSentences` (mặc định tắt) lưu **riêng từng hồ sơ** ở scope `profile:<id>` (`PROFILE_SETTING_KEYS`); `SettingsService` nạp lại khoá này khi đổi hồ sơ, trước khi phát `settings.changed`. `review.aiSentencesUsage` là bộ đếm lượt nền, chỉ main ghi.
+
 ### Provider hỗ trợ
 | Provider | Khi nào dùng | Ghi chú |
 |---|---|---|
@@ -195,10 +202,11 @@ API key: người dùng tự nhập (BYOK), lưu mã hoá bằng `safeStorage`. 
 | `writing_feedback` (✅ 2026-11-11) | đề, bài viết, khoảng số từ, `learning.level` | `{ scores{ task, grammar, vocabulary, coherence: int 0–5 }, overall: int 0–100, corrections[{ from, to, note_vi }], improved_version, tips_vi[] }` |
 | `translation_check` (✅ 2026-11-11) | câu Việt, các đáp án mẫu, câu người học dịch, `learning.level` | `{ ok, corrected, note_vi }` |
 | `speaking_feedback` (✅ 2026-11-11) | câu hỏi (từ nội dung bài), lời nhận dạng Whisper (chữ, không âm thanh), `minWords`, số liệu trôi chảy main tính (từ, từ/phút, ngừng > 0,8 s, lặp từ, từ đệm, số giây), `learning.level` | `{ scores{ task, grammar, vocabulary, fluency: int 0–5 }, overall: int 0–100, corrections[{ from, to, note_vi }] (giữ ≤ 6), better_answer, tips_vi[] (giữ ≤ 3) }` — không có điểm phát âm |
+| `cloze_sentences` (✅ 2026-12-25, chỉ CLI) | `words[{ word, pos, saved }]`, level | `{ words[{ word, sense_vi, sentences[{ en, vi }] }] }` |
 | `roleplay_turn` | kịch bản, lịch sử, level | `{ reply, hint_vi?, correction? }` |
 | `diary_correct` | đoạn nhật ký, level | `{ corrected, changes[{ from, to, note_vi }], praise_vi }` |
 
-Prompt là hằng string trong module TS `src/main/ai/prompts.ts` (có biến `{{level}}`...; trước đây định để file `.md` — đổi để đóng gói cùng main, xem #56). Luôn validate kết quả bằng zod; sai định dạng → thử lại 1 lần → báo lỗi thân thiện.
+Prompt là hằng string trong module TS `src/main/ai/prompts.ts` (có biến `{{level}}`...; trước đây định để file `.md` — đổi để đóng gói cùng main, xem #56). Luôn validate kết quả bằng zod; sai định dạng → thử lại 1 lần (riêng `cloze_sentences` không thử lại) → báo lỗi thân thiện.
 
 ### Kiểm soát chi phí & an toàn
 - Hiển thị ước tính số lượt/token đã dùng trong tháng; cho đặt giới hạn.

@@ -104,6 +104,13 @@ export const settingDefinitions = {
   'review.autoPlay': z.boolean().default(true),
   /** Lần đầu đạt một bài đọc: tự lưu tối đa 8 từ khó của bài (kèm câu ngữ cảnh) vào sổ từ */
   'review.autoSaveReading': z.boolean().default(true),
+  /**
+   * Nhờ Claude (qua Claude Code CLI) viết câu luyện mới cho thẻ điền từ; từ đang học và câu đã lưu được gửi đi.
+   * Mặc định tắt, lưu riêng từng hồ sơ (PROFILE_SETTING_KEYS)
+   */
+  'review.aiSentences': z.boolean().default(false),
+  /** Bộ đếm lượt viết câu chạy nền (nội bộ, chỉ main ghi): 'YYYY-MM-DD:n:msLượtCuối' */
+  'review.aiSentencesUsage': z.string().max(48).default(''),
   /** Chế độ trẻ em: giới hạn phút dùng app mỗi ngày (0 = không giới hạn) */
   'kids.dailyMinutes': z
     .union([
@@ -165,7 +172,11 @@ export type SettingUpdate = z.infer<typeof SettingUpdateSchema>
 export const MAIN_ONLY_SETTING_KEYS: readonly SettingKey[] = [
   'ai.usage',
   'ai.cliUsage',
-  'plan.remindedDay'
+  'plan.remindedDay',
+  'review.aiSentencesUsage'
 ]
+
+/** Cài đặt lưu riêng từng hồ sơ (scope `profile:<id>`); các khoá còn lại dùng chung cho cả app */
+export const PROFILE_SETTING_KEYS: readonly SettingKey[] = ['review.aiSentences']
 
 export const defaultSettings = (): Settings => SettingsSchema.parse({})

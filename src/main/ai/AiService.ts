@@ -2,6 +2,7 @@ import type { z } from 'zod'
 import { cliUnlimitedActive } from '@shared/aiLimit'
 import { fnv1a64 } from '@shared/audioPack'
 import {
+  ClozeSentencesSchema,
   DiaryCorrectSchema,
   GrammarExplainSchema,
   SpeakingFeedbackSchema,
@@ -10,6 +11,8 @@ import {
   type AiExplainInput,
   type AiProvider,
   type AiStatus,
+  type ClozeSentences,
+  type ClozeSentencesInput,
   type DiaryCorrect,
   type DiaryCorrectInput,
   type GrammarExplain,
@@ -28,6 +31,8 @@ import type { SettingsService } from '../services/SettingsService'
 import { AiKeyRejectedError, type AiClient, type AiRequest } from './AiClient'
 import type { CliProbe } from './resolveClaudeCli'
 import {
+  CLOZE_SENTENCES_SYSTEM,
+  CLOZE_SENTENCES_USER,
   DIARY_CORRECT_SYSTEM,
   DIARY_CORRECT_USER,
   fillPrompt,
@@ -46,6 +51,15 @@ const CACHE_SIZE = 100
 const CLI_MAX_WAITING = 2
 /** Nút "Kiểm tra lại" dò lại CLI tối đa 1 lần mỗi 5 s */
 const RECHECK_MIN_MS = 5000
+
+/** Claude đã trả lời nhưng sai định dạng (khác lỗi mạng, hết giờ, hết hạn mức, chưa đăng nhập: chưa có câu trả lời) */
+export class AiBadReplyError extends AppError {}
+
+/** Tuỳ chọn của một tác vụ: ép nhà cung cấp `cli` (không bao giờ dùng API trả tiền), tắt lượt thử lại khi sai định dạng */
+interface RunOptions {
+  provider?: 'cli'
+  retry?: boolean
+}
 
 /** Lấy đoạn từ '{' đầu tới '}' cuối rồi JSON.parse; không có / hỏng → undefined */
 function extractJson(text: string): unknown {
@@ -74,7 +88,7 @@ function fluencyLines(f: SpeakingFeedbackInput['fluency']): string {
 
 /**
  * Tác vụ AI (docs/11 §5, docs/decisions.md #56, #57, #61): giải thích ngữ pháp, sửa nhật ký, xét câu dịch, chấm bài viết,
- * nhận xét câu trả lời nói (chữ nhận dạng). Hai nhà cung cấp: key API của
+ * nhận xét câu trả lời nói (chữ nhận dạng), viết câu luyện cho thẻ điền từ (chỉ qua CLI). Hai nhà cung cấp: key API của
  * người dùng (AnthropicClient) hoặc Claude Code CLI đã đăng nhập gói Pro/Max (ClaudeCliClient), chọn theo `ai.provider`.
  * Mỗi tác vụ: ghép prompt → gọi client → tách JSON → validate zod; câu trả lời đầy đủ mà sai định dạng thì thử lại 1 lần
  * rồi báo AI_FAILED; client lỗi (kể cả bị cắt cụt vì max_tokens) không thử lại, key bị từ chối → errors.aiKeyRejected,
@@ -243,29 +257,70 @@ export class AiService {
     return { ...out, corrections: out.corrections.slice(0, 6), tips_vi: out.tips_vi.slice(0, 3) }
   }
 
+  /**
+   * Viết câu luyện cho thẻ điền từ: mỗi từ một nghĩa chốt theo câu đã lưu. Chỉ chạy qua CLI kể cả khi máy có key API;
+   * trả lời sai định dạng → AiBadReplyError ngay, không thử lại. Nơi gọi tự lọc từng câu trong kết quả.
+   */
+  async clozeSentences(input: ClozeSentencesInput): Promise<ClozeSentences> {
+    // Chỉ lấy đúng 3 trường được phép gửi
+    const words = JSON.stringify(input.words.map(({ word, pos, saved }) => ({ word, pos, saved })))
+    return this.run(
+      'cloze_sentences',
+      { words, level: input.level },
+      {
+        system: fillPrompt(CLOZE_SENTENCES_SYSTEM, { level: input.level }),
+        user: fillPrompt(CLOZE_SENTENCES_USER, { words }),
+        maxTokens: 4096,
+        effort: 'low'
+      },
+      ClozeSentencesSchema,
+      { provider: 'cli', retry: false }
+    )
+  }
+
+  /**
+   * Có nên chạy một lượt CLI nền không: AI bật, CLI sẵn sàng, không ai đang chạy/chờ, hôm nay còn ≥ `minLeft` lượt (bỏ qua
+   * khi không giới hạn). Tự dò CLI (dùng lại kết quả dò trong 10 phút), kể cả khi máy có key. Không bao giờ ném lỗi.
+   */
+  async backgroundCliReady(minLeft: number): Promise<boolean> {
+    try {
+      if (!this.cliAllowed() || !this.cliIdleWith(minLeft)) return false
+      await this.deps.cli.check()
+      // Xét lại sau khi chờ dò: người dùng có thể vừa đổi cài đặt, hồ sơ hoặc bấm một tính năng AI
+      return this.forcedCliReady() && this.cliIdleWith(minLeft)
+    } catch {
+      return false
+    }
+  }
+
   private async run<S extends z.ZodTypeAny>(
     task: string,
     keyInput: Record<string, string>,
     req: AiRequest,
-    schema: S
+    schema: S,
+    opts: RunOptions = {}
   ): Promise<z.output<S>> {
-    if (this.cliRelevant() && this.deps.cli.peek() === 'unknown') await this.deps.cli.check()
-    const st = this.status()
-    if (!st.enabled || !st.provider) throw new AppError('FORBIDDEN', 'errors.aiOff')
-    const provider = st.provider
+    const forced = opts.provider === 'cli'
+    const probe = forced ? this.cliAllowed() : this.cliRelevant()
+    if (probe && this.deps.cli.peek() === 'unknown') await this.deps.cli.check()
+    const provider = forced ? (this.forcedCliReady() ? 'cli' : null) : this.pickProvider()
+    if (!this.enabled() || !provider) throw new AppError('FORBIDDEN', 'errors.aiOff')
     // Nhà cung cấp + model nằm trong khoá: đổi một trong hai thì không trả kết quả cache của cái kia
     const model = this.deps.settings.get('ai.model')
     const cacheKey = `${task}:${fnv1a64(JSON.stringify({ ...keyInput, model, provider }))}`
     const hit = this.cacheGet(cacheKey)
     if (hit !== undefined) return hit as z.output<S>
-    if (provider === 'api') return this.attempts(task, cacheKey, req, schema, 'api')
+    const tries = opts.retry === false ? 1 : 2
+    if (provider === 'api') return this.attempts(task, cacheKey, req, schema, 'api', tries)
     // CLI: báo hết hạn mức ngay (khỏi xếp hàng), rồi chờ tới lượt; tới lượt thì xét lại cache (bấm 2 lần cùng câu)
     this.assertCliQuota()
     await this.acquireCli()
     try {
       const again = this.cacheGet(cacheKey)
       if (again !== undefined) return again as z.output<S>
-      return await this.attempts(task, cacheKey, req, schema, 'cli')
+      // Tác vụ ép CLI chạy nền: trong lúc chờ, AI có thể đã bị tắt hoặc đã đổi sang hồ sơ trẻ em → không gửi nữa
+      if (forced && !this.forcedCliReady()) throw new AppError('FORBIDDEN', 'errors.aiOff')
+      return await this.attempts(task, cacheKey, req, schema, 'cli', tries)
     } finally {
       this.releaseCli()
     }
@@ -276,9 +331,10 @@ export class AiService {
     cacheKey: string,
     req: AiRequest,
     schema: S,
-    provider: AiProvider
+    provider: AiProvider,
+    tries: number
   ): Promise<z.output<S>> {
-    for (let attempt = 0; attempt < 2; attempt++) {
+    for (let attempt = 0; attempt < tries; attempt++) {
       let text: string
       if (provider === 'cli') {
         // Mỗi lượt gọi CLI (kể cả lượt thử lại) là một tiến trình, tính vào hạn mức ngày
@@ -310,8 +366,8 @@ export class AiService {
         return parsed.data as z.output<S>
       }
     }
-    console.warn(`[ai] ${task}: reply did not match schema twice`)
-    throw new AppError('AI_FAILED', 'errors.aiFailed')
+    console.warn(`[ai] ${task}: reply did not match schema (${tries} tries)`)
+    throw new AiBadReplyError('AI_FAILED', 'errors.aiFailed')
   }
 
   /** Lấy từ cache (LRU: đưa lên cuối = mới dùng nhất); không có → undefined */
@@ -342,6 +398,26 @@ export class AiService {
     if (!this.enabled() || this.deps.settings.get('ai.cliDailyLimit') <= 0) return false
     const pref = this.deps.settings.get('ai.provider')
     return pref === 'cli' || (pref === 'auto' && !this.deps.getKey())
+  }
+
+  /** Cài đặt cho phép tác vụ ép CLI: như `cliRelevant` nhưng không phụ thuộc máy có key hay không */
+  private cliAllowed(): boolean {
+    return (
+      this.enabled() &&
+      this.deps.settings.get('ai.provider') !== 'api' &&
+      this.deps.settings.get('ai.cliDailyLimit') > 0
+    )
+  }
+
+  private forcedCliReady(): boolean {
+    return this.cliAllowed() && this.deps.cli.peek() === 'ready'
+  }
+
+  /** Không có tiến trình CLI nào đang chạy/chờ và hôm nay còn ít nhất `minLeft` lượt */
+  private cliIdleWith(minLeft: number): boolean {
+    if (this.cliBusy) return false
+    const left = this.deps.settings.get('ai.cliDailyLimit') - this.cliUsage().count
+    return this.cliUnlimited() || left >= minLeft
   }
 
   /** Không giới hạn lượt CLI (chỉ khi hạn mức > 0; hạn mức 0 = tắt CLI, xem pickProvider) */

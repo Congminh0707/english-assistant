@@ -21,7 +21,7 @@ import { ClozeSentenceService } from './services/ClozeSentenceService'
 import { InstalledPackRepository } from './db/repositories/InstalledPackRepository'
 import { ContentPackService } from './content/ContentPackService'
 import { DictionaryService } from './content/DictionaryService'
-import { pickHardWords, wordLevel } from './content/hardWords'
+import { describeHardWords, pickHardWords, wordLevel } from './content/hardWords'
 import { SrsService, type AiSentencesLookup } from './services/SrsService'
 import { MicroLearningService } from './services/MicroLearningService'
 import { StudyService } from './services/StudyService'
@@ -72,6 +72,8 @@ import {
   ListeningUnitFileSchema,
   ReadingUnitFileSchema
 } from '@shared/schemas/lesson'
+import type { HardWord } from '@shared/schemas/dictionary'
+import { looksVietnamese } from '@shared/sentences'
 import { pictureContentId } from '@shared/kids'
 import { PICTURE_WORDS } from '@shared/pictures'
 import { UsageRepository } from './db/repositories/UsageRepository'
@@ -97,6 +99,8 @@ export interface Container {
   xp: XpService
   packs: ContentPackService
   dictionary: DictionaryService
+  /** Từ khó, chưa có trong sổ, của câu đang tra ở popup; văn bản tiếng Việt → mảng rỗng */
+  hardWords: (text: string) => HardWord[]
   vocab: VocabService
   srs: SrsService
   micro: MicroLearningService
@@ -393,6 +397,22 @@ export function createContainer(
     ...lessonDeps,
     source: 'grammar'
   })
+  /** Từ khó so với level của hồ sơ đang dùng, chưa có trong sổ: dùng cho bài đọc và cho câu ở popup */
+  const pickUnsavedHardWords = (
+    paragraphs: string[],
+    childSafe: boolean
+  ): ReturnType<typeof pickHardWords> =>
+    pickHardWords(
+      paragraphs,
+      (word) => wordLevel(dictionary, word, childSafe),
+      settings.get('learning.level'),
+      new Set(repos.vocab.savedContentIdList(profiles.activeId()))
+    )
+  const hardWords = (text: string): HardWord[] => {
+    if (looksVietnamese(text)) return []
+    const childSafe = profiles.active().isChild
+    return describeHardWords(dictionary, pickUnsavedHardWords([text], childSafe), childSafe)
+  }
   const readings = new LessonService({
     library: new LessonLibrary(bundledReadingFiles, console.warn, ReadingUnitFileSchema),
     ...lessonDeps,
@@ -404,12 +424,7 @@ export function createContainer(
         const paragraphs = lesson.blocks.flatMap((b) =>
           b.type === 'passage' ? b.paragraphs.map((p) => p.en) : []
         )
-        const items = pickHardWords(
-          paragraphs,
-          (word) => wordLevel(dictionary, word, false),
-          settings.get('learning.level'),
-          new Set(repos.vocab.savedContentIdList(profiles.activeId()))
-        )
+        const items = pickUnsavedHardWords(paragraphs, false)
         return items.length ? study.saveMany(items).saved : 0
       } catch (err) {
         console.warn('[reading] auto-save hard words failed', err)
@@ -576,6 +591,7 @@ export function createContainer(
     xp,
     packs,
     dictionary,
+    hardWords,
     vocab,
     srs,
     micro,

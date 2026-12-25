@@ -37,6 +37,7 @@ export function registerAppIpc(
   handle('dictionary:levels', ({ words }) =>
     wordLevels(c.dictionary, words, c.profiles.active().isChild)
   )
+  handle('dictionary:hard-words', ({ text }) => c.hardWords(text))
   handle('vocab:save', (input) => c.vocab.save(input))
   handle('quiz:answer', ({ quizId, choiceIndex, elapsedMs }) =>
     c.micro.answer(quizId, choiceIndex, elapsedMs)

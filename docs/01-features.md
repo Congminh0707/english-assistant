@@ -33,7 +33,7 @@ Lộ trình chi tiết: [14-roadmap.md](14-roadmap.md).
 | B2 | Theo dõi clipboard (opt-in) | P1 | Bật thì mỗi lần copy tiếng Anh, mascot hiện icon nhỏ "dịch không?". |
 | B3 | Từ điển Anh–Việt offline | P0 | Nghĩa, loại từ, IPA, ví dụ, từ đồng nghĩa, level CEFR của từ. |
 | B4 | Phát âm | P0 | Nghe từ/câu (TTS), giọng US/UK. |
-| B5 | Lưu vào sổ từ | P0 | Một click → thêm vào flashcard SRS, kèm câu ngữ cảnh đã copy. |
+| B5 | Lưu vào sổ từ | P0 | Một click → thêm vào flashcard SRS, kèm câu ngữ cảnh đã copy. Tra cả câu thì có nút "Lưu N từ khó trong câu" với danh sách từ chọn sẵn (2026-12-25). |
 | B6 | Dịch câu/đoạn | P0 | Offline (model nhỏ) hoặc online (LLM/BYOK) cho chất lượng cao hơn. |
 | B7 | OCR vùng màn hình | P1 | Phím tắt → kéo chọn vùng màn hình → nhận chữ → dịch. Dùng cho ảnh, video, game, PDF scan. |
 | B8 | Giải thích ngữ pháp câu | P1 | "Vì sao câu này dùng thì hiện tại hoàn thành?" — cần LLM. ✅ (2026-11-10) nút "Giải thích ngữ pháp" trong popup, Claude dùng chung key Dịch online (docs/11 §5). |

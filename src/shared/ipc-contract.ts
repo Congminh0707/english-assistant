@@ -11,6 +11,7 @@ import {
 } from './schemas/pet'
 import { SettingsSchema, SettingUpdateSchema } from './schemas/settings'
 import {
+  HardWordSchema,
   LookupResultSchema,
   PopupQuerySchema,
   SaveWordInputSchema,
@@ -182,6 +183,11 @@ export const invokeContract = {
   'dictionary:levels': {
     input: z.object({ words: z.array(z.string().max(60)).max(600) }),
     output: z.record(z.string(), z.string())
+  },
+  /** Từ trên trình độ, chưa có trong sổ, của câu đang tra ở popup (tiếng Việt → mảng rỗng) */
+  'dictionary:hard-words': {
+    input: z.object({ text: z.string().max(2000) }),
+    output: z.array(HardWordSchema).max(8)
   },
   'vocab:save': { input: SaveWordInputSchema, output: SaveWordResultSchema },
   'quiz:answer': { input: QuizAnswerInputSchema, output: QuizAnswerResultSchema },

@@ -132,7 +132,8 @@ english-assistant/
 │  │  │  ├─ PracticeService.ts, StatsService.ts (kênh `study:stats`; từ 2026-11-11 có dòng kỹ năng Viết + khối viết tự do từ `FreeWritingRepository.summary`, ẩn với trẻ em), KidsService.ts, KidsWorldService.ts (bản đồ thế giới của bé, docs/19), ParentService.ts
 │  │  │  └─ ...
 │  │  ├─ content/               # thư viện nội dung đóng gói sẵn: LessonLibrary, CourseLibrary, KidsLibrary,
-│  │  │                         #   PhrasebookLibrary, FreeWritingTopics, PlacementBank, bundledLessons (glob content/curated/**)
+│  │  │                         #   PhrasebookLibrary, FreeWritingTopics, PlacementBank, bundledLessons (glob content/curated/**);
+│  │  │                         #   hardWords.ts chọn từ khó cho bài đọc và cho câu ở popup (kênh `dictionary:hard-words`)
 │  │  ├─ db/
 │  │  │  ├─ schema/             # Drizzle schema (~ Models + migrations định nghĩa)
 │  │  │  ├─ migrations/         # file SQL sinh bởi drizzle-kit

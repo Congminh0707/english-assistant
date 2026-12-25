@@ -14,6 +14,8 @@ export const INVOKE_CHANNELS = [
   'settings:set',
   'dictionary:lookup',
   'dictionary:levels',
+  /** Từ khó trong câu đang tra ở popup, để chọn rồi lưu một lần */
+  'dictionary:hard-words',
   'vocab:save',
   'quiz:answer',
   'study:overview',

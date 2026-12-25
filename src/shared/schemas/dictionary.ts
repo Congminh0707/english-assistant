@@ -53,6 +53,18 @@ export const LookupResultSchema = z.object({
 })
 export type LookupResult = z.infer<typeof LookupResultSchema>
 
+/** Từ khó gợi ý lưu trong câu đang tra ở popup; `text` + `context` gửi lại nguyên cho `vocab:save-many` */
+export const HardWordSchema = z.object({
+  /** Từ như trong câu (chữ thường) */
+  text: z.string().min(1).max(60),
+  lemma: z.string(),
+  /** Tối đa hai nghĩa đầu, rỗng nếu từ điển chưa có nghĩa Việt */
+  vi: z.string(),
+  level: z.string(),
+  context: z.string().max(500)
+})
+export type HardWord = z.infer<typeof HardWordSchema>
+
 export const SaveWordInputSchema = z.object({
   contentId: z.string().nullable(),
   text: z.string().trim().min(1).max(100),

@@ -1,11 +1,14 @@
 // Từ khó của bài đọc (docs/07-learning-modules.md#5): dùng chung cho kênh `dictionary:levels` (gạch chân từ trong
-// trình đọc) và việc tự lưu từ khó vào sổ từ khi lần đầu đạt bài đọc. Không import electron.
+// trình đọc), việc tự lưu từ khó vào sổ từ khi lần đầu đạt bài đọc và nút lưu từ khó trong câu ở popup
+// (kênh `dictionary:hard-words`). Không import electron.
+import { formatMeanings } from '@shared/cards'
 import { LEVEL_CODES, levelIndex, type LevelCode } from '@shared/schemas/content/level'
+import type { DictEntry, HardWord } from '@shared/schemas/dictionary'
 import { tokenizeWords } from '@shared/properNouns'
 import { splitSentences } from '@shared/sentences'
 import type { DictionaryService } from './DictionaryService'
 
-/** Số từ tối đa tự lưu cho mỗi bài đọc */
+/** Số từ tối đa tự lưu cho mỗi bài đọc, hoặc gợi ý cho một câu ở popup */
 export const AUTO_SAVE_MAX = 8
 
 export interface WordLevel {
@@ -15,14 +18,27 @@ export interface WordLevel {
   level: string
 }
 
+/** Giới hạn ngữ cảnh của `SaveManyInputSchema` */
+const CONTEXT_MAX = 500
+
 /** Mục từ điển của một từ (từ gốc hoặc dạng biến tố; bỏ kết quả tìm theo nghĩa Việt) */
+function wordEntry(
+  dictionary: DictionaryService,
+  word: string,
+  childSafe: boolean
+): DictEntry | undefined {
+  const entry = dictionary.lookup(word, undefined, { childSafe }).entries[0]
+  return entry && entry.via !== 'search' ? entry : undefined
+}
+
+/** Id và level của một từ; undefined nếu từ điển không có */
 export function wordLevel(
   dictionary: DictionaryService,
   word: string,
   childSafe: boolean
 ): WordLevel | undefined {
-  const entry = dictionary.lookup(word, undefined, { childSafe }).entries[0]
-  return entry && entry.via !== 'search' ? { id: entry.id, level: entry.level } : undefined
+  const entry = wordEntry(dictionary, word, childSafe)
+  return entry && { id: entry.id, level: entry.level }
 }
 
 /** Level theo từng từ (chữ thường) — kết quả của kênh `dictionary:levels` */
@@ -78,4 +94,20 @@ export function pickHardWords(
     }
   }
   return out
+}
+
+/** Thêm từ gốc, nghĩa và level cho các từ `pickHardWords` đã chọn, để hiện danh sách ở popup */
+export function describeHardWords(
+  dictionary: DictionaryService,
+  picked: Array<{ text: string; context: string }>,
+  childSafe: boolean
+): HardWord[] {
+  return picked.flatMap(({ text, context }) => {
+    const entry = wordEntry(dictionary, text, childSafe)
+    if (!entry) return []
+    const { lemma, level } = entry
+    return [
+      { text, lemma, vi: formatMeanings(entry.vi), level, context: context.slice(0, CONTEXT_MAX) }
+    ]
+  })
 }

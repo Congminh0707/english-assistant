@@ -9,7 +9,7 @@ import { CONTENT_DB_SCHEMA } from '../../../scripts/content/build/schema'
 import { normalizeQuery } from '@shared/schemas/dictionary'
 import { LessonCompleteInputSchema } from '@shared/schemas/lesson'
 import type { PlacementResult } from '@shared/schemas/placement'
-import { StudyNextSchema, type StudyCard } from '@shared/schemas/study'
+import { SaveManyInputSchema, StudyNextSchema, type StudyCard } from '@shared/schemas/study'
 import type { Exercise, PracticeAnswer, PracticeSummary } from '@shared/schemas/practice'
 import { FakeClock } from '../core/Clock'
 import { openUserDb, type UserDbConnection } from '../db/client'
@@ -2601,6 +2601,65 @@ describe('Bài đọc: tự lưu từ khó khi lần đầu đạt bài', () => 
     c.settings.set('learning.level', 'PA1_1')
     expect(pass()).toMatchObject({ firstCompletion: true })
     expect(savedRows()).toHaveLength(0)
+  })
+})
+
+describe('Popup: từ khó trong câu đang tra', () => {
+  beforeEach(async () => {
+    const hard = ['go', 'apple', 'ponder', 'garden', 'crap'].map((w) => `'word:en:${w}'`)
+    await c.packs.install(
+      buildFixturePack(tmp, '1.0.0', (db) =>
+        db.exec(`UPDATE words SET level = 'B2_1' WHERE id IN (${hard.join(',')})`)
+      )
+    )
+    c.settings.set('learning.level', 'A2_1')
+  })
+
+  it('bỏ từ dễ, tên riêng và từ đã lưu; kèm nghĩa, level và đúng câu chứa từ', () => {
+    c.vocab.save({ contentId: 'word:en:ponder', text: 'ponder' })
+    expect(
+      c.hardWords('We read a book. My dog and Apple ponder, then went to the garden. They eat')
+    ).toEqual([
+      {
+        text: 'went',
+        lemma: 'go',
+        vi: 'đi; ra đi',
+        level: 'B2_1',
+        context: 'My dog and Apple ponder, then went to the garden.'
+      },
+      {
+        text: 'garden',
+        lemma: 'garden',
+        vi: 'khu vườn',
+        level: 'B2_1',
+        context: 'My dog and Apple ponder, then went to the garden.'
+      }
+    ])
+  })
+
+  it('câu dài hơn 500 ký tự: ngữ cảnh vừa giới hạn, vẫn chứa từ và lưu được', () => {
+    const items = c.hardWords(`${'the dog and '.repeat(50)}the garden`)
+    expect(items.map((i) => i.text)).toEqual(['garden'])
+    expect(items[0].context).toContain('garden')
+    expect(items[0].context.length).toBeLessThanOrEqual(500)
+    const input = SaveManyInputSchema.parse({
+      items: items.map(({ text, context }) => ({ text, context }))
+    })
+    expect(c.study.saveMany(input.items)).toEqual({ saved: 1, already: 0, missing: 0 })
+    expect(c.hardWords(`${'the dog and '.repeat(50)}the garden`)).toEqual([])
+  })
+
+  it('hồ sơ trẻ em không nhận từ nhạy cảm', () => {
+    const text = 'This crap is not good for the garden'
+    expect(c.hardWords(text).map((i) => i.text)).toEqual(['crap', 'garden'])
+    const kid = c.profiles.create({ name: 'Bé', track: 'primary', isChild: true })
+    c.profiles.switchTo(kid.id)
+    c.settings.set('learning.level', 'A2_1')
+    expect(c.hardWords(text).map((i) => i.text)).toEqual(['garden'])
+  })
+
+  it('văn bản tiếng Việt không có gợi ý, dù lẫn từ tiếng Anh', () => {
+    expect(c.hardWords('Tôi thích cái garden này lắm')).toEqual([])
   })
 })
 

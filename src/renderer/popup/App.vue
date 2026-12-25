@@ -16,6 +16,8 @@ import { useTranslateModels } from '@renderer/shared/composables/useTranslateMod
 import UiIcon from '@renderer/shared/components/UiIcon.vue'
 import { AI_EXPLAIN_MAX_CHARS } from '@shared/schemas/ai'
 import ExplainBlock from './ExplainBlock.vue'
+import HardWords from './HardWords.vue'
+import { createHardWordsPick } from './hardWordsPick'
 
 // Popup tra từ offline (docs/12-ui-ux-guidelines.md#popup-dịch-nhanh).
 // Mở bằng phím tắt: main đọc clipboard rồi gửi 'popup:query'; người dùng cũng có thể gõ để tra.
@@ -76,6 +78,11 @@ const modelStatus = computed(() => models.statuses[direction.value].value)
 let pendingText: string | null = null
 let translateSeq = 0
 const MB = 1024 * 1024
+/** Từ khó trong câu đang hiện, để chọn rồi lưu một lần (docs/07 §3) */
+const hardWords = createHardWordsPick({
+  load: (text) => invoke('dictionary:hard-words', { text }),
+  save: (items) => invoke('vocab:save-many', { items })
+})
 const cleanups: Array<() => void> = []
 let toastTimer = 0
 let lookupSeq = 0
@@ -169,7 +176,9 @@ async function lookup(text: string): Promise<void> {
     translateSeq++
     translation.value = { phase: 'idle', text: '', errorKey: '', engine: null }
     pendingText = null
-    if (needsTranslation(res)) void translate(res.query)
+    const translated = needsTranslation(res) ? translate(res.query) : Promise.resolve()
+    const english = res.kind === 'sentence' && !res.packMissing && !looksVietnamese(res.query)
+    void hardWords.show(english ? res.query : null, translated)
   } catch (err) {
     console.warn('[popup] lookup failed', err)
   } finally {
@@ -198,6 +207,15 @@ async function save(): Promise<void> {
   }
 }
 
+async function saveHardWords(): Promise<void> {
+  const res = await hardWords.save()
+  if (!res) return
+  if (res === 'failed') showToast(t('popup.hardWordsFailed'))
+  // Không có từ mới nào: các từ đã được lưu ở cửa sổ khác trong lúc popup đang mở
+  else if (!res.saved) showToast(t('popup.savedToast'))
+  else showToast(t('popup.hardWordsSaved', { n: res.saved }, res.saved))
+}
+
 function showToast(message: string): void {
   toast.value = message
   window.clearTimeout(toastTimer)
@@ -222,6 +240,7 @@ async function onQuery({ text }: { text: string }): Promise<void> {
   else {
     input.value = ''
     result.value = null
+    void hardWords.show(null)
   }
   await nextTick()
   inputEl.value?.focus()
@@ -342,6 +361,14 @@ onUnmounted(() => {
           </p>
         </div>
         <ExplainBlock v-if="canExplain" :key="result.query" :sentence="result.query" />
+        <HardWords
+          v-if="hardWords.words.value.length"
+          :words="hardWords.words.value"
+          :selected="hardWords.selected.value"
+          :saving="hardWords.saving.value"
+          @toggle="hardWords.toggle"
+          @save="saveHardWords"
+        />
         <div class="tokens">
           <button
             v-for="w in sentenceTokens"
@@ -500,7 +527,7 @@ onUnmounted(() => {
     </main>
 
     <footer class="footer">
-      <span>{{ toast || t('popup.footer') }}</span>
+      <span role="status">{{ toast || t('popup.footer') }}</span>
       <button
         v-if="entry"
         type="button"

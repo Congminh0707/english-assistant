@@ -21,14 +21,13 @@ export interface WordLevel {
 /** Giới hạn ngữ cảnh của `SaveManyInputSchema` */
 const CONTEXT_MAX = 500
 
-/** Mục từ điển của một từ (từ gốc hoặc dạng biến tố; bỏ kết quả tìm theo nghĩa Việt) */
+/** Mục từ điển của một từ (từ gốc hoặc dạng biến tố) */
 function wordEntry(
   dictionary: DictionaryService,
   word: string,
   childSafe: boolean
 ): DictEntry | undefined {
-  const entry = dictionary.lookup(word, undefined, { childSafe }).entries[0]
-  return entry && entry.via !== 'search' ? entry : undefined
+  return dictionary.lookup(word, undefined, { childSafe, exactOnly: true }).entries[0]
 }
 
 /** Id và level của một từ; undefined nếu từ điển không có */

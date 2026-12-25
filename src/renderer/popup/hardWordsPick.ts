@@ -2,6 +2,9 @@ import { ref, shallowRef, type Ref } from 'vue'
 import type { HardWord } from '@shared/schemas/dictionary'
 import type { SaveManyResult } from '@shared/schemas/study'
 
+/** 'failedStale': lưu lỗi khi popup đã sang kết quả khác, danh sách đó không còn để bấm lại */
+export type HardWordsOutcome = SaveManyResult | 'failed' | 'failedStale'
+
 export interface HardWordsPick {
   /** Từ khó của câu đang hiện; rỗng = không hiện danh sách */
   words: Readonly<Ref<HardWord[]>>
@@ -12,7 +15,7 @@ export interface HardWordsPick {
   show: (sentence: string | null, after?: Promise<void>) => Promise<void>
   toggle: (text: string) => void
   /** null = không gửi gì (đang lưu hoặc chưa chọn từ nào) */
-  save: () => Promise<SaveManyResult | 'failed' | null>
+  save: () => Promise<HardWordsOutcome | null>
 }
 
 /**
@@ -56,26 +59,39 @@ export function createHardWordsPick(deps: {
     selected.value = next
   }
 
-  async function save(): Promise<SaveManyResult | 'failed' | null> {
+  async function save(): Promise<HardWordsOutcome | null> {
     const items = words.value
       .filter((w) => selected.value.has(w.text))
       .map(({ text, context }) => ({ text, context }))
     if (saving.value || !items.length) return null
     const mine = turn
     saving.value = true
-    let result: SaveManyResult | 'failed' = 'failed'
+    let result: SaveManyResult | null = null
     try {
       const res = await deps.save(items)
       if (res.saved + res.already > 0) result = res
     } catch (err) {
       console.warn('[popup] save hard words failed', err)
     }
-    if (mine === turn) {
-      saving.value = false
-      if (result !== 'failed') set([])
-    }
-    return result
+    if (mine !== turn) return result ?? 'failedStale'
+    saving.value = false
+    if (result) set([])
+    return result ?? 'failed'
   }
 
   return { words, selected, saving, show, toggle, save }
+}
+
+/** Câu báo ở chân popup sau khi lưu; từ không lưu được luôn được nêu số lượng */
+export function hardWordsToast(outcome: HardWordsOutcome): {
+  key: string
+  params: Record<string, number>
+} {
+  if (outcome === 'failed') return { key: 'popup.hardWordsFailed', params: {} }
+  if (outcome === 'failedStale') return { key: 'popup.hardWordsFailedStale', params: {} }
+  const { saved, already, missing } = outcome
+  if (missing) return { key: 'popup.hardWordsPartial', params: { n: saved + already, missing } }
+  // Không có từ mới nào: các từ đã được lưu ở cửa sổ khác trong lúc popup đang mở
+  if (!saved) return { key: 'popup.savedToast', params: {} }
+  return { key: 'popup.hardWordsSaved', params: { n: saved } }
 }

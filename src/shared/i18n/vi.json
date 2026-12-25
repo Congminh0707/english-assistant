@@ -119,7 +119,9 @@
     "hardWordsTitle": "Từ khó trong câu",
     "hardWordsSave": "Lưu {n} từ khó trong câu",
     "hardWordsSaved": "Đã lưu {n} từ vào sổ từ",
-    "hardWordsFailed": "Chưa lưu được, bạn thử lại nhé"
+    "hardWordsFailed": "Chưa lưu được, bạn thử lại nhé",
+    "hardWordsFailedStale": "Chưa lưu được từ khó của câu trước",
+    "hardWordsPartial": "{n} từ đã vào sổ, {missing} từ không lưu được"
   },
   "mascot": {
     "achievementOne": "Thành tựu mới: {name}! 🏅",

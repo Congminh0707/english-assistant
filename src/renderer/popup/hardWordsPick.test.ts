@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { HardWord } from '@shared/schemas/dictionary'
 import type { SaveManyResult } from '@shared/schemas/study'
-import { createHardWordsPick, type HardWordsPick } from './hardWordsPick'
+import { createHardWordsPick, hardWordsToast, type HardWordsPick } from './hardWordsPick'
+import { createSettleGate } from './settleGate'
 
 const word = (text: string, context = 'A.'): HardWord => ({
   text,
@@ -77,6 +78,21 @@ describe('createHardWordsPick', () => {
     expect(loads).toHaveLength(3)
   })
 
+  it('lượt dịch đầu bị lượt sau thay thế: chờ lượt sau xong mới hỏi từ khó', async () => {
+    const { pick, loads } = setup()
+    const gate = createSettleGate()
+    let endFirst = (): void => undefined
+    let endSecond = (): void => undefined
+    void gate.track(new Promise<void>((resolve) => (endFirst = resolve)))
+    void pick.show('A.', gate.settled())
+    void gate.track(new Promise<void>((resolve) => (endSecond = resolve)))
+    endFirst()
+    await new Promise((resolve) => setTimeout(resolve))
+    expect(loads).toHaveLength(0)
+    endSecond()
+    await vi.waitFor(() => expect(loads).toHaveLength(1))
+  })
+
   it('câu đã đổi trong lúc chờ dịch thì không hỏi nữa', async () => {
     const { pick, loads } = setup()
     let translated = (): void => undefined
@@ -144,6 +160,30 @@ describe('createHardWordsPick', () => {
     expect(pick.saving.value).toBe(false)
     void pick.save()
     expect(saves).toHaveLength(2)
+  })
+
+  it('lưu lỗi khi đã sang câu khác: báo riêng, vì danh sách đó không còn để bấm lại', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+    const { pick, saves } = await shown([word('a')])
+    const first = pick.save()
+    void pick.show(null)
+    saves[0].reject(new Error('x'))
+    expect(await first).toBe('failedStale')
+  })
+
+  it.each([
+    ['có từ mới', { saved: 2, already: 1, missing: 0 }, 'popup.hardWordsSaved', { n: 2 }],
+    ['đều đã có sẵn', { saved: 0, already: 2, missing: 0 }, 'popup.savedToast', {}],
+    [
+      'một phần không lưu được',
+      { saved: 1, already: 1, missing: 3 },
+      'popup.hardWordsPartial',
+      { n: 2, missing: 3 }
+    ],
+    ['lỗi', 'failed' as const, 'popup.hardWordsFailed', {}],
+    ['lỗi của câu trước', 'failedStale' as const, 'popup.hardWordsFailedStale', {}]
+  ])('thông báo: %s', (_name, outcome, key, params) => {
+    expect(hardWordsToast(outcome)).toEqual({ key, params })
   })
 
   it('lưu xong khi đã sang câu khác thì không đụng tới danh sách mới', async () => {

@@ -2658,6 +2658,35 @@ describe('Popup: từ khó trong câu đang tra', () => {
     expect(c.hardWords(text).map((i) => i.text)).toEqual(['garden'])
   })
 
+  it.each([
+    ['từ gốc', 'garden'],
+    ['từ gốc có mục riêng lẫn dạng chia', 'left'],
+    ['dạng đã chia', 'went'],
+    ['từ lạ', 'qzxwv'],
+    ['tiền tố của từ có thật', 'gard'],
+    ['từ nhạy cảm', 'crap']
+  ])('tra chỉ khớp chính xác cho cùng mục từ với tra thường: %s', (_name, word) => {
+    for (const childSafe of [false, true]) {
+      const full = c.dictionary.lookup(word, undefined, { childSafe })
+      const exact = c.dictionary.lookup(word, undefined, { childSafe, exactOnly: true })
+      expect(exact.entries).toEqual(full.entries.filter((e) => e.via !== 'search'))
+      expect(exact.suggestions).toEqual([])
+    }
+  })
+
+  it('từ lạ trong câu không làm nạp danh sách gợi ý chính tả (chậm, chặn main)', () => {
+    const load = vi.spyOn(
+      c.dictionary as unknown as { spellingCandidates: () => unknown },
+      'spellingCandidates'
+    )
+    expect(c.hardWords("They don't qzxwv the gardn near garden").map((i) => i.text)).toEqual([
+      'garden'
+    ])
+    expect(load).not.toHaveBeenCalled()
+    c.dictionary.lookup('gardn') // tra thường vẫn gợi ý
+    expect(load).toHaveBeenCalled()
+  })
+
   it('văn bản tiếng Việt không có gợi ý, dù lẫn từ tiếng Anh', () => {
     expect(c.hardWords('Tôi thích cái garden này lắm')).toEqual([])
   })

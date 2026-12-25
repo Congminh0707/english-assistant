@@ -31,6 +31,11 @@ interface WordRow {
 /** Lọc theo hồ sơ: profile trẻ em không thấy từ nhạy cảm (tục, tình dục, xúc phạm...) */
 export interface DictionaryOptions {
   childSafe?: boolean
+  /**
+   * Chỉ khớp từ gốc hoặc dạng đã chia: bỏ tìm toàn văn (nghĩa Việt, tiền tố) và gợi ý chính tả. Dùng khi tra hàng loạt,
+   * vì hai bước đó chạy đồng bộ ở main cho mỗi từ lạ, lần đầu còn phải nạp cả danh sách từ.
+   */
+  exactOnly?: boolean
 }
 
 /** Câu Tatoeba dùng cho bài tập */
@@ -109,14 +114,14 @@ export class DictionaryService {
       return { query, kind, entries: [], suggestions: [], packMissing: false, truncated }
     }
 
-    const hits = this.find(stmts, query).filter((h) => !isHidden(h.row, options))
+    const hits = this.find(stmts, query, options.exactOnly).filter((h) => !isHidden(h.row, options))
     const saved = isSaved(hits.map((h) => h.row.id))
     const entries = hits
       .slice(0, MAX_ENTRIES)
       .map((hit) => this.toEntry(stmts, hit, saved, options))
     // Không ra gì → có thể gõ sai chính tả (registation → registration)
     const suggestions =
-      !entries.length && kind === 'word'
+      !entries.length && kind === 'word' && !options.exactOnly
         ? suggestSpelling(query, this.spellingCandidates(stmts, options))
         : []
     return { query, kind, entries, suggestions, packMissing: false, truncated }
@@ -395,7 +400,11 @@ export class DictionaryService {
     return this.statements
   }
 
-  private find(stmts: NonNullable<DictionaryService['statements']>, query: string): Hit[] {
+  private find(
+    stmts: NonNullable<DictionaryService['statements']>,
+    query: string,
+    exactOnly = false
+  ): Hit[] {
     const exact = (stmts.exact.all(query) as WordRow[]).map((row) => ({
       row,
       via: 'lemma' as const,
@@ -416,6 +425,8 @@ export class DictionaryService {
         ? [...strong, ...inflected, ...weak, ...otherForms]
         : [...exact, ...forms]
     }
+
+    if (exactOnly) return []
 
     // Không khớp tiếng Anh → tìm theo nghĩa tiếng Việt (bỏ dấu được: 'tao' khớp 'táo')
     // hoặc tiền tố tiếng Anh. Xếp hạng: nghĩa trùng nguyên văn > chứa đúng cụm > còn lại; rồi theo tần suất.

@@ -119,7 +119,9 @@
     "hardWordsTitle": "Hard words in this sentence",
     "hardWordsSave": "Save {n} hard word from this sentence | Save {n} hard words from this sentence",
     "hardWordsSaved": "Saved {n} word to your word list | Saved {n} words to your word list",
-    "hardWordsFailed": "Couldn't save, please try again"
+    "hardWordsFailed": "Couldn't save, please try again",
+    "hardWordsFailedStale": "The hard words from the previous sentence were not saved",
+    "hardWordsPartial": "{n} in your word list, {missing} could not be saved"
   },
   "mascot": {
     "achievementOne": "New achievement: {name}! 🏅",

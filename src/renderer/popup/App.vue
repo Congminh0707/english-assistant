@@ -17,7 +17,8 @@ import UiIcon from '@renderer/shared/components/UiIcon.vue'
 import { AI_EXPLAIN_MAX_CHARS } from '@shared/schemas/ai'
 import ExplainBlock from './ExplainBlock.vue'
 import HardWords from './HardWords.vue'
-import { createHardWordsPick } from './hardWordsPick'
+import { createHardWordsPick, hardWordsToast } from './hardWordsPick'
+import { createSettleGate } from './settleGate'
 
 // Popup tra từ offline (docs/12-ui-ux-guidelines.md#popup-dịch-nhanh).
 // Mở bằng phím tắt: main đọc clipboard rồi gửi 'popup:query'; người dùng cũng có thể gõ để tra.
@@ -77,6 +78,8 @@ const modelStatus = computed(() => models.statuses[direction.value].value)
 /** Văn bản đang chờ dịch (đợi người dùng tải model) */
 let pendingText: string | null = null
 let translateSeq = 0
+/** Lượt dịch đang có hiệu lực, do bất kỳ chỗ nào gọi `translate` (tra từ, model vừa sẵn sàng) */
+const translating = createSettleGate()
 const MB = 1024 * 1024
 /** Từ khó trong câu đang hiện, để chọn rồi lưu một lần (docs/07 §3) */
 const hardWords = createHardWordsPick({
@@ -111,7 +114,11 @@ function needsTranslation(r: LookupResult): boolean {
 }
 const showTranslation = computed(() => !!result.value && needsTranslation(result.value))
 
-async function translate(text: string): Promise<void> {
+function translate(text: string): Promise<void> {
+  return translating.track(runTranslate(text))
+}
+
+async function runTranslate(text: string): Promise<void> {
   const seq = ++translateSeq
   pendingText = text
   // Trạng thái model có thể đã cũ (tải ở cửa sổ khác, popup mở từ lâu): hỏi lại main trước khi quyết định
@@ -176,9 +183,9 @@ async function lookup(text: string): Promise<void> {
     translateSeq++
     translation.value = { phase: 'idle', text: '', errorKey: '', engine: null }
     pendingText = null
-    const translated = needsTranslation(res) ? translate(res.query) : Promise.resolve()
+    if (needsTranslation(res)) void translate(res.query)
     const english = res.kind === 'sentence' && !res.packMissing && !looksVietnamese(res.query)
-    void hardWords.show(english ? res.query : null, translated)
+    void hardWords.show(english ? res.query : null, translating.settled())
   } catch (err) {
     console.warn('[popup] lookup failed', err)
   } finally {
@@ -210,10 +217,8 @@ async function save(): Promise<void> {
 async function saveHardWords(): Promise<void> {
   const res = await hardWords.save()
   if (!res) return
-  if (res === 'failed') showToast(t('popup.hardWordsFailed'))
-  // Không có từ mới nào: các từ đã được lưu ở cửa sổ khác trong lúc popup đang mở
-  else if (!res.saved) showToast(t('popup.savedToast'))
-  else showToast(t('popup.hardWordsSaved', { n: res.saved }, res.saved))
+  const { key, params } = hardWordsToast(res)
+  showToast(t(key, params, params.n ?? 1))
 }
 
 function showToast(message: string): void {
@@ -361,14 +366,6 @@ onUnmounted(() => {
           </p>
         </div>
         <ExplainBlock v-if="canExplain" :key="result.query" :sentence="result.query" />
-        <HardWords
-          v-if="hardWords.words.value.length"
-          :words="hardWords.words.value"
-          :selected="hardWords.selected.value"
-          :saving="hardWords.saving.value"
-          @toggle="hardWords.toggle"
-          @save="saveHardWords"
-        />
         <div class="tokens">
           <button
             v-for="w in sentenceTokens"
@@ -380,6 +377,15 @@ onUnmounted(() => {
             {{ w }}
           </button>
         </div>
+        <!-- Đến sau bản dịch nên nằm dưới cùng: không đẩy các nút từ đang có dưới con trỏ -->
+        <HardWords
+          v-if="hardWords.words.value.length"
+          :words="hardWords.words.value"
+          :selected="hardWords.selected.value"
+          :saving="hardWords.saving.value"
+          @toggle="hardWords.toggle"
+          @save="saveHardWords"
+        />
       </div>
 
       <div v-else-if="!entry">

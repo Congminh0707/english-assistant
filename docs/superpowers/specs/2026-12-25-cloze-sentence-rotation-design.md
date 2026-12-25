@@ -53,7 +53,7 @@ Hàm thuần mới trong `src/shared/cards.ts` nhận câu đã lưu, câu AI, c
 
 - **Kho câu xoay vòng**: có từ 3 câu AI trở lên thì chỉ dùng câu AI (đúng nghĩa, có bản dịch). Ít hơn thì câu AI đứng trước, sau đó tới câu từ điển, tổng tối đa 8 câu.
 - **Lần đầu của thẻ `cloze` (`reps = 0`)**: dùng câu đã lưu, nếu hôm nay câu đó chưa hiện ra. Đã hiện rồi thì lấy câu đầu tiên trong kho.
-- **Các lần sau**: lấy câu số `(reps − 1) mod số câu` trong kho. Cách tính này không cần lưu trạng thái: gọi lại hoặc hoàn tác vẫn ra đúng câu cũ, trừ khi kho câu vừa thay đổi.
+- **Các lần sau**: lấy câu số `reps mod số câu` trong kho, nên hai lần ôn liền nhau không trùng câu khi kho có từ 2 câu. Cách tính này không cần lưu trạng thái: gọi lại hoặc hoàn tác vẫn ra đúng câu cũ, trừ khi kho câu vừa thay đổi.
 - **Câu đã hiện thì không đem ra điền**: `StudyService` nhớ trong bộ nhớ những câu đã lưu đã hiện trong ngày, dù ở mặt trước thẻ `en_vi`, trong bài điền hay sau khi trả lời. Nhờ vậy thẻ của từ này không để lộ đáp án của từ kia. Ngoại lệ: chính thẻ đang làm bài điền đó, để gọi lại hoặc hoàn tác vẫn ra câu cũ. Dùng "ngày" thay cho "phiên" vì main không biết lúc phiên bắt đầu. Khởi động lại app thì bộ nhớ này mất, chấp nhận được.
 - **Thẻ `en_vi` hỏi xen kiểu điền từ (`askAsCloze`)**: giữ mọi điều kiện hiện nay, gồm cả điều kiện từ phải có câu đã lưu, chỉ đổi câu đem ra hỏi sang câu trong kho. Kho trống thì giữ kiểu hỏi nghĩa.
 - **Kho trống** (từ chỉ có câu đã lưu): không tạo thẻ `cloze` mới. Thẻ `cloze` đã có từ trước vẫn dùng câu đã lưu ở lần đầu, các lần sau hiện như thẻ nhìn nghĩa, gõ từ (`vi_en`) thay vì rơi về `en_vi` như hiện nay. Lịch ôn vẫn tính cho thẻ `cloze`. Không quay lại câu đã lưu, vì đó là lỗi cần sửa.

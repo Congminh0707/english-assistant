@@ -76,7 +76,7 @@ describe('chọn câu cho thẻ điền từ', () => {
   it('lần đầu dùng câu đã lưu, các lần sau xoay câu khác', () => {
     const at = (reps: number) => pickCloze('go', base, { reps, savedAllowed: true })!
     expect(at(0)).toMatchObject({ en: saved, source: 'saved' })
-    expect([1, 2, 3].map((r) => at(r).en)).toEqual(['We go home.', 'They go out.', 'We go home.'])
+    expect([1, 2, 3].map((r) => at(r).en)).toEqual(['They go out.', 'We go home.', 'They go out.'])
   })
   it('câu đã lưu không được dùng thì lấy câu đầu trong kho', () => {
     expect(pickCloze('go', base, { reps: 0, savedAllowed: false })!.en).toBe('We go home.')

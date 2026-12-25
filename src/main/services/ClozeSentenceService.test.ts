@@ -181,6 +181,12 @@ const setDue = (key: string, due: number): void =>
     .run(due, `word:en:${key}`)
 
 const BANK = 'They walked along the bank at sunset.'
+const NEW_BANK = 'The bank lent me some money.'
+/** Xoá từ `bank` rồi lưu lại với câu khác */
+function replaceBank(): void {
+  c.study.removeWord('word:en:bank')
+  c.vocab.save({ contentId: 'word:en:bank', text: 'bank', context: NEW_BANK })
+}
 const sentence = (en: string, vi = 'Bản dịch.'): { en: string; vi: string } => ({ en, vi })
 const bankSentences = [
   sentence('We sat on the bank of the river.', 'Chúng tôi ngồi ở bờ sông.'),
@@ -494,6 +500,7 @@ describe('ClozeSentenceService: không gửi khi chưa chắc còn được phé
   it.each<[string, () => void]>([
     ['tắt công tắc', () => c.settings.set('review.aiSentences', false)],
     ['xoá một từ', () => void c.study.removeWord('word:en:bank')],
+    ['xoá một từ rồi lưu lại với câu khác', () => replaceBank()],
     [
       'đổi sang hồ sơ người lớn khác cũng đã bật',
       () => {
@@ -726,6 +733,43 @@ describe('ClozeSentenceService: thay đổi giữa lượt chạy', () => {
     expect(await run.finish()).toBe(0)
     expect(savedRows()).toEqual([])
     expect(tracking()).toEqual({})
+  })
+
+  it.each([
+    [
+      'trả lời tốt',
+      () =>
+        replyOf(
+          { word: 'bank', sense_vi: 'bờ sông', sentences: bankSentences },
+          { word: 'run', sentences: [sentence('They run a small hotel near here.')] }
+        ),
+      1
+    ],
+    ['trả lời sai định dạng', () => 'nope', 0]
+  ])(
+    'xoá rồi lưu lại từ với câu khác, %s: chỉ từ đó bị bỏ qua, lượt sau gửi câu mới',
+    async (_name, text, saved) => {
+      learn('run', 'She runs a small shop.')
+      const run = await startAndPause(text)
+      expect(cli.sent()).toHaveLength(2)
+      replaceBank()
+      expect(await run.finish()).toBe(saved)
+      expect(savedRows().map((r) => r.content_id)).toEqual(saved ? ['word:en:run'] : [])
+      expect(tracking()).toEqual({ run: { attempts: 1, last: START } })
+
+      clock.advance(11 * MINUTE)
+      cli.reply = bankReply
+      expect(await c.clozeSentences.runOnce()).toBe(3)
+      expect(cli.sent().find((w) => w.word === 'bank')?.saved).toBe(NEW_BANK)
+    }
+  )
+
+  it('xoá rồi lưu lại từ với câu khác trong lúc dò CLI: chỉ gửi câu mới', async () => {
+    duringProbe = replaceBank
+    cli.reply = bankReply
+    expect(await c.clozeSentences.runOnce()).toBe(3)
+    expect(cli.sent().map((w) => w.saved)).toEqual([NEW_BANK])
+    expect(JSON.stringify(cli.calls)).not.toContain(BANK)
   })
 
   it('gọi chồng, cả lúc còn đang dò CLI → chỉ một lượt', async () => {

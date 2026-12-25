@@ -103,7 +103,7 @@ export class ClozeSentenceService {
       refused = !(
         profiles.activeId() === profileId &&
         this.allowed(profileId) &&
-        this.inWordBook(profileId, batch).length === batch.length
+        this.unchanged(profileId, batch).length === batch.length
       )
       return !refused
     }
@@ -132,12 +132,12 @@ export class ClozeSentenceService {
     return profiles.list().some((p) => p.id === profileId && !p.isChild)
   }
 
-  private inWordBook(profileId: string, batch: BatchWord[]): BatchWord[] {
-    const saved = this.deps.vocab.savedContentIds(
-      profileId,
-      batch.map((w) => w.contentId)
-    )
-    return batch.filter((w) => saved.has(w.contentId))
+  /** Các từ còn trong sổ với đúng câu của lô. Từ bị xoá rồi lưu lại với câu khác thì câu cũ và câu viết theo nó đều bỏ */
+  private unchanged(profileId: string, batch: BatchWord[]): BatchWord[] {
+    return batch.filter(({ contentId, saved }) => {
+      const card = this.deps.vocab.findCardByContent(profileId, contentId, 'en_vi')
+      return !!card && !card.deletedAt && card.contextSentence === saved
+    })
   }
 
   private recentlyEmpty(profileId: string): boolean {
@@ -197,12 +197,12 @@ export class ClozeSentenceService {
   /**
    * Ghi kết quả cho hồ sơ đã bắt đầu lượt (hồ sơ đang dùng có thể đã khác). Hồ sơ đó đã tắt công tắc hoặc thành
    * hồ sơ trẻ em thì không ghi gì;
-   * từ đã bị xoá khỏi sổ trong lúc chờ thì bỏ qua, kể cả dòng theo dõi.
+   * từ đã bị xoá khỏi sổ hoặc đổi câu trong lúc chờ thì bỏ qua, kể cả dòng theo dõi.
    */
   private save(profileId: string, batch: BatchWord[], write: (word: BatchWord) => number): number {
     return this.deps.transaction(() => {
       if (!this.allowed(profileId)) return 0
-      return this.inWordBook(profileId, batch).reduce((total, word) => total + write(word), 0)
+      return this.unchanged(profileId, batch).reduce((total, word) => total + write(word), 0)
     })
   }
 

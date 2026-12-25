@@ -29,6 +29,15 @@ const DAY_MS = 86_400_000
 const STATE_REVIEW = 2
 /** Số thẻ đến hạn lấy làm "bể" để xáo khi ôn ngẫu nhiên */
 const RANDOM_POOL = 150
+/**
+ * Tạo bù thẻ phụ: mỗi lô (một transaction, main bị chặn trong lúc đó) tối đa ngần này từ, và không nhận thêm từ khi lô
+ * đã chạy quá ngần này ms, vì riêng một từ rất thường gặp đã tốn vài chục ms tra câu
+ */
+const BACKFILL_BATCH = 25
+const BACKFILL_BATCH_MS = 30
+
+/** Trả quyền cho event loop (chuột, IPC, timer) rồi mới chạy tiếp */
+const nextTurn = (): Promise<void> => new Promise((resolve) => setImmediate(resolve))
 
 /** Xáo trộn Fisher–Yates (không đổi mảng gốc) */
 function shuffle<T>(items: T[], random: () => number): T[] {
@@ -88,6 +97,8 @@ interface LastReview {
 export class SrsService {
   private readonly scheduler = fsrs({ enable_fuzz: true })
   private last: LastReview | null = null
+  /** Lượt tạo bù thẻ phụ cuối cùng đã xếp; không bao giờ reject */
+  private backfillTail: Promise<unknown> = Promise.resolve()
 
   constructor(
     private readonly deps: {
@@ -257,17 +268,42 @@ export class SrsService {
     return last.cardId
   }
 
-  /** Tạo thẻ phụ cho các từ đã thuộc từ trước (hoặc sau khi bật thêm hướng thẻ trong cài đặt); trả về số thẻ mới */
-  backfillSiblings(): number {
+  /**
+   * Tạo thẻ phụ cho các từ đã thuộc từ trước (hoặc sau khi bật thêm hướng thẻ trong cài đặt); trả về số thẻ mới. Chạy
+   * theo lô nhỏ để không chặn main. Gọi chồng thì chờ lượt trước xong rồi chạy lại, để nhận cài đặt vừa đổi.
+   */
+  async backfillSiblings(): Promise<number> {
+    const profileId = this.deps.profiles.activeId()
+    const run = this.backfillTail.then(() => this.backfillProfile(profileId))
+    this.backfillTail = run.catch(() => undefined)
+    return run
+  }
+
+  /** Một lượt tạo bù cho hồ sơ; dừng khi hồ sơ đang dùng đổi. Lỗi ở một lô thì các lô trước vẫn được giữ */
+  private async backfillProfile(profileId: string): Promise<number> {
     const { vocab, profiles, clock, transaction } = this.deps
-    return transaction(() => {
-      const now = clock.now()
-      let created = 0
-      for (const row of vocab.learnedBaseCards(profiles.activeId())) {
-        created += this.ensureSiblings(row, now)
-      }
-      return created
-    })
+    if (profiles.activeId() !== profileId) return 0
+    const queue = vocab.learnedBaseCards(profileId).map(({ id, suspended }) => ({ id, suspended }))
+    let created = 0
+    let next = 0
+    while (next < queue.length) {
+      await nextTurn()
+      if (profiles.activeId() !== profileId) break
+      transaction(() => {
+        const now = clock.now()
+        const startedAt = performance.now()
+        const end = Math.min(next + BACKFILL_BATCH, queue.length)
+        do {
+          const { id, suspended } = queue[next++]
+          // Đọc lại thẻ: giữa hai lô người học có thể đã xoá, tạm dừng, đặt lại từ hoặc lưu lại với câu khác
+          const row = vocab.findCard(profileId, id)
+          if (!row || row.deletedAt || row.state !== STATE_REVIEW) continue
+          if (row.suspended && !suspended) continue
+          created += this.ensureSiblings(row, now)
+        } while (next < end && performance.now() - startedAt < BACKFILL_BATCH_MS)
+      })
+    }
+    return created
   }
 
   /** Tạo (hoặc dùng lại thẻ đã xoá mềm) các thẻ phụ được bật trong cài đặt; trả về số thẻ tạo/khôi phục */

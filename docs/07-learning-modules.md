@@ -348,6 +348,7 @@ Mỗi lần ôn hỏi một câu khác, để người học nhớ từ chứ kh
 - **Câu đã hiện trong ngày**: `StudyService` nhớ trong bộ nhớ (theo hồ sơ, xoá khi sang ngày cục bộ mới) các câu đã lưu đã hiện ở bất kỳ thẻ nào. Câu đó không thành bài điền của thẻ khác; riêng thẻ đã dùng nó làm bài điền thì vẫn được dùng lại.
 - **Thẻ nhận diện hỏi xen kiểu điền từ**: điều kiện như trước, nhưng câu lấy trong kho; kho trống thì hỏi nghĩa.
 - **Kho trống** (từ chỉ có câu đã lưu): không tạo thẻ `cloze` mới. Thẻ `cloze` có từ trước dùng câu đã lưu ở lần đầu, sau đó hiện như thẻ Việt→Anh; lịch ôn vẫn tính cho thẻ `cloze`.
+- **"Tạo thẻ cho từ đã thuộc"** (`study:backfill` → `SrsService.backfillSiblings`): chạy theo lô tối đa 25 từ, ngừng nhận thêm từ khi lô đã quá 30 ms; mỗi lô một transaction, giữa hai lô nhường event loop để không chặn main. Đổi hồ sơ thì dừng và trả số thẻ đã tạo; từ bị xoá, tạm dừng hoặc đặt lại trong lúc chạy thì bỏ qua. Gọi chồng thì lượt sau chờ lượt trước rồi chạy lại, nên nhận cài đặt vừa đổi. Lỗi giữa chừng thì báo lỗi nhưng giữ các lô đã xong, bấm lại thì làm nốt. Thời gian đo: [17](17-metrics.md).
 - `next()` chỉ dựng thẻ tới khi chọn được, vì tìm câu của từ có rất nhiều câu có thể chậm. Đo trong app với gói 1.7.0 (2026-12-25): "is" (14.358 câu) 58–78 ms, 14 từ khác 3–19 ms.
 - `StudyCard` có thêm `cloze.source`, `cloze.sentenceId`, `clozeHint` (`meaning` khi stability từ 21 ngày) và `senseVi` (nghĩa trong câu AI).
 

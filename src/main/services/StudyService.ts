@@ -249,7 +249,7 @@ export class StudyService {
   }
 
   /** Tạo thẻ phụ cho các từ đã thuộc (sau khi bật thêm hướng thẻ trong cài đặt) */
-  backfill(): number {
+  backfill(): Promise<number> {
     return this.deps.srs.backfillSiblings()
   }
 

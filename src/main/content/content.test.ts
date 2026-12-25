@@ -1242,7 +1242,7 @@ describe('thẻ ôn tập nhiều hướng', () => {
     expect(directions).toEqual(new Set(['vi_en', 'audio_en', 'cloze']))
   })
 
-  it('thẻ điền từ dùng câu ngữ cảnh của người dùng; vi_en/audio_en chấp nhận đúng từ gốc', () => {
+  it('thẻ điền từ dùng câu ngữ cảnh của người dùng; vi_en/audio_en chấp nhận đúng từ gốc', async () => {
     // Câu đã hiện trong ngày thì không đem ra điền, nên kiểm thẻ điền từ khi chưa có hai hướng kia
     onlyCloze()
     saveAndGraduate('go', 'I go to school.')
@@ -1261,7 +1261,7 @@ describe('thẻ ôn tập nhiều hướng', () => {
 
     c.settings.set('review.dirViEn', true)
     c.settings.set('review.dirAudio', true)
-    c.study.backfill()
+    await c.study.backfill()
     clock.advance(DAY + 1000)
     const cards = [1, 2, 3].map(() => {
       const card = c.study.next().card!
@@ -1339,13 +1339,13 @@ describe('thẻ ôn tập nhiều hướng', () => {
     expect(nextDay.cloze!.source).toBe('saved')
   })
 
-  it('câu đã lưu vừa hiện ở thẻ Việt→Anh / nghe-gõ thì thẻ điền từ cùng ngày dùng câu khác', () => {
+  it('câu đã lưu vừa hiện ở thẻ Việt→Anh / nghe-gõ thì thẻ điền từ cùng ngày dùng câu khác', async () => {
     // Tạo thẻ điền từ sau hai thẻ kia 1 giây để nó luôn đến hạn (và được hỏi) sau cùng
     c.settings.set('review.dirCloze', false)
     saveAndGraduate('go', 'I go to school.')
     clock.advance(1000)
     c.settings.set('review.dirCloze', true)
-    expect(c.study.backfill()).toBe(1)
+    expect(await c.study.backfill()).toBe(1)
 
     clock.advance(DAY + 1000)
     const plain = [1, 2].map(() => {
@@ -1446,7 +1446,7 @@ describe('thẻ ôn tập nhiều hướng', () => {
     ])
   })
 
-  it('next() chỉ truy vấn kho câu cho thẻ được chọn; thẻ phụ đã có thì không truy vấn lại', () => {
+  it('next() chỉ truy vấn kho câu cho thẻ được chọn; thẻ phụ đã có thì không truy vấn lại', async () => {
     onlyCloze()
     for (const w of ['read', 'book', 'garden']) saveAndGraduate(w)
     clock.advance(DAY + 1000)
@@ -1454,19 +1454,19 @@ describe('thẻ ôn tập nhiều hướng', () => {
     expect(c.study.next().card!.direction).toBe('cloze')
     expect(query).toHaveBeenCalledTimes(1)
     query.mockClear()
-    expect(c.study.backfill()).toBe(0)
+    expect(await c.study.backfill()).toBe(0)
     expect(query).not.toHaveBeenCalled()
   })
 
-  it('tắt hướng thẻ trong cài đặt thì không tạo; backfill tạo bù cho từ đã thuộc', () => {
+  it('tắt hướng thẻ trong cài đặt thì không tạo; backfill tạo bù cho từ đã thuộc', async () => {
     c.settings.set('review.dirViEn', false)
     c.settings.set('review.dirCloze', false)
     saveAndGraduate('go')
     expect(c.study.words()[0].siblings).toBe(1) // chỉ còn nghe-gõ
     c.settings.set('review.dirViEn', true)
-    expect(c.study.backfill()).toBe(1)
+    expect(await c.study.backfill()).toBe(1)
     expect(c.study.words()[0].siblings).toBe(2)
-    expect(c.study.backfill()).toBe(0) // không tạo trùng
+    expect(await c.study.backfill()).toBe(0) // không tạo trùng
   })
 
   it('hạn mức từ mới mỗi ngày: đủ hạn mức thì thẻ mới chờ sang ngày sau', () => {

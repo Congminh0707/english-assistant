@@ -277,7 +277,7 @@ describe('ClozeSentenceService: gửi gì và lưu gì', () => {
     })
 
     // Kho câu vừa có: lần ôn sau tạo thẻ điền từ, lần đầu của thẻ dùng câu đã lưu, lần sau dùng câu AI
-    c.study.backfill()
+    await c.study.backfill()
     conn.sqlite
       .prepare("UPDATE srs_cards SET suspended = 1 WHERE direction != 'cloze' OR content_id != ?")
       .run('word:en:bank')
@@ -520,7 +520,7 @@ describe('ClozeSentenceService: hồ sơ thành trẻ em, sổ không có từ p
     learn('bank', BANK)
     cli.reply = bankReply
     await c.clozeSentences.runOnce()
-    c.study.backfill()
+    await c.study.backfill()
     conn.sqlite.prepare("UPDATE srs_cards SET suspended = 1 WHERE direction != 'cloze'").run()
     conn.sqlite.prepare("UPDATE srs_cards SET reps = 1 WHERE direction = 'cloze'").run()
     clock.advance(2 * DAY)
@@ -737,7 +737,7 @@ describe('ClozeSentenceService: bỏ câu, xoá từ, đặt lại', () => {
   })
 
   it('bỏ hết câu: không hiện lại, từ không được gửi lại', async () => {
-    c.study.backfill()
+    await c.study.backfill()
     for (const id of ids()) expect(c.clozeSentences.drop(id)).toBe(true)
     expect(c.clozeSentences.drop(ids()[0])).toBe(false)
     clock.advance(2 * DAY)

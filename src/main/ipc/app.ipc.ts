@@ -52,7 +52,7 @@ export function registerAppIpc(
   handle('study:rate', ({ cardId, rating, elapsedMs }) => c.study.rate(cardId, rating, elapsedMs))
   handle('study:tick', ({ seconds }) => c.progress.tickTime(seconds))
   handle('study:undo', () => c.study.undo())
-  handle('study:backfill', () => ({ created: c.study.backfill() }))
+  handle('study:backfill', async () => ({ created: await c.study.backfill() }))
   handle('study:missions', () => c.missions.state())
   handle('study:plan', () => c.dailyPlan.plan())
   handle('profile:list', () => c.profiles.listInfo())

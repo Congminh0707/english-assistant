@@ -1339,6 +1339,27 @@ describe('thẻ ôn tập nhiều hướng', () => {
     expect(nextDay.cloze!.source).toBe('saved')
   })
 
+  it('câu đã lưu vừa hiện ở thẻ Việt→Anh / nghe-gõ thì thẻ điền từ cùng ngày dùng câu khác', () => {
+    // Tạo thẻ điền từ sau hai thẻ kia 1 giây để nó luôn đến hạn (và được hỏi) sau cùng
+    c.settings.set('review.dirCloze', false)
+    saveAndGraduate('go', 'I go to school.')
+    clock.advance(1000)
+    c.settings.set('review.dirCloze', true)
+    expect(c.study.backfill()).toBe(1)
+
+    clock.advance(DAY + 1000)
+    const plain = [1, 2].map(() => {
+      const card = c.study.next().card!
+      expect(card.context).toBe('I go to school.')
+      c.study.rate(card.cardId, 3, 1000)
+      return card.direction
+    })
+    expect(plain.sort()).toEqual(['audio_en', 'vi_en'])
+    const cloze = c.study.next().card!
+    expect(cloze).toMatchObject({ direction: 'cloze', isNew: true })
+    expect(cloze.cloze!.source).toBe('dictionary')
+  })
+
   it('từ chỉ có câu đã lưu: không tạo thẻ điền từ; thẻ cũ lần sau hiện kiểu vi_en', async () => {
     onlyCloze()
     saveAndGraduate('ponder', 'They ponder the plan.') // gói còn ví dụ → có thẻ điền từ

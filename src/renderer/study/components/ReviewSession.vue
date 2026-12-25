@@ -17,6 +17,7 @@ import {
   suggestedRating
 } from '../clozeAttempt'
 import { formatInterval } from '../format'
+import { createSentenceDrop } from '../sentenceDrop'
 import UiIcon from '@renderer/shared/components/UiIcon.vue'
 import AuNote from './AuNote.vue'
 
@@ -142,6 +143,15 @@ const typing = computed(
   () => !!card.value && card.value.direction !== 'en_vi' && settings.settings['review.typing']
 )
 
+/** Câu đang hỏi do AI viết (chưa có người duyệt): có nhãn, và nút "Bỏ câu này" sau khi trả lời */
+const aiSentence = computed(() => {
+  const c = card.value
+  return c?.direction === 'cloze' && c.cloze?.source === 'ai' ? c.cloze : null
+})
+const { state: dropState, ...sentenceDrop } = createSentenceDrop((id) =>
+  invoke('study:drop-sentence', { id })
+)
+
 /** Đưa con trỏ về ô gõ khi thẻ còn chờ gõ (đang ở nút khác thì chữ gõ tiếp sẽ thành phím tắt) */
 function focusAnswer(): void {
   if (typing.value && !revealed.value) void nextTick(() => answerInput.value?.focus())
@@ -173,6 +183,7 @@ function show(next: { card: StudyCard | null; dueCount: number }): void {
   helped.value = false
   picked.value = null
   speakOpen.value = false
+  sentenceDrop.reset()
   shownAt = performance.now()
   const c = next.card
   if (!c) return
@@ -364,6 +375,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeyDown))
           <span class="chip">{{
             t(`study.review.kind.${pictureCard ? 'picture' : card.direction}`)
           }}</span>
+          <span v-if="aiSentence" class="chip">{{ t('study.review.aiSentence') }}</span>
 
           <PictureImage v-if="picture" :id="picture" :size="96" class="pic" />
 
@@ -534,6 +546,22 @@ onUnmounted(() => window.removeEventListener('keydown', onKeyDown))
           <div v-else-if="card.direction !== 'cloze' && card.context" class="context">
             <span class="muted">{{ t('study.review.context') }}:</span> {{ card.context }}
           </div>
+          <!-- mousedown.prevent: bấm chuột không chuyển focus vào nút, phím chấm điểm vẫn dùng như thường -->
+          <button
+            v-if="aiSentence?.sentenceId"
+            type="button"
+            class="btn btn--sm drop"
+            :disabled="dropState !== 'idle'"
+            @mousedown.prevent
+            @click="sentenceDrop.drop(aiSentence.sentenceId)"
+          >
+            <UiIcon :name="dropState === 'dropped' ? 'check' : 'trash'" />
+            {{
+              dropState === 'dropped'
+                ? t('study.review.sentenceDropped')
+                : t('study.review.dropSentence')
+            }}
+          </button>
           <div v-for="(ex, i) in card.examples" :key="i" class="example">
             <button type="button" class="btn btn--xs btn--icon" @click="speak(ex.en)">
               <UiIcon name="volume" />
@@ -934,6 +962,9 @@ kbd {
   background: var(--c-warning-soft);
   border-left: 3px solid var(--c-warning);
   border-radius: var(--r-md);
+}
+.drop {
+  justify-self: center;
 }
 .example {
   display: flex;

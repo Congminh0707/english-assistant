@@ -352,10 +352,12 @@ Mỗi lần ôn hỏi một câu khác, để người học nhớ từ chứ kh
 
 ### Câu do AI viết — 2026-12-25
 
-Khi hồ sơ bật `review.aiSentences` (mặc định tắt, chưa có công tắc trên giao diện), app nhờ Claude Code CLI viết câu luyện đúng nghĩa trong câu đã lưu, có bản dịch. Việc này chạy nền sau khi thẻ hiện ra nên phiên ôn không phải chờ; câu mới dùng từ các thẻ sau ([decisions #75](decisions.md), dữ liệu gửi đi: [16 §5](16-privacy-and-security.md)).
+Khi hồ sơ bật `review.aiSentences` (mặc định tắt), app nhờ Claude Code CLI viết câu luyện đúng nghĩa trong câu đã lưu, có bản dịch. Việc này chạy nền sau khi thẻ hiện ra nên phiên ôn không phải chờ; câu mới dùng từ các thẻ sau ([decisions #75](decisions.md), dữ liệu gửi đi: [16 §5](16-privacy-and-security.md)).
 
 - **Từ được chọn**: thẻ Anh→Việt đã ôn ít nhất một lần, không tạm dừng, có câu đã lưu gửi được và chứa từ đó, chưa có câu AI, Claude chưa trả lời đủ 2 lần. Mỗi lượt tối đa 6 từ, giữ tối đa 5 câu mỗi từ. Không có từ nào phù hợp thì 10 phút sau app mới tìm lại, nên từ vừa lưu có thể phải chờ.
 - **Khi ôn**: có từ 3 câu AI thì kho chỉ gồm câu AI; ít hơn thì câu AI đứng trước, câu từ điển theo sau. Tắt công tắc thì ngừng viết câu mới, câu đã có vẫn dùng. Hồ sơ trẻ em không bao giờ thấy câu AI.
+- **Công tắc**: Cài đặt → Ôn thẻ → "Câu luyện do AI viết", lưu riêng từng hồ sơ, không hiện ở hồ sơ trẻ em. Chỉ bật được khi AI bật, `ai.provider` không phải `api`, hạn mức CLI lớn hơn 0 và CLI sẵn sàng; không thì có dòng nói lý do. Đang bật thì luôn tắt được, và vẫn có dòng lý do nếu chưa chạy được. Lý do nằm ở CLI thì kèm nút "Kiểm tra lại" (`ai:recheck-cli`); máy có key API và `ai.provider = auto` thì app không tự dò CLI, nên phải bấm nút này một lần. Quyết định nằm ở `src/renderer/study/aiSentencesSwitch.ts`.
+- **Trên thẻ**: câu AI có nhãn "Câu AI" trước và sau khi trả lời. Nút "Bỏ câu này" chỉ hiện sau khi trả lời, bấm xong đổi thành "Đã bỏ"; không chấm thẻ, không đổi mức gợi ý; lỗi thì bấm lại được (`src/renderer/study/sentenceDrop.ts`).
 - **Bỏ câu** (`study:drop-sentence`): câu không hiện lại và từ đó không được viết câu mới. Xoá từ khỏi sổ thì xoá hẳn câu; đặt lại tiến độ thì giữ.
 - AI tắt, lỗi hay hết lượt thì ôn bằng câu từ điển như thường, không báo lỗi.
 

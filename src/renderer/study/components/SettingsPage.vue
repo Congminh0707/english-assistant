@@ -24,6 +24,7 @@ import { useSettingsStore } from '@renderer/shared/stores/settings'
 import { useUpdateStatus } from '@renderer/shared/composables/useUpdateStatus'
 import AudioPackPanel from '@renderer/shared/components/AudioPackPanel.vue'
 import UiIcon from '@renderer/shared/components/UiIcon.vue'
+import { aiSentencesSwitch } from '../aiSentencesSwitch'
 
 // Cài đặt: hồ sơ, học tập, chế độ yên lặng, giao diện. Đổi là lưu ngay (main đẩy lại cho mọi cửa sổ).
 const emit = defineEmits<{ retest: []; changed: [] }>()
@@ -177,6 +178,8 @@ const CREDIT_KEYS = [
 const profiles = ref<ProfileInfo[]>([])
 /** Hồ sơ trẻ em không dùng AI (docs/11 §5) */
 const activeIsChild = computed(() => profiles.value.find((p) => p.active)?.isChild ?? false)
+/** Chỉ hiện công tắc câu AI khi đã biết chắc hồ sơ đang dùng không phải của trẻ em */
+const activeIsAdult = computed(() => profiles.value.some((p) => p.active && !p.isChild))
 const newName = ref('')
 const newTrack = ref<Track>('general')
 
@@ -258,6 +261,28 @@ const REVIEW_TOGGLES = [
   { key: 'review.autoSaveReading', label: 'autoSaveReading' }
 ] as const
 
+/** Công tắc "câu luyện do AI viết": bật được không, nếu không thì vì sao */
+const aiSentences = computed(() =>
+  aiSentencesSwitch({
+    on: settingsStore.settings['review.aiSentences'],
+    aiEnabled: settingsStore.settings['ai.enabled'],
+    provider: settingsStore.settings['ai.provider'],
+    cliDailyLimit: settingsStore.settings['ai.cliDailyLimit'],
+    cliState: aiStatus.value?.cliState ?? 'unknown'
+  })
+)
+
+/** Công tắc này là sự đồng ý gửi dữ liệu: lưu lỗi thì ô phải quay về đúng giá trị đang có hiệu lực */
+async function setAiSentences(input: HTMLInputElement): Promise<void> {
+  try {
+    await setSetting('review.aiSentences', input.checked)
+  } catch (err) {
+    console.warn('[settings] save aiSentences failed', err)
+  } finally {
+    input.checked = settingsStore.settings['review.aiSentences']
+  }
+}
+
 const update = useUpdateStatus()
 const updateMb = computed(() => Math.round((update.status.value?.sizeBytes ?? 0) / MB))
 
@@ -279,6 +304,7 @@ async function backfill(): Promise<void> {
 async function switchTo(id: string): Promise<void> {
   await invoke('profile:switch', { id })
   await Promise.all([settingsStore.load(), loadProfiles()])
+  void loadAiStatus() // hồ sơ trẻ em không dò CLI nên trạng thái cũ có thể là "chưa kiểm tra"
   emit('changed')
 }
 
@@ -874,6 +900,36 @@ onMounted(async () => {
             />
           </label>
           <p class="muted">{{ t('study.settings.autoSaveReadingHint') }}</p>
+          <template v-if="activeIsAdult">
+            <label class="row">
+              {{ t('study.settings.aiSentences') }}
+              <input
+                type="checkbox"
+                aria-describedby="ai-sentences-hint ai-sentences-reason"
+                :checked="settingsStore.settings['review.aiSentences']"
+                :disabled="aiSentences.disabled"
+                @change="setAiSentences($event.target as HTMLInputElement)"
+              />
+            </label>
+            <p id="ai-sentences-hint" class="muted">{{ t('study.settings.aiSentencesHint') }}</p>
+            <div v-if="aiSentences.reason" class="row">
+              <span id="ai-sentences-reason" class="reason">
+                <template v-if="aiSentences.paused">{{
+                  t('study.settings.aiSentencesPaused')
+                }}</template>
+                {{ t(`study.settings.aiSentencesBlocked.${aiSentences.reason}`) }}
+              </span>
+              <button
+                v-if="aiSentences.canRecheck"
+                type="button"
+                class="btn btn--sm"
+                :disabled="aiChecking"
+                @click="recheckCli"
+              >
+                {{ t('study.settings.ai.recheck') }}
+              </button>
+            </div>
+          </template>
           <div class="row">
             <span class="muted">{{ backfillMessage || t('study.settings.backfillHint') }}</span>
             <button type="button" class="btn btn--sm" :disabled="backfilling" @click="backfill">
@@ -1343,6 +1399,10 @@ h2 {
 .muted {
   color: var(--c-ink-soft);
   font-size: 12px;
+}
+.reason {
+  color: var(--c-warning);
+  font-size: var(--fs-xs);
 }
 select,
 input[type='text'],

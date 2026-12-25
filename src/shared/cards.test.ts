@@ -97,7 +97,20 @@ describe('chọn câu cho thẻ điền từ', () => {
   it('lần đầu dùng câu đã lưu, các lần sau xoay câu khác', () => {
     const at = (reps: number): PickedCloze => pickCloze('go', base, { reps, savedAllowed: true })!
     expect(at(0)).toMatchObject({ en: saved, source: 'saved' })
-    expect([1, 2, 3].map((r) => at(r).en)).toEqual(['We go home.', 'They go out.', 'We go home.'])
+    expect([1, 2, 3].map((r) => at(r).en)).toEqual(['They go out.', 'We go home.', 'They go out.'])
+  })
+  it('không dùng câu đã lưu thì hai lần ôn liền nhau luôn khác câu', () => {
+    const texts = Array.from(
+      { length: 6 },
+      (_, reps) => pickCloze('go', base, { reps, savedAllowed: false })!.en
+    )
+    for (let i = 1; i < texts.length; i++) expect(texts[i]).not.toBe(texts[i - 1])
+  })
+  it('kho bỏ câu còn lộ đáp án sau chỗ trống, kể cả dạng chia; câu đã lưu thì giữ', () => {
+    const leaky = [s('We go where they go.'), s('I go and she goes too.'), s('We go home.')]
+    const inputs = { saved: 'Go, go, go!', ai: [], dictionary: leaky }
+    expect(clozePool('go', inputs).map((p) => p.en)).toEqual(['We go home.'])
+    expect(pickCloze('go', inputs, { reps: 0, savedAllowed: true })!.source).toBe('saved')
   })
   it('câu đã lưu không được dùng thì lấy câu đầu trong kho', () => {
     expect(pickCloze('go', base, { reps: 0, savedAllowed: false })!.en).toBe('We go home.')

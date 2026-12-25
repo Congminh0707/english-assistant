@@ -205,6 +205,9 @@ export class DictionaryService {
       )
       .all(wordId, ...levels) as ClozeCandidate[]
 
+    // Ví dụ ngoài bảng sentences không kiểm được từ nhạy cảm nên không đưa cho trẻ em
+    if (options.childSafe) return out
+
     // Ví dụ trong mục từ thường cũng nằm ở bảng sentences: truy vấn trên đã lọc và xếp rồi, thêm lại sẽ
     // đưa câu nhạy cảm/quá dài quay về. Chỉ thêm ví dụ không có trong bảng đó.
     const known = stmts.db.prepare('SELECT 1 FROM sentences WHERE id = ?')

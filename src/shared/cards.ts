@@ -139,14 +139,17 @@ export interface ClozeInputs {
 const CLOZE_AI_ENOUGH = 3
 const CLOZE_POOL_MAX = 8
 
-/** Kho câu để xoay giữa các lần ôn, không gồm câu đã lưu; bỏ câu không khoét được và câu trùng */
+/**
+ * Kho câu để xoay giữa các lần ôn, không gồm câu đã lưu. Bỏ câu trùng, câu không khoét được và câu mà
+ * từ cần học còn xuất hiện sau chỗ trống (lộ đáp án).
+ */
 export function clozePool(lemma: string, inputs: ClozeInputs): PickedCloze[] {
   const seen = new Set(inputs.saved ? [normalizeAnswer(inputs.saved)] : [])
   const usable = (candidates: ClozeCandidate[], source: ClozeSource): PickedCloze[] =>
     candidates.flatMap(({ en, vi, id }) => {
       const key = normalizeAnswer(en)
       const cloze = seen.has(key) ? null : makeCloze(en, lemma)
-      if (!cloze) return []
+      if (!cloze || makeCloze(cloze.after, lemma)) return []
       seen.add(key)
       return [{ ...cloze, en, vi, source, sentenceId: id ?? null }]
     })
@@ -170,7 +173,7 @@ export function pickCloze(
     if (cloze) return { ...cloze, en: inputs.saved, vi: null, source: 'saved', sentenceId: null }
   }
   const pool = clozePool(lemma, inputs)
-  return pool[Math.max(0, opts.reps - 1) % pool.length] ?? null
+  return pool[opts.reps % pool.length] ?? null
 }
 
 /** Từ mức stability (ngày) này, thẻ điền từ chỉ còn hiện nghĩa */

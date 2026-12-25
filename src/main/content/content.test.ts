@@ -945,6 +945,14 @@ describe('DictionaryService: câu cho thẻ điền từ', () => {
     expect(texts('word:en:crap', true)).toEqual([])
   })
 
+  it('profile trẻ em không nhận ví dụ nằm ngoài bảng sentences vì chưa kiểm được từ nhạy cảm', async () => {
+    await c.packs.install(buildFixturePack(tmp))
+    const texts = (childSafe: boolean): string[] =>
+      c.dictionary.clozeExamples('word:en:garden', 'A1_1', { childSafe }).map((s) => s.en)
+    expect(texts(false)).toContain('I garden every day.')
+    expect(texts(true)).not.toContain('I garden every day.')
+  })
+
   it('xếp câu vừa trình độ, có bản dịch, ngắn trước; bỏ câu quá ngắn/dài; tối đa 20 câu', async () => {
     const rows: Array<[string, string, string | null, string]> = [
       ['e', 'We ponder it all.', 'x', 'A2_2'], // quá một bậc trên A1_2

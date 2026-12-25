@@ -98,3 +98,99 @@ describe('SettingsService: cài đặt theo hồ sơ', () => {
     expect(rowsOf('review.aiSentencesUsage')).toEqual([])
   })
 })
+
+describe('Hồ sơ đang dùng nhất quán giữa ProfileService, SettingsService và DB', () => {
+  let a: string
+  let b: string
+
+  /** A bật câu AI và đang dùng, B chưa bật */
+  beforeEach(() => {
+    a = c.profiles.active().id
+    b = c.profiles.create({ name: 'B', track: 'general' }).id
+    c.settings.set('review.aiSentences', true)
+  })
+
+  function expectActive(id: string, aiSentences: boolean): void {
+    expect(c.profiles.active().id).toBe(id)
+    expect(c.settings.get('app.activeProfileId')).toBe(id)
+    expect(c.settings.get('review.aiSentences')).toBe(aiSentences)
+    expect(rowsOf('app.activeProfileId')).toEqual([{ scope: 'global', value: JSON.stringify(id) }])
+  }
+
+  it('listener của settings.changed thấy cùng một hồ sơ ở cả hai service', () => {
+    const seen: Array<[string, string | null, boolean]> = []
+    c.bus.on('settings.changed', ({ settings }) =>
+      seen.push([
+        c.profiles.active().id,
+        settings['app.activeProfileId'],
+        settings['review.aiSentences']
+      ])
+    )
+    c.profiles.switchTo(b)
+    c.profiles.switchTo(a)
+    expect(seen).toEqual([
+      [b, b, false],
+      [a, a, true]
+    ])
+  })
+
+  it('lần chạy đầu: listener đọc hồ sơ ngay khi vừa tạo → đúng hồ sơ đó, không tạo thêm', () => {
+    const fresh = openUserDb(':memory:', MIGRATIONS)
+    try {
+      const first = createContainer(fresh, clock, OPTIONS)
+      const seen: Array<[string, string | null]> = []
+      first.bus.on('settings.changed', ({ settings }) =>
+        seen.push([first.profiles.active().id, settings['app.activeProfileId']])
+      )
+      const { id } = first.profiles.active()
+      expect(seen).toEqual([[id, id]])
+      expect(first.profiles.list()).toHaveLength(1)
+    } finally {
+      fresh.close()
+    }
+  })
+
+  it('listener ném lỗi khi đổi hồ sơ → mọi nơi đều ở hồ sơ mới', () => {
+    const off = c.bus.on('settings.changed', () => {
+      throw new Error('listener hỏng')
+    })
+    expect(() => c.profiles.switchTo(b)).toThrow('listener hỏng')
+    off()
+    expectActive(b, false)
+  })
+
+  it('đọc cài đặt của hồ sơ mới bị lỗi → mọi nơi vẫn ở hồ sơ cũ', () => {
+    conn.sqlite
+      .prepare('INSERT INTO settings (scope, key, value, updated_at) VALUES (?, ?, ?, 1)')
+      .run(`profile:${b}`, 'review.aiSentences', '{hỏng')
+    expect(() => c.profiles.switchTo(b)).toThrow()
+    expectActive(a, true)
+  })
+
+  it('ghi hồ sơ mới bị lỗi → mọi nơi vẫn ở hồ sơ cũ', () => {
+    conn.sqlite.exec(
+      "CREATE TRIGGER chan_ghi BEFORE INSERT ON settings BEGIN SELECT RAISE(ABORT, 'chặn ghi'); END"
+    )
+    expect(() => c.profiles.switchTo(b)).toThrow('chặn ghi')
+    expectActive(a, true)
+  })
+
+  it('thiết lập thành hồ sơ trẻ em: listener thấy ngay chế độ trẻ em, kể cả khi listener ném lỗi', () => {
+    const seen: boolean[] = []
+    c.bus.on('settings.changed', () => {
+      seen.push(c.profiles.active().isChild)
+      throw new Error('listener hỏng')
+    })
+    expect(() => c.profiles.setup({ name: 'Bé', track: 'primary', petName: 'Bi' })).toThrow(
+      'listener hỏng'
+    )
+    expect(seen).toEqual([true])
+    expect(c.profiles.active().isChild).toBe(true)
+  })
+
+  it('renderer không đổi được hồ sơ qua settings:set', () => {
+    const err = appError(() => c.settings.setFromRenderer('app.activeProfileId', b))
+    expect(err.code).toBe('FORBIDDEN')
+    expectActive(a, true)
+  })
+})

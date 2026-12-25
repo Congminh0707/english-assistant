@@ -28,6 +28,10 @@ export interface NewProfile {
  * màn hình tạo/chọn profile làm cùng cửa sổ Học tập.
  */
 export class ProfileService {
+  /**
+   * Bản đệm dòng hồ sơ. Hồ sơ nào đang dùng chỉ do cài đặt `app.activeProfileId` quyết định: bản đệm khác id đó thì bỏ qua,
+   * nên hai service không thể lệch nhau (kể cả giữa lúc phát settings.changed hoặc khi có lỗi)
+   */
   private activeCache: ProfileRow | null = null
 
   constructor(
@@ -43,9 +47,9 @@ export class ProfileService {
 
   /** Profile đang dùng; lần chạy đầu tiên tự tạo profile mặc định */
   active(): ProfileRow {
-    if (this.activeCache) return this.activeCache
     const { profiles, settings } = this.deps
     const savedId = settings.get('app.activeProfileId')
+    if (this.activeCache && this.activeCache.id === savedId) return this.activeCache
     const profile =
       (savedId ? profiles.find(savedId) : undefined) ??
       profiles.list()[0] ??
@@ -112,8 +116,9 @@ export class ProfileService {
       const pet = pets.findByProfile(active.id)
       if (pet && input.petName) pets.update(pet.id, { name: input.petName }, now)
     })
-    settings.set('app.onboarded', true)
+    // Làm mới trước khi phát settings.changed: người nghe phải thấy ngay chế độ trẻ em vừa bật/tắt
     this.activeCache = profiles.find(active.id) ?? null
+    settings.set('app.onboarded', true)
     return this.info(this.active())
   }
 
@@ -173,7 +178,6 @@ export class ProfileService {
     const profile = this.deps.profiles.find(id)
     if (!profile) throw new AppError('NOT_FOUND', 'errors.notFound')
     this.deps.settings.set('app.activeProfileId', id)
-    this.activeCache = profile
     return profile
   }
 }

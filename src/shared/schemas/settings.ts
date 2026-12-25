@@ -168,12 +168,16 @@ export const SettingUpdateSchema = z.object({
 })
 export type SettingUpdate = z.infer<typeof SettingUpdateSchema>
 
-/** Bộ đếm/trạng thái do main quản lý: renderer không được ghi qua settings:set (để hạn mức ngày của CLI không bị đặt lại) */
+/**
+ * Bộ đếm/trạng thái do main quản lý: renderer không được ghi qua settings:set (để hạn mức ngày của CLI không bị đặt lại;
+ * đổi hồ sơ phải qua kênh profile:switch)
+ */
 export const MAIN_ONLY_SETTING_KEYS: readonly SettingKey[] = [
   'ai.usage',
   'ai.cliUsage',
   'plan.remindedDay',
-  'review.aiSentencesUsage'
+  'review.aiSentencesUsage',
+  'app.activeProfileId'
 ]
 
 /** Cài đặt lưu riêng từng hồ sơ (scope `profile:<id>`); các khoá còn lại dùng chung cho cả app */

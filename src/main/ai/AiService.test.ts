@@ -957,6 +957,39 @@ describe('AiService: nhà cung cấp Claude Code CLI', () => {
       expect(await c.ai.clozeSentences(clozeInput)).toEqual(uneven)
     })
 
+    it('trường thiếu hoặc sai kiểu trong một câu/một từ → thành rỗng, phần còn lại giữ nguyên', async () => {
+      const good = CLOZE.words[0].sentences[0]
+      const messy = {
+        words: [
+          { word: 'bank', sentences: [good, { en: 'No translation here.' }, { en: 5, vi: null }] },
+          { word: 'run', sense_vi: 'điều hành' },
+          CLOZE.words[0]
+        ]
+      }
+      setupCli({ key: null, replies: [JSON.stringify(messy)] })
+      expect(await c.ai.clozeSentences(clozeInput)).toEqual({
+        words: [
+          {
+            word: 'bank',
+            sense_vi: '',
+            sentences: [good, { en: 'No translation here.', vi: '' }, { en: '', vi: '' }]
+          },
+          { word: 'run', sense_vi: 'điều hành', sentences: [] },
+          CLOZE.words[0]
+        ]
+      })
+    })
+
+    it.each([
+      ['không phải JSON', 'Sorry, I cannot do that.'],
+      ['không có words', '{"items": []}'],
+      ['words không phải mảng', '{"words": {"word": "bank"}}']
+    ])('%s → AiBadReplyError', async (_name, reply) => {
+      setupCli({ key: null, replies: [reply] })
+      await expect(c.ai.clozeSentences(clozeInput)).rejects.toBeInstanceOf(AiBadReplyError)
+      expect(cli.calls).toHaveLength(1)
+    })
+
     it('dữ liệu là JSON trong thẻ <words> của phần user, không thoát được khỏi thẻ, không có trường thừa', async () => {
       setupCli({ key: null, replies: [JSON.stringify(CLOZE)] })
       const word = {

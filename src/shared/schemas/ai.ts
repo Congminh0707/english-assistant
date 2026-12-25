@@ -145,17 +145,25 @@ export interface ClozeSentencesInput {
   words: Array<{ word: string; pos: string; saved: string }>
 }
 
+/** Chữ do model trả về: thiếu hoặc sai kiểu → rỗng */
+const ClozeText = z.string().catch('')
+const ClozeSentenceSchema = z
+  .object({ en: ClozeText, vi: ClozeText })
+  .catch(() => ({ en: '', vi: '' }))
+
 /**
  * Kết quả tác vụ cloze_sentences: nghĩa đã chốt và các câu của từng từ. Không ràng buộc số câu, độ dài hay chuỗi rỗng ở
- * đây: nơi gọi lọc từng câu, để một từ hỏng không làm mất cả lô
+ * đây, và chỗ thiếu/sai kiểu thành rỗng: nơi gọi lọc từng câu, để một câu hỏng không làm mất cả lô
  */
 export const ClozeSentencesSchema = z.object({
   words: z.array(
-    z.object({
-      word: z.string(),
-      sense_vi: z.string(),
-      sentences: z.array(z.object({ en: z.string(), vi: z.string() }))
-    })
+    z
+      .object({
+        word: ClozeText,
+        sense_vi: ClozeText,
+        sentences: z.array(ClozeSentenceSchema).catch(() => [])
+      })
+      .catch(() => ({ word: '', sense_vi: '', sentences: [] }))
   )
 })
 export type ClozeSentences = z.infer<typeof ClozeSentencesSchema>

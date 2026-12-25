@@ -3,6 +3,8 @@ import type { UserDb } from '../client'
 import { settings } from '../schema'
 
 export const GLOBAL_SCOPE = 'global'
+/** Scope của cài đặt lưu riêng từng hồ sơ */
+export const profileScope = (profileId: string): string => `profile:${profileId}`
 
 export class SettingsRepository {
   constructor(private readonly db: UserDb) {}

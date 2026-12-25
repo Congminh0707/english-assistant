@@ -25,7 +25,7 @@ import type { Clock } from '../core/Clock'
 import { startOfLocalDay } from '../core/localDay'
 import type { KidsWorldLibrary } from '../content/KidsWorldLibrary'
 import type { LessonRepository } from '../db/repositories/LessonRepository'
-import type { SettingsRepository } from '../db/repositories/SettingsRepository'
+import { profileScope, type SettingsRepository } from '../db/repositories/SettingsRepository'
 import type { SrsCardRow, VocabRepository } from '../db/repositories/VocabRepository'
 import type { XpRepository } from '../db/repositories/XpRepository'
 import type { KidsService } from './KidsService'
@@ -41,7 +41,6 @@ const PLACE_PREFIX = 'kids.place.'
 const PLACE_REASON = 'kids.place'
 /** Nơi thú cưng đang đứng: settings theo hồ sơ */
 const PLACE_KEY = 'kids.worldPlace'
-const profileScope = (profileId: string): string => `profile:${profileId}`
 /** newLeftToday khi không giới hạn (số lớn, giao diện chỉ kiểm tra > 0) */
 const KIDS_NEW_UNLIMITED = 9999
 const XP_PLACE = 20

@@ -10,9 +10,7 @@ import {
 import { AppError } from '../core/AppError'
 import type { Clock } from '../core/Clock'
 import type { EventBus } from '../core/EventBus'
-import type { SettingsRepository } from '../db/repositories/SettingsRepository'
-
-const profileScope = (profileId: string): string => `profile:${profileId}`
+import { profileScope, type SettingsRepository } from '../db/repositories/SettingsRepository'
 
 /**
  * Đọc/ghi cài đặt có kiểu & validate. Giá trị lưu sai/cũ trong DB tự rơi về mặc định.
@@ -40,6 +38,9 @@ export class SettingsService {
   set(key: SettingKey, value: unknown): Settings {
     const parsed = settingDefinitions[key].safeParse(value)
     if (!parsed.success) throw new AppError('VALIDATION', 'errors.validation', parsed.error.issues)
+    // Đổi hồ sơ: đọc cài đặt của hồ sơ mới trước khi ghi, để lỗi đọc/ghi không để lại trạng thái nửa cũ nửa mới
+    const ofProfile =
+      key === 'app.activeProfileId' ? this.loadProfile(parsed.data as string | null) : {}
     if (PROFILE_SETTING_KEYS.includes(key)) {
       const profileId = this.cache['app.activeProfileId']
       if (!profileId) throw new AppError('NOT_FOUND', 'errors.notFound')
@@ -47,15 +48,12 @@ export class SettingsService {
     } else {
       this.repo.set(key, parsed.data, this.clock.now())
     }
-    this.cache = { ...this.cache, [key]: parsed.data }
-    // Đổi hồ sơ: nạp cài đặt của hồ sơ mới trước khi báo, để không ai thấy giá trị của hồ sơ cũ
-    if (key === 'app.activeProfileId')
-      this.cache = { ...this.cache, ...this.loadProfile(this.cache['app.activeProfileId']) }
+    this.cache = { ...this.cache, ...ofProfile, [key]: parsed.data }
     this.bus.emit('settings.changed', { key, settings: this.all() })
     return this.all()
   }
 
-  /** Ghi từ renderer (kênh settings:set): bộ đếm do main quản lý (MAIN_ONLY_SETTING_KEYS) → FORBIDDEN */
+  /** Ghi từ renderer (kênh settings:set): khoá do main quản lý (MAIN_ONLY_SETTING_KEYS) → FORBIDDEN */
   setFromRenderer(key: SettingKey, value: unknown): Settings {
     if (MAIN_ONLY_SETTING_KEYS.includes(key)) throw new AppError('FORBIDDEN', 'errors.forbidden')
     return this.set(key, value)

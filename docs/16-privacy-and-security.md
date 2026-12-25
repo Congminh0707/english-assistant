@@ -20,6 +20,7 @@ App chạy thường trực trên máy, có thể đọc clipboard, nghe micro, 
 | Chụp màn hình (OCR) | Chỉ khi người dùng bấm phím tắt & chọn vùng | Ảnh vùng chọn | Không lưu | Không (OCR local) |
 | Lịch sử dịch | Bật, có thể tắt | Văn bản + bản dịch | `user.db`, xoá được | Không |
 | Gửi lên LLM | Chỉ khi người dùng cấu hình AI | Văn bản/bài viết/transcript cần xử lý | Theo chính sách của provider | Có — hiện cảnh báo lần đầu |
+| Viết câu luyện cho thẻ điền từ (`review.aiSentences`) | **Tắt**, bật riêng từng hồ sơ người lớn | Từ đang học, loại từ, câu đã lưu, trình độ | Câu AI viết: `user.db`, tới khi xoá từ khỏi sổ | Có — **app tự gửi** khi ôn thẻ, chỉ qua Claude Code CLI (xem §5 "Câu luyện cho thẻ điền từ") |
 
 - Bỏ qua clipboard có vẻ là **mật khẩu/dữ liệu nhạy cảm**: không chứa khoảng trắng & có ký tự đặc biệt dạng mật khẩu, chuỗi giống số thẻ/OTP/token → không xử lý, không lưu.
 - **Không** theo dõi phím bấm (keylogger). Phát hiện "đang gõ liên tục" chỉ dựa trên thời gian không hoạt động của hệ thống (`powerMonitor.getSystemIdleTime()`), không đọc nội dung phím.
@@ -71,7 +72,19 @@ App chạy `claude -p` của người dùng như một tiến trình con. Quy t�
 - **Không qua shell**: `spawn(exe, args, { shell: false, windowsHide: true })`; exe là đường dẫn tuyệt đối `claude.exe` (không nhận `.cmd`/`.bat`/`.ps1`); `where.exe`/`taskkill.exe` gọi bằng đường dẫn System32. Prompt hệ thống là chuỗi cố định; **văn bản người dùng chỉ đi qua stdin**, không bao giờ nằm trong args.
 - **Env tối thiểu**: bỏ `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, `ANTHROPIC_BASE_URL`, `ANTHROPIC_CUSTOM_HEADERS`, `ANTHROPIC_MODEL`, `ANTHROPIC_DEFAULT_*_MODEL`, `ANTHROPIC_BEDROCK_BASE_URL`, `ANTHROPIC_VERTEX_*`, `CLAUDE_CODE_USE_BEDROCK`, `CLAUDE_CODE_USE_VERTEX`, `CLAUDE_CODE_USE_FOUNDRY`, `CLAUDECODE`, `NODE_OPTIONS`, `ELECTRON_RUN_AS_NODE` (giữ biến proxy và `CLAUDE_CONFIG_DIR`).
 - **Giới hạn**: timeout 45 s (auth status 10 s) → `taskkill /pid <pid> /T /F` trước (tiến trình gốc còn sống nên lần được cả con cháu), chỉ khi taskkill hỏng mới `kill()` gốc; stdout ≤ 512 KB; stderr giữ 4 KB. Không log prompt, kết quả, stderr hay env (chỉ log mã lỗi / mã thoát). Nút "Kiểm tra lại" không chạy gì khi AI tắt / hồ sơ trẻ em, tối đa 1 lần mỗi 5 s.
-- **Không lạm dụng**: 1 tiến trình mỗi lúc (tối đa 2 yêu cầu chờ), hạn mức lượt/ngày (mặc định 60 từ 2026-11-11, trước đó 30; người dùng có thể chọn "Không giới hạn" — khi đó chỉ còn hạn mức gói Claude của chính họ, lượt vẫn được đếm), chỉ gọi khi người dùng bấm; bộ đếm `ai.usage`/`ai.cliUsage` renderer không ghi được.
+- **Không lạm dụng**: 1 tiến trình mỗi lúc (tối đa 2 yêu cầu chờ), hạn mức lượt/ngày (mặc định 60 từ 2026-11-11, trước đó 30; người dùng có thể chọn "Không giới hạn" — khi đó chỉ còn hạn mức gói Claude của chính họ, lượt vẫn được đếm), chỉ gọi khi người dùng bấm (**một ngoại lệ có công tắc riêng**: mục ngay dưới); bộ đếm `ai.usage`/`ai.cliUsage`/`review.aiSentencesUsage` renderer không ghi được.
+
+### Câu luyện cho thẻ điền từ (2026-12-25, decisions #75)
+
+Đây là chỗ **duy nhất** app tự gửi dữ liệu học cho AI mà không cần bấm từng lần (`ClozeSentenceService`).
+
+- **Đồng ý trước**: chỉ chạy khi hồ sơ đang dùng đã bật `review.aiSentences` (mặc định tắt, lưu riêng từng hồ sơ), AI đang bật và không phải hồ sơ trẻ em. Công tắc tắt thì không chạy cả `claude auth status`. Công tắc được xét lại sau khi dò CLI và trước khi lưu, theo đúng hồ sơ đã bắt đầu lượt: tắt giữa chừng thì kết quả bị bỏ, nhưng dữ liệu đã gửi thì không lấy lại được.
+- **Khi nào gửi**: sau khi một thẻ ôn hiện ra. Tối đa 5 lượt mỗi ngày cho cả app, cách nhau ít nhất 10 phút, mỗi lượt tối đa 6 từ; chừa lại ít nhất 10 lượt CLI cho các tính năng người dùng tự bấm.
+- **Gửi gì**: từ gốc trong từ điển, loại từ, câu người học đã lưu cùng từ, và `learning.level`. Không gửi tên hồ sơ, nghĩa, lịch ôn hay từ khác. Chỉ qua Claude Code CLI, không bao giờ qua key API. Một từ được gửi tối đa 2 lần có trả lời; lượt lỗi trước khi có trả lời (mạng, hết giờ, hết hạn mức) không tính nên từ đó có thể được gửi lại.
+- **Không gửi**: từ có câu đã lưu dài quá 300 ký tự, không chứa từ đó, hoặc bị `sentenceLooksSensitive` (`src/main/system/sensitive.ts`) chặn. Hàm này chặn cả câu khi có: từ mà `looksSensitive` đánh dấu (kiểu mật khẩu, khoá API), email, link hoặc tên miền, dãy từ 4 chữ số trở lên kể cả khi tách bằng khoảng trắng hay gạch (trừ năm 19xx, 20xx đứng riêng).
+- **Bộ lọc không nhận ra**: tên người, địa chỉ, tên công ty, thông tin sức khoẻ hay chuyện riêng viết bằng chữ thường; số viết bằng chữ; số chỉ tách bằng dấu chấm, phẩy hay gạch chéo mà không nhóm nào đủ 4 chữ số; mã PIN trông giống năm (1998); mật khẩu ngắn hoặc là một từ thường. Vì vậy công tắc phải nói rõ là câu đã lưu được gửi đi. Ngược lại, bộ lọc chặn nhầm một số câu vô hại (từ viết hoa có gạch nối từ 12 ký tự, câu thiếu khoảng trắng sau dấu chấm); các từ đó chỉ dùng câu từ điển.
+- **Lưu ở đâu**: `user.db`, bảng `cloze_sentences` (câu, bản dịch, model) và `cloze_ai_words` (nghĩa đã chốt, số lần thử). Kết quả cũng nằm trong cache bộ nhớ của `AiService` tới khi tắt app. Log chỉ có mã lỗi cố định, không có từ, câu hay trả lời của AI.
+- **Xoá**: xoá từ khỏi sổ thì xoá hẳn dòng ở cả hai bảng, trong cùng transaction (bản sao lưu `user.db.bak-*` tạo trước khi nâng cấp app vẫn còn dữ liệu cũ, app giữ 3 bản gần nhất). "Bỏ câu này" (`study:drop-sentence`) chỉ xoá mềm: câu không hiện nữa nhưng còn trong `user.db` tới khi xoá từ. Đặt lại tiến độ hoặc tắt công tắc thì giữ các câu đã có.
 
 ## 6. Nội dung tải về
 

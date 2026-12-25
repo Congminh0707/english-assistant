@@ -74,6 +74,16 @@ describe('SettingsService: cài đặt theo hồ sơ', () => {
     ])
   })
 
+  it('getForProfile trả giá trị của đúng hồ sơ được hỏi, không phải hồ sơ đang dùng', () => {
+    const a = c.profiles.active()
+    const b = c.profiles.create({ name: 'B', track: 'general' })
+    c.settings.set('review.aiSentences', true)
+    expect(c.settings.getForProfile(b.id, 'review.aiSentences')).toBe(false)
+    c.profiles.switchTo(b.id)
+    expect(c.settings.getForProfile(a.id, 'review.aiSentences')).toBe(true)
+    expect(c.settings.getForProfile(b.id, 'review.aiSentences')).toBe(false)
+  })
+
   it('dòng lạc scope bị bỏ qua: khoá hồ sơ ở global, khoá chung ở scope hồ sơ', () => {
     const a = c.profiles.active()
     const repo = new SettingsRepository(conn.db)

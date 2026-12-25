@@ -18,6 +18,8 @@ export const INVOKE_CHANNELS = [
   'quiz:answer',
   'study:overview',
   'study:next',
+  /** Bỏ một câu AI của thẻ điền từ (không hiện lại nữa) */
+  'study:drop-sentence',
   'study:rate',
   'study:tick',
   'study:undo',

@@ -343,12 +343,21 @@ Viết đoạn/bài theo đề, không bị giới hạn trong 6 bài "Luyện v
 
 Mỗi lần ôn hỏi một câu khác, để người học nhớ từ chứ không nhớ câu ([thiết kế](superpowers/specs/2026-12-25-cloze-sentence-rotation-design.md)).
 
-- **Lần đầu** (`reps = 0`): dùng câu đã lưu, nếu câu đó chưa hiện ra hôm nay. **Các lần sau**: câu số `reps mod số câu` trong kho (tối đa 8 câu từ `DictionaryService.clozeExamples`, không gồm câu đã lưu; câu AI sẽ nối vào qua `aiSentences`). Gọi lại hoặc hoàn tác vẫn ra câu cũ. Hồ sơ trẻ em không nhận câu có từ nhạy cảm.
+- **Lần đầu** (`reps = 0`): dùng câu đã lưu, nếu câu đó chưa hiện ra hôm nay. **Các lần sau**: câu số `reps mod số câu` trong kho (tối đa 8 câu từ `DictionaryService.clozeExamples`, không gồm câu đã lưu; có câu AI thì xem mục dưới). Gọi lại hoặc hoàn tác vẫn ra câu cũ. Hồ sơ trẻ em không nhận câu có từ nhạy cảm.
 - **Câu đã hiện trong ngày**: `StudyService` nhớ trong bộ nhớ (theo hồ sơ, xoá khi sang ngày cục bộ mới) các câu đã lưu đã hiện ở bất kỳ thẻ nào. Câu đó không thành bài điền của thẻ khác; riêng thẻ đã dùng nó làm bài điền thì vẫn được dùng lại.
 - **Thẻ nhận diện hỏi xen kiểu điền từ**: điều kiện như trước, nhưng câu lấy trong kho; kho trống thì hỏi nghĩa.
 - **Kho trống** (từ chỉ có câu đã lưu): không tạo thẻ `cloze` mới. Thẻ `cloze` có từ trước dùng câu đã lưu ở lần đầu, sau đó hiện như thẻ Việt→Anh; lịch ôn vẫn tính cho thẻ `cloze`.
 - `next()` chỉ dựng thẻ tới khi chọn được, vì tìm câu của từ rất thường gặp mất 100–200 ms.
 - `StudyCard` có thêm `cloze.source`, `cloze.sentenceId`, `clozeHint` (`meaning` khi stability từ 21 ngày) và `senseVi` (nghĩa trong câu AI).
+
+### Câu do AI viết — 2026-12-25
+
+Khi hồ sơ bật `review.aiSentences` (mặc định tắt, chưa có công tắc trên giao diện), app nhờ Claude Code CLI viết câu luyện đúng nghĩa trong câu đã lưu, có bản dịch. Việc này chạy nền sau khi thẻ hiện ra nên phiên ôn không phải chờ; câu mới dùng từ các thẻ sau ([decisions #75](decisions.md), dữ liệu gửi đi: [16 §5](16-privacy-and-security.md)).
+
+- **Từ được chọn**: thẻ Anh→Việt đã ôn ít nhất một lần, không tạm dừng, có câu đã lưu gửi được và chứa từ đó, chưa có câu AI, Claude chưa trả lời đủ 2 lần. Mỗi lượt tối đa 6 từ, giữ tối đa 5 câu mỗi từ.
+- **Khi ôn**: có từ 3 câu AI thì kho chỉ gồm câu AI; ít hơn thì câu AI đứng trước, câu từ điển theo sau. Tắt công tắc thì ngừng viết câu mới, câu đã có vẫn dùng.
+- **Bỏ câu** (`study:drop-sentence`): câu không hiện lại và từ đó không được viết câu mới. Xoá từ khỏi sổ thì xoá hẳn câu; đặt lại tiến độ thì giữ.
+- AI tắt, lỗi hay hết lượt thì ôn bằng câu từ điển như thường, không báo lỗi.
 
 ### Gợi ý giảm dần — 2026-12-25
 

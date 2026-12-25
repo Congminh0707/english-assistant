@@ -161,6 +161,41 @@ export const srsCards = sqliteTable(
   ]
 )
 
+/** Câu luyện do AI viết cho thẻ điền từ; theo hồ sơ vì nghĩa của từ chốt theo câu người đó đã lưu */
+export const clozeSentences = sqliteTable(
+  'cloze_sentences',
+  {
+    id: text('id').primaryKey(), // UUID v7
+    profileId: text('profile_id')
+      .notNull()
+      .references(() => profiles.id),
+    contentId: text('content_id').notNull(),
+    en: text('en').notNull(),
+    vi: text('vi').notNull(),
+    /** Model đã viết câu */
+    model: text('model').notNull(),
+    ...timestamps // deleted_at = người học đã bấm "Bỏ câu này"
+  },
+  (t) => [uniqueIndex('cloze_sentences_profile_content_en').on(t.profileId, t.contentId, t.en)]
+)
+
+/** Theo dõi việc nhờ AI viết câu: mỗi hồ sơ và mỗi từ một dòng */
+export const clozeAiWords = sqliteTable(
+  'cloze_ai_words',
+  {
+    profileId: text('profile_id')
+      .notNull()
+      .references(() => profiles.id),
+    contentId: text('content_id').notNull(),
+    /** Nghĩa AI đã chốt theo câu đã lưu (hiện sau khi trả lời câu AI) */
+    senseVi: text('sense_vi'),
+    /** Số lượt Claude đã trả lời cho từ này, kể cả trả lời sai định dạng */
+    attempts: integer('attempts').notNull().default(0),
+    lastAttemptAt: integer('last_attempt_at')
+  },
+  (t) => [primaryKey({ columns: [t.profileId, t.contentId] })]
+)
+
 /** Nhật ký mỗi lần ôn thẻ — để thống kê và sau này tối ưu tham số FSRS theo người dùng */
 export const srsReviews = sqliteTable(
   'srs_reviews',

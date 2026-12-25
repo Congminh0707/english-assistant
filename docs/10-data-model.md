@@ -175,6 +175,27 @@ Mã PIN phụ huynh không nằm ở bảng riêng: lưu dạng `{salt, hash}` �
 | suspended | INTEGER | |
 | INDEX(profile_id, due) | |
 
+### cloze_sentences (câu luyện AI viết cho thẻ điền từ — migration 0014, 2026-12-25)
+
+| Cột | Ghi chú |
+|---|---|
+| id | TEXT PK, UUID v7; là `cloze.sentenceId` của `StudyCard` |
+| profile_id, content_id | câu thuộc một hồ sơ, vì nghĩa chốt theo câu người đó đã lưu |
+| en, vi | câu và bản dịch; UNIQUE(profile_id, content_id, en) |
+| model | model đã viết câu |
+| created_at / updated_at / deleted_at | `deleted_at` = người học đã bỏ câu. Từ có dòng ở bảng này, kể cả đã bỏ, thì không gửi AI nữa |
+
+### cloze_ai_words (theo dõi việc viết câu — migration 0014, 2026-12-25)
+
+| Cột | Ghi chú |
+|---|---|
+| profile_id, content_id | PRIMARY KEY |
+| sense_vi | TEXT NULL — nghĩa AI đã chốt, hiện sau khi trả lời câu AI |
+| attempts | số lượt Claude đã trả lời, kể cả sai định dạng; từ 2 trở lên thì không gửi nữa |
+| last_attempt_at | INTEGER NULL — lần thử gần nhất, kể cả lần lỗi |
+
+`VocabRepository.removeWord` xoá hẳn dòng của từ ở cả hai bảng, cùng transaction với việc xoá từ. Đặt lại tiến độ thì giữ nguyên ([16 §5](16-privacy-and-security.md), [decisions #75](decisions.md)).
+
 ### lesson_progress (bài học nền tảng — migration 0004)
 
 > 📋 Bản đồ thế giới của bé ([19 §5.1](19-kids-world.md)) sẽ dùng thêm tiền tố `kids.word.<pictureId>` (từ đã qua đủ 5 bước) và `kids.place.<placeId>` (nơi đã xong) — không cần migration.
@@ -249,7 +270,7 @@ Tổng XP/xu luôn tính lại được từ bảng này → tránh lỗi cộng
 
 ### settings
 
-Key–value: `scope ('global' hoặc id profile), key, value (JSON), updated_at`. PRIMARY KEY(scope, key).
+Key–value: `scope ('global' hoặc 'profile:<id hồ sơ>'), key, value (JSON), updated_at`. PRIMARY KEY(scope, key).
 
 > Giá trị `null` (vd `diary.hour` = tắt nhắc) được ghi là chuỗi JSON `'null'` vì cột `value` NOT NULL (`SettingsRepository.set`).
 
@@ -259,6 +280,7 @@ Ví dụ key: `hotkeys.translate`, `mascot.scale`, `mascot.reminderMinutes`, `qu
 Khoá bé (2026-10-30): `kids.gameSound` (boolean, mặc định `true`) — bật/tắt tiếng động của màn game bản đồ ([19 §5.4](19-kids-world.md)); giọng đọc từ không bị ảnh hưởng.
 Cập nhật 2026-11-12 ([decisions #65](decisions.md)): thêm `kids.map3d` (boolean, mặc định `false`) — hiện nút bản đồ 3D (thử nghiệm) trên màn game của bé; bỏ `translate.highQuality` (dòng cũ còn trong bảng `settings` bị bỏ qua khi đọc, không xoá, không cần migration).
 Cập nhật 2026-12-22 ([decisions #74](decisions.md)): thêm `learning.auNotes` (boolean, mặc định `false`) — hiện ghi chú tiếng Anh Anh/Úc ("Anh/Úc: …") bên cạnh câu/từ tiếng Anh; không cần migration.
+Cập nhật 2026-12-25 ([decisions #75](decisions.md)): thêm `review.aiSentences` (boolean, mặc định `false`) — cho phép app tự gửi từ và câu đã lưu cho Claude CLI để viết câu luyện; lưu ở scope `profile:<id>` vì là khoá theo hồ sơ (`PROFILE_SETTING_KEYS`; mọi khoá khác ở `global`). `SettingsService.get` trả giá trị của hồ sơ đang dùng, `getForProfile(profileId, key)` trả của hồ sơ chỉ định. Thêm `review.aiSentencesUsage` (chuỗi `'YYYY-MM-DD:số lượt:ms của lượt cuối'`, `global`, chỉ main ghi) — giới hạn lượt chạy nền của cả app.
 > **API key KHÔNG lưu ở đây** — lưu mã hoá bằng `safeStorage` của Electron vào file riêng (xem [16](16-privacy-and-security.md)).
 
 ## 4. Schema `content.db` (mỗi pack)

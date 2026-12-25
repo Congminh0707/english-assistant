@@ -187,6 +187,11 @@ export const invokeContract = {
   'quiz:answer': { input: QuizAnswerInputSchema, output: QuizAnswerResultSchema },
   'study:overview': { input: z.void(), output: StudyOverviewSchema },
   'study:next': { input: z.void(), output: StudyNextSchema },
+  /** output: false nếu không có câu này ở hồ sơ đang dùng (hoặc đã bỏ rồi) */
+  'study:drop-sentence': {
+    input: z.object({ id: z.string().min(1).max(64) }),
+    output: z.boolean()
+  },
   'study:rate': { input: StudyRateInputSchema, output: StudyRateResultSchema },
   'study:tick': { input: KidsTickInputSchema, output: z.void() },
   'study:undo': { input: z.void(), output: StudyNextSchema },

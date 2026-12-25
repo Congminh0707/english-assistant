@@ -35,6 +35,12 @@ export class SettingsService {
     return this.cache[key]
   }
 
+  /** Như `get` nhưng khoá theo hồ sơ thì đọc của đúng hồ sơ này, dù hồ sơ nào đang dùng */
+  getForProfile<K extends SettingKey>(profileId: string, key: K): Settings[K] {
+    if (!PROFILE_SETTING_KEYS.includes(key)) return this.get(key)
+    return this.loadProfile(profileId)[key] as Settings[K]
+  }
+
   set(key: SettingKey, value: unknown): Settings {
     const parsed = settingDefinitions[key].safeParse(value)
     if (!parsed.success) throw new AppError('VALIDATION', 'errors.validation', parsed.error.issues)

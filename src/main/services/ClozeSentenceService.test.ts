@@ -1,0 +1,662 @@
+import { createHash } from 'node:crypto'
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
+import Database from 'better-sqlite3'
+import { strToU8, zipSync } from 'fflate'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { CONTENT_DB_SCHEMA } from '../../../scripts/content/build/schema'
+import { StudyNextSchema } from '@shared/schemas/study'
+import type { AiClient, AiRequest } from '../ai/AiClient'
+import { createContainer, type Container } from '../container'
+import { AppError } from '../core/AppError'
+import { FakeClock } from '../core/Clock'
+import { openUserDb, type UserDbConnection } from '../db/client'
+
+const { handlers } = vi.hoisted(() => ({
+  handlers: new Map<string, (e: unknown, raw?: unknown) => Promise<unknown>>()
+}))
+vi.mock('electron', () => ({
+  ipcMain: {
+    handle: (channel: string, fn: (e: unknown, raw?: unknown) => Promise<unknown>) =>
+      handlers.set(channel, fn)
+  }
+}))
+vi.mock('@electron-toolkit/utils', () => ({ is: { dev: true } }))
+
+const MIGRATIONS = resolve('src/main/db/migrations')
+const MINUTE = 60_000
+const DAY = 86_400_000
+const START = Date.UTC(2026, 0, 15, 5)
+
+const WORDS: Array<[id: string, lemma: string]> = [
+  ['bank', 'bank'],
+  ['run', 'run'],
+  ['charge', 'charge'],
+  ['issue', 'issue'],
+  ['light', 'light'],
+  ['match', 'match'],
+  ['spring', 'spring'],
+  ['go', 'go'],
+  ['give_up', 'give up']
+]
+
+/** Gói từ điển nhỏ nhất đủ để ôn thẻ (không có câu ví dụ nào) */
+function buildPack(dir: string): string {
+  const dbPath = join(dir, 'content.db')
+  const db = new Database(dbPath)
+  db.exec(CONTENT_DB_SCHEMA)
+  for (const [key, lemma] of WORDS) {
+    const id = `word:en:${key}`
+    db.prepare(
+      `INSERT INTO words (id, lemma, pos, ipa_us, ipa_uk, level, freq_rank, lists, vi_short, data)
+       VALUES (?, ?, '["noun"]', NULL, NULL, 'A1_1', 100, '[]', 'nghĩa', ?)`
+    ).run(
+      id,
+      lemma,
+      JSON.stringify({
+        id,
+        lemma,
+        pos: ['noun', 'verb'],
+        ipa: {},
+        senses: [],
+        vi: [{ text: `nghĩa ${lemma}`, origin: 'wiktionary' }],
+        examples: []
+      })
+    )
+  }
+  db.close()
+  const bytes = readFileSync(dbPath)
+  const manifest = {
+    id: 'core-dictionary',
+    version: '1.0.0',
+    schemaVersion: 1,
+    title: { vi: 'Từ điển', en: 'Dictionary' },
+    levels: [],
+    tracks: [],
+    license: 'CC-BY-SA-4.0',
+    requires: [],
+    builtAt: '2026-10-18T00:00:00Z',
+    counts: { words: WORDS.length },
+    files: [
+      {
+        path: 'content.db',
+        sizeBytes: bytes.length,
+        sha256: createHash('sha256').update(bytes).digest('hex')
+      }
+    ]
+  }
+  const path = join(dir, 'core-dictionary-1.0.0.eapack')
+  writeFileSync(
+    path,
+    zipSync({
+      'manifest.json': strToU8(JSON.stringify(manifest)),
+      'content.db': new Uint8Array(bytes),
+      'LICENSES.md': strToU8('# Licenses')
+    })
+  )
+  return path
+}
+
+class FakeClient implements AiClient {
+  calls: AiRequest[] = []
+  /** Trả lời cho từng lượt; test thay bằng hàm khác khi cần chờ hoặc ném lỗi */
+  reply: () => string | Promise<string> = () => '{"words": []}'
+  async complete(req: AiRequest): Promise<string> {
+    this.calls.push(req)
+    return this.reply()
+  }
+  /** Các từ đã gửi ở lượt thứ i */
+  sent(i = this.calls.length - 1): Array<{ word: string; pos: string; saved: string }> {
+    return JSON.parse(/^<words>(.*)<\/words>$/s.exec(this.calls[i].user)?.[1] ?? '[]')
+  }
+}
+
+let tmp: string
+let conn: UserDbConnection
+let clock: FakeClock
+let c: Container
+let cli: FakeClient
+let api: FakeClient
+let authRuns: number
+/** Chạy trong lúc dò CLI, để giả người dùng đổi cài đặt đúng lúc đó */
+let duringProbe: () => void
+let warn: ReturnType<typeof vi.spyOn>
+
+beforeEach(async () => {
+  tmp = mkdtempSync(join(tmpdir(), 'ea-cloze-'))
+  conn = openUserDb(':memory:', MIGRATIONS)
+  clock = new FakeClock(START)
+  cli = new FakeClient()
+  api = new FakeClient()
+  authRuns = 0
+  duringProbe = () => undefined
+  c = createContainer(conn, clock, {
+    packsDir: join(tmp, 'packs'),
+    ai: {
+      getKey: () => 'sk-ant-test',
+      client: api,
+      cliClient: cli,
+      cli: {
+        findCandidates: async () => ['C:\\Tools\\claude.exe'],
+        isFile: () => true,
+        run: async () => {
+          authRuns++
+          duringProbe()
+          return { code: 0, stdout: JSON.stringify({ loggedIn: true }), stderr: '' }
+        }
+      }
+    }
+  })
+  await c.packs.install(buildPack(tmp))
+  c.profiles.active()
+  c.settings.set('review.order', 'mixed')
+  c.settings.set('review.hideMinutes', 0)
+  c.settings.set('review.dirViEn', false)
+  c.settings.set('review.dirAudio', false)
+  c.settings.set('ai.enabled', true)
+  c.settings.set('review.aiSentences', true)
+  warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+})
+
+afterEach(() => {
+  warn.mockRestore()
+  c.packs.closeAll()
+  conn.close()
+  rmSync(tmp, { recursive: true, force: true })
+})
+
+/** Lưu từ và ôn một lần ("Dễ" → vào ôn dài hạn) */
+function learn(key: string, context: string | null): void {
+  c.vocab.save({ contentId: `word:en:${key}`, text: key, context })
+  const row = conn.sqlite
+    .prepare('SELECT id FROM srs_cards WHERE content_id = ? AND profile_id = ?')
+    .get(`word:en:${key}`, c.profiles.activeId()) as { id: string }
+  c.study.rate(row.id, 4, 1000)
+}
+
+const setDue = (key: string, due: number): void =>
+  void conn.sqlite
+    .prepare('UPDATE srs_cards SET due = ? WHERE content_id = ?')
+    .run(due, `word:en:${key}`)
+
+const BANK = 'They walked along the bank at sunset.'
+const sentence = (en: string, vi = 'Bản dịch.'): { en: string; vi: string } => ({ en, vi })
+const bankSentences = [
+  sentence('We sat on the bank of the river.', 'Chúng tôi ngồi ở bờ sông.'),
+  sentence('The boat reached the muddy bank slowly.'),
+  sentence('Trees grew along the bank near town.')
+]
+const replyOf = (
+  ...words: Array<{ word: string; sense_vi?: string; sentences: Array<{ en: string; vi: string }> }>
+): string => JSON.stringify({ words: words.map((w) => ({ sense_vi: 'nghĩa', ...w })) })
+const bankReply = (): string =>
+  replyOf({ word: 'bank', sense_vi: 'bờ sông', sentences: bankSentences })
+
+type SavedRow = { profile_id: string; content_id: string; en: string; vi: string; model: string }
+const savedRows = (): SavedRow[] =>
+  conn.sqlite.prepare('SELECT * FROM cloze_sentences ORDER BY id').all() as SavedRow[]
+const tracking = (): Record<string, { attempts: number; last: number | null }> =>
+  Object.fromEntries(
+    (
+      conn.sqlite
+        .prepare('SELECT content_id, attempts, last_attempt_at FROM cloze_ai_words')
+        .all() as Array<{ content_id: string; attempts: number; last_attempt_at: number | null }>
+    ).map((r) => [
+      r.content_id.replace('word:en:', ''),
+      { attempts: r.attempts, last: r.last_attempt_at }
+    ])
+  )
+
+/** Bắt đầu một lượt và dừng đúng lúc Claude đang viết */
+async function startAndPause(
+  text: () => string = bankReply
+): Promise<{ finish: () => Promise<number> }> {
+  let release = (): void => undefined
+  cli.reply = async () => {
+    await new Promise<void>((r) => (release = r))
+    return text()
+  }
+  const run = c.clozeSentences.runOnce()
+  await vi.waitFor(() => expect(cli.calls.length).toBeGreaterThan(0))
+  return {
+    finish: () => {
+      release()
+      return run
+    }
+  }
+}
+
+describe('ClozeSentenceService: gửi gì và lưu gì', () => {
+  it('lưu câu tốt, bỏ từng câu hỏng và từ lạ; thẻ ôn nhận câu với source ai và senseVi', async () => {
+    learn('bank', BANK)
+    learn('run', 'She runs a small shop.')
+    const good = bankSentences[0]
+    cli.reply = () =>
+      replyOf(
+        {
+          word: ' BANK ',
+          sense_vi: ' bờ sông ',
+          sentences: [
+            good,
+            sentence('They walked along the BANK at sunset!'), // trùng câu đã lưu
+            sentence('We sat on the bank of the river'), // trùng câu khác
+            sentence('We sat beside the wide river.'), // không chứa từ
+            sentence('The bank is far from that bank.'), // lặp từ
+            sentence('She likes the quiet bank here.', '  '), // thiếu bản dịch
+            sentence('The bank flooded.'), // 3 từ
+            sentence(`The bank ${'is '.repeat(14)}wet.`), // 17 từ
+            sentence('The grassy bank was\nvery wet today.'), // xuống dòng
+            sentence(`The bank was ${'x'.repeat(200)} today.`), // quá dài
+            sentence('', '')
+          ]
+        },
+        { word: 'bank', sentences: [sentence('This second bank entry is ignored.')] },
+        { word: 'light', sentences: [sentence('Please turn on the light now.')] },
+        { word: 'run', sentences: [sentence('Nothing useful in this one.')] }
+      )
+    expect(await c.clozeSentences.runOnce()).toBe(1)
+
+    expect(cli.calls).toHaveLength(1)
+    expect(api.calls).toHaveLength(0)
+    expect(cli.sent()).toEqual([
+      { word: 'bank', pos: 'noun, verb', saved: BANK },
+      { word: 'run', pos: 'noun, verb', saved: 'She runs a small shop.' }
+    ])
+    expect(savedRows()).toMatchObject([
+      {
+        profile_id: c.profiles.activeId(),
+        content_id: 'word:en:bank',
+        ...good,
+        model: c.settings.get('ai.model')
+      }
+    ])
+    expect(tracking()).toEqual({
+      bank: { attempts: 1, last: START },
+      run: { attempts: 1, last: START }
+    })
+
+    // Kho câu vừa có: lần ôn sau tạo thẻ điền từ, lần đầu của thẻ dùng câu đã lưu, lần sau dùng câu AI
+    c.study.backfill()
+    conn.sqlite
+      .prepare("UPDATE srs_cards SET suspended = 1 WHERE direction != 'cloze' OR content_id != ?")
+      .run('word:en:bank')
+    clock.advance(2 * DAY)
+    const first = c.study.next().card!
+    expect(first.cloze!.source).toBe('saved')
+    c.study.rate(first.cardId, 3, 1000)
+    clock.advance(30 * DAY)
+    const next = StudyNextSchema.parse(c.study.next()).card!
+    expect(next).toMatchObject({
+      direction: 'cloze',
+      hint: good.vi,
+      senseVi: 'bờ sông',
+      cloze: { source: 'ai', before: 'We sat on the ', answer: 'bank' }
+    })
+    expect(next.cloze!.sentenceId).toBeTruthy()
+  })
+
+  it('giữ tối đa 5 câu mỗi từ', async () => {
+    learn('bank', BANK)
+    const many = Array.from({ length: 8 }, (_, i) =>
+      sentence(`The bank looked ${i} times greener.`)
+    )
+    cli.reply = () => replyOf({ word: 'bank', sentences: many })
+    expect(await c.clozeSentences.runOnce()).toBe(5)
+  })
+
+  it('chỉ gửi từ đủ điều kiện, tối đa 6, sắp đến hạn trước; từ bị chặn không nằm trong prompt', async () => {
+    const saved: Record<string, string | null> = {
+      bank: 'My bank code is 4821.', // nhạy cảm
+      go: 'He went home early.', // dạng bất quy tắc: không chốt được nghĩa
+      give_up: 'Never give up on it.', // nhiều chữ
+      run: null, // không có câu
+      charge: `They charge a fee. ${'Long text here. '.repeat(20)}`, // quá 300 ký tự
+      issue: 'The issue is clear.',
+      light: 'The light is soft.',
+      match: 'The match was long.',
+      spring: 'The spring was cold.'
+    }
+    for (const [key, context] of Object.entries(saved)) learn(key, context)
+    c.study.setSuspended('word:en:match', true)
+    // Đã lưu nhưng chưa ôn lần nào
+    c.study.resetWord('word:en:spring')
+    setDue('light', START + DAY)
+    setDue('issue', START + 2 * DAY)
+    await c.clozeSentences.runOnce()
+    expect(cli.sent().map((w) => w.word)).toEqual(['light', 'issue'])
+    expect(cli.calls[0].user + cli.calls[0].system).not.toContain('4821')
+  })
+
+  it('một lượt tối đa 6 từ', async () => {
+    const keys = ['bank', 'run', 'charge', 'issue', 'light', 'match', 'spring']
+    keys.forEach((key, i) => {
+      learn(key, `The ${key} is here.`)
+      setDue(key, START + (10 - i) * DAY)
+    })
+    await c.clozeSentences.runOnce()
+    expect(cli.sent().map((w) => w.word)).toEqual([...keys].reverse().slice(0, 6))
+  })
+})
+
+describe('ClozeSentenceService: điều kiện chạy', () => {
+  const day = '2026-01-15'
+  // [tên, chuẩn bị, có được dò CLI không]
+  it.each<[string, () => void, boolean]>([
+    ['công tắc tắt', () => c.settings.set('review.aiSentences', false), false],
+    [
+      'hồ sơ trẻ em dù công tắc bật',
+      () => void c.profiles.update({ id: c.profiles.activeId(), track: 'primary' }),
+      false
+    ],
+    [
+      'hồ sơ khác đang dùng, chưa bật công tắc',
+      () => {
+        const other = c.profiles.create({ name: 'B', track: 'general' })
+        c.profiles.switchTo(other.id)
+        learn('bank', BANK)
+      },
+      false
+    ],
+    [
+      'đã 5 lượt hôm nay',
+      () => c.settings.set('review.aiSentencesUsage', `${day}:5:${START - 60 * MINUTE}`),
+      false
+    ],
+    [
+      'lượt trước cách chưa tới 10 phút',
+      () => c.settings.set('review.aiSentencesUsage', `${day}:1:${START - 10 * MINUTE + 1}`),
+      false
+    ],
+    [
+      'lượt trước cách chưa tới 10 phút, khác ngày',
+      () => c.settings.set('review.aiSentencesUsage', `2026-01-14:1:${START - MINUTE}`),
+      false
+    ],
+    ['còn 9 lượt CLI', () => c.settings.set('ai.cliUsage', `${day}:51`), false],
+    [
+      'không có từ phù hợp',
+      () => void conn.sqlite.prepare('UPDATE srs_cards SET suspended = 1').run(),
+      true
+    ],
+    [
+      'tắt công tắc trong lúc dò CLI',
+      () => (duringProbe = () => c.settings.set('review.aiSentences', false)),
+      true
+    ],
+    [
+      'đổi hồ sơ trong lúc dò CLI',
+      () => {
+        const other = c.profiles.create({ name: 'B', track: 'general' })
+        duringProbe = () => {
+          c.profiles.switchTo(other.id)
+          c.settings.set('review.aiSentences', true)
+        }
+      },
+      true
+    ]
+  ])('không gọi client: %s', async (_name, arrange, probed) => {
+    learn('bank', BANK)
+    arrange()
+    const usage = c.settings.get('review.aiSentencesUsage')
+    expect(await c.clozeSentences.runOnce()).toBe(0)
+    expect(cli.calls.length + api.calls.length).toBe(0)
+    expect(authRuns > 0).toBe(probed)
+    // Không gửi gì thì cũng không tính lượt
+    expect(c.settings.get('review.aiSentencesUsage')).toBe(usage)
+  })
+
+  it.each([
+    ['lượt trước cách đúng 10 phút', `${day}:4:${START - 10 * MINUTE}`, `${day}:5:${START}`],
+    ['5 lượt của hôm qua', `2026-01-14:5:${START - DAY}`, `${day}:1:${START}`],
+    ['bộ đếm hỏng', 'abc', `${day}:1:${START}`],
+    ['đồng hồ bị lùi', `2026-02-15:5:${START + 31 * DAY}`, `${day}:1:${START}`]
+  ])('được chạy: %s; lượt đã ghi trước khi gọi', async (_name, before, after) => {
+    learn('bank', BANK)
+    c.settings.set('review.aiSentencesUsage', before)
+    let atCall = ''
+    cli.reply = () => {
+      atCall = c.settings.get('review.aiSentencesUsage')
+      return bankReply()
+    }
+    expect(await c.clozeSentences.runOnce()).toBe(3)
+    expect(atCall).toBe(after)
+  })
+})
+
+describe('ClozeSentenceService: lần thử và lỗi', () => {
+  it('sai định dạng hai lần → từ không được chọn nữa', async () => {
+    learn('bank', BANK)
+    cli.reply = () => 'Sorry, I cannot do that.'
+    for (const attempts of [1, 2]) {
+      expect(await c.clozeSentences.runOnce()).toBe(0)
+      expect(tracking()).toEqual({ bank: { attempts, last: clock.now() } })
+      clock.advance(11 * MINUTE)
+    }
+    await c.clozeSentences.runOnce()
+    expect(cli.calls).toHaveLength(2)
+  })
+
+  it.each<[string, () => Error]>([
+    ['mạng/hết giờ', () => new Error('ai-cli: timeout')],
+    ['hết gói', () => new AppError('AI_LIMIT', 'errors.aiPlanLimit')]
+  ])('lỗi %s: không tính lần thử nhưng ghi thời điểm, log không chứa dữ liệu', async (_n, make) => {
+    learn('bank', BANK)
+    cli.reply = () => {
+      throw make()
+    }
+    expect(await c.clozeSentences.runOnce()).toBe(0)
+    expect(tracking()).toEqual({ bank: { attempts: 0, last: START } })
+    const logged = JSON.stringify(warn.mock.calls)
+    expect(logged).not.toContain('bank')
+    expect(logged).toContain('[cloze]')
+  })
+
+  it('từ chưa thử đi trước từ vừa lỗi, từ lỗi lâu nhất đi trước', async () => {
+    const keys = ['bank', 'run', 'charge', 'issue', 'light', 'match']
+    keys.forEach((key, i) => {
+      learn(key, `The ${key} is here.`)
+      setDue(key, START + i * DAY)
+    })
+    cli.reply = () => {
+      throw new Error('ai-cli: timeout')
+    }
+    await c.clozeSentences.runOnce()
+    // Thử lần hai chỉ với run (lỗi mới hơn các từ khác)
+    clock.advance(11 * MINUTE)
+    conn.sqlite
+      .prepare("UPDATE cloze_ai_words SET last_attempt_at = ? WHERE content_id = 'word:en:run'")
+      .run(clock.now())
+    learn('spring', 'The spring is here.')
+    setDue('spring', START + 90 * DAY)
+    await c.clozeSentences.runOnce()
+    expect(cli.sent().map((w) => w.word)).toEqual([
+      'spring',
+      'bank',
+      'charge',
+      'issue',
+      'light',
+      'match'
+    ])
+  })
+})
+
+describe('ClozeSentenceService: thay đổi giữa lượt chạy', () => {
+  beforeEach(() => learn('bank', BANK))
+
+  it('đổi hồ sơ: câu vẫn thuộc hồ sơ cũ', async () => {
+    const a = c.profiles.activeId()
+    const b = c.profiles.create({ name: 'B', track: 'general' })
+    const run = await startAndPause()
+    c.profiles.switchTo(b.id)
+    expect(await run.finish()).toBe(3)
+    expect(savedRows().map((r) => r.profile_id)).toEqual([a, a, a])
+  })
+
+  it('đổi hồ sơ sau khi tắt công tắc: hồ sơ mới có bật cũng không lưu', async () => {
+    const b = c.profiles.create({ name: 'B', track: 'general' })
+    const run = await startAndPause()
+    c.settings.set('review.aiSentences', false)
+    c.profiles.switchTo(b.id)
+    c.settings.set('review.aiSentences', true)
+    expect(await run.finish()).toBe(0)
+    expect(savedRows()).toEqual([])
+    expect(tracking()).toEqual({})
+  })
+
+  it.each([
+    ['trả lời tốt', bankReply],
+    ['trả lời sai định dạng', () => 'nope']
+  ])('xoá từ, %s: không lưu gì, không tạo lại dòng theo dõi', async (_name, text) => {
+    const run = await startAndPause(text)
+    c.study.removeWord('word:en:bank')
+    expect(await run.finish()).toBe(0)
+    expect(savedRows()).toEqual([])
+    expect(tracking()).toEqual({})
+  })
+
+  it('gọi chồng, cả lúc còn đang dò CLI → chỉ một lượt', async () => {
+    cli.reply = bankReply
+    const saved = await Promise.all([c.clozeSentences.runOnce(), c.clozeSentences.runOnce()])
+    expect(saved).toEqual([3, 0])
+    expect(cli.calls).toHaveLength(1)
+    expect(c.settings.get('review.aiSentencesUsage')).toBe(`2026-01-15:1:${START}`)
+  })
+})
+
+describe('ClozeSentenceService: bỏ câu, xoá từ, đặt lại', () => {
+  const ids = (): string[] =>
+    (
+      conn.sqlite.prepare('SELECT id FROM cloze_sentences ORDER BY id').all() as { id: string }[]
+    ).map((r) => r.id)
+
+  beforeEach(async () => {
+    learn('bank', BANK)
+    cli.reply = bankReply
+    await c.clozeSentences.runOnce()
+  })
+
+  it('bỏ hết câu: không hiện lại, từ không được gửi lại', async () => {
+    c.study.backfill()
+    for (const id of ids()) expect(c.clozeSentences.drop(id)).toBe(true)
+    expect(c.clozeSentences.drop(ids()[0])).toBe(false)
+    clock.advance(2 * DAY)
+    const sources: Array<string | undefined> = []
+    for (let i = 0; i < 4; i++) {
+      const card = c.study.next().card!
+      sources.push(card.cloze?.source)
+      c.study.rate(card.cardId, 3, 1000)
+      clock.advance(60 * DAY)
+    }
+    expect(sources).not.toContain('ai')
+    await c.clozeSentences.runOnce()
+    // AiService nhớ kết quả của cùng một lô nên số lượt gọi chưa đủ để kết luận: xét cả số lần thử
+    expect(cli.calls).toHaveLength(1)
+    expect(tracking().bank.attempts).toBe(1)
+  })
+
+  it('id của hồ sơ khác hoặc không tồn tại → false, câu còn nguyên', () => {
+    const a = c.profiles.activeId()
+    c.profiles.switchTo(c.profiles.create({ name: 'B', track: 'general' }).id)
+    expect(c.clozeSentences.drop(ids()[0])).toBe(false)
+    c.profiles.switchTo(a)
+    expect(c.clozeSentences.drop('khong-co')).toBe(false)
+    expect(c.clozeSentences.drop(ids()[0])).toBe(true)
+  })
+
+  it('xoá từ: xoá hẳn dòng ở cả hai bảng, chỉ của hồ sơ đó', async () => {
+    const a = c.profiles.activeId()
+    const b = c.profiles.create({ name: 'B', track: 'general' }).id
+    c.profiles.switchTo(b)
+    c.settings.set('review.aiSentences', true)
+    learn('bank', 'The bank was green.')
+    clock.advance(11 * MINUTE)
+    await c.clozeSentences.runOnce()
+    expect(savedRows()).toHaveLength(6)
+    c.clozeSentences.drop(ids()[3]) // câu đã bỏ cũng phải bị xoá hẳn
+
+    expect(c.study.removeWord('word:en:bank')).toBe(true)
+    expect(new Set(savedRows().map((r) => r.profile_id))).toEqual(new Set([a]))
+    expect(conn.sqlite.prepare('SELECT profile_id FROM cloze_ai_words').all()).toEqual([
+      { profile_id: a }
+    ])
+  })
+
+  it('xoá từ bị lỗi giữa chừng: không xoá dở dang', () => {
+    conn.sqlite.exec(
+      "CREATE TRIGGER chan_xoa BEFORE DELETE ON cloze_ai_words BEGIN SELECT RAISE(ABORT, 'chặn xoá'); END"
+    )
+    expect(() => c.study.removeWord('word:en:bank')).toThrow('chặn xoá')
+    expect(savedRows()).toHaveLength(3)
+    expect(c.study.words().map((w) => w.lemma)).toEqual(['bank'])
+  })
+
+  it('đặt lại tiến độ: giữ câu', () => {
+    c.study.resetWord('word:en:bank')
+    expect(savedRows()).toHaveLength(3)
+    expect(tracking().bank.attempts).toBe(1)
+  })
+})
+
+describe('kick và các kênh IPC', () => {
+  type IpcReply = { ok: boolean; data?: unknown }
+  const call = (channel: string, raw?: unknown): Promise<IpcReply> =>
+    handlers.get(channel)!({ sender: {} }, raw) as Promise<IpcReply>
+  const settled = (): Promise<void> => new Promise((r) => setTimeout(r, 20))
+
+  beforeEach(async () => {
+    const { registerAppIpc } = await import('../ipc/app.ipc')
+    const unused = {} as never
+    registerAppIpc(c, unused, unused, unused, unused, unused, unused)
+    learn('bank', BANK)
+    setDue('bank', START - 1)
+  })
+
+  it('study:next trả thẻ trước khi bắt đầu lượt nền; gọi nhiều lần chỉ có một lượt', async () => {
+    const getForProfile = vi.spyOn(c.settings, 'getForProfile')
+    cli.reply = bankReply
+    const reply = await call('study:next')
+    expect(reply).toMatchObject({ ok: true, data: { card: { lemma: 'bank' } } })
+    expect(getForProfile).not.toHaveBeenCalled()
+    await Promise.all([call('study:next'), call('study:next')])
+    await vi.waitFor(() => expect(savedRows()).toHaveLength(3))
+    expect(cli.calls).toHaveLength(1)
+  })
+
+  it.each<[string, () => void]>([
+    [
+      'AI ném lỗi',
+      () =>
+        (cli.reply = () => {
+          throw new Error('ai-cli: bank secret')
+        })
+    ],
+    ['cơ sở dữ liệu lỗi', () => conn.sqlite.exec('DROP TABLE cloze_ai_words')]
+  ])('%s: study:next vẫn trả thẻ, không có unhandled rejection', async (_name, arrange) => {
+    const unhandled = vi.fn()
+    process.on('unhandledRejection', unhandled)
+    try {
+      arrange()
+      expect(await call('study:next')).toMatchObject({
+        ok: true,
+        data: { card: { lemma: 'bank' } }
+      })
+      await settled()
+      expect(unhandled).not.toHaveBeenCalled()
+      const own = warn.mock.calls.filter((args) => String(args[0]).startsWith('[cloze]'))
+      expect(own).toHaveLength(1)
+      expect(JSON.stringify(own)).not.toMatch(/bank|cloze_ai_words/)
+    } finally {
+      process.off('unhandledRejection', unhandled)
+    }
+  })
+
+  it('study:drop-sentence bỏ câu; đầu vào sai bị từ chối', async () => {
+    cli.reply = bankReply
+    await c.clozeSentences.runOnce()
+    const { id } = conn.sqlite.prepare('SELECT id FROM cloze_sentences').get() as { id: string }
+    expect(await call('study:drop-sentence', { id })).toEqual({ ok: true, data: true })
+    expect(await call('study:drop-sentence', { id })).toEqual({ ok: true, data: false })
+    expect(await call('study:drop-sentence', { id: '' })).toMatchObject({ ok: false })
+  })
+})

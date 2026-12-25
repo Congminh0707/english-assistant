@@ -2,7 +2,7 @@ import { and, asc, desc, eq, inArray, isNull, lte, ne, sql, type SQL } from 'dri
 import type { CardDirection } from '@shared/cards'
 import { uuidv7 } from '@shared/ids'
 import type { UserDb } from '../client'
-import { savedWords, srsCards, srsReviews } from '../schema'
+import { clozeAiWords, clozeSentences, savedWords, srsCards, srsReviews } from '../schema'
 
 export type SavedWordRow = typeof savedWords.$inferSelect
 export type SrsCardRow = typeof srsCards.$inferSelect
@@ -417,24 +417,34 @@ export class VocabRepository {
       .run()
   }
 
-  /** Xoá từ khỏi sổ: bỏ saved_words, xoá mềm thẻ (giữ nhật ký ôn để thống kê) */
+  /**
+   * Xoá từ khỏi sổ: bỏ saved_words, xoá mềm thẻ (giữ nhật ký ôn để thống kê), xoá hẳn câu AI và dòng theo dõi vì câu
+   * có thể dựa trên nội dung riêng của người dùng
+   */
   removeWord(profileId: string, contentId: string, now: number): boolean {
-    const card = this.db
-      .update(srsCards)
-      .set({ deletedAt: now, suspended: true, updatedAt: now })
-      .where(
-        and(
-          eq(srsCards.profileId, profileId),
-          eq(srsCards.contentId, contentId),
-          isNull(srsCards.deletedAt)
+    return this.db.transaction((tx) => {
+      const card = tx
+        .update(srsCards)
+        .set({ deletedAt: now, suspended: true, updatedAt: now })
+        .where(
+          and(
+            eq(srsCards.profileId, profileId),
+            eq(srsCards.contentId, contentId),
+            isNull(srsCards.deletedAt)
+          )
         )
-      )
-      .run()
-    const saved = this.db
-      .delete(savedWords)
-      .where(and(eq(savedWords.profileId, profileId), eq(savedWords.contentId, contentId)))
-      .run()
-    return card.changes + saved.changes > 0
+        .run()
+      const saved = tx
+        .delete(savedWords)
+        .where(and(eq(savedWords.profileId, profileId), eq(savedWords.contentId, contentId)))
+        .run()
+      for (const table of [clozeSentences, clozeAiWords]) {
+        tx.delete(table)
+          .where(and(eq(table.profileId, profileId), eq(table.contentId, contentId)))
+          .run()
+      }
+      return card.changes + saved.changes > 0
+    })
   }
 
   countCards(profileId: string): number {

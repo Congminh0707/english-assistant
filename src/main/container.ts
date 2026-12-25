@@ -16,11 +16,13 @@ import type { Transaction } from './services/types'
 import { XpService } from './services/XpService'
 import { VocabService } from './services/VocabService'
 import { VocabRepository } from './db/repositories/VocabRepository'
+import { ClozeRepository } from './db/repositories/ClozeRepository'
+import { ClozeSentenceService } from './services/ClozeSentenceService'
 import { InstalledPackRepository } from './db/repositories/InstalledPackRepository'
 import { ContentPackService } from './content/ContentPackService'
 import { DictionaryService } from './content/DictionaryService'
 import { pickHardWords, wordLevel } from './content/hardWords'
-import { SrsService } from './services/SrsService'
+import { SrsService, type AiSentencesLookup } from './services/SrsService'
 import { MicroLearningService } from './services/MicroLearningService'
 import { StudyService } from './services/StudyService'
 import { AchievementService } from './services/AchievementService'
@@ -122,6 +124,8 @@ export interface Container {
   parent: ParentService
   /** AI dùng key Claude của người dùng: giải thích ngữ pháp, sửa nhật ký (docs/11 §5) */
   ai: AiService
+  /** Viết câu luyện cho thẻ điền từ, chạy nền qua Claude CLI khi hồ sơ đã bật công tắc (docs/07) */
+  clozeSentences: ClozeSentenceService
   /** Nhật ký tiếng Anh buổi tối (docs/07 §14) */
   diary: DiaryService
   /** Chấm dạng bài luyện viết trong bài học: dịch câu, viết theo đề (docs/07 "Luyện viết") */
@@ -172,6 +176,7 @@ export function createContainer(
     xp: new XpRepository(db),
     settings: new SettingsRepository(db),
     vocab: new VocabRepository(db),
+    cloze: new ClozeRepository(db),
     lessons: new LessonRepository(db),
     usage: new UsageRepository(db),
     exam: new ExamRepository(db),
@@ -221,8 +226,11 @@ export function createContainer(
     transaction
   })
 
+  const aiSentences: AiSentencesLookup = (profileId, contentId) =>
+    repos.cloze.forWord(profileId, contentId)
   const srs = new SrsService({
     vocab: repos.vocab,
+    aiSentences,
     profiles,
     settings,
     dictionary,
@@ -241,6 +249,7 @@ export function createContainer(
   })
   const study = new StudyService({
     vocab: repos.vocab,
+    aiSentences,
     vocabService: vocab,
     srs,
     dictionary,
@@ -512,6 +521,16 @@ export function createContainer(
     profiles,
     clock
   })
+  const clozeSentences = new ClozeSentenceService({
+    ai,
+    cloze: repos.cloze,
+    vocab: repos.vocab,
+    dictionary,
+    profiles,
+    settings,
+    clock,
+    transaction
+  })
   const diary = new DiaryService({
     repo: repos.diary,
     xpRepo: repos.xp,
@@ -578,6 +597,7 @@ export function createContainer(
     courses,
     dailyPlan,
     ai,
+    clozeSentences,
     diary,
     writing,
     speaking,

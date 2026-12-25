@@ -165,7 +165,8 @@ Test dùng SQLite trong bộ nhớ và client AI giả như các test hiện có
 
 ## 7. Rủi ro
 
-- **Đã thử hai lô thật** (2026-12-25, model `haiku`, 6 từ mẫu × 5 câu): 9 và 16 giây, 1.820 và 3.767 token. Lô đầu gửi kèm danh sách nghĩa: `charge` và `issue` bị trộn nghĩa. Lô sau chỉ gửi câu đã lưu và bắt chốt nghĩa trước: cả 6 từ, gồm `bank` (bờ sông) và `run` (điều hành), giữ đúng một nghĩa. Mẫu nhỏ, chưa chạy qua worker của app và chưa có giáo viên rà câu.
+- **Đã thử hai lô thật** (2026-12-25, model `haiku`, 6 từ mẫu × 5 câu): 9 và 16 giây, 1.820 và 3.767 token. Lô đầu gửi kèm danh sách nghĩa: `charge` và `issue` bị trộn nghĩa. Lô sau chỉ gửi câu đã lưu và bắt chốt nghĩa trước: cả 6 từ, gồm `bank` (bờ sông) và `run` (điều hành), giữ đúng một nghĩa. Mẫu nhỏ và chưa có giáo viên rà câu.
+- **Đã chạy qua worker của app** (2026-12-25, cùng model, hai lượt × 6 từ × 5 câu): 16,4 và 10,6 giây, 60/60 câu qua bộ lọc, 12/12 từ giữ một nghĩa; `study:next` không phải chờ (tối đa 41 ms trong lúc chạy nền).
 - Câu từ điển vẫn có thể lệch nghĩa khi chưa có câu AI.
 - `makeCloze` không nhận dạng bất quy tắc (`go` và `went`), nên các câu đó bị bỏ qua như hiện nay.
 - Kho câu đổi giữa hai lần ôn thì một câu có thể lặp lại sớm. Chấp nhận.

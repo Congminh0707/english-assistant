@@ -20,9 +20,9 @@ Sau khi sửa bảng, cập nhật cột **Đo ngày** và (nếu đổi) nhắc
 | Hạng mục                                       | Giá trị                                                                                     | Đo bằng      | Đo ngày    |
 | ---------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------ | ---------- |
 | Phiên bản app                                  | 2.9.0                                                                                       | `pnpm stats` | 2026-12-22 |
-| Test (Vitest)                                  | 1034 test / 88 file                                                                         | `pnpm test`  | 2026-12-22 |
-| Kênh IPC                                       | 132 invoke · 7 send · 14 event                                                              | `pnpm stats` | 2026-12-21 |
-| Migration DB (Drizzle)                         | 14 (`0000`–`0013`)                                                                          | `pnpm stats` | 2026-12-21 |
+| Test (Vitest)                                  | 1270 test / 95 file                                                                         | `pnpm test`  | 2026-12-25 |
+| Kênh IPC                                       | 134 invoke · 7 send · 14 event                                                              | `pnpm stats` | 2026-12-25 |
+| Migration DB (Drizzle)                         | 15 (`0000`–`0014`)                                                                          | `pnpm stats` | 2026-12-25 |
 | Nhân vật thú cưng                              | 5 gốc (Bi, Lupo, Draco, Robo, Kitsu) + nhân vật của gói nhân vật cài bằng tay (không nằm trong repo: [05 §12](05-mascot-system.md), [decisions #69](decisions.md)) | `pnpm stats` | 2026-11-15 |
 | Dáng vector mỗi nhân vật | 19 dáng × 4 giai đoạn vẽ riêng + trứng = 77 hình mỗi con (mascot v4, xem 05; nhân vật của gói cũng đủ 19 dáng, kiểm lúc đóng gói) | `pnpm stats` | 2026-11-13 |
 | Vật phẩm cửa hàng                              | 46 = 17 đồ ăn + 25 phụ kiện (5 vị trí, vẽ riêng cho từng con) + 4 nhân vật bán (gốc); nhân vật của gói cài thêm vào cửa hàng lúc chạy | `pnpm stats` | 2026-11-13 |

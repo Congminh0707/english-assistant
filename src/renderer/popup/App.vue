@@ -30,6 +30,7 @@ const { speak } = useTts()
 
 const input = ref('')
 const inputEl = ref<HTMLInputElement>()
+const bodyEl = ref<HTMLElement>()
 const result = ref<LookupResult | null>(null)
 const selected = ref(0)
 const loading = ref(false)
@@ -86,6 +87,7 @@ const hardWords = createHardWordsPick({
   load: (text) => invoke('dictionary:hard-words', { text }),
   save: (items) => invoke('vocab:save-many', { items })
 })
+const hardWordsEl = ref<InstanceType<typeof HardWords>>()
 const cleanups: Array<() => void> = []
 let toastTimer = 0
 let lookupSeq = 0
@@ -178,6 +180,7 @@ async function lookup(text: string): Promise<void> {
     const res = await invoke('dictionary:lookup', { text })
     if (seq !== lookupSeq) return // đã có lần tra mới hơn
     result.value = res
+    if (bodyEl.value) bodyEl.value.scrollTop = 0 // lần tra trước có thể đã cuộn xuống danh sách từ khó
     if (res.kind === 'sentence') contextSentence.value = res.query
     truncated.value = res.truncated === true
     translateSeq++
@@ -212,6 +215,10 @@ async function save(): Promise<void> {
   } catch (err) {
     console.warn('[popup] save failed', err)
   }
+}
+
+function showHardWords(): void {
+  hardWordsEl.value?.$el.scrollIntoView({ block: 'start' })
 }
 
 async function saveHardWords(): Promise<void> {
@@ -308,7 +315,7 @@ onUnmounted(() => {
       />
     </form>
 
-    <main class="body">
+    <main ref="bodyEl" class="body">
       <p v-if="loading && !result" class="muted">{{ t('popup.loading') }}</p>
 
       <p v-else-if="!result || result.kind === 'empty'" class="muted">
@@ -380,6 +387,7 @@ onUnmounted(() => {
         <!-- Đến sau bản dịch nên nằm dưới cùng: không đẩy các nút từ đang có dưới con trỏ -->
         <HardWords
           v-if="hardWords.words.value.length"
+          ref="hardWordsEl"
           :words="hardWords.words.value"
           :selected="hardWords.selected.value"
           :saving="hardWords.saving.value"
@@ -544,6 +552,21 @@ onUnmounted(() => {
       >
         <UiIcon :name="entry.saved ? 'saved' : 'save'" :size="14" />
         {{ entry.saved ? t('popup.saved') : t('popup.save') }}
+      </button>
+      <!-- Danh sách từ khó thường nằm dưới mép cửa sổ nhỏ này: báo ở chân popup, chỗ luôn nhìn thấy -->
+      <button
+        v-else-if="hardWords.words.value.length"
+        type="button"
+        class="btn btn--sm"
+        @click="showHardWords"
+      >
+        {{
+          t(
+            'popup.hardWordsShow',
+            { n: hardWords.words.value.length },
+            hardWords.words.value.length
+          )
+        }}
       </button>
     </footer>
     <TtsIndicator />

@@ -117,6 +117,7 @@
     "explainTitle": "Ngữ pháp",
     "aiExplainHint": "Giải thích do Claude (AI) viết bằng key của bạn; có thể chưa chính xác.",
     "hardWordsTitle": "Từ khó trong câu",
+    "hardWordsShow": "Xem {n} từ khó",
     "hardWordsSave": "Lưu {n} từ khó trong câu",
     "hardWordsSaved": "Đã lưu {n} từ vào sổ từ",
     "hardWordsFailed": "Chưa lưu được, bạn thử lại nhé",

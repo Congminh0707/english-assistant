@@ -117,6 +117,7 @@
     "explainTitle": "Grammar",
     "aiExplainHint": "Written by Claude (AI) with your key; it may not be fully accurate.",
     "hardWordsTitle": "Hard words in this sentence",
+    "hardWordsShow": "See {n} hard word | See {n} hard words",
     "hardWordsSave": "Save {n} hard word from this sentence | Save {n} hard words from this sentence",
     "hardWordsSaved": "Saved {n} word to your word list | Saved {n} words to your word list",
     "hardWordsFailed": "Couldn't save, please try again",

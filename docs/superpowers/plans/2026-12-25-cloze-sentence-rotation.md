@@ -33,7 +33,7 @@
 
 ---
 
-### Việc 1: Chọn câu và lấy câu từ điển
+### Task 1: Chọn câu và lấy câu từ điển
 
 **Files:**
 - Modify: `src/shared/cards.ts`, `src/main/content/DictionaryService.ts`
@@ -109,7 +109,7 @@ Trong `content.test.ts`: `clozeExamples('word:en:book', 'A1_1')` trả mọi câ
 - [ ] **Bước 3: Viết code.** `clozePool` bỏ câu mà `makeCloze` trả null và câu trùng (so bằng `normalizeAnswer`, gồm cả câu đã lưu). `clozeExamples` gộp `data.examples` với `sentence_words`; SQL lọc `length(en) BETWEEN 12 AND 90` và xếp: level không quá một bậc trên `level`, có `vi`, ngắn trước, rồi `id` để thứ tự cố định.
 - [ ] **Bước 4: Chạy lại, thấy qua.** Commit `feat: pick a rotating sentence for cloze cards`.
 
-### Việc 2: Phiên ôn dùng câu xoay vòng
+### Task 2: Phiên ôn dùng câu xoay vòng
 
 **Files:**
 - Modify: `src/main/services/StudyService.ts`, `src/main/services/SrsService.ts`, `src/main/container.ts`, `src/shared/schemas/study.ts`
@@ -134,7 +134,7 @@ Trong `content.test.ts`: `clozeExamples('word:en:book', 'A1_1')` trả mọi câ
 - [ ] **Bước 4:** Test cũ `'thẻ điền từ dùng câu ngữ cảnh của người dùng…'` ôn ba thẻ cùng ngày nên câu đã lưu có thể đã hiện. Tắt hai hướng còn lại trong phần kiểm `cloze`, giữ nguyên các phần kiểm khác. Đây là đổi hành vi đã duyệt, không phải nới test.
 - [ ] **Bước 5: Chạy cả file, thấy qua.** Commit `feat: rotate cloze sentences across reviews`.
 
-### Việc 3: Gợi ý giảm dần trong giao diện ôn
+### Task 3: Gợi ý giảm dần trong giao diện ôn
 
 **Files:**
 - Create: `src/renderer/study/clozeAttempt.ts`, `src/renderer/study/clozeAttempt.test.ts`
@@ -150,7 +150,7 @@ Trong `content.test.ts`: `clozeExamples('word:en:book', 'A1_1')` trả mọi câ
 - [ ] **Bước 4: Giao diện.** Mức `meaning`: chỗ trống là một vạch dài cố định, không hiện số chữ cái cho tới khi có gợi ý. Bỏ dòng nghĩa khi câu có bản dịch. Mặt sau: "Câu bạn đã lưu" in đậm từ, chỉ khi khác câu vừa hỏi; `senseVi` nếu có.
 - [ ] **Bước 5:** `pnpm vitest run src/renderer/study`, `pnpm typecheck:web`, `pnpm ui:audit` (0 lỗi). Commit `feat: fade cloze hints as a word matures`.
 
-### Việc 4: Tác vụ AI chỉ qua CLI và cài đặt theo hồ sơ
+### Task 4: Tác vụ AI chỉ qua CLI và cài đặt theo hồ sơ
 
 **Files:**
 - Modify: `src/main/ai/AiService.ts`, `src/main/ai/prompts.ts`, `src/shared/schemas/ai.ts`, `src/shared/schemas/settings.ts`, `src/main/services/SettingsService.ts`
@@ -187,7 +187,7 @@ export const PROFILE_SETTING_KEYS: readonly SettingKey[] = ['review.aiSentences'
 - [ ] **Bước 3: Viết code.** `run()` nhận thêm `{ provider?: 'cli'; retry?: boolean }`. Khi ép `cli` thì dò CLI dù máy có key. Khoá theo hồ sơ lưu ở scope `profile:<id>` với id là hồ sơ đang dùng; đặt `app.activeProfileId` thì nạp lại các khoá này trước khi phát `settings.changed`. Prompt dùng đúng bản đã thử ở §7 của thiết kế: chốt `sense_vi` theo câu đã lưu trước, cả 5 câu chỉ một nghĩa, 5–14 từ, từ dùng nguyên dạng hoặc đuôi quy tắc, đúng một lần mỗi câu, ngữ cảnh đủ rõ, không khó hơn trình độ, không chép câu đã lưu, có bản dịch, trả một JSON. Dữ liệu là JSON trong thẻ `<words>`; thêm `words` vào `neutralizeDelimiters`.
 - [ ] **Bước 4: Chạy lại, thấy qua**, gồm mọi test AI cũ. Commit `feat: CLI-only AI task for cloze sentences`.
 
-### Việc 5: Lưu câu AI và chạy nền
+### Task 5: Lưu câu AI và chạy nền
 
 **Files:**
 - Create: `src/main/db/repositories/ClozeRepository.ts`, `src/main/services/ClozeSentenceService.ts`, `src/main/services/ClozeSentenceService.test.ts`, migration `0014_*`
@@ -211,7 +211,7 @@ export const PROFILE_SETTING_KEYS: readonly SettingKey[] = ['review.aiSentences'
 - [ ] **Bước 4: Viết code.** Thứ tự trong `runOnce`: kiểm điều kiện, ghi `aiSentencesUsage` **trước** khi gọi, giữ `profileId` lúc bắt đầu, gọi AI, kiểm lại công tắc của hồ sơ đó và từ còn trong sổ, lưu trong một transaction. Chọn từ `en_vi` có `reps > 0`, không tạm dừng, có câu đã lưu ≤ 300 ký tự và không nhạy cảm, `canCloze`, chưa có dòng nào trong `cloze_sentences`, `attempts < 2`, theo `due` tăng dần. Handler `study:next` gọi `kick()` sau khi có kết quả; `kick` không chạy chồng và nuốt lỗi, chỉ log mã.
 - [ ] **Bước 5: Chạy** `pnpm vitest run src/main`, thấy qua. Commit `feat: write cloze sentences in the background via Claude CLI`.
 
-### Việc 6: Công tắc và nút "Bỏ câu này"
+### Task 6: Công tắc và nút "Bỏ câu này"
 
 **Files:**
 - Modify: `src/renderer/study/components/SettingsPage.vue`, `src/renderer/study/components/ReviewSession.vue`, hai file i18n
@@ -222,7 +222,7 @@ export const PROFILE_SETTING_KEYS: readonly SettingKey[] = ['review.aiSentences'
 - [ ] **Bước 2: Thẻ ôn.** Nhãn "Câu AI" (`chip`) khi `source === 'ai'`. Nút "Bỏ câu này" chỉ hiện sau khi trả lời; bấm xong nút đổi thành "Đã bỏ", thẻ vẫn chấm bình thường.
 - [ ] **Bước 3:** `pnpm typecheck`, `pnpm ui:audit`, `pnpm ui:contrast`. Commit `feat: AI sentence toggle and drop button`.
 
-### Việc 7: Nút "Lưu từ khó trong câu" ở popup
+### Task 7: Nút "Lưu từ khó trong câu" ở popup
 
 **Files:**
 - Modify: `src/main/content/hardWords.ts`, `src/main/container.ts`, `src/main/ipc/app.ipc.ts`, `src/shared/ipc-channels.ts`, `src/shared/ipc-contract.ts`, `src/renderer/popup/App.vue`, hai file i18n
@@ -236,7 +236,7 @@ export const PROFILE_SETTING_KEYS: readonly SettingKey[] = ['review.aiSentences'
 - [ ] **Bước 3: Giao diện.** `HardWords.vue` hiện khi `result.kind === 'sentence'` và có từ: danh sách từ + nghĩa, chọn sẵn, nút "Lưu N từ khó trong câu". Không chọn từ nào thì nút bị vô hiệu. Lưu qua `vocab:save-many`, báo bằng `showToast`. Tra câu khác thì danh sách cũ biến mất, kết quả đến muộn bị bỏ (theo `lookupSeq`).
 - [ ] **Bước 4:** `pnpm vitest run src/main/content`, `pnpm typecheck`, `pnpm ui:audit`. Commit `feat: save hard words from a sentence in the popup`.
 
-### Việc 8: Tài liệu và kiểm tra cuối
+### Task 8: Tài liệu và kiểm tra cuối
 
 **Files:** `docs/07`, `docs/10`, `docs/11`, `docs/14`, `docs/16`, `docs/17`, `docs/03`, `docs/decisions.md` (#75)
 

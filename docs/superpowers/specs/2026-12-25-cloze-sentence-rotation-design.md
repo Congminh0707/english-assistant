@@ -92,12 +92,12 @@ Trước khi trả lời                     Sau khi trả lời
 
 **Công tắc**: `review.aiSentences`, mặc định **tắt**, trong mục Ôn thẻ của Cài đặt. Chỉ bật được khi AI đang bật và CLI sẵn sàng. Mô tả ghi rõ: "Gửi từ đang học và câu bạn đã lưu cho Claude (qua Claude Code) để viết câu luyện mới. App tự gửi khi bạn ôn thẻ." Công tắc lưu **riêng cho từng hồ sơ**, vì câu đã lưu là dữ liệu riêng của người dùng hồ sơ đó. Các cài đặt hiện nay dùng chung cho cả app, nên `SettingsService` cần hỗ trợ phạm vi hồ sơ cho khoá này.
 
-**Khi nào gọi**: khi có yêu cầu `study:next`, sau khi đã trả thẻ. Service mới `ClozeSentenceService` chạy nền nếu đủ các điều kiện:
+**Khi nào gọi**: khi có yêu cầu `study:next`, sau khi đã trả thẻ (không có thẻ thì không chạy). Service mới `ClozeSentenceService` chạy nền nếu đủ các điều kiện:
 
 - Công tắc bật, AI bật, CLI sẵn sàng, không phải hồ sơ trẻ em.
 - Không có lượt CLI nào đang chạy hoặc chờ.
 - Hôm nay chưa quá **5 lượt nền** và lượt trước cách ít nhất 10 phút. Bộ đếm lưu ở `review.aiSentencesUsage`, renderer không ghi được.
-- Hạn mức CLI trong ngày còn ít nhất 10 lượt cho các tính năng người dùng tự bấm, trừ khi đang để không giới hạn.
+- Sau lượt nền, hạn mức CLI trong ngày còn ít nhất 10 lượt cho các tính năng người dùng tự bấm, trừ khi đang để không giới hạn.
 
 **Khi người dùng bấm một tính năng AI khác trong lúc đang chạy nền**: yêu cầu đó vào hàng đợi như hiện nay và chờ lượt nền xong (đo được 9–16 giây, tối đa 45 giây mỗi lần chạy). Không huỷ lượt nền, vì huỷ vẫn mất lượt. Lượt nền không thử lại khi sai định dạng, để người dùng không phải chờ hai lần.
 

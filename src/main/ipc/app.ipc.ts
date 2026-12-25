@@ -45,7 +45,7 @@ export function registerAppIpc(
   handle('study:overview', () => c.study.overview())
   handle('study:next', () => {
     const next = c.study.next()
-    c.clozeSentences.kick() // chỉ hẹn chạy sau, không làm chậm câu trả lời
+    if (next.card) c.clozeSentences.kick() // chỉ hẹn chạy sau, không làm chậm câu trả lời
     return next
   })
   handle('study:drop-sentence', ({ id }) => c.clozeSentences.drop(id))

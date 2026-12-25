@@ -20,7 +20,7 @@ Sau khi sửa bảng, cập nhật cột **Đo ngày** và (nếu đổi) nhắc
 | Hạng mục                                       | Giá trị                                                                                     | Đo bằng      | Đo ngày    |
 | ---------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------ | ---------- |
 | Phiên bản app                                  | 2.9.0                                                                                       | `pnpm stats` | 2026-12-22 |
-| Test (Vitest)                                  | 1270 test / 95 file                                                                         | `pnpm test`  | 2026-12-25 |
+| Test (Vitest)                                  | 1285 test / 96 file                                                                         | `pnpm test`  | 2026-12-25 |
 | Kênh IPC                                       | 134 invoke · 7 send · 14 event                                                              | `pnpm stats` | 2026-12-25 |
 | Tạo bù thẻ điền từ cho 1000 từ đã thuộc (gói 1.7.0) | main bị chặn lâu nhất 34–49 ms mỗi lần, tổng 1,6–2,1 giây; trước khi chia lô là một lần 1,5–1,9 giây (2,9–3,6 giây khi đo trong app). Hồ sơ trẻ em: lâu nhất 84–121 ms, tổng khoảng 60 giây vì mỗi từ phải lọc câu nhạy cảm | script tạm chạy `SrsService` thật bằng Node với `user.db` thử, chưa đo lại trong app | 2026-12-25 |
 | Migration DB (Drizzle)                         | 15 (`0000`–`0014`)                                                                          | `pnpm stats` | 2026-12-25 |

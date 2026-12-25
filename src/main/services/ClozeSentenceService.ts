@@ -14,7 +14,7 @@ import type { Transaction } from './types'
 
 const MAX_RUNS_PER_DAY = 5
 const MIN_GAP_MS = 10 * 60_000
-/** Số lượt CLI trong ngày để dành cho các tính năng người dùng tự bấm */
+/** Số lượt CLI trong ngày còn lại sau lượt nền, để dành cho các tính năng người dùng tự bấm */
 const CLI_CALLS_RESERVED = 10
 const WORDS_PER_RUN = 6
 const SENTENCES_PER_WORD = 5
@@ -87,7 +87,8 @@ export class ClozeSentenceService {
     const profileId = profiles.activeId()
     // Công tắc xét trước mọi thứ: backgroundCliReady có thể chạy `claude auth status`
     if (!this.allowed(profileId) || !this.usageAllows() || this.recentlyEmpty(profileId)) return 0
-    if (!(await ai.backgroundCliReady(CLI_CALLS_RESERVED))) return 0
+    // Hỏi trước khi lượt này được đếm, nên phải còn dư thêm chính nó
+    if (!(await ai.backgroundCliReady(CLI_CALLS_RESERVED + 1))) return 0
 
     if (profiles.activeId() !== profileId || !this.allowed(profileId)) return 0
     const batch = this.pickWords(profileId)

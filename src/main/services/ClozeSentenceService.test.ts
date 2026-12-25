@@ -395,7 +395,11 @@ describe('ClozeSentenceService: điều kiện chạy', () => {
       () => (duringProbe = () => void c.study.removeWord('word:en:bank')),
       true
     ],
-    ['còn 9 lượt CLI', () => c.settings.set('ai.cliUsage', `${day}:51`), false],
+    [
+      'còn 10 lượt CLI: chạy thì chỉ còn 9',
+      () => c.settings.set('ai.cliUsage', `${day}:50`),
+      false
+    ],
     [
       'không có từ phù hợp',
       () => void conn.sqlite.prepare('UPDATE srs_cards SET suspended = 1').run(),
@@ -426,6 +430,15 @@ describe('ClozeSentenceService: điều kiện chạy', () => {
     expect(authRuns > 0).toBe(probed)
     // Không gửi gì thì cũng không tính lượt
     expect(c.settings.get('review.aiSentencesUsage')).toBe(usage)
+  })
+
+  it('còn 11 lượt CLI → chạy, và vẫn còn đủ 10 lượt cho người dùng', async () => {
+    learn('bank', BANK)
+    cli.reply = bankReply
+    c.settings.set('ai.cliUsage', `${day}:49`)
+    expect(await c.clozeSentences.runOnce()).toBe(3)
+    expect(c.settings.get('ai.cliDailyLimit') - 10).toBe(50)
+    expect(c.settings.get('ai.cliUsage')).toBe(`${day}:50`)
   })
 
   it.each([
@@ -894,6 +907,15 @@ describe('kick và các kênh IPC', () => {
     await Promise.all([call('study:next'), call('study:next')])
     await vi.waitFor(() => expect(savedRows()).toHaveLength(3))
     expect(cli.calls).toHaveLength(1)
+  })
+
+  it('study:next không có thẻ đến hạn → không bắt đầu lượt nền', async () => {
+    setDue('bank', START + DAY)
+    cli.reply = bankReply
+    const run = vi.spyOn(c.clozeSentences, 'runOnce')
+    expect(await call('study:next')).toMatchObject({ ok: true, data: { card: null } })
+    await new Promise((r) => setImmediate(() => setImmediate(r)))
+    expect(run).not.toHaveBeenCalled()
   })
 
   it.each<[string, () => void, string[]]>([

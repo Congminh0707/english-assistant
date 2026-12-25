@@ -296,6 +296,18 @@ describe('ClozeSentenceService: gửi gì và lưu gì', () => {
     expect(next.cloze!.sentenceId).toBeTruthy()
   })
 
+  it('giữ câu 4 và 16 từ, bỏ câu 3 và 17 từ', async () => {
+    learn('bank', BANK)
+    const ofLength = (n: number): string => `The bank ${'very '.repeat(n - 3)}wet.`
+    cli.reply = () =>
+      replyOf({ word: 'bank', sentences: [3, 4, 16, 17].map((n) => sentence(ofLength(n))) })
+    await c.clozeSentences.runOnce()
+    expect(savedRows().map((r) => r.en)).toEqual(
+      expect.arrayContaining([ofLength(4), ofLength(16)])
+    )
+    expect(savedRows()).toHaveLength(2)
+  })
+
   it('giữ tối đa 5 câu mỗi từ', async () => {
     learn('bank', BANK)
     const many = Array.from({ length: 8 }, (_, i) =>
@@ -373,6 +385,16 @@ describe('ClozeSentenceService: điều kiện chạy', () => {
       () => c.settings.set('review.aiSentencesUsage', `2026-01-14:1:${START - MINUTE}`),
       false
     ],
+    [
+      'đồng hồ lùi trong ngày: lượt trước ở tương lai, coi như vừa chạy',
+      () => c.settings.set('review.aiSentencesUsage', `${day}:1:${START + 60 * MINUTE}`),
+      false
+    ],
+    [
+      'xoá từ trong lúc dò CLI',
+      () => (duringProbe = () => void c.study.removeWord('word:en:bank')),
+      true
+    ],
     ['còn 9 lượt CLI', () => c.settings.set('ai.cliUsage', `${day}:51`), false],
     [
       'không có từ phù hợp',
@@ -410,7 +432,7 @@ describe('ClozeSentenceService: điều kiện chạy', () => {
     ['lượt trước cách đúng 10 phút', `${day}:4:${START - 10 * MINUTE}`, `${day}:5:${START}`],
     ['5 lượt của hôm qua', `2026-01-14:5:${START - DAY}`, `${day}:1:${START}`],
     ['bộ đếm hỏng', 'abc', `${day}:1:${START}`],
-    ['đồng hồ bị lùi', `2026-02-15:5:${START + 31 * DAY}`, `${day}:1:${START}`]
+    ['đồng hồ lùi sang ngày khác', `2026-02-15:5:${START + 31 * DAY}`, `${day}:1:${START}`]
   ])('được chạy: %s; lượt đã ghi trước khi gọi', async (_name, before, after) => {
     learn('bank', BANK)
     c.settings.set('review.aiSentencesUsage', before)
@@ -424,7 +446,184 @@ describe('ClozeSentenceService: điều kiện chạy', () => {
   })
 })
 
+describe('ClozeSentenceService: không gửi khi chưa chắc còn được phép', () => {
+  beforeEach(() => learn('bank', BANK))
+
+  it('người dùng bấm AI trong lúc dò CLI và chiếm chỗ trước → lô nền không gửi, không chờ', async () => {
+    c.settings.set('ai.provider', 'cli')
+    const explained = {
+      explanation_vi: 'Giải thích.',
+      pattern: 'S + V',
+      examples: [{ en: 'I go.', vi: 'Tôi đi.' }]
+    }
+    let release = (): void => undefined
+    cli.reply = async () => {
+      await new Promise<void>((r) => (release = r))
+      return JSON.stringify(explained)
+    }
+    let user: Promise<unknown> | undefined
+    duringProbe = () => (user = c.ai.explain({ sentence: 'I go.' }))
+    const run = c.clozeSentences.runOnce()
+    await vi.waitFor(() => expect(cli.calls).toHaveLength(1))
+    release()
+    expect(await user).toMatchObject({ pattern: 'S + V' })
+    await vi.waitFor(() => {
+      release() // nếu lô nền lỡ xếp hàng thì cho nó chạy xong để thấy lượt gọi thừa
+      expect(warn.mock.calls.flat()).toContain('[cloze] background run failed: AI_BUSY')
+    })
+    expect(await run).toBe(0)
+    expect(cli.calls).toHaveLength(1)
+    expect(cli.calls[0].user).not.toContain('<words>')
+    expect(tracking().bank.attempts).toBe(0)
+  })
+
+  // Ghi bộ đếm là việc cuối trước khi giao lô cho AiService: đổi ngay lúc đó để chỉ còn lần xét sát lúc gọi chặn được
+  it.each<[string, () => void]>([
+    ['tắt công tắc', () => c.settings.set('review.aiSentences', false)],
+    ['xoá một từ', () => void c.study.removeWord('word:en:bank')],
+    [
+      'đổi sang hồ sơ người lớn khác cũng đã bật',
+      () => {
+        c.profiles.switchTo(c.profiles.create({ name: 'B', track: 'general' }).id)
+        c.settings.set('review.aiSentences', true)
+      }
+    ],
+    [
+      'hồ sơ thành hồ sơ trẻ em',
+      () => void c.profiles.update({ id: c.profiles.activeId(), track: 'primary' })
+    ]
+  ])('%s ngay trước khi gọi → không gửi gì, không ghi lần thử', async (_name, change) => {
+    learn('run', 'She runs a small shop.')
+    const off = c.bus.on('settings.changed', ({ key }) => {
+      if (key !== 'review.aiSentencesUsage') return
+      off()
+      change()
+    })
+    expect(await c.clozeSentences.runOnce()).toBe(0)
+    expect(cli.calls.length + api.calls.length).toBe(0)
+    expect(tracking()).toEqual({})
+    expect(c.ai.status().cliCallsToday).toBe(0)
+  })
+})
+
+describe('ClozeSentenceService: hồ sơ thành trẻ em, sổ không có từ phù hợp', () => {
+  it('thành hồ sơ trẻ em khi Claude đang viết → không lưu gì', async () => {
+    learn('bank', BANK)
+    const run = await startAndPause()
+    c.profiles.update({ id: c.profiles.activeId(), track: 'primary' })
+    expect(await run.finish()).toBe(0)
+    expect(savedRows()).toEqual([])
+    expect(tracking()).toEqual({})
+  })
+
+  it('hồ sơ đã có câu AI rồi thành trẻ em → thẻ không hiện câu AI', async () => {
+    learn('bank', BANK)
+    cli.reply = bankReply
+    await c.clozeSentences.runOnce()
+    c.study.backfill()
+    conn.sqlite.prepare("UPDATE srs_cards SET suspended = 1 WHERE direction != 'cloze'").run()
+    conn.sqlite.prepare("UPDATE srs_cards SET reps = 1 WHERE direction = 'cloze'").run()
+    clock.advance(2 * DAY)
+    expect(c.study.next().card!.cloze!.source).toBe('ai')
+    c.profiles.update({ id: c.profiles.activeId(), track: 'primary' })
+    expect(c.study.next().card).toMatchObject({ cloze: null, senseVi: null })
+  })
+
+  it('không có từ phù hợp → 10 phút sau mới tìm lại, tính riêng từng hồ sơ', async () => {
+    const a = c.profiles.activeId()
+    expect(await c.clozeSentences.runOnce()).toBe(0)
+    learn('bank', BANK)
+    clock.advance(10 * MINUTE - 1)
+    await c.clozeSentences.runOnce()
+    expect(cli.calls).toHaveLength(0)
+
+    c.profiles.switchTo(c.profiles.create({ name: 'B', track: 'general' }).id)
+    c.settings.set('review.aiSentences', true)
+    learn('run', 'She runs a small shop.')
+    await c.clozeSentences.runOnce()
+    expect(cli.sent().map((w) => w.word)).toEqual(['run'])
+
+    c.profiles.switchTo(a)
+    clock.advance(10 * MINUTE)
+    await c.clozeSentences.runOnce()
+    expect(cli.sent().map((w) => w.word)).toEqual(['bank'])
+  })
+
+  it('đồng hồ lùi trong ngày: qua mốc của lượt trước 10 phút thì chạy lại được', async () => {
+    learn('bank', BANK)
+    c.settings.set('review.aiSentencesUsage', `2026-01-15:1:${START + 2 * MINUTE}`)
+    await c.clozeSentences.runOnce()
+    expect(cli.calls).toHaveLength(0)
+    clock.advance(12 * MINUTE)
+    await c.clozeSentences.runOnce()
+    expect(cli.calls).toHaveLength(1)
+  })
+})
+
 describe('ClozeSentenceService: lần thử và lỗi', () => {
+  const cliJson = (result: string, extra: Record<string, unknown> = {}): string =>
+    JSON.stringify({ type: 'result', subtype: 'success', is_error: false, result, ...extra })
+
+  // Đi qua ClaudeCliClient thật, chỉ giả tiến trình
+  it.each<[string, () => { code: number; stdout: string }, number]>([
+    ['bị từ chối', () => ({ code: 0, stdout: cliJson('No.', { stop_reason: 'refusal' }) }), 1],
+    ['bị cắt cụt', () => ({ code: 0, stdout: cliJson('{', { stop_reason: 'max_tokens' }) }), 1],
+    ['rỗng', () => ({ code: 0, stdout: cliJson('') }), 1],
+    ['sai định dạng', () => ({ code: 0, stdout: cliJson('Sorry.') }), 1],
+    [
+      'hết giờ',
+      () => {
+        throw new Error('ai-cli: timeout')
+      },
+      0
+    ],
+    [
+      'mạng',
+      () => ({ code: 1, stdout: cliJson('API Error: Connection error', { is_error: true }) }),
+      0
+    ],
+    [
+      'hết hạn mức gói',
+      () => ({ code: 1, stdout: cliJson('usage limit reached', { is_error: true }) }),
+      0
+    ],
+    [
+      'chưa đăng nhập',
+      () => ({ code: 1, stdout: cliJson('Please run /login', { is_error: true }) }),
+      0
+    ]
+  ])('%s: chỉ tính lần thử khi Claude đã trả lời', async (_name, respond, attempts) => {
+    learn('bank', BANK)
+    const real = createContainer(conn, clock, {
+      packsDir: join(tmp, 'packs'),
+      ai: {
+        cli: {
+          findCandidates: async () => ['C:\\Tools\\claude.exe'],
+          isFile: () => true,
+          run: async (_exe, args) =>
+            args.includes('-p')
+              ? { ...respond(), stderr: '' }
+              : { code: 0, stdout: JSON.stringify({ loggedIn: true }), stderr: '' }
+        }
+      }
+    })
+    try {
+      expect(await real.clozeSentences.runOnce()).toBe(0)
+      expect(tracking()).toEqual({ bank: { attempts, last: START } })
+    } finally {
+      real.packs.closeAll()
+    }
+  })
+
+  it('trả lời đúng định dạng nhưng không có câu dùng được: lô y hệt vẫn được gọi thật lần nữa', async () => {
+    learn('bank', BANK)
+    await c.clozeSentences.runOnce()
+    clock.advance(10 * MINUTE)
+    cli.reply = bankReply
+    expect(await c.clozeSentences.runOnce()).toBe(3)
+    expect(cli.calls[1]).toEqual(cli.calls[0])
+  })
+
   it('sai định dạng hai lần → từ không được chọn nữa', async () => {
     learn('bank', BANK)
     cli.reply = () => 'Sorry, I cannot do that.'
@@ -447,9 +646,10 @@ describe('ClozeSentenceService: lần thử và lỗi', () => {
     }
     expect(await c.clozeSentences.runOnce()).toBe(0)
     expect(tracking()).toEqual({ bank: { attempts: 0, last: START } })
-    const logged = JSON.stringify(warn.mock.calls)
-    expect(logged).not.toContain('bank')
-    expect(logged).toContain('[cloze]')
+    const logged = warn.mock.calls.flat().map(String)
+    expect(logged).toHaveLength(2)
+    expect(logged[0]).toMatch(/^\[ai\] cloze_sentences request failed: (ai-cli: timeout|AI_LIMIT)$/)
+    expect(logged[1]).toMatch(/^\[cloze\] background run failed: (AI_FAILED|AI_LIMIT)$/)
   })
 
   it('từ chưa thử đi trước từ vừa lỗi, từ lỗi lâu nhất đi trước', async () => {
@@ -550,9 +750,7 @@ describe('ClozeSentenceService: bỏ câu, xoá từ, đặt lại', () => {
     }
     expect(sources).not.toContain('ai')
     await c.clozeSentences.runOnce()
-    // AiService nhớ kết quả của cùng một lô nên số lượt gọi chưa đủ để kết luận: xét cả số lần thử
     expect(cli.calls).toHaveLength(1)
-    expect(tracking().bank.attempts).toBe(1)
   })
 
   it('id của hồ sơ khác hoặc không tồn tại → false, câu còn nguyên', () => {
@@ -602,7 +800,6 @@ describe('kick và các kênh IPC', () => {
   type IpcReply = { ok: boolean; data?: unknown }
   const call = (channel: string, raw?: unknown): Promise<IpcReply> =>
     handlers.get(channel)!({ sender: {} }, raw) as Promise<IpcReply>
-  const settled = (): Promise<void> => new Promise((r) => setTimeout(r, 20))
 
   beforeEach(async () => {
     const { registerAppIpc } = await import('../ipc/app.ipc')
@@ -623,16 +820,24 @@ describe('kick và các kênh IPC', () => {
     expect(cli.calls).toHaveLength(1)
   })
 
-  it.each<[string, () => void]>([
+  it.each<[string, () => void, string[]]>([
     [
       'AI ném lỗi',
       () =>
         (cli.reply = () => {
-          throw new Error('ai-cli: bank secret')
-        })
+          throw new Error('ai-cli: timeout')
+        }),
+      [
+        '[ai] cloze_sentences request failed: ai-cli: timeout',
+        '[cloze] background run failed: AI_FAILED'
+      ]
     ],
-    ['cơ sở dữ liệu lỗi', () => conn.sqlite.exec('DROP TABLE cloze_ai_words')]
-  ])('%s: study:next vẫn trả thẻ, không có unhandled rejection', async (_name, arrange) => {
+    [
+      'cơ sở dữ liệu lỗi',
+      () => conn.sqlite.exec('DROP TABLE cloze_ai_words'),
+      ['[cloze] background run failed: INTERNAL']
+    ]
+  ])('%s: study:next vẫn trả thẻ, không có unhandled rejection', async (_name, arrange, logs) => {
     const unhandled = vi.fn()
     process.on('unhandledRejection', unhandled)
     try {
@@ -641,11 +846,10 @@ describe('kick và các kênh IPC', () => {
         ok: true,
         data: { card: { lemma: 'bank' } }
       })
-      await settled()
+      // Dòng log cuối là lúc lượt nền đã kết thúc; thêm một vòng lặp để Node kịp báo rejection nếu có
+      await vi.waitFor(() => expect(warn.mock.calls.flat()).toEqual(logs))
+      await new Promise((r) => setImmediate(r))
       expect(unhandled).not.toHaveBeenCalled()
-      const own = warn.mock.calls.filter((args) => String(args[0]).startsWith('[cloze]'))
-      expect(own).toHaveLength(1)
-      expect(JSON.stringify(own)).not.toMatch(/bank|cloze_ai_words/)
     } finally {
       process.off('unhandledRejection', unhandled)
     }

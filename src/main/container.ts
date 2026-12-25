@@ -226,8 +226,11 @@ export function createContainer(
     transaction
   })
 
+  // Câu AI chưa được lọc từ nhạy cảm nên không bao giờ đưa cho trẻ em (hồ sơ người lớn có thể đổi thành hồ sơ trẻ em)
   const aiSentences: AiSentencesLookup = (profileId, contentId) =>
-    repos.cloze.forWord(profileId, contentId)
+    profiles.active().isChild
+      ? { senseVi: null, sentences: [] }
+      : repos.cloze.forWord(profileId, contentId)
   const srs = new SrsService({
     vocab: repos.vocab,
     aiSentences,

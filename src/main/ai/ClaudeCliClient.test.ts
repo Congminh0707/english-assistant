@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { AppError } from '../core/AppError'
-import { ClaudeCliClient } from './ClaudeCliClient'
+import { AiUnusableReplyError, ClaudeCliClient } from './ClaudeCliClient'
 import type { CliResult, CliRunOptions } from './cliRunner'
 
 interface Seen {
@@ -165,6 +165,37 @@ describe('ClaudeCliClient', () => {
     await expect(
       client({ stdout: ok('{"a":', { stop_reason: 'max_tokens' }) }, seen).complete(REQ)
     ).rejects.toThrow('max_tokens')
+  })
+
+  it.each<[string, Partial<CliResult> | Error, boolean]>([
+    ['bị từ chối', { stdout: ok('No.', { stop_reason: 'refusal' }) }, true],
+    ['bị cắt cụt', { stdout: ok('{"a":', { stop_reason: 'max_tokens' }) }, true],
+    ['rỗng', { stdout: ok('  ') }, true],
+    [
+      'bị từ chối, CLI báo là lỗi',
+      { code: 1, stdout: ok('x', { is_error: true, stop_reason: 'refusal' }) },
+      true
+    ],
+    [
+      'bị từ chối, CLI chỉ báo bằng chữ',
+      {
+        code: 1,
+        stdout: ok('API Error: this request appears to violate our Usage Policy', {
+          is_error: true,
+          stop_reason: null
+        })
+      },
+      true
+    ],
+    ['quá tải', { code: 1, stdout: ok('API Error: 529 overloaded', { is_error: true }) }, false],
+    ['hết giờ', new Error('ai-cli: timeout'), false],
+    ['đầu ra hỏng', { stdout: 'garbage' }, false],
+    ['hết gói', { code: 1, stdout: ok('usage limit reached', { is_error: true }) }, false],
+    ['chưa đăng nhập', { code: 1, stderr: 'Not logged in' }, false]
+  ])('%s: có phải Claude đã trả lời mà không dùng được', async (_name, out, unusable) => {
+    const err = await caught(client(out, []).complete(REQ))
+    expect(err).toBeInstanceOf(Error)
+    expect(err instanceof AiUnusableReplyError).toBe(unusable)
   })
 
   it('chưa đăng nhập (thoát ≠ 0, stderr có login) → errors.aiCliLogin', async () => {

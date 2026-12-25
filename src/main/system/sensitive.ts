@@ -16,8 +16,8 @@ export function looksSensitive(text: string): boolean {
 const EMAIL = /[^\s@]+@[^\s@]+/
 /** Có giao thức, có www., hoặc tên miền trần kiểu example.com */
 const LINK = /[a-z][a-z\d+.-]*:\/\/|\bwww\.|\b[a-z\d-]+\.[a-z]{2,}\b/i
-/** Từ 4 chữ số trở lên, kể cả khi tách nhóm bằng khoảng trắng hoặc gạch */
-const DIGIT_RUN = /\d(?:[\s\p{Pd}]*\d){3,}/gu
+/** Từ 4 chữ số trở lên, kể cả khi tách nhóm bằng khoảng trắng, gạch, gạch chéo hay dấu chấm (ngày sinh, số điện thoại) */
+const DIGIT_RUN = /\d(?:[\s\p{Pd}./]*\d){3,}/gu
 const YEAR = /^(?:19|20)\d\d$/
 
 /**
@@ -35,7 +35,8 @@ export function sentenceLooksSensitive(text: string): boolean {
     if (!YEAR.test(m[0]) || attached) return true
   }
   return t.split(/\s+/).some((raw) => {
-    const token = raw.replace(/^[\p{P}\p{S}]+|[\p{P}\p{S}]+$/gu, '')
+    // Sở hữu cách làm từ thường trông như mật khẩu (Grandmother's: hoa, thường, dấu) nên bỏ đi trước khi xét
+    const token = raw.replace(/^[\p{P}\p{S}]+|[\p{P}\p{S}]+$/gu, '').replace(/['’]s$/i, '')
     // Dấu ở cuối có thể thuộc về mật khẩu (Passw0rd123!) nên từ có chữ số thì xét cả dạng chưa cắt
     return looksSensitive(token) || (/\d/.test(raw) && looksSensitive(raw))
   })

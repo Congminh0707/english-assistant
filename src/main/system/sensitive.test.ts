@@ -15,6 +15,11 @@ describe('sentenceLooksSensitive', () => {
     ['số tách bằng gạch dài', 'Room 12–34 is free.'],
     ['năm dính với số khác', 'Dial 1998 22 for help.'],
     ['năm dính trong mã', 'The code is AB1998.'],
+    ['ngày sinh tách bằng gạch chéo', 'I was born on 12/05/1998.'],
+    ['ngày sinh có khoảng trắng', 'I was born on 12 / 05 / 1998.'],
+    ['ngày sinh tách bằng dấu chấm', 'I was born on 12.05.1998.'],
+    ['số điện thoại tách bằng dấu chấm', 'Call 090.123.456 now.'],
+    ['khoá API có sở hữu cách', "The sk-abc123's owner left."],
     ['4 chữ số không phải năm', 'It cost 2500 dollars.']
   ])('chặn: %s', (_name, text) => {
     expect(sentenceLooksSensitive(text)).toBe(true)
@@ -26,6 +31,9 @@ describe('sentenceLooksSensitive', () => {
     ['thập niên', 'Music from the 1990s is fun.'],
     ['số ngắn', 'She has 12 cats.'],
     ['từ dài viết hoa kèm dấu phẩy', 'Unfortunately, we missed the train.'],
+    ['sở hữu cách', "Grandmother's house is old."],
+    ['sở hữu cách, dấu nháy cong', 'I like Shakespeare’s plays.'],
+    ['năm cuối câu', 'He left in 1998. She stayed.'],
     ['câu thường', 'He seemed reluctant to talk, e.g. about work.']
   ])('cho qua: %s', (_name, text) => {
     expect(sentenceLooksSensitive(text)).toBe(false)

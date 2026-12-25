@@ -34,11 +34,13 @@ interface BatchWord {
 /**
  * Nhờ Claude (chỉ qua Claude Code CLI) viết câu luyện cho thẻ điền từ, chạy nền sau khi người học nhận thẻ. Đây là chỗ
  * duy nhất app tự gửi dữ liệu học mà không cần bấm, nên chỉ chạy khi hồ sơ đã bật `review.aiSentences`; công tắc được
- * xét lại trước khi gửi và trước khi lưu. Không ghi log từ, câu hay kết quả. docs/16 §5, docs/decisions.md #75.
+ * xét lại ngay trước khi gửi và trước khi lưu. Không ghi log từ, câu hay kết quả. docs/16 §5, docs/decisions.md #75.
  */
 export class ClozeSentenceService {
   private running = false
   private scheduled = false
+  /** Lúc sổ từ của mỗi hồ sơ được thấy là không có từ phù hợp, để không quét lại ở mọi thẻ */
+  private readonly emptyAt = new Map<string, number>()
 
   constructor(
     private readonly deps: {
@@ -84,31 +86,62 @@ export class ClozeSentenceService {
     const { ai, profiles, settings } = this.deps
     const profileId = profiles.activeId()
     // Công tắc xét trước mọi thứ: backgroundCliReady có thể chạy `claude auth status`
-    if (!this.consents(profileId) || !this.usageAllows()) return 0
+    if (!this.allowed(profileId) || !this.usageAllows() || this.recentlyEmpty(profileId)) return 0
     if (!(await ai.backgroundCliReady(CLI_CALLS_RESERVED))) return 0
 
-    // Từ đây tới lúc gọi AI không có await, để công tắc hay hồ sơ không kịp đổi sau khi đã xét
-    if (profiles.activeId() !== profileId || !this.consents(profileId)) return 0
+    if (profiles.activeId() !== profileId || !this.allowed(profileId)) return 0
     const batch = this.pickWords(profileId)
-    if (!batch.length) return 0
+    if (!batch.length) {
+      this.emptyAt.set(profileId, this.deps.clock.now())
+      return 0
+    }
     this.recordUsage() // ghi trước khi gọi: app có tắt đột ngột thì lượt này vẫn được tính
     const model = settings.get('ai.model')
+    let refused = false
+    const canSend = (): boolean => {
+      refused = !(
+        profiles.activeId() === profileId &&
+        this.allowed(profileId) &&
+        this.inWordBook(profileId, batch).length === batch.length
+      )
+      return !refused
+    }
     let reply: ClozeSentences
     try {
-      reply = await ai.clozeSentences({
-        level: settings.get('learning.level'),
-        words: batch.map(({ word, pos, saved }) => ({ word, pos, saved }))
-      })
+      reply = await ai.clozeSentences(
+        {
+          level: settings.get('learning.level'),
+          words: batch.map(({ word, pos, saved }) => ({ word, pos, saved }))
+        },
+        canSend
+      )
     } catch (err) {
       logFailure(err)
+      if (refused) return 0 // chưa gửi gì: không ghi là đã thử
       this.saveFailure(profileId, batch, err instanceof AiBadReplyError)
       return 0
     }
     return this.saveReply(profileId, batch, reply, model)
   }
 
-  private consents(profileId: string): boolean {
-    return this.deps.settings.getForProfile(profileId, 'review.aiSentences')
+  /** Hồ sơ này (không nhất thiết đang dùng) đã bật công tắc và không phải của trẻ em */
+  private allowed(profileId: string): boolean {
+    const { settings, profiles } = this.deps
+    if (!settings.getForProfile(profileId, 'review.aiSentences')) return false
+    return profiles.list().some((p) => p.id === profileId && !p.isChild)
+  }
+
+  private inWordBook(profileId: string, batch: BatchWord[]): BatchWord[] {
+    const saved = this.deps.vocab.savedContentIds(
+      profileId,
+      batch.map((w) => w.contentId)
+    )
+    return batch.filter((w) => saved.has(w.contentId))
+  }
+
+  private recentlyEmpty(profileId: string): boolean {
+    const gap = this.deps.clock.now() - (this.emptyAt.get(profileId) ?? -Infinity)
+    return gap >= 0 && gap < MIN_GAP_MS
   }
 
   /** Các từ gửi trong lượt này. Lọc bằng phép so chữ trước, tra từ điển sau vì tra từ rất thường gặp chậm. */
@@ -161,19 +194,14 @@ export class ClozeSentenceService {
   }
 
   /**
-   * Ghi kết quả cho hồ sơ đã bắt đầu lượt (hồ sơ đang dùng có thể đã khác). Hồ sơ đó đã tắt công tắc thì không ghi gì;
+   * Ghi kết quả cho hồ sơ đã bắt đầu lượt (hồ sơ đang dùng có thể đã khác). Hồ sơ đó đã tắt công tắc hoặc thành
+   * hồ sơ trẻ em thì không ghi gì;
    * từ đã bị xoá khỏi sổ trong lúc chờ thì bỏ qua, kể cả dòng theo dõi.
    */
   private save(profileId: string, batch: BatchWord[], write: (word: BatchWord) => number): number {
     return this.deps.transaction(() => {
-      if (!this.consents(profileId)) return 0
-      const kept = this.deps.vocab.savedContentIds(
-        profileId,
-        batch.map((w) => w.contentId)
-      )
-      return batch
-        .filter((w) => kept.has(w.contentId))
-        .reduce((total, word) => total + write(word), 0)
+      if (!this.allowed(profileId)) return 0
+      return this.inWordBook(profileId, batch).reduce((total, word) => total + write(word), 0)
     })
   }
 
@@ -188,10 +216,12 @@ export class ClozeSentenceService {
   }
 
   private usageAllows(): boolean {
-    const { count, last } = this.usage()
-    // Đồng hồ máy bị lùi thì `last` nằm ở tương lai: không vì thế mà chặn mãi
-    const gap = last === null ? Infinity : this.deps.clock.now() - last
-    return count < MAX_RUNS_PER_DAY && (gap < 0 || gap >= MIN_GAP_MS)
+    const { day, count, last } = this.usage()
+    if (count >= MAX_RUNS_PER_DAY) return false
+    if (last === null) return true
+    const gap = this.deps.clock.now() - last
+    // Đồng hồ máy bị lùi thì `last` ở tương lai: cùng ngày coi như vừa chạy, khác ngày thì bỏ qua để không chặn mãi
+    return gap < 0 ? localDayKey(last) !== day : gap >= MIN_GAP_MS
   }
 
   private recordUsage(): void {

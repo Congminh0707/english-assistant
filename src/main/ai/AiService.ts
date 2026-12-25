@@ -29,6 +29,7 @@ import { localDayKey } from '../core/localDay'
 import type { ProfileService } from '../services/ProfileService'
 import type { SettingsService } from '../services/SettingsService'
 import { AiKeyRejectedError, type AiClient, type AiRequest } from './AiClient'
+import { AiUnusableReplyError } from './ClaudeCliClient'
 import type { CliProbe } from './resolveClaudeCli'
 import {
   CLOZE_SENTENCES_SYSTEM,
@@ -55,10 +56,13 @@ const RECHECK_MIN_MS = 5000
 /** Claude đã trả lời nhưng sai định dạng (khác lỗi mạng, hết giờ, hết hạn mức, chưa đăng nhập: chưa có câu trả lời) */
 export class AiBadReplyError extends AppError {}
 
-/** Tuỳ chọn của một tác vụ: ép nhà cung cấp `cli` (không bao giờ dùng API trả tiền), tắt lượt thử lại khi sai định dạng */
-interface RunOptions {
-  provider?: 'cli'
-  retry?: boolean
+/**
+ * Tác vụ chạy nền, không do người dùng bấm: chỉ dùng CLI (không bao giờ gọi API trả tiền), không xếp hàng (CLI bận →
+ * AI_BUSY ngay), không thử lại, không dùng cache, và trả lời không dùng được cũng là AiBadReplyError.
+ */
+interface BackgroundRun {
+  /** Hỏi ngay trước khi gọi client, giữa hai việc không có await; false → không gửi gì, không tính lượt */
+  canSend: () => boolean
 }
 
 /** Lấy đoạn từ '{' đầu tới '}' cuối rồi JSON.parse; không có / hỏng → undefined */
@@ -259,9 +263,13 @@ export class AiService {
 
   /**
    * Viết câu luyện cho thẻ điền từ: mỗi từ một nghĩa chốt theo câu đã lưu. Chỉ chạy qua CLI kể cả khi máy có key API;
-   * trả lời sai định dạng → AiBadReplyError ngay, không thử lại. Nơi gọi tự lọc từng câu trong kết quả.
+   * trả lời sai định dạng, từ chối, bị cắt cụt hoặc rỗng → AiBadReplyError ngay, không thử lại. Chạy nền nên không xếp
+   * hàng và chỉ gửi khi `canSend()` còn cho phép (xem BackgroundRun). Nơi gọi tự lọc từng câu trong kết quả.
    */
-  async clozeSentences(input: ClozeSentencesInput): Promise<ClozeSentences> {
+  async clozeSentences(
+    input: ClozeSentencesInput,
+    canSend: () => boolean
+  ): Promise<ClozeSentences> {
     // Chỉ lấy đúng 3 trường được phép gửi
     const words = JSON.stringify(input.words.map(({ word, pos, saved }) => ({ word, pos, saved })))
     return this.run(
@@ -274,7 +282,7 @@ export class AiService {
         effort: 'low'
       },
       ClozeSentencesSchema,
-      { provider: 'cli', retry: false }
+      { canSend }
     )
   }
 
@@ -298,29 +306,29 @@ export class AiService {
     keyInput: Record<string, string>,
     req: AiRequest,
     schema: S,
-    opts: RunOptions = {}
+    background?: BackgroundRun
   ): Promise<z.output<S>> {
-    const forced = opts.provider === 'cli'
-    const probe = forced ? this.cliAllowed() : this.cliRelevant()
+    const probe = background ? this.cliAllowed() : this.cliRelevant()
     if (probe && this.deps.cli.peek() === 'unknown') await this.deps.cli.check()
-    const provider = forced ? (this.forcedCliReady() ? 'cli' : null) : this.pickProvider()
+    const provider = background ? (this.forcedCliReady() ? 'cli' : null) : this.pickProvider()
     if (!this.enabled() || !provider) throw new AppError('FORBIDDEN', 'errors.aiOff')
     // Nhà cung cấp + model nằm trong khoá: đổi một trong hai thì không trả kết quả cache của cái kia
     const model = this.deps.settings.get('ai.model')
     const cacheKey = `${task}:${fnv1a64(JSON.stringify({ ...keyInput, model, provider }))}`
-    const hit = this.cacheGet(cacheKey)
+    const hit = background ? undefined : this.cacheGet(cacheKey)
     if (hit !== undefined) return hit as z.output<S>
-    const tries = opts.retry === false ? 1 : 2
-    if (provider === 'api') return this.attempts(task, cacheKey, req, schema, 'api', tries)
+    if (provider === 'api') return this.attempts(task, cacheKey, req, schema, 'api')
     // CLI: báo hết hạn mức ngay (khỏi xếp hàng), rồi chờ tới lượt; tới lượt thì xét lại cache (bấm 2 lần cùng câu)
     this.assertCliQuota()
+    if (background && this.cliBusy) throw new AppError('AI_BUSY', 'errors.aiBusy')
     await this.acquireCli()
     try {
-      const again = this.cacheGet(cacheKey)
+      const again = background ? undefined : this.cacheGet(cacheKey)
       if (again !== undefined) return again as z.output<S>
-      // Tác vụ ép CLI chạy nền: trong lúc chờ, AI có thể đã bị tắt hoặc đã đổi sang hồ sơ trẻ em → không gửi nữa
-      if (forced && !this.forcedCliReady()) throw new AppError('FORBIDDEN', 'errors.aiOff')
-      return await this.attempts(task, cacheKey, req, schema, 'cli', tries)
+      // Từ đây tới lúc gọi client không có await: điều vừa xét không kịp đổi trước khi dữ liệu được gửi
+      if (background && !(this.forcedCliReady() && background.canSend()))
+        throw new AppError('FORBIDDEN', 'errors.aiOff')
+      return await this.attempts(task, cacheKey, req, schema, 'cli', background)
     } finally {
       this.releaseCli()
     }
@@ -332,8 +340,9 @@ export class AiService {
     req: AiRequest,
     schema: S,
     provider: AiProvider,
-    tries: number
+    background?: BackgroundRun
   ): Promise<z.output<S>> {
+    const tries = background ? 1 : 2
     for (let attempt = 0; attempt < tries; attempt++) {
       let text: string
       if (provider === 'cli') {
@@ -353,6 +362,8 @@ export class AiService {
         }
         // Lỗi mạng/HTTP/từ chối/cắt cụt (max_tokens)/tiến trình: không thử lại; thông điệp lỗi của client không chứa key hay nội dung
         console.warn(`[ai] ${task} request failed: ${err instanceof Error ? err.message : 'error'}`)
+        if (background && err instanceof AiUnusableReplyError)
+          throw new AiBadReplyError('AI_FAILED', 'errors.aiFailed')
         throw new AppError(
           'AI_FAILED',
           err instanceof AiKeyRejectedError ? 'errors.aiKeyRejected' : 'errors.aiFailed'
@@ -360,6 +371,7 @@ export class AiService {
       }
       const parsed = schema.safeParse(extractJson(text))
       if (parsed.success) {
+        if (background) return parsed.data as z.output<S>
         this.cache.set(cacheKey, parsed.data)
         if (this.cache.size > CACHE_SIZE)
           this.cache.delete(this.cache.keys().next().value as string)

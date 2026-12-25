@@ -44,6 +44,13 @@ export function buildCliArgs(model: string, system: string, effort: 'low' | 'med
 const LIMIT_RE = /\b(usage limit|limit reached|rate limit|limit exceeded|hit your limit)\b/i
 const LOGIN_RE = /\b(not logged in|log ?in|login|authenticat\w*|unauthori[sz]ed)\b/i
 
+// Có lúc CLI báo từ chối / cắt cụt như một lỗi, không có stop_reason tương ứng
+const REFUSED_RE = /\busage policy\b/i
+const TRUNCATED_RE = /\boutput token maximum\b/i
+
+/** Claude đã trả lời nhưng không dùng được (từ chối, bị cắt cụt, rỗng) — khác lỗi mạng, hết giờ, hết gói, chưa đăng nhập */
+export class AiUnusableReplyError extends Error {}
+
 interface CliJson {
   type?: unknown
   subtype?: unknown
@@ -56,7 +63,7 @@ interface CliJson {
  * AI qua Claude Code CLI headless (gói Pro/Max của người dùng, docs/decisions.md #57). Adapter mỏng, không trạng thái:
  * hạn mức ngày và hàng đợi 1 tiến trình nằm ở AiService. `max_tokens` không có cờ tương ứng nên bỏ qua.
  * Lỗi: hết hạn mức gói → AI_LIMIT/errors.aiPlanLimit; chưa đăng nhập → errors.aiCliLogin; còn lại throw Error với
- * thông điệp cố định (không chứa nội dung câu, kết quả hay stderr).
+ * thông điệp cố định (không chứa nội dung câu, kết quả hay stderr), là AiUnusableReplyError nếu Claude đã trả lời.
  */
 export class ClaudeCliClient implements AiClient {
   constructor(
@@ -101,13 +108,17 @@ export class ClaudeCliClient implements AiClient {
       if (LIMIT_RE.test(msg)) throw new AppError('AI_LIMIT', 'errors.aiPlanLimit')
       if (LOGIN_RE.test(msg) || (res.code !== 0 && LOGIN_RE.test(res.stderr)))
         throw new AppError('AI_FAILED', 'errors.aiCliLogin')
+      if (body.stop_reason === 'refusal' || REFUSED_RE.test(msg))
+        throw new AiUnusableReplyError('ai: refused')
+      if (body.stop_reason === 'max_tokens' || TRUNCATED_RE.test(msg))
+        throw new AiUnusableReplyError('ai: max_tokens')
       throw new Error(`ai-cli: error (exit ${res.code})`)
     }
-    if (body.stop_reason === 'refusal') throw new Error('ai: refused')
+    if (body.stop_reason === 'refusal') throw new AiUnusableReplyError('ai: refused')
     // Bị cắt cụt: JSON dở dang, gọi lại cũng cụt → báo lỗi như AnthropicClient
-    if (body.stop_reason === 'max_tokens') throw new Error('ai: max_tokens')
+    if (body.stop_reason === 'max_tokens') throw new AiUnusableReplyError('ai: max_tokens')
     const out = typeof body.result === 'string' ? body.result.trim() : ''
-    if (!out) throw new Error('ai: empty')
+    if (!out) throw new AiUnusableReplyError('ai: empty')
     return out
   }
 }

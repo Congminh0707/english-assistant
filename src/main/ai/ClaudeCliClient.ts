@@ -44,8 +44,8 @@ export function buildCliArgs(model: string, system: string, effort: 'low' | 'med
 const LIMIT_RE = /\b(usage limit|limit reached|rate limit|limit exceeded|hit your limit)\b/i
 const LOGIN_RE = /\b(not logged in|log ?in|login|authenticat\w*|unauthori[sz]ed)\b/i
 
-// Có lúc CLI báo từ chối / cắt cụt như một lỗi, không có stop_reason tương ứng
-const REFUSED_RE = /\busage policy\b/i
+// Có lúc CLI báo từ chối / cắt cụt như một lỗi, không có stop_reason tương ứng. Hai câu này lấy từ file cài 2.1.358
+const REFUSED_RE = /\bsafeguards flagged this message\b/i
 const TRUNCATED_RE = /\boutput token maximum\b/i
 
 /** Claude đã trả lời nhưng không dùng được (từ chối, bị cắt cụt, rỗng) — khác lỗi mạng, hết giờ, hết gói, chưa đăng nhập */

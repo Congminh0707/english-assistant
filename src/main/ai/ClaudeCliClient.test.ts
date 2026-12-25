@@ -180,12 +180,40 @@ describe('ClaudeCliClient', () => {
       'bị từ chối, CLI chỉ báo bằng chữ',
       {
         code: 1,
-        stdout: ok('API Error: this request appears to violate our Usage Policy', {
+        // Câu có trong file cài Claude Code 2.1.358
+        stdout: ok(
+          "This model's safeguards flagged this message. This sometimes happens with safe, normal conversations.",
+          { is_error: true, stop_reason: null }
+        )
+      },
+      true
+    ],
+    [
+      'bị cắt cụt, CLI chỉ báo bằng chữ',
+      {
+        code: 1,
+        stdout: ok("API Error: Claude's response exceeded the 32000 output token maximum.", {
           is_error: true,
           stop_reason: null
         })
       },
       true
+    ],
+    [
+      'hết gói, trong thông điệp có cả câu từ chối',
+      {
+        code: 1,
+        stdout: ok('Safeguards flagged this message. usage limit reached', { is_error: true })
+      },
+      false
+    ],
+    [
+      'chưa đăng nhập, trong thông điệp có cả câu từ chối',
+      {
+        code: 1,
+        stdout: ok('Safeguards flagged this message. Please run /login', { is_error: true })
+      },
+      false
     ],
     ['quá tải', { code: 1, stdout: ok('API Error: 529 overloaded', { is_error: true }) }, false],
     ['hết giờ', new Error('ai-cli: timeout'), false],

@@ -9,6 +9,13 @@ import { useTts } from '@renderer/shared/composables/useTts'
 import PictureImage from '@renderer/shared/components/PictureImage.vue'
 import SpeakPractice from '@renderer/shared/components/SpeakPractice.vue'
 import { pictureForWord } from '@shared/pictures'
+import {
+  clozeAttempt,
+  contextPartsOf,
+  hintIsMeaning,
+  isFixedBlank,
+  suggestedRating
+} from '../clozeAttempt'
 import { formatInterval } from '../format'
 import UiIcon from '@renderer/shared/components/UiIcon.vue'
 import AuNote from './AuNote.vue'
@@ -16,6 +23,7 @@ import AuNote from './AuNote.vue'
 // Phiên ôn thẻ SRS với 4 dạng thẻ: nhận diện (lật thẻ), Việt→Anh (gõ từ), nghe-gõ, điền từ.
 // Gõ đáp án thì gợi ý mức chấm (đúng → Được, gần đúng → Khó, sai → Quên); phím 1–4 chấm, Enter chọn mức gợi ý,
 // R mở/đóng khung nói to, Z (hoặc U, Ctrl+Z) hoàn tác.
+// Thẻ điền từ: từ đã nhớ lâu chỉ hiện nghĩa, gõ sai được thử lại một lần; đã nhờ trợ giúp thì gợi ý tối đa "Khó".
 const emit = defineEmits<{ exit: []; changed: [] }>()
 
 const { t } = useI18n()
@@ -32,8 +40,12 @@ const typed = ref('')
 const checked = ref<TypedResult | null>(null)
 const canUndo = ref(false)
 const answerInput = ref<HTMLInputElement>()
-/** Thẻ điền từ: số chữ cái đầu đã lộ làm gợi ý (bắt đầu 1, bấm "Gợi ý" để lộ thêm) */
+/** Thẻ điền từ: số chữ cái đầu đã lộ làm gợi ý (bắt đầu 1, từ đã nhớ lâu bắt đầu 0; bấm "Gợi ý" để lộ thêm) */
 const shownLetters = ref(1)
+/** Thẻ điền từ: đã dùng lượt thử lại */
+const retried = ref(false)
+/** Thẻ điền từ: đã bấm Gợi ý, nghe câu trước khi trả lời, hoặc phải thử lại */
+const helped = ref(false)
 /** Thẻ nhận diện có trắc nghiệm: lựa chọn đã bấm; mở khung "nói to" (tuỳ chọn) */
 const picked = ref<number | null>(null)
 const speakOpen = ref(false)
@@ -65,17 +77,7 @@ const choiceMode = computed(
 const answerable = computed(() => typing.value || choiceMode.value)
 
 /** Câu ngữ cảnh người dùng đã lưu, tách quanh từ cần ôn để tô đậm (giúp phân biệt nghĩa của từ nhiều nghĩa) */
-const contextParts = computed(() => {
-  const c = card.value
-  if (!c?.context || c.direction !== 'en_vi' || c.isPhrase) return null
-  const at = c.context.toLowerCase().indexOf(c.lemma.toLowerCase())
-  if (at < 0) return { before: c.context, word: '', after: '' }
-  return {
-    before: c.context.slice(0, at),
-    word: c.context.slice(at, at + c.lemma.length),
-    after: c.context.slice(at + c.lemma.length)
-  }
-})
+const contextParts = computed(() => (card.value ? contextPartsOf(card.value) : null))
 
 const hintText = computed(() =>
   revealed.value
@@ -113,14 +115,24 @@ const slots = computed(() => {
     shown: revealed.value || i < shownLetters.value || !/[a-z]/i.test(ch)
   }))
 })
+const fixedBlank = computed(() => isFixedBlank(shownLetters.value, revealed.value))
 const canHintMore = computed(
-  () => !revealed.value && shownLetters.value < (card.value?.cloze?.answer.length ?? 0) - 1
+  () =>
+    fixedBlank.value ||
+    (!revealed.value && shownLetters.value < (card.value?.cloze?.answer.length ?? 0) - 1)
 )
+
+function hintMore(): void {
+  shownLetters.value++
+  helped.value = true
+}
 
 /** Nghe cả câu (gợi ý bằng tai); câu có đáp án nên chỉ nên dùng khi cần */
 function speakSentence(): void {
   const c = card.value?.cloze
-  if (c) speak(`${c.before}${c.answer}${c.after}`, undefined, 0.9)
+  if (!c) return
+  helped.value = true
+  speak(`${c.before}${c.answer}${c.after}`, undefined, 0.9)
 }
 
 /** Thẻ có ô gõ đáp án: dạng gõ/nghe/điền và người dùng không tắt gõ trong cài đặt */
@@ -128,16 +140,8 @@ const typing = computed(
   () => !!card.value && card.value.direction !== 'en_vi' && settings.settings['review.typing']
 )
 
-/** Mức chấm gợi ý sau khi gõ: đúng → Được, gần đúng → Khó, sai → Quên */
-const suggested = computed<StudyRating | null>(() =>
-  checked.value === null
-    ? null
-    : checked.value === 'correct'
-      ? 3
-      : checked.value === 'close'
-        ? 2
-        : 1
-)
+/** Mức chấm gợi ý sau khi gõ: đúng → Được (thẻ điền từ đã nhờ trợ giúp → Khó), gần đúng → Khó, sai → Quên */
+const suggested = computed<StudyRating | null>(() => suggestedRating(checked.value, helped.value))
 
 const ratings = computed(() => [
   { value: 1 as StudyRating, label: t('study.review.again'), tone: 'again' },
@@ -152,7 +156,9 @@ function show(next: { card: StudyCard | null; dueCount: number }): void {
   revealed.value = false
   typed.value = ''
   checked.value = null
-  shownLetters.value = 1
+  shownLetters.value = next.card?.clozeHint === 'meaning' ? 0 : 1
+  retried.value = false
+  helped.value = false
   picked.value = null
   speakOpen.value = false
   shownAt = performance.now()
@@ -201,7 +207,24 @@ function reveal(): void {
 function checkAnswer(): void {
   const c = card.value
   if (!c || revealed.value) return
-  checked.value = checkTyped(typed.value, c.answers)
+  if (c.direction === 'cloze') {
+    const { action, result } = clozeAttempt(typed.value, c.answers, {
+      hint: c.clozeHint,
+      retried: retried.value
+    })
+    if (action === 'ignore') return
+    if (action === 'retry') {
+      retried.value = true
+      helped.value = true
+      shownLetters.value = Math.max(1, shownLetters.value)
+      typed.value = ''
+      void nextTick(() => answerInput.value?.focus())
+      return
+    }
+    checked.value = result
+  } else {
+    checked.value = checkTyped(typed.value, c.answers)
+  }
   revealed.value = true
   // Sau khi lộ đáp án, đọc lại từ/câu cho đúng
   if (c.direction === 'cloze' && c.cloze)
@@ -420,23 +443,28 @@ onUnmounted(() => window.removeEventListener('keydown', onKeyDown))
           <template v-else-if="card.cloze">
             <p class="prompt">{{ t('study.review.fillBlank') }}</p>
             <p class="sentence">
-              {{ card.cloze.before
-              }}<span class="slots" :class="checked"
+              {{ card.cloze.before }}<span v-if="fixedBlank" class="blank" /><span
+                v-else
+                class="slots"
+                :class="checked"
                 ><span v-for="(s, i) in slots" :key="i" class="slot" :class="{ shown: s.shown }">{{
                   s.shown ? s.ch : ''
                 }}</span></span
               >{{ card.cloze.after }}
             </p>
-            <p v-if="card.hint" class="muted sentence-vi">{{ card.hint }}</p>
-            <p v-if="card.vi.length === 1" class="meaning">
-              {{ t('study.review.meaning') }}: <strong>{{ card.vi.join('; ') }}</strong> ·
+            <!-- Câu có bản dịch thì chỉ hiện bản dịch; không có thì hiện nghĩa của từ -->
+            <p v-if="hintIsMeaning(card)" class="meaning">
+              {{ t('study.review.meaning') }}: <strong>{{ card.hint }}</strong>
+            </p>
+            <p v-else-if="card.hint" class="muted sentence-vi">{{ card.hint }}</p>
+            <p v-if="!fixedBlank" class="muted letters">
               {{ t('study.review.letters', { n: card.cloze.answer.length }) }}
             </p>
             <div v-if="!revealed" class="cloze-tools">
               <button type="button" class="btn btn--sm" @click="speakSentence">
                 <UiIcon name="volume" /> {{ t('study.review.hearSentence') }}
               </button>
-              <button v-if="canHintMore" type="button" class="btn btn--sm" @click="shownLetters++">
+              <button v-if="canHintMore" type="button" class="btn btn--sm" @click="hintMore">
                 <UiIcon name="hint" /> {{ t('study.review.moreHint') }}
               </button>
             </div>
@@ -458,6 +486,9 @@ onUnmounted(() => window.removeEventListener('keydown', onKeyDown))
             {{ t('study.lessons.check') }}
           </button>
         </form>
+        <p v-if="retried && !revealed" class="result close" role="status">
+          {{ t('study.review.tryAgain') }}
+        </p>
         <p v-if="checked" class="result" :class="checked">
           {{ t(`study.review.result.${checked}`) }}
           <strong v-if="checked !== 'correct'">{{ card.answers[0] }}</strong>
@@ -477,12 +508,20 @@ onUnmounted(() => window.removeEventListener('keydown', onKeyDown))
             <template v-if="card.vi.length">{{ card.vi.join('; ') }}</template>
             <span v-else class="muted">{{ t('study.review.noAnswer') }}</span>
           </p>
+          <p v-if="card.senseVi" class="sense-vi">
+            <span class="muted">{{ t('study.review.senseInSentence') }}:</span> {{ card.senseVi }}
+          </p>
           <ol v-if="card.senses.length" class="senses">
             <li v-for="(s, i) in card.senses.slice(0, 3)" :key="i">
               <em>{{ s.pos }}</em> {{ s.en }}
             </li>
           </ol>
-          <div v-if="card.context" class="context">
+          <div v-if="card.direction === 'cloze' && contextParts" class="context">
+            <span class="muted">{{ t('study.review.context') }}:</span> {{ contextParts.before
+            }}<strong>{{ contextParts.word }}</strong
+            >{{ contextParts.after }}
+          </div>
+          <div v-else-if="card.direction !== 'cloze' && card.context" class="context">
             <span class="muted">{{ t('study.review.context') }}:</span> {{ card.context }}
           </div>
           <div v-for="(ex, i) in card.examples" :key="i" class="example">
@@ -651,6 +690,10 @@ kbd {
   border-left: 4px solid var(--c-primary);
   border-radius: var(--r-sm);
 }
+.letters {
+  margin: 0;
+  font-size: var(--fs-sm);
+}
 .cloze-tools {
   display: flex;
   flex-wrap: wrap;
@@ -794,23 +837,14 @@ kbd {
   background: var(--c-surface);
   border-radius: var(--r-md);
 }
+/* Chỗ trống dài cố định: không lộ số chữ cái */
 .blank {
   display: inline-block;
-  min-width: 64px;
-  margin: 0 4px;
-  padding: 0 6px;
-  text-align: center;
-  color: var(--c-primary);
+  width: 4em;
+  height: 1.25em;
+  margin: 0 6px;
+  vertical-align: baseline;
   border-bottom: 3px solid var(--c-primary);
-}
-.blank.correct {
-  color: var(--c-success);
-  border-color: var(--c-success);
-}
-.blank.close,
-.blank.wrong {
-  color: var(--c-danger);
-  border-color: var(--c-danger);
 }
 .type {
   display: flex;
@@ -869,6 +903,11 @@ kbd {
 }
 .vi.big {
   margin: 6px 0;
+}
+.sense-vi {
+  margin: 0;
+  font-size: var(--fs-md);
+  text-align: center;
 }
 .senses {
   margin: 0;

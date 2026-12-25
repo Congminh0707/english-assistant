@@ -682,6 +682,8 @@
       "letters": "{n} letters",
       "hearSentence": "Hear the sentence",
       "moreHint": "Reveal one more letter",
+      "tryAgain": "Not quite. The first letter is now shown; try once more.",
+      "senseInSentence": "Meaning in this sentence",
       "hintChoice": "Pick the right meaning (keys 1–4) · Enter: show answer · R: say aloud",
       "hintPicture": "Tap the right picture (keys 1–4) · R: say aloud · Z: undo",
       "hintType": "Type the answer, then Enter · Enter again: suggested rating · Z: undo",

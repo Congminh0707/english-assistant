@@ -337,7 +337,7 @@ Viết đoạn/bài theo đề, không bị giới hạn trong 6 bài "Luyện v
 
 - **Thứ tự** (`review.order`): `random` (mặc định) xáo trộn các thẻ đến hạn; còn `mixed` (xen kẽ theo hạn), `new-first`, `review-first`. Trước đây luôn đi tuần tự theo hạn nên mỗi lần vào lại gặp lại đúng những thẻ đầu.
 - **Ẩn từ vừa ôn** (`review.hideMinutes`: 0/10/30/60/180/720, mặc định 30): sau khi ôn một thẻ, mọi thẻ của *từ* đó (Anh→Việt, Việt→Anh, nghe-gõ, điền từ) bị ẩn trong N phút, kể cả khi chấm "Quên" (FSRS vốn cho học lại sau ~1 phút). Áp dụng cả cho số thẻ còn lại và câu hỏi của mascot; chế độ trẻ em không ẩn (cần lặp lại ngay). Cài đặt → Ôn từ. `SrsService.dueCards(limit, directions, bury)` + `VocabRepository.dueWhere(buryAfter)`.
-- **Thẻ điền từ**: ô chữ mỗi chữ một ô (chữ đầu hiện sẵn), nghĩa của từ cần điền + số chữ cái, nút "Gợi ý thêm 1 chữ", nút "Nghe câu" (đọc cả câu — là gợi ý bằng tai nên có lộ đáp án), hình pixel của từ nếu có (`pictureForWord`).
+- **Thẻ điền từ**: ô chữ mỗi chữ một ô (chữ đầu hiện sẵn) + số chữ cái, bản dịch câu hoặc nghĩa của từ (từ đã nhớ lâu thì ít gợi ý hơn, xem [Gợi ý giảm dần](#gợi-ý-giảm-dần--2026-12-25)), nút "Gợi ý thêm 1 chữ", nút "Nghe câu" (đọc cả câu — là gợi ý bằng tai nên có lộ đáp án), hình pixel của từ nếu có (`pictureForWord`).
 
 ### Câu của thẻ điền từ — 2026-12-25
 
@@ -348,13 +348,24 @@ Mỗi lần ôn hỏi một câu khác, để người học nhớ từ chứ kh
 - **Thẻ nhận diện hỏi xen kiểu điền từ**: điều kiện như trước, nhưng câu lấy trong kho; kho trống thì hỏi nghĩa.
 - **Kho trống** (từ chỉ có câu đã lưu): không tạo thẻ `cloze` mới. Thẻ `cloze` có từ trước dùng câu đã lưu ở lần đầu, sau đó hiện như thẻ Việt→Anh; lịch ôn vẫn tính cho thẻ `cloze`.
 - `next()` chỉ dựng thẻ tới khi chọn được, vì tìm câu của từ rất thường gặp mất 100–200 ms.
-- `StudyCard` có thêm `cloze.source`, `cloze.sentenceId`, `clozeHint` (`meaning` khi stability từ 21 ngày) và `senseVi` (nghĩa trong câu AI). Giao diện chưa dùng các trường này.
+- `StudyCard` có thêm `cloze.source`, `cloze.sentenceId`, `clozeHint` (`meaning` khi stability từ 21 ngày) và `senseVi` (nghĩa trong câu AI).
+
+### Gợi ý giảm dần — 2026-12-25
+
+Quyết định nằm ở `src/renderer/study/clozeAttempt.ts` (có test); `ReviewSession.vue` chỉ hiển thị.
+
+- **Mức `full`** (stability dưới 21 ngày): hiện sẵn bản dịch hoặc nghĩa, chữ cái đầu và số chữ cái.
+- **Mức `meaning`** (từ 21 ngày): chỉ hiện bản dịch hoặc nghĩa; chỗ trống là một vạch dài cố định. Bấm "Gợi ý thêm 1 chữ" lần đầu thì chuyển sang ô chữ có chữ cái đầu, các lần sau mở thêm từng chữ.
+- **Bản dịch hay nghĩa**: câu có bản dịch thì chỉ hiện bản dịch. Câu không có bản dịch thì hiện tối đa hai nghĩa đầu, kèm nhãn "Nghĩa của từ cần điền".
+- **Thử lại một lần**: ở mức `meaning`, gõ sai lần đầu thì app mở chữ cái đầu và cho gõ lại; sai lần nữa mới lộ đáp án. Ô trống không tính là một lần gõ. Mức `full` không có lượt thử lại. Tắt "gõ đáp án" (`review.typing`) thì không có ô gõ nên cũng không có lượt này.
+- **Mức chấm gợi ý tối đa "Khó"** khi đã bấm gợi ý, nghe câu trước khi trả lời, hoặc phải thử lại, kể cả khi sau đó bấm xem đáp án. Người học vẫn tự chọn được mức khác.
+- **Mặt sau**: hiện câu đã lưu với từ cần học in đậm (kể cả dạng chia), trừ khi đó chính là câu vừa hỏi; hiện `senseVi` nếu có.
 
 ### Thẻ nhận diện tương tác — 2026-10-21
 
 - **Trắc nghiệm nghĩa** (`review.choices`, mặc định bật): thẻ `en_vi` hiện 4 lựa chọn nghĩa (1 đúng + 3 nhiễu cùng level, `DictionaryService.quizData`); chọn xong lộ đáp án và gợi ý mức chấm (đúng → Được, sai → Quên), vẫn bấm 1–4 để tự chấm lại. Không dựng đủ 3 nghĩa nhiễu (từ điển nhỏ) hoặc là mẫu câu → rơi về lật thẻ. `StudyCard.choices/choiceAnswer`.
 - **Nói to** (tuỳ chọn): nút "🎤 Nói to từ này" mở `SpeakPractice` (chấm âm vị nếu đã tải wav2vec2, nếu không thì Whisper); không ảnh hưởng mức chấm.
-- **Từ nhiều nghĩa**: thẻ nhận diện hiện câu ngữ cảnh người dùng đã lưu (từ được tô đậm) ngay ở mặt trước để biết đang hỏi nghĩa nào; thẻ điền từ chỉ hiện "nghĩa của từ cần điền" khi từ có đúng 1 nghĩa (nhiều nghĩa thì dựa vào câu dịch).
+- **Từ nhiều nghĩa**: thẻ nhận diện hiện câu ngữ cảnh người dùng đã lưu (từ được tô đậm) ngay ở mặt trước để biết đang hỏi nghĩa nào; thẻ điền từ dựa vào câu dịch, câu không có bản dịch mới hiện nghĩa của từ (từ 2026-12-25).
 - **Thống nhất nghĩa giữa mascot và màn ôn**: lựa chọn của mascot trước đây chỉ lấy nghĩa đầu (ngắn), trong khi màn ôn hiện đủ nghĩa; nay cả hai dùng `formatMeanings` (tối đa 2 nghĩa đầu, cách nhau `; `).
 - Dòng gợi ý phím tắt đổi theo trạng thái (chọn nghĩa / gõ / lật / chấm 1 Quên · 2 Khó · 3 Được · 4 Dễ).
 

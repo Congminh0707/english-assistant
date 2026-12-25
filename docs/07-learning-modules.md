@@ -360,7 +360,7 @@ Khi hồ sơ bật `review.aiSentences` (mặc định tắt), app nhờ Claude 
 - **Khi ôn**: có từ 3 câu AI thì kho chỉ gồm câu AI; ít hơn thì câu AI đứng trước, câu từ điển theo sau. Tắt công tắc thì ngừng viết câu mới, câu đã có vẫn dùng. Hồ sơ trẻ em không bao giờ thấy câu AI.
 - **Công tắc**: Cài đặt → Ôn thẻ → "Câu luyện do AI viết", lưu riêng từng hồ sơ, không hiện ở hồ sơ trẻ em. Chỉ bật được khi AI bật, `ai.provider` không phải `api`, hạn mức CLI lớn hơn 0 và CLI sẵn sàng; không thì có dòng nói lý do. Đang bật thì luôn tắt được, và vẫn có dòng lý do nếu chưa chạy được. Lý do nằm ở CLI thì kèm nút "Kiểm tra lại" (`ai:recheck-cli`); máy có key API và `ai.provider = auto` thì app không tự dò CLI, nên phải bấm nút này một lần. Quyết định nằm ở `src/renderer/study/aiSentencesSwitch.ts`.
 - **Trên thẻ**: câu AI có nhãn "Câu AI" trước và sau khi trả lời. Nút "Bỏ câu này" chỉ hiện sau khi trả lời, bấm xong đổi thành "Đã bỏ"; không chấm thẻ, không đổi mức gợi ý; lỗi thì bấm lại được (`src/renderer/study/sentenceDrop.ts`).
-- **Bỏ câu** (`study:drop-sentence`): câu không hiện lại và từ đó không được viết câu mới. Xoá từ khỏi sổ thì xoá hẳn câu; đặt lại tiến độ thì giữ.
+- **Bỏ câu** (`study:drop-sentence`): câu không hiện lại và từ đó không được viết câu mới. Xoá từ khỏi sổ thì xoá hẳn câu, lưu lại từ đó thì bắt đầu lại với câu mới; đặt lại tiến độ thì giữ.
 - AI tắt, lỗi hay hết lượt thì ôn bằng câu từ điển như thường, không báo lỗi.
 
 ### Gợi ý giảm dần — 2026-12-25

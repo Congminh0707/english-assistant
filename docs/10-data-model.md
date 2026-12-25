@@ -194,7 +194,7 @@ Mã PIN phụ huynh không nằm ở bảng riêng: lưu dạng `{salt, hash}` �
 | attempts | số lượt Claude đã trả lời, kể cả sai định dạng; từ 2 trở lên thì không gửi nữa |
 | last_attempt_at | INTEGER NULL — lần thử gần nhất, kể cả lần lỗi |
 
-`VocabRepository.removeWord` xoá hẳn dòng của từ ở cả hai bảng, cùng transaction với việc xoá từ. Đặt lại tiến độ thì giữ nguyên ([16 §5](16-privacy-and-security.md), [decisions #75](decisions.md)).
+`VocabRepository.removeWord` xoá hẳn dòng của từ ở cả hai bảng, cùng transaction với việc xoá từ. Lưu lại từ đã xoá cũng xoá các dòng còn sót (bản app cũ để lại) và thay `srs_cards.context_sentence` của thẻ được dùng lại bằng câu mới, hoặc NULL nếu không có câu; thẻ phụ được dùng lại lấy câu hiện tại của thẻ gốc. Đặt lại tiến độ thì giữ nguyên ([16 §5](16-privacy-and-security.md), [decisions #75](decisions.md)).
 
 ### lesson_progress (bài học nền tảng — migration 0004)
 

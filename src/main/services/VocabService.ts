@@ -42,7 +42,9 @@ export class VocabService {
         ? vocab.findCardByContent(profileId, input.contentId, 'en_vi')
         : undefined
       if (existing?.deletedAt) {
-        vocab.reviveCard(existing.id, now) // lưu lại từ đã xoá → dùng lại thẻ cũ
+        // Lưu lại từ đã xoá → dùng lại thẻ cũ với câu mới. Bản app cũ xoá từ mà để lại câu AI viết theo câu cũ
+        vocab.reviveCard(existing.id, context, now)
+        vocab.deleteAiSentences(profileId, existing.contentId)
         cardCreated = true
       } else if (input.contentId && !existing) {
         const card = createEmptyCard(new Date(now))

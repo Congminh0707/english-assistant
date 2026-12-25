@@ -245,12 +245,23 @@ export class VocabRepository {
       .get()
   }
 
-  reviveCard(id: string, now: number): void {
+  /** Dùng lại thẻ đã xoá mềm; câu ngữ cảnh luôn bị thay (null = không có câu) để câu người dùng đã xoá không quay lại */
+  reviveCard(id: string, contextSentence: string | null, now: number): void {
     this.db
       .update(srsCards)
-      .set({ deletedAt: null, suspended: false, due: now, updatedAt: now })
+      .set({ deletedAt: null, suspended: false, contextSentence, due: now, updatedAt: now })
       .where(eq(srsCards.id, id))
       .run()
+  }
+
+  /** Xoá hẳn câu AI và dòng theo dõi của một từ */
+  deleteAiSentences(profileId: string, contentId: string): void {
+    for (const table of [clozeSentences, clozeAiWords]) {
+      this.db
+        .delete(table)
+        .where(and(eq(table.profileId, profileId), eq(table.contentId, contentId)))
+        .run()
+    }
   }
 
   /** Thẻ gốc (en_vi) của mỗi từ trong sổ — kể cả đang tạm dừng — mới lưu trước */
@@ -438,11 +449,7 @@ export class VocabRepository {
         .delete(savedWords)
         .where(and(eq(savedWords.profileId, profileId), eq(savedWords.contentId, contentId)))
         .run()
-      for (const table of [clozeSentences, clozeAiWords]) {
-        tx.delete(table)
-          .where(and(eq(table.profileId, profileId), eq(table.contentId, contentId)))
-          .run()
-      }
+      this.deleteAiSentences(profileId, contentId) // cùng kết nối nên nằm trong transaction này
       return card.changes + saved.changes > 0
     })
   }

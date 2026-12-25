@@ -796,6 +796,82 @@ describe('ClozeSentenceService: bỏ câu, xoá từ, đặt lại', () => {
   })
 })
 
+describe('lưu lại từ đã xoá', () => {
+  const S1 = 'The bank lent me some money.'
+  const contexts = (): Array<string | null> =>
+    (
+      conn.sqlite
+        .prepare(
+          "SELECT context_sentence AS s FROM srs_cards WHERE content_id = 'word:en:bank' ORDER BY rowid"
+        )
+        .all() as Array<{ s: string | null }>
+    ).map((r) => r.s)
+  /** Bản app cũ xoá từ mà để lại các dòng này */
+  const leaveOldRows = (): void => {
+    const profileId = c.profiles.activeId()
+    conn.sqlite
+      .prepare(
+        `INSERT INTO cloze_sentences (id, profile_id, content_id, en, vi, model, created_at, updated_at)
+         VALUES ('cu', ?, 'word:en:bank', 'She opened a bank account today.', 'Câu cũ.', 'm', 1, 1)`
+      )
+      .run(profileId)
+    conn.sqlite
+      .prepare("INSERT INTO cloze_ai_words VALUES (?, 'word:en:bank', 'ngân hàng', 2, 1)")
+      .run(profileId)
+  }
+
+  beforeEach(async () => {
+    c.settings.set('review.dirViEn', true)
+    learn('bank', S1)
+    expect(contexts()).toEqual([S1, S1])
+    c.study.removeWord('word:en:bank')
+    leaveOldRows()
+  })
+
+  it('lưu lại từ câu khác: thẻ, thẻ phụ và dữ liệu gửi đi chỉ còn câu mới, dòng cũ bị xoá', async () => {
+    learn('bank', BANK)
+    expect(contexts()).toEqual([BANK, BANK])
+    expect(savedRows()).toEqual([])
+    expect(tracking()).toEqual({})
+
+    cli.reply = bankReply
+    expect(await c.clozeSentences.runOnce()).toBe(3)
+    expect(cli.sent().map((w) => w.saved)).toEqual([BANK])
+    expect(JSON.stringify(cli.calls)).not.toContain(S1)
+  })
+
+  it('lưu lại không kèm câu: không còn câu cũ ở thẻ nào và không gửi gì', async () => {
+    learn('bank', null)
+    expect(contexts()).toEqual([null, null])
+    expect(savedRows()).toEqual([])
+    expect(await c.clozeSentences.runOnce()).toBe(0)
+    expect(cli.calls).toEqual([])
+  })
+
+  it('xoá dòng cũ bị lỗi thì cả việc lưu lại được hoàn tác', () => {
+    conn.sqlite.exec(
+      "CREATE TRIGGER chan_xoa BEFORE DELETE ON cloze_ai_words BEGIN SELECT RAISE(ABORT, 'chặn xoá'); END"
+    )
+    expect(() => c.vocab.save({ contentId: 'word:en:bank', text: 'bank', context: BANK })).toThrow(
+      'chặn xoá'
+    )
+    expect(c.study.words()).toEqual([])
+    expect(contexts()).toEqual([S1, S1])
+    expect(savedRows()).toHaveLength(1)
+  })
+})
+
+it('lưu lại từ còn trong sổ: thẻ giữ câu cũ, câu AI còn nguyên', async () => {
+  learn('bank', BANK)
+  cli.reply = bankReply
+  await c.clozeSentences.runOnce()
+  c.vocab.save({ contentId: 'word:en:bank', text: 'bank', context: 'The bank was green.' })
+  expect(conn.sqlite.prepare('SELECT context_sentence AS s FROM srs_cards').all()).toEqual([
+    { s: BANK }
+  ])
+  expect(savedRows()).toHaveLength(3)
+})
+
 describe('kick và các kênh IPC', () => {
   type IpcReply = { ok: boolean; data?: unknown }
   const call = (channel: string, raw?: unknown): Promise<IpcReply> =>

@@ -321,7 +321,7 @@ export class SrsService {
       // Tìm câu sau cùng vì truy vấn kho câu chậm hơn hẳn việc xem thẻ đã có chưa
       if (direction === 'cloze' && !this.hasClozePool(base)) continue
       if (existing) {
-        vocab.reviveCard(existing.id, now + DAY_MS)
+        vocab.reviveCard(existing.id, base.contextSentence, now + DAY_MS)
         created++
       } else {
         const card = createEmptyCard(new Date(now + DAY_MS)) // thẻ phụ bắt đầu từ ngày mai

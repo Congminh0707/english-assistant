@@ -125,6 +125,7 @@ const canHintMore = computed(
 function hintMore(): void {
   shownLetters.value++
   helped.value = true
+  focusAnswer()
 }
 
 /** Nghe cả câu (gợi ý bằng tai); câu có đáp án nên chỉ nên dùng khi cần */
@@ -133,6 +134,7 @@ function speakSentence(): void {
   if (!c) return
   helped.value = true
   speak(`${c.before}${c.answer}${c.after}`, undefined, 0.9)
+  focusAnswer()
 }
 
 /** Thẻ có ô gõ đáp án: dạng gõ/nghe/điền và người dùng không tắt gõ trong cài đặt */
@@ -140,8 +142,18 @@ const typing = computed(
   () => !!card.value && card.value.direction !== 'en_vi' && settings.settings['review.typing']
 )
 
-/** Mức chấm gợi ý sau khi gõ: đúng → Được (thẻ điền từ đã nhờ trợ giúp → Khó), gần đúng → Khó, sai → Quên */
-const suggested = computed<StudyRating | null>(() => suggestedRating(checked.value, helped.value))
+/** Đưa con trỏ về ô gõ khi thẻ còn chờ gõ (đang ở nút khác thì chữ gõ tiếp sẽ thành phím tắt) */
+function focusAnswer(): void {
+  if (typing.value && !revealed.value) void nextTick(() => answerInput.value?.focus())
+}
+
+/** Mức chấm gợi ý: đúng → Được (thẻ điền từ đã nhờ trợ giúp → Khó), gần đúng → Khó, sai hoặc bỏ cuộc → Quên */
+const suggested = computed<StudyRating | null>(() =>
+  suggestedRating(checked.value, {
+    helped: helped.value,
+    typedCloze: typing.value && card.value?.direction === 'cloze'
+  })
+)
 
 const ratings = computed(() => [
   { value: 1 as StudyRating, label: t('study.review.again'), tone: 'again' },
@@ -168,7 +180,7 @@ function show(next: { card: StudyCard | null; dueCount: number }): void {
   if (pictureCard.value) speakPicture()
   else if (c.direction === 'audio_en') speak(c.lemma)
   else if (c.direction === 'en_vi' && settings.settings['review.autoPlay']) speak(c.lemma)
-  if (typing.value) void nextTick(() => answerInput.value?.focus())
+  focusAnswer()
 }
 
 async function loadNext(): Promise<void> {
@@ -218,7 +230,7 @@ function checkAnswer(): void {
       helped.value = true
       shownLetters.value = Math.max(1, shownLetters.value)
       typed.value = ''
-      void nextTick(() => answerInput.value?.focus())
+      focusAnswer()
       return
     }
     checked.value = result
@@ -302,9 +314,7 @@ function onKeyDown(e: KeyboardEvent): void {
 
 watch(
   () => card.value?.cardId,
-  () => {
-    if (typing.value && !revealed.value) void nextTick(() => answerInput.value?.focus())
-  }
+  () => focusAnswer()
 )
 
 onMounted(() => {

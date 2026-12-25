@@ -1,6 +1,13 @@
 import { createEmptyCard } from 'ts-fsrs'
 import { withAuAnswers } from '@shared/auEnglish'
-import { canCloze, clozeHintLevel, isPhraseId, normalizeAnswer, pickCloze } from '@shared/cards'
+import {
+  canCloze,
+  clozeHintLevel,
+  formatMeanings,
+  isPhraseId,
+  normalizeAnswer,
+  pickCloze
+} from '@shared/cards'
 import { isPictureContentId, pickChoices, pictureIdOf } from '@shared/kids'
 import { PICTURE_WORDS } from '@shared/pictures'
 import type { SaveWordResult } from '@shared/schemas/dictionary'
@@ -16,7 +23,7 @@ import type {
 import { AppError } from '../core/AppError'
 import type { Clock } from '../core/Clock'
 import { localDayKey, localOffsetSeconds, startOfLocalDay } from '../core/localDay'
-import { formatMeanings, type DictionaryService } from '../content/DictionaryService'
+import type { DictionaryService } from '../content/DictionaryService'
 import type { PhrasebookLibrary } from '../content/PhrasebookLibrary'
 import type { SrsCardRow, VocabRepository } from '../db/repositories/VocabRepository'
 import type { ProfileService } from './ProfileService'

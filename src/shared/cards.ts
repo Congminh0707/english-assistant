@@ -183,6 +183,15 @@ export const CLOZE_MATURE_DAYS = 21
 export const clozeHintLevel = (stability: number): 'full' | 'meaning' =>
   stability < CLOZE_MATURE_DAYS ? 'full' : 'meaning'
 
+/** Gộp tối đa 2 nghĩa đầu thành một chuỗi 'a; b' — dùng chung cho trắc nghiệm của mascot và màn ôn */
+export function formatMeanings(vi: string[], max = 2): string {
+  return vi
+    .map((v) => v.trim())
+    .filter(Boolean)
+    .slice(0, max)
+    .join('; ')
+}
+
 /** Mức chấm gợi ý (1 Quên, 2 Khó, 3 Được); đã xem gợi ý hoặc nghe câu thì tối đa là Khó */
 export function suggestRating(result: TypedResult, helped: boolean): 1 | 2 | 3 {
   if (result === 'wrong') return 1

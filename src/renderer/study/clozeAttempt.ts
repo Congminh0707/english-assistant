@@ -1,4 +1,11 @@
-import { checkTyped, makeCloze, suggestRating, type TypedResult } from '@shared/cards'
+import {
+  canCloze,
+  checkTyped,
+  formatMeanings,
+  makeCloze,
+  suggestRating,
+  type TypedResult
+} from '@shared/cards'
 import type { StudyCard } from '@shared/schemas/study'
 
 // Quyết định của phiên ôn cho thẻ điền từ, tách khỏi ReviewSession.vue để test được (docs/07-learning-modules.md).
@@ -21,9 +28,15 @@ export function clozeAttempt(
   return { action: retry ? 'retry' : 'reveal', result }
 }
 
-/** Mức chấm gợi ý. Bỏ qua ô gõ mà xem đáp án thì không gợi ý, trừ khi đã nhờ trợ giúp (tối đa là Khó). */
-export function suggestedRating(result: TypedResult | null, helped: boolean): 1 | 2 | 3 | null {
-  if (result === null) return helped ? 2 : null
+/**
+ * Mức chấm gợi ý khi lộ đáp án. `result` null là chưa có kết quả gõ: thẻ điền từ có ô gõ (`typedCloze`) thì là bỏ cuộc
+ * → Quên; không thì chỉ gợi ý Khó nếu đã nhờ trợ giúp.
+ */
+export function suggestedRating(
+  result: TypedResult | null,
+  { helped, typedCloze }: { helped: boolean; typedCloze: boolean }
+): 1 | 2 | 3 | null {
+  if (result === null) return typedCloze ? 1 : helped ? 2 : null
   return suggestRating(result, helped)
 }
 
@@ -33,8 +46,7 @@ export const isFixedBlank = (shownLetters: number, revealed: boolean): boolean =
 
 /** Gợi ý là nghĩa của từ (câu không có bản dịch, main gửi tối đa hai nghĩa đầu) chứ không phải bản dịch câu */
 export function hintIsMeaning(card: Pick<StudyCard, 'hint' | 'vi'>): boolean {
-  const meanings = card.vi.map((v) => v.trim()).filter(Boolean)
-  return card.hint !== null && card.hint === meanings.slice(0, 2).join('; ')
+  return card.hint !== null && card.hint === formatMeanings(card.vi)
 }
 
 export interface ContextParts {
@@ -47,8 +59,8 @@ export interface ContextParts {
 export function splitAroundWord(sentence: string, lemma: string): ContextParts {
   const cloze = makeCloze(sentence, lemma)
   if (cloze) return { before: cloze.before, word: cloze.answer, after: cloze.after }
-  // Cụm từ, từ có gạch nối: makeCloze không khớp
-  const at = sentence.toLowerCase().indexOf(lemma.toLowerCase())
+  // Chỉ tìm chuỗi con với cụm từ, từ có gạch nối (makeCloze không khớp được); từ đơn thì dễ trúng giữa từ khác
+  const at = canCloze(lemma) ? -1 : sentence.toLowerCase().indexOf(lemma.toLowerCase())
   if (at < 0) return { before: sentence, word: '', after: '' }
   const end = at + lemma.length
   return {

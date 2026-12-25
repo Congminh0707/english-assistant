@@ -28,14 +28,23 @@ describe('clozeAttempt', () => {
 
 describe('suggestedRating', () => {
   it.each([
-    ['chưa trả lời, không trợ giúp: không gợi ý mức nào', null, false, null],
-    ['xem đáp án sau khi đã nhờ trợ giúp: tối đa Khó', null, true, 2],
-    ['đúng, không trợ giúp', 'correct', false, 3],
-    ['đúng, có trợ giúp', 'correct', true, 2],
-    ['sai, có trợ giúp', 'wrong', true, 1]
-  ] as const)('%s', (_name, result, helped, want) =>
-    expect(suggestedRating(result, helped)).toBe(want)
+    ['đúng, không trợ giúp', 'correct', false, true, 3],
+    ['đúng, có trợ giúp', 'correct', true, true, 2],
+    ['sai, có trợ giúp', 'wrong', true, true, 1],
+    ['có ô gõ, bấm gợi ý rồi bỏ cuộc', null, true, true, 1],
+    ['có ô gõ, bỏ cuộc ngay', null, false, true, 1],
+    ['tắt gõ, có trợ giúp: tối đa Khó', null, true, false, 2],
+    ['tắt gõ, không trợ giúp: không gợi ý mức nào', null, false, false, null]
+  ] as const)('%s', (_name, result, helped, typedCloze, want) =>
+    expect(suggestedRating(result, { helped, typedCloze })).toBe(want)
   )
+
+  it('gõ sai, được thử lại rồi bỏ cuộc → Quên', () => {
+    const first = clozeAttempt('happy', answers, { hint: 'meaning', retried: false })
+    expect(first.action).toBe('retry')
+    // Khi thử lại, phiên ôn chưa ghi kết quả và tính là đã nhờ trợ giúp
+    expect(suggestedRating(null, { helped: true, typedCloze: true })).toBe(1)
+  })
 })
 
 describe('isFixedBlank', () => {
@@ -64,6 +73,7 @@ describe('splitAroundWord', () => {
     ['dạng chia', 'They are making tea.', 'make', 'They are ', 'making', ' tea.'],
     ['không khớp giữa từ khác', 'Education for a cat.', 'cat', 'Education for a ', 'cat', '.'],
     ['cụm từ', 'Please take off your hat.', 'take off', 'Please ', 'take off', ' your hat.'],
+    ['không tô giữa từ khác', 'We ate a great meal.', 'eat', 'We ate a great meal.', '', ''],
     ['không có từ', 'I went home.', 'go', 'I went home.', '', '']
   ])('%s', (_name, sentence, lemma, before, word, after) =>
     expect(splitAroundWord(sentence, lemma)).toEqual({ before, word, after })

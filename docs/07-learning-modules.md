@@ -358,7 +358,7 @@ Quyết định nằm ở `src/renderer/study/clozeAttempt.ts` (có test); `Revi
 - **Mức `meaning`** (từ 21 ngày): chỉ hiện bản dịch hoặc nghĩa; chỗ trống là một vạch dài cố định. Bấm "Gợi ý thêm 1 chữ" lần đầu thì chuyển sang ô chữ có chữ cái đầu, các lần sau mở thêm từng chữ.
 - **Bản dịch hay nghĩa**: câu có bản dịch thì chỉ hiện bản dịch. Câu không có bản dịch thì hiện tối đa hai nghĩa đầu, kèm nhãn "Nghĩa của từ cần điền".
 - **Thử lại một lần**: ở mức `meaning`, gõ sai lần đầu thì app mở chữ cái đầu và cho gõ lại; sai lần nữa mới lộ đáp án. Ô trống không tính là một lần gõ. Mức `full` không có lượt thử lại. Tắt "gõ đáp án" (`review.typing`) thì không có ô gõ nên cũng không có lượt này.
-- **Mức chấm gợi ý tối đa "Khó"** khi đã bấm gợi ý, nghe câu trước khi trả lời, hoặc phải thử lại, kể cả khi sau đó bấm xem đáp án. Người học vẫn tự chọn được mức khác.
+- **Mức chấm gợi ý tối đa "Khó"** khi đã bấm gợi ý, nghe câu trước khi trả lời, hoặc phải thử lại. Bấm "Không nhớ" khi có ô gõ thì gợi ý "Quên", dù đã nhờ trợ giúp hay chưa. Tắt "gõ đáp án" thì gợi ý "Khó" nếu đã nhờ trợ giúp, còn lại không gợi ý. Người học vẫn tự chọn được mức khác.
 - **Mặt sau**: hiện câu đã lưu với từ cần học in đậm (kể cả dạng chia), trừ khi đó chính là câu vừa hỏi; hiện `senseVi` nếu có.
 
 ### Thẻ nhận diện tương tác — 2026-10-21

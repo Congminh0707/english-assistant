@@ -1,5 +1,5 @@
 import type Database from 'better-sqlite3'
-import type { ClozeCandidate } from '@shared/cards'
+import { formatMeanings, type ClozeCandidate } from '@shared/cards'
 import type { Word } from '@shared/schemas/content'
 import { LEVEL_CODES, levelIndex, type LevelCode } from '@shared/schemas/content/level'
 import { normalizeQuery, type DictEntry, type LookupResult } from '@shared/schemas/dictionary'
@@ -511,12 +511,3 @@ function parseJson<T>(text: string, fallback: T): T {
 const unique = (items: string[]): string[] => [
   ...new Set(items.map((s) => s.trim()).filter(Boolean))
 ]
-
-/** Gộp tối đa 2 nghĩa đầu thành một chuỗi 'a; b' — dùng chung cho trắc nghiệm của mascot và màn ôn */
-export function formatMeanings(vi: string[], max = 2): string {
-  return vi
-    .map((v) => v.trim())
-    .filter(Boolean)
-    .slice(0, max)
-    .join('; ')
-}

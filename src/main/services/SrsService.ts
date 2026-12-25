@@ -1,5 +1,13 @@
 import { createEmptyCard, fsrs, Rating, type Card, type Grade } from 'ts-fsrs'
-import { isPhraseId, makeCloze, REVIEW_DIRECTIONS, type CardDirection } from '@shared/cards'
+import {
+  canCloze,
+  clozePool,
+  isPhraseId,
+  REVIEW_DIRECTIONS,
+  type CardDirection,
+  type ClozeCandidate,
+  type ClozeInputs
+} from '@shared/cards'
 import { AppError } from '../core/AppError'
 import type { Clock } from '../core/Clock'
 import type { EventBus } from '../core/EventBus'
@@ -32,6 +40,38 @@ function shuffle<T>(items: T[], random: () => number): T[] {
   return out
 }
 
+/** Câu do AI viết cho một từ; thiếu dependency này thì coi như chưa có câu nào */
+export type AiSentencesLookup = (
+  profileId: string,
+  contentId: string
+) => { senseVi: string | null; sentences: ClozeCandidate[] }
+
+/** Các nguồn câu cho thẻ điền từ của một từ — phiên ôn và việc tạo thẻ phụ phải dùng cùng một kho */
+export function clozeSources(
+  deps: {
+    dictionary: DictionaryService
+    settings: SettingsService
+    profiles: ProfileService
+    aiSentences?: AiSentencesLookup
+  },
+  row: SrsCardRow
+): { inputs: ClozeInputs; senseVi: string | null } {
+  const ai = deps.aiSentences?.(row.profileId, row.contentId)
+  return {
+    senseVi: ai?.senseVi ?? null,
+    inputs: {
+      saved: row.contextSentence,
+      ai: ai?.sentences ?? [],
+      // Getter: truy vấn này chậm với từ rất thường gặp, chỉ chạy khi thật sự cần câu từ điển
+      get dictionary() {
+        return deps.dictionary.clozeExamples(row.contentId, deps.settings.get('learning.level'), {
+          childSafe: deps.profiles.active().isChild
+        })
+      }
+    }
+  }
+}
+
 interface LastReview {
   profileId: string
   cardId: string
@@ -59,6 +99,7 @@ export class SrsService {
       clock: Clock
       bus: EventBus
       transaction: Transaction
+      aiSentences?: AiSentencesLookup
       /** Nguồn ngẫu nhiên (test truyền giá trị cố định); mặc định Math.random */
       random?: () => number
     }
@@ -231,26 +272,22 @@ export class SrsService {
 
   /** Tạo (hoặc dùng lại thẻ đã xoá mềm) các thẻ phụ được bật trong cài đặt; trả về số thẻ tạo/khôi phục */
   private ensureSiblings(base: SrsCardRow, now: number): number {
-    const { vocab, settings, dictionary } = this.deps
+    const { vocab, settings } = this.deps
     const wanted: CardDirection[] = []
     if (settings.get('review.dirViEn')) wanted.push('vi_en')
     if (settings.get('review.dirAudio')) wanted.push('audio_en')
-    if (settings.get('review.dirCloze') && !isPhraseId(base.contentId)) {
-      const sentence = base.contextSentence
-      const entry = dictionary.entryById(base.contentId)
-      const usable =
-        (sentence && entry && makeCloze(sentence, entry.lemma)) ||
-        (entry && entry.examples.some((e) => makeCloze(e.en, entry.lemma)))
-      if (usable) wanted.push('cloze')
-    }
+    if (settings.get('review.dirCloze')) wanted.push('cloze')
 
     let created = 0
     for (const direction of wanted) {
       const existing = vocab.findCardByContent(base.profileId, base.contentId, direction)
-      if (existing?.deletedAt) {
+      if (existing && !existing.deletedAt) continue
+      // Tìm câu sau cùng vì truy vấn kho câu chậm hơn hẳn việc xem thẻ đã có chưa
+      if (direction === 'cloze' && !this.hasClozePool(base)) continue
+      if (existing) {
         vocab.reviveCard(existing.id, now + DAY_MS)
         created++
-      } else if (!existing) {
+      } else {
         const card = createEmptyCard(new Date(now + DAY_MS)) // thẻ phụ bắt đầu từ ngày mai
         vocab.insertCard(
           {
@@ -276,6 +313,15 @@ export class SrsService {
       }
     }
     return created
+  }
+
+  /** Có câu để xoay vòng không. Không tính câu đã lưu: chỉ có câu đó thì lần ôn nào cũng hỏi lại đúng một câu */
+  private hasClozePool(row: SrsCardRow): boolean {
+    if (isPhraseId(row.contentId)) return false
+    const lemma = this.deps.dictionary.entryById(row.contentId)?.lemma
+    return (
+      !!lemma && canCloze(lemma) && clozePool(lemma, clozeSources(this.deps, row).inputs).length > 0
+    )
   }
 }
 

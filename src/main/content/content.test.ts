@@ -4,12 +4,12 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import Database from 'better-sqlite3'
 import { strToU8, unzipSync, zipSync } from 'fflate'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { CONTENT_DB_SCHEMA } from '../../../scripts/content/build/schema'
 import { normalizeQuery } from '@shared/schemas/dictionary'
 import { LessonCompleteInputSchema } from '@shared/schemas/lesson'
 import type { PlacementResult } from '@shared/schemas/placement'
-import { StudyNextSchema } from '@shared/schemas/study'
+import { StudyNextSchema, type StudyCard } from '@shared/schemas/study'
 import type { Exercise, PracticeAnswer, PracticeSummary } from '@shared/schemas/practice'
 import { FakeClock } from '../core/Clock'
 import { openUserDb, type UserDbConnection } from '../db/client'
@@ -1204,6 +1204,28 @@ describe('thẻ ôn tập nhiều hướng', () => {
     c.study.rate(card.cardId, 4, 1000) // "Dễ" → vào ôn dài hạn ngay
   }
 
+  /** Chỉ tạo thẻ phụ điền từ */
+  const onlyCloze = (): void => {
+    c.settings.set('review.dirViEn', false)
+    c.settings.set('review.dirAudio', false)
+  }
+
+  const sentenceOf = ({ cloze }: StudyCard): string =>
+    cloze ? cloze.before + cloze.answer + cloze.after : ''
+
+  /** Cài gói mới trong đó các từ này không còn câu ví dụ nào */
+  const installWithoutExamples = async (...words: string[]): Promise<void> => {
+    await c.packs.install(
+      buildFixturePack(tmp, '1.1.0', (db) => {
+        for (const w of words) {
+          db.prepare(
+            "UPDATE words SET data = json_set(data, '$.examples', json('[]')) WHERE id = ?"
+          ).run(`word:en:${w}`)
+        }
+      })
+    )
+  }
+
   it('từ vào ôn dài hạn thì sinh thẻ Việt→Anh, nghe-gõ, điền từ (đến hạn từ ngày mai)', () => {
     saveAndGraduate('go', 'I go to school.')
     const word = c.study.words()[0]
@@ -1221,17 +1243,198 @@ describe('thẻ ôn tập nhiều hướng', () => {
   })
 
   it('thẻ điền từ dùng câu ngữ cảnh của người dùng; vi_en/audio_en chấp nhận đúng từ gốc', () => {
+    // Câu đã hiện trong ngày thì không đem ra điền, nên kiểm thẻ điền từ khi chưa có hai hướng kia
+    onlyCloze()
     saveAndGraduate('go', 'I go to school.')
+    clock.advance(DAY + 1000)
+    const cloze = c.study.next().card!
+    expect(cloze.direction).toBe('cloze')
+    expect(cloze.cloze).toEqual({
+      before: 'I ',
+      after: ' to school.',
+      answer: 'go',
+      source: 'saved',
+      sentenceId: null
+    })
+    expect(cloze.answers).toContain('go')
+    c.study.rate(cloze.cardId, 3, 1000)
+
+    c.settings.set('review.dirViEn', true)
+    c.settings.set('review.dirAudio', true)
+    c.study.backfill()
     clock.advance(DAY + 1000)
     const cards = [1, 2, 3].map(() => {
       const card = c.study.next().card!
       c.study.rate(card.cardId, 3, 1000)
       return card
     })
-    const cloze = cards.find((x) => x.direction === 'cloze')!
-    expect(cloze.cloze).toEqual({ before: 'I ', after: ' to school.', answer: 'go' })
-    expect(cloze.answers).toContain('go')
     expect(cards.find((x) => x.direction === 'vi_en')!.answers).toEqual(['go'])
+    expect(cards.find((x) => x.direction === 'audio_en')!.answers).toEqual(['go'])
+  })
+
+  it('ôn thẻ điền từ hai lần gặp hai câu khác nhau', () => {
+    onlyCloze()
+    saveAndGraduate('go', 'I go to school.')
+    clock.advance(DAY + 1000)
+    const first = c.study.next().card!
+    expect(sentenceOf(first)).toBe('I go to school.')
+    expect(first.cloze!.source).toBe('saved')
+    expect(first).toMatchObject({ hint: 'đi; ra đi', clozeHint: 'full', senseVi: null })
+    const { intervalDays } = c.study.rate(first.cardId, 3, 1000)
+
+    clock.advance(intervalDays * DAY + 1000)
+    const second = c.study.next().card!
+    expect(second.cardId).toBe(first.cardId)
+    expect(sentenceOf(second)).toBe('I go every day.')
+    expect(second.cloze!.source).toBe('dictionary')
+    expect(second.hint).toBe('Ví dụ.') // câu có bản dịch thì gợi ý bằng bản dịch
+  })
+
+  it('hoàn tác thẻ điền từ hiện lại đúng câu cũ', () => {
+    onlyCloze()
+    saveAndGraduate('go', 'I go to school.')
+    clock.advance(DAY + 1000)
+    const before = c.study.next().card!
+    expect(before.cloze!.source).toBe('saved')
+    c.study.rate(before.cardId, 3, 1000)
+    // Thẻ khác cùng câu hiện ra trước khi hoàn tác: không được làm mất dấu câu này là của thẻ `go`
+    c.vocab.save({ contentId: 'word:en:school', text: 'school', context: 'I go to school.' })
+    expect(c.study.next().card!.lemma).toBe('school')
+
+    const undone = c.study.undo().card!
+    expect(undone.cardId).toBe(before.cardId)
+    expect(undone.cloze).toEqual(before.cloze)
+  })
+
+  it('gọi next() hai lần khi chưa chấm ra cùng một câu', () => {
+    onlyCloze()
+    saveAndGraduate('book', 'We read a good book every night.')
+    clock.advance(DAY + 1000)
+    const saved = c.study.next().card!
+    expect(saved.cloze!.source).toBe('saved')
+    expect(c.study.next().card).toEqual(saved)
+    c.study.rate(saved.cardId, 3, 1000)
+    clock.advance(3_600_000)
+    const rotated = c.study.next().card!
+    expect(rotated.cloze!.source).toBe('dictionary')
+    expect(c.study.next().card).toEqual(rotated)
+  })
+
+  it('câu đã hiện ở thẻ này không thành bài điền của thẻ khác trong ngày', () => {
+    onlyCloze()
+    const context = 'We read a good book every night.'
+    saveAndGraduate('read', context)
+    saveAndGraduate('book', context)
+    clock.advance(DAY + 1000)
+    const first = c.study.next().card!
+    c.study.rate(first.cardId, 3, 1000)
+    const second = c.study.next().card!
+    expect(second.cardId).not.toBe(first.cardId)
+    expect([first.cloze!.source, second.cloze!.source]).toEqual(['saved', 'dictionary'])
+    expect(sentenceOf(second)).not.toBe(context)
+
+    clock.advance(DAY) // ngày mới, thẻ thứ hai vẫn chưa chấm
+    const nextDay = c.study.next().card!
+    expect(nextDay.cardId).toBe(second.cardId)
+    expect(nextDay.cloze!.source).toBe('saved')
+  })
+
+  it('từ chỉ có câu đã lưu: không tạo thẻ điền từ; thẻ cũ lần sau hiện kiểu vi_en', async () => {
+    onlyCloze()
+    saveAndGraduate('ponder', 'They ponder the plan.') // gói còn ví dụ → có thẻ điền từ
+    await installWithoutExamples('ponder', 'apple')
+    saveAndGraduate('apple', 'She ate an apple today.')
+    const siblings = Object.fromEntries(c.study.words().map((w) => [w.lemma, w.siblings]))
+    expect(siblings).toEqual({ ponder: 1, apple: 0 })
+
+    clock.advance(DAY + 1000)
+    const first = c.study.next().card!
+    expect(first.cloze!.source).toBe('saved')
+    c.study.rate(first.cardId, 3, 1000)
+    clock.advance(3_600_000)
+    const second = c.study.next().card!
+    expect(second).toMatchObject({
+      cardId: first.cardId,
+      direction: 'vi_en',
+      cloze: null,
+      answers: ['ponder']
+    })
+    c.study.rate(second.cardId, 3, 1000)
+    expect(
+      conn.sqlite.prepare('SELECT direction, reps FROM srs_cards WHERE id = ?').get(second.cardId)
+    ).toEqual({ direction: 'cloze', reps: 2 })
+  })
+
+  it('thẻ nhận diện hỏi xen kiểu điền từ dùng câu trong kho; kho trống thì vẫn hỏi nghĩa', async () => {
+    onlyCloze()
+    c.settings.set('review.dirCloze', false)
+    await installWithoutExamples('ponder')
+    for (const [word, context] of [
+      ['go', 'I go to school.'],
+      ['read', 'You read too fast.'],
+      ['ponder', 'They ponder the plan.']
+    ]) {
+      c.vocab.save({ contentId: `word:en:${word}`, text: word, context })
+      c.study.rate(c.study.next().card!.cardId, 3, 1000)
+      clock.advance(1000)
+    }
+    clock.advance(DAY)
+    const seen = [1, 2, 3].map(() => {
+      const card = c.study.next().card!
+      c.study.rate(card.cardId, 3, 1000)
+      return [card.lemma, card.direction, card.cloze?.source ?? null]
+    })
+    expect(seen).toEqual([
+      ['go', 'cloze', 'dictionary'],
+      ['read', 'en_vi', null],
+      ['ponder', 'en_vi', null]
+    ])
+  })
+
+  it('thẻ đã nhớ lâu (stability từ 21 ngày) chỉ gợi ý nghĩa', () => {
+    onlyCloze()
+    saveAndGraduate('go', 'I go to school.')
+    clock.advance(DAY + 1000)
+    conn.sqlite
+      .prepare("UPDATE srs_cards SET stability = 21, difficulty = 5 WHERE direction = 'cloze'")
+      .run()
+    expect(c.study.next().card).toMatchObject({ direction: 'cloze', clozeHint: 'meaning' })
+  })
+
+  it('profile trẻ em: câu điền từ không chứa từ nhạy cảm và không lấy ví dụ chưa kiểm được', () => {
+    const kid = c.profiles.create({ name: 'Bé', track: 'primary', isChild: true })
+    c.profiles.switchTo(kid.id)
+    legacyReview(c)
+    onlyCloze()
+    saveAndGraduate('go') // chỉ có ví dụ ngoài bảng sentences
+    saveAndGraduate('garden')
+    const siblings = Object.fromEntries(c.study.words().map((w) => [w.lemma, w.siblings]))
+    expect(siblings).toEqual({ go: 0, garden: 1 })
+    const seen = new Set<string>()
+    for (let i = 0; i < 4; i++) {
+      clock.advance(DAY + 1000)
+      conn.sqlite.prepare("UPDATE srs_cards SET due = 0 WHERE direction = 'cloze'").run()
+      const card = c.study.next().card!
+      expect(card.direction).toBe('cloze')
+      seen.add(sentenceOf(card))
+      c.study.rate(card.cardId, 3, 1000)
+    }
+    expect([...seen].sort()).toEqual([
+      'My dog likes to run in the garden.',
+      'The old house has a very big garden.'
+    ])
+  })
+
+  it('next() chỉ truy vấn kho câu cho thẻ được chọn; thẻ phụ đã có thì không truy vấn lại', () => {
+    onlyCloze()
+    for (const w of ['read', 'book', 'garden']) saveAndGraduate(w)
+    clock.advance(DAY + 1000)
+    const query = vi.spyOn(c.dictionary, 'clozeExamples')
+    expect(c.study.next().card!.direction).toBe('cloze')
+    expect(query).toHaveBeenCalledTimes(1)
+    query.mockClear()
+    expect(c.study.backfill()).toBe(0)
+    expect(query).not.toHaveBeenCalled()
   })
 
   it('tắt hướng thẻ trong cài đặt thì không tạo; backfill tạo bù cho từ đã thuộc', () => {

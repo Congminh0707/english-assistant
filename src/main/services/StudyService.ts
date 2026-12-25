@@ -1,6 +1,6 @@
 import { createEmptyCard } from 'ts-fsrs'
 import { withAuAnswers } from '@shared/auEnglish'
-import { isPhraseId, makeCloze } from '@shared/cards'
+import { canCloze, clozeHintLevel, isPhraseId, normalizeAnswer, pickCloze } from '@shared/cards'
 import { isPictureContentId, pickChoices, pictureIdOf } from '@shared/kids'
 import { PICTURE_WORDS } from '@shared/pictures'
 import type { SaveWordResult } from '@shared/schemas/dictionary'
@@ -16,12 +16,12 @@ import type {
 import { AppError } from '../core/AppError'
 import type { Clock } from '../core/Clock'
 import { localDayKey, localOffsetSeconds, startOfLocalDay } from '../core/localDay'
-import type { DictionaryService } from '../content/DictionaryService'
+import { formatMeanings, type DictionaryService } from '../content/DictionaryService'
 import type { PhrasebookLibrary } from '../content/PhrasebookLibrary'
 import type { SrsCardRow, VocabRepository } from '../db/repositories/VocabRepository'
 import type { ProfileService } from './ProfileService'
 import type { SettingsService } from './SettingsService'
-import type { SrsService } from './SrsService'
+import { clozeSources, type AiSentencesLookup, type SrsService } from './SrsService'
 import type { Transaction } from './types'
 import type { VocabService } from './VocabService'
 
@@ -44,6 +44,15 @@ export class StudyService {
     direction: StudyCard['direction']
   } | null = null
 
+  /**
+   * Câu đã lưu đã hiện trong ngày, để câu vừa thấy ở thẻ này không thành bài điền của thẻ khác. Giá trị là id thẻ
+   * đã dùng câu làm bài điền (thẻ đó được dùng lại khi gọi lại / hoàn tác), null nếu câu chỉ hiện ra.
+   */
+  private shownSentences: { day: string; byText: Map<string, string | null> } = {
+    day: '',
+    byText: new Map()
+  }
+
   constructor(
     private readonly deps: {
       vocab: VocabRepository
@@ -55,6 +64,7 @@ export class StudyService {
       settings: SettingsService
       clock: Clock
       transaction: Transaction
+      aiSentences?: AiSentencesLookup
       /** Nguồn ngẫu nhiên cho xáo lựa chọn (test truyền giá trị cố định) */
       random?: () => number
     }
@@ -83,27 +93,32 @@ export class StudyService {
   next(): StudyNext {
     const { srs } = this.deps
     const dueCount = srs.dueCount()
-    const cards: Array<{ row: SrsCardRow; card: StudyCard }> = []
-    for (const row of srs.dueCards(CANDIDATES)) {
-      const card = this.toCard(row, this.askAsCloze(row))
-      if (card) cards.push({ row, card })
-    }
     const last = this.shown
-    // Tránh liên tiếp các từ lưu từ cùng một câu ngữ cảnh khi còn thẻ khác để hỏi
-    const pick =
-      cards.find((c) => !last || c.row.id === last.cardId || !sameSentence(c.row, last)) ?? cards[0]
+    let pick: { row: SrsCardRow; card: StudyCard } | null = null
+    // Dựng thẻ lần lượt và dừng khi đã chọn được, vì tìm câu cho thẻ điền từ có thể chậm
+    for (const row of srs.dueCards(CANDIDATES)) {
+      // Tránh liên tiếp các từ lưu từ cùng một câu ngữ cảnh khi còn thẻ khác để hỏi
+      const settled = !last || row.id === last.cardId || !sameSentence(row, last)
+      if (pick && !settled) continue
+      const card = this.toCard(row, this.askAsCloze(row))
+      if (!card) continue
+      pick = { row, card }
+      if (settled) break
+    }
     if (!pick) return { card: null, dueCount }
     this.shown = {
       cardId: pick.row.id,
       context: pick.row.contextSentence,
       direction: pick.card.direction
     }
+    this.markShown(pick.row, pick.card)
     return { card: pick.card, dueCount }
   }
 
   /**
-   * Từ lưu từ một câu: các thẻ nhận diện (en_vi) đã gặp rồi sẽ xen kiểu "điền từ" vào câu đó để không hỏi cùng một
-   * kiểu nhiều lần liên tiếp. Thẻ mới luôn hỏi nghĩa trước. Chấm điểm vẫn tính vào thẻ gốc.
+   * Từ lưu từ một câu: các thẻ nhận diện (en_vi) đã gặp rồi sẽ xen kiểu "điền từ" để không hỏi cùng một kiểu nhiều
+   * lần liên tiếp. Câu đem ra điền lấy trong kho, không phải câu đã lưu; kho trống thì toCard giữ kiểu hỏi nghĩa.
+   * Thẻ mới luôn hỏi nghĩa trước. Chấm điểm vẫn tính vào thẻ gốc.
    */
   private askAsCloze(row: SrsCardRow): boolean {
     const last = this.shown
@@ -116,9 +131,44 @@ export class StudyService {
       return false
     if (!last) return false
     if (last.cardId === row.id) return last.direction === 'cloze'
-    if (last.direction !== 'en_vi') return false
-    const entry = this.deps.dictionary.entryById(row.contentId)
-    return !!entry && makeCloze(row.contextSentence, entry.lemma) !== null
+    return last.direction === 'en_vi'
+  }
+
+  /** Các câu đã hiện hôm nay; sang ngày cục bộ mới thì bắt đầu lại */
+  private sentencesToday(): Map<string, string | null> {
+    const day = localDayKey(this.deps.clock.now())
+    if (this.shownSentences.day !== day) this.shownSentences = { day, byText: new Map() }
+    return this.shownSentences.byText
+  }
+
+  /** Mọi thẻ của từ có câu đã lưu đều hiện câu đó (mặt trước hoặc sau khi trả lời) nên luôn đánh dấu */
+  private markShown(row: SrsCardRow, card: StudyCard): void {
+    const key = sentenceKey(row)
+    if (!key) return
+    const today = this.sentencesToday()
+    if (card.cloze?.source === 'saved') today.set(key, row.id)
+    else if (!today.has(key)) today.set(key, null) // không ghi đè id thẻ đã dùng câu làm bài điền
+  }
+
+  /** Câu cho lần điền từ này; null nếu không còn câu nào để hỏi */
+  private pickSentence(
+    row: SrsCardRow,
+    lemma: string,
+    asCloze: boolean
+  ): { cloze: NonNullable<StudyCard['cloze']>; vi: string | null; senseVi: string | null } | null {
+    if (!canCloze(lemma)) return null
+    const key = sentenceKey(row)
+    const today = this.sentencesToday()
+    const savedAllowed = !asCloze && !!key && (!today.has(key) || today.get(key) === row.id)
+    const { inputs, senseVi } = clozeSources(this.deps, row)
+    const picked = pickCloze(lemma, inputs, { reps: row.reps, savedAllowed })
+    if (!picked) return null
+    const { before, after, answer, source, sentenceId, vi } = picked
+    return {
+      cloze: { before, after, answer, source, sentenceId },
+      vi,
+      senseVi: source === 'ai' ? senseVi : null
+    }
   }
 
   rate(cardId: string, rating: StudyRating, elapsedMs: number): StudyRateResult {
@@ -131,7 +181,9 @@ export class StudyService {
     const { srs, vocab, profiles } = this.deps
     const cardId = srs.undoLast()
     const row = cardId ? vocab.findCard(profiles.activeId(), cardId) : undefined
-    return { card: row ? this.toCard(row) : null, dueCount: srs.dueCount() }
+    const card = row ? this.toCard(row) : null
+    if (row && card) this.markShown(row, card)
+    return { card, dueCount: srs.dueCount() }
   }
 
   /** Sổ từ của người dùng, mới lưu trước */
@@ -232,6 +284,8 @@ export class StudyService {
       isNew: row.state === 0,
       choices: null as string[] | null,
       choiceAnswer: null as number | null,
+      clozeHint: 'full' as StudyCard['clozeHint'],
+      senseVi: null as string | null,
       intervals: srs.previewIntervals(row.id)
     }
 
@@ -270,21 +324,17 @@ export class StudyService {
     let hint: string | null = null
     let answers = [entry.lemma]
     if (direction === 'cloze') {
-      // Câu ngữ cảnh người dùng đã lưu trước, rồi đến câu ví dụ của từ điển
-      const candidates = [
-        ...(row.contextSentence ? [{ en: row.contextSentence, vi: null as string | null }] : []),
-        ...entry.examples
-      ]
-      for (const c of candidates) {
-        const made = makeCloze(c.en, entry.lemma)
-        if (made) {
-          cloze = made
-          hint = c.vi ?? entry.vi[0] ?? null
-          answers = [made.answer, entry.lemma]
-          break
-        }
+      const picked = this.pickSentence(row, entry.lemma, asCloze)
+      if (picked) {
+        cloze = picked.cloze
+        hint = picked.vi ?? (formatMeanings(entry.vi) || null)
+        answers = [picked.cloze.answer, entry.lemma]
+        base.clozeHint = clozeHintLevel(row.stability)
+        base.senseVi = picked.senseVi
+      } else {
+        // Hết câu: thẻ điền từ chuyển sang nhìn nghĩa gõ từ (vẫn phải nhớ ra từ), thẻ nhận diện thì hỏi nghĩa như cũ
+        direction = asCloze ? 'en_vi' : 'vi_en'
       }
-      if (!cloze) direction = 'en_vi' // không dựng được câu → ôn như thẻ thường
     }
     // Thẻ nhận diện: thêm trắc nghiệm 4 nghĩa (cùng định dạng nghĩa với mascot) nếu bật trong cài đặt
     const choices =
@@ -319,7 +369,7 @@ export class StudyService {
    */
   private toPictureCard(
     row: SrsCardRow,
-    base: Pick<StudyCard, 'cardId' | 'context' | 'isNew' | 'intervals'>
+    base: Pick<StudyCard, 'cardId' | 'context' | 'isNew' | 'intervals' | 'clozeHint' | 'senseVi'>
   ): StudyCard | null {
     const pictureId = pictureIdOf(row.contentId)
     const word = PICTURE_WORDS[pictureId]
@@ -420,6 +470,11 @@ export class StudyService {
       isPhrase: false
     }
   }
+}
+
+/** Khoá của câu đã lưu trong shownSentences (theo hồ sơ, vì mỗi hồ sơ là một người học); null nếu từ không có câu */
+function sentenceKey(row: SrsCardRow): string | null {
+  return row.contextSentence && `${row.profileId}|${normalizeAnswer(row.contextSentence)}`
 }
 
 /** Hai thẻ lưu từ cùng một câu ngữ cảnh */

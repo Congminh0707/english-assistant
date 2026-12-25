@@ -76,7 +76,7 @@ Thêm dạng bài mới = thêm đủ 3 thứ này + đăng ký vào `exerciseRe
 - **Ôn qua mascot**: thẻ đến hạn được mascot hỏi dạng trắc nghiệm nhanh trong bong bóng (D2). Kết quả trắc nghiệm quy đổi: đúng nhanh → *Được*, đúng chậm → *Khó*, sai → *Quên*. Popup học nhanh xoay **cả sổ từ** (`src/shared/quickWords.ts`, [decisions #70](decisions.md)): mỗi từ một lần trong một vòng rồi mới lặp; từ đến hạn / đang học / hay quên có thêm suất sau lượt đầu; từ chưa đến hạn chỉ hiện nghĩa (không chấm FSRS); khi không có từ cần hỏi thì sau một lượt cả sổ xen một từ mới. Từ vừa ôn vẫn bị ẩn theo `review.hideMinutes`.
 - **Trang từ**: nghĩa, IPA US/UK, loại từ, level, ví dụ (từ Tatoeba), collocation, word family, ảnh (nếu có), câu ngữ cảnh người dùng đã gặp.
 
-> ✅ **Thẻ nhiều dạng (Phase 2)** — `SrsService`/`StudyService`: thẻ gốc `en_vi` do lưu từ tạo ra; khi thẻ gốc vào ôn dài hạn (FSRS state = Review) tự tạo thẻ phụ `vi_en`, `audio_en`, `cloze` (chỉ khi có câu chứa từ — `src/shared/cards.ts#makeCloze`) với `due` = ngày hôm sau, theo cài đặt `review.dir*`. Chấm đáp án gõ bằng `checkTyped` (đúng / gần đúng — sai 1 ký tự với từ ≥ 5 chữ / sai) → gợi ý Được/Khó/Quên; người dùng vẫn tự chọn mức chấm. Hạn mức từ mới (`review.newPerDay`) chỉ tính thẻ gốc chưa học; thẻ phụ không bị giới hạn. Mascot chỉ hỏi thẻ `en_vi`. Hoàn tác lần chấm gần nhất trong phiên (khôi phục lịch cũ + xoá lượt ôn; XP đã cộng không thu hồi). Mẫu câu Phrasebook lưu thành thẻ với `content_id = phrase:<nhóm>:<băm FNV-1a của câu>` (không có thẻ điền từ). `audio_picture` để dành cho track trẻ em.
+> ✅ **Thẻ nhiều dạng (Phase 2)** — `SrsService`/`StudyService`: thẻ gốc `en_vi` do lưu từ tạo ra; khi thẻ gốc vào ôn dài hạn (FSRS state = Review) tự tạo thẻ phụ `vi_en`, `audio_en`, `cloze` (từ 2026-12-25: chỉ khi kho câu xoay vòng không rỗng, không tính câu đã lưu — xem [Câu của thẻ điền từ](#câu-của-thẻ-điền-từ--2026-12-25)) với `due` = ngày hôm sau, theo cài đặt `review.dir*`. Chấm đáp án gõ bằng `checkTyped` (đúng / gần đúng — sai 1 ký tự với từ ≥ 5 chữ / sai) → gợi ý Được/Khó/Quên; người dùng vẫn tự chọn mức chấm. Hạn mức từ mới (`review.newPerDay`) chỉ tính thẻ gốc chưa học; thẻ phụ không bị giới hạn. Mascot chỉ hỏi thẻ `en_vi`. Hoàn tác lần chấm gần nhất trong phiên (khôi phục lịch cũ + xoá lượt ôn; XP đã cộng không thu hồi). Mẫu câu Phrasebook lưu thành thẻ với `content_id = phrase:<nhóm>:<băm FNV-1a của câu>` (không có thẻ điền từ). `audio_picture` để dành cho track trẻ em.
 
 ## 3b. Bài học nền tảng (Foundation) — ✅ đã làm
 
@@ -338,6 +338,17 @@ Viết đoạn/bài theo đề, không bị giới hạn trong 6 bài "Luyện v
 - **Thứ tự** (`review.order`): `random` (mặc định) xáo trộn các thẻ đến hạn; còn `mixed` (xen kẽ theo hạn), `new-first`, `review-first`. Trước đây luôn đi tuần tự theo hạn nên mỗi lần vào lại gặp lại đúng những thẻ đầu.
 - **Ẩn từ vừa ôn** (`review.hideMinutes`: 0/10/30/60/180/720, mặc định 30): sau khi ôn một thẻ, mọi thẻ của *từ* đó (Anh→Việt, Việt→Anh, nghe-gõ, điền từ) bị ẩn trong N phút, kể cả khi chấm "Quên" (FSRS vốn cho học lại sau ~1 phút). Áp dụng cả cho số thẻ còn lại và câu hỏi của mascot; chế độ trẻ em không ẩn (cần lặp lại ngay). Cài đặt → Ôn từ. `SrsService.dueCards(limit, directions, bury)` + `VocabRepository.dueWhere(buryAfter)`.
 - **Thẻ điền từ**: ô chữ mỗi chữ một ô (chữ đầu hiện sẵn), nghĩa của từ cần điền + số chữ cái, nút "Gợi ý thêm 1 chữ", nút "Nghe câu" (đọc cả câu — là gợi ý bằng tai nên có lộ đáp án), hình pixel của từ nếu có (`pictureForWord`).
+
+### Câu của thẻ điền từ — 2026-12-25
+
+Mỗi lần ôn hỏi một câu khác, để người học nhớ từ chứ không nhớ câu ([thiết kế](superpowers/specs/2026-12-25-cloze-sentence-rotation-design.md)).
+
+- **Lần đầu** (`reps = 0`): dùng câu đã lưu, nếu câu đó chưa hiện ra hôm nay. **Các lần sau**: câu số `reps mod số câu` trong kho (tối đa 8 câu từ `DictionaryService.clozeExamples`, không gồm câu đã lưu; câu AI sẽ nối vào qua `aiSentences`). Gọi lại hoặc hoàn tác vẫn ra câu cũ. Hồ sơ trẻ em không nhận câu có từ nhạy cảm.
+- **Câu đã hiện trong ngày**: `StudyService` nhớ trong bộ nhớ (theo hồ sơ, xoá khi sang ngày cục bộ mới) các câu đã lưu đã hiện ở bất kỳ thẻ nào. Câu đó không thành bài điền của thẻ khác; riêng thẻ đã dùng nó làm bài điền thì vẫn được dùng lại.
+- **Thẻ nhận diện hỏi xen kiểu điền từ**: điều kiện như trước, nhưng câu lấy trong kho; kho trống thì hỏi nghĩa.
+- **Kho trống** (từ chỉ có câu đã lưu): không tạo thẻ `cloze` mới. Thẻ `cloze` có từ trước dùng câu đã lưu ở lần đầu, sau đó hiện như thẻ Việt→Anh; lịch ôn vẫn tính cho thẻ `cloze`.
+- `next()` chỉ dựng thẻ tới khi chọn được, vì tìm câu của từ rất thường gặp mất 100–200 ms.
+- `StudyCard` có thêm `cloze.source`, `cloze.sentenceId`, `clozeHint` (`meaning` khi stability từ 21 ngày) và `senseVi` (nghĩa trong câu AI). Giao diện chưa dùng các trường này.
 
 ### Thẻ nhận diện tương tác — 2026-10-21
 

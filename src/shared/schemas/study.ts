@@ -42,7 +42,21 @@ export const StudyCardSchema = z.object({
   /** Câu ngữ cảnh lúc người dùng lưu từ */
   context: z.string().nullable(),
   /** Câu điền chỗ trống (direction = cloze) */
-  cloze: z.object({ before: z.string(), after: z.string(), answer: z.string() }).nullable(),
+  cloze: z
+    .object({
+      before: z.string(),
+      after: z.string(),
+      answer: z.string(),
+      /** Câu lấy từ đâu: câu người học đã lưu, câu AI viết hay câu từ điển */
+      source: z.enum(['saved', 'ai', 'dictionary']),
+      /** Id của câu AI / câu từ điển; null nếu câu không có id (câu đã lưu, ví dụ nằm trong mục từ) */
+      sentenceId: z.string().nullable()
+    })
+    .nullable(),
+  /** Mức gợi ý của thẻ điền từ: 'full' = nghĩa + chữ cái đầu + số chữ cái; 'meaning' = chỉ nghĩa (từ đã nhớ lâu) */
+  clozeHint: z.enum(['full', 'meaning']),
+  /** Nghĩa của từ trong câu AI, chỉ hiện sau khi trả lời; null nếu câu không phải của AI */
+  senseVi: z.string().nullable(),
   /** Các đáp án gõ được chấp nhận (vi_en, audio_en, cloze) */
   answers: z.array(z.string()),
   /** Gợi ý tiếng Việt cho thẻ điền chỗ trống */

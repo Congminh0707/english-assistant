@@ -1,11 +1,18 @@
 import { describe, expect, it } from 'vitest'
 import {
+  canCloze,
   checkTyped,
+  clozeHintLevel,
+  clozePool,
   isPhraseId,
   makeCloze,
   normalizeAnswer,
   phraseContentId,
-  phraseHash
+  phraseHash,
+  pickCloze,
+  suggestRating,
+  type ClozeCandidate,
+  type PickedCloze
 } from './cards'
 
 describe('makeCloze', () => {
@@ -79,4 +86,54 @@ describe('checkTyped: dấu và từ đã bỏ', () => {
   ] as const)('%s với %j → %s', (typed, answers, expected) => {
     expect(checkTyped(typed, [...answers])).toBe(expected)
   })
+})
+
+describe('chọn câu cho thẻ điền từ', () => {
+  const s = (en: string, id?: string): ClozeCandidate => ({ en, vi: 'x', id })
+  const saved = 'I go to school.'
+  const dictionary = [s('We go home.'), s('They go out.'), s('No match here.'), s(saved)]
+  const base = { saved, ai: [], dictionary }
+
+  it('lần đầu dùng câu đã lưu, các lần sau xoay câu khác', () => {
+    const at = (reps: number): PickedCloze => pickCloze('go', base, { reps, savedAllowed: true })!
+    expect(at(0)).toMatchObject({ en: saved, source: 'saved' })
+    expect([1, 2, 3].map((r) => at(r).en)).toEqual(['We go home.', 'They go out.', 'We go home.'])
+  })
+  it('câu đã lưu không được dùng thì lấy câu đầu trong kho', () => {
+    expect(pickCloze('go', base, { reps: 0, savedAllowed: false })!.en).toBe('We go home.')
+  })
+  it('kho trống: lần đầu dùng câu đã lưu, sau đó không có câu', () => {
+    const only = { saved, ai: [], dictionary: [] }
+    expect(pickCloze('go', only, { reps: 0, savedAllowed: true })!.source).toBe('saved')
+    expect(pickCloze('go', only, { reps: 1, savedAllowed: true })).toBeNull()
+  })
+  it('đủ 3 câu AI thì bỏ câu từ điển; ít hơn thì AI đứng trước; tối đa 8 câu', () => {
+    const ai = [s('I go fast.', 'a'), s('You go slow.', 'b'), s('We go now.', 'c')]
+    expect(clozePool('go', { ...base, ai }).map((p) => p.sentenceId)).toEqual(['a', 'b', 'c'])
+    expect(clozePool('go', { ...base, ai: ai.slice(0, 1) }).map((p) => p.source)).toEqual([
+      'ai',
+      'dictionary',
+      'dictionary'
+    ])
+    const many = Array.from({ length: 12 }, (_, i) => s(`We go home ${'a'.repeat(i + 1)}.`))
+    expect(clozePool('go', { saved: null, ai: [], dictionary: many })).toHaveLength(8)
+  })
+  it.each([
+    [20.9, 'full'],
+    [21, 'meaning']
+  ] as const)('stability %s → %s', (st, level) => expect(clozeHintLevel(st)).toBe(level))
+  it.each([
+    ['correct', false, 3],
+    ['correct', true, 2],
+    ['close', false, 2],
+    ['wrong', true, 1]
+  ] as const)('%s, có trợ giúp %s → mức %s', (r, helped, want) =>
+    expect(suggestRating(r, helped)).toBe(want)
+  )
+  it.each([
+    ['go', true],
+    ['take off', false],
+    ['well-known', false],
+    ["don't", false]
+  ])('canCloze(%s) → %s', (lemma, want) => expect(canCloze(lemma)).toBe(want))
 })

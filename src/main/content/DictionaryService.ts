@@ -1,5 +1,7 @@
 import type Database from 'better-sqlite3'
+import type { ClozeCandidate } from '@shared/cards'
 import type { Word } from '@shared/schemas/content'
+import { LEVEL_CODES, levelIndex, type LevelCode } from '@shared/schemas/content/level'
 import { normalizeQuery, type DictEntry, type LookupResult } from '@shared/schemas/dictionary'
 import type { ContentPackService } from './ContentPackService'
 import { suggestSpelling, type SpellingCandidate } from './spelling'
@@ -10,6 +12,7 @@ const MAX_ENTRIES = 4
 const MAX_VI = 6
 const MAX_SENSES = 4
 const MAX_EXAMPLES = 2
+const MAX_CLOZE_EXAMPLES = 20
 
 interface WordRow {
   id: string
@@ -173,6 +176,43 @@ export class DictionaryService {
         return n >= filter.minWords && n <= filter.maxWords
       })
       .slice(0, count)
+  }
+
+  /**
+   * Câu cho thẻ điền từ, thứ tự cố định: level không quá một bậc trên `level`, rồi có bản dịch, rồi câu ngắn.
+   * Lọc và xếp trong SQL vì từ thường gặp có hàng nghìn câu.
+   */
+  clozeExamples(
+    wordId: string,
+    level: LevelCode,
+    options: DictionaryOptions = {}
+  ): ClozeCandidate[] {
+    const stmts = this.prepare()
+    if (!stmts) return []
+    const row = stmts.db.prepare(`SELECT ${stmts.cols} FROM words w WHERE w.id = ?`).get(wordId) as
+      WordRow | undefined
+    if (!row || isHidden(row, options)) return []
+    const safe =
+      options.childSafe && stmts.hasSensitive ? ` AND s.id NOT IN (${UNSAFE_SENTENCES})` : ''
+    const levels = LEVEL_CODES.slice(0, levelIndex(level) + 2)
+    const out = stmts.db
+      .prepare(
+        `SELECT s.id, s.en, s.vi FROM sentence_words sw JOIN sentences s ON s.id = sw.sentence_id
+         WHERE sw.word_id = ? AND length(s.en) BETWEEN 12 AND 90${safe}
+         ORDER BY s.level NOT IN (${levels.map(() => '?').join(',')}),
+           s.vi IS NULL, length(s.en), s.id
+         LIMIT ${MAX_CLOZE_EXAMPLES}`
+      )
+      .all(wordId, ...levels) as ClozeCandidate[]
+
+    // Ví dụ trong mục từ thường cũng nằm ở bảng sentences: truy vấn trên đã lọc và xếp rồi, thêm lại sẽ
+    // đưa câu nhạy cảm/quá dài quay về. Chỉ thêm ví dụ không có trong bảng đó.
+    const known = stmts.db.prepare('SELECT 1 FROM sentences WHERE id = ?')
+    for (const e of parseJson<Partial<Word>>(row.data, {}).examples ?? []) {
+      if (e.en.length < 12 || e.en.length > 90 || known.get(`sentence:${e.sourceId}`)) continue
+      out.push({ en: e.en, vi: e.vi ?? null })
+    }
+    return out.slice(0, MAX_CLOZE_EXAMPLES)
   }
 
   /** Mục từ khớp chính xác một lemma (chữ thường) — để biết loại từ của từ trong câu */

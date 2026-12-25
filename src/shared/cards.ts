@@ -109,3 +109,79 @@ export function makeCloze(sentence: string, lemma: string): Cloze | null {
   }
   return null
 }
+
+/** Thẻ điền từ chỉ làm được với một từ gồm toàn chữ cái (makeCloze không khớp cụm từ, từ có gạch nối) */
+export const canCloze = (lemma: string): boolean => /^[A-Za-z]+$/.test(lemma)
+
+export type ClozeSource = 'saved' | 'ai' | 'dictionary'
+
+export interface ClozeCandidate {
+  en: string
+  vi: string | null
+  id?: string
+}
+
+export interface PickedCloze extends Cloze {
+  en: string
+  vi: string | null
+  source: ClozeSource
+  sentenceId: string | null
+}
+
+export interface ClozeInputs {
+  /** Câu người học đã lưu cùng từ */
+  saved: string | null
+  ai: ClozeCandidate[]
+  dictionary: ClozeCandidate[]
+}
+
+/** Có từng này câu AI thì không cần câu từ điển (câu AI đúng nghĩa đã lưu và có bản dịch) */
+const CLOZE_AI_ENOUGH = 3
+const CLOZE_POOL_MAX = 8
+
+/** Kho câu để xoay giữa các lần ôn, không gồm câu đã lưu; bỏ câu không khoét được và câu trùng */
+export function clozePool(lemma: string, inputs: ClozeInputs): PickedCloze[] {
+  const seen = new Set(inputs.saved ? [normalizeAnswer(inputs.saved)] : [])
+  const usable = (candidates: ClozeCandidate[], source: ClozeSource): PickedCloze[] =>
+    candidates.flatMap(({ en, vi, id }) => {
+      const key = normalizeAnswer(en)
+      const cloze = seen.has(key) ? null : makeCloze(en, lemma)
+      if (!cloze) return []
+      seen.add(key)
+      return [{ ...cloze, en, vi, source, sentenceId: id ?? null }]
+    })
+  const ai = usable(inputs.ai, 'ai')
+  const pool =
+    ai.length >= CLOZE_AI_ENOUGH ? ai : [...ai, ...usable(inputs.dictionary, 'dictionary')]
+  return pool.slice(0, CLOZE_POOL_MAX)
+}
+
+/**
+ * Câu cho lần ôn này: lần đầu dùng câu đã lưu (nếu được phép), các lần sau xoay vòng trong kho.
+ * Chỉ phụ thuộc `reps` nên gọi lại hay hoàn tác vẫn ra đúng câu cũ. null = không có câu để hỏi.
+ */
+export function pickCloze(
+  lemma: string,
+  inputs: ClozeInputs,
+  opts: { reps: number; savedAllowed: boolean }
+): PickedCloze | null {
+  if (opts.reps === 0 && opts.savedAllowed && inputs.saved) {
+    const cloze = makeCloze(inputs.saved, lemma)
+    if (cloze) return { ...cloze, en: inputs.saved, vi: null, source: 'saved', sentenceId: null }
+  }
+  const pool = clozePool(lemma, inputs)
+  return pool[Math.max(0, opts.reps - 1) % pool.length] ?? null
+}
+
+/** Từ mức stability (ngày) này, thẻ điền từ chỉ còn hiện nghĩa */
+export const CLOZE_MATURE_DAYS = 21
+
+/** 'full' = nghĩa + chữ cái đầu + số chữ cái; 'meaning' = chỉ nghĩa hoặc bản dịch */
+export const clozeHintLevel = (stability: number): 'full' | 'meaning' =>
+  stability < CLOZE_MATURE_DAYS ? 'full' : 'meaning'
+
+/** Mức chấm gợi ý (1 Quên, 2 Khó, 3 Được); đã xem gợi ý hoặc nghe câu thì tối đa là Khó */
+export function suggestRating(result: TypedResult, helped: boolean): 1 | 2 | 3 {
+  if (result === 'wrong') return 1
+  return result === 'close' || helped ? 2 : 3
+}

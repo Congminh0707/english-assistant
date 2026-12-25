@@ -100,8 +100,12 @@ const PRACTICE_SENTENCES: Array<[string, string, string[]]> = [
   ]
 ]
 
-/** Tạo gói core-dictionary mẫu (vài từ) đúng định dạng .eapack của pipeline */
-function buildFixturePack(dir: string, version = '1.0.0'): string {
+/** Tạo gói core-dictionary mẫu (vài từ) đúng định dạng .eapack của pipeline; `extend` thêm dữ liệu riêng của test */
+function buildFixturePack(
+  dir: string,
+  version = '1.0.0',
+  extend: (db: Database.Database) => void = () => {}
+): string {
   const dbPath = join(dir, `fixture-${version}.db`)
   const db = new Database(dbPath)
   db.exec(CONTENT_DB_SCHEMA)
@@ -168,6 +172,7 @@ function buildFixturePack(dir: string, version = '1.0.0'): string {
   const form = db.prepare('INSERT INTO word_forms (form, word_id, tags) VALUES (?, ?, ?)')
   form.run('went', 'word:en:go', '["past"]')
   form.run('left', 'word:en:leave', '["past"]')
+  extend(db)
   db.close()
 
   const bytes = readFileSync(dbPath)
@@ -901,6 +906,71 @@ describe('PracticeService', () => {
     }
     const lookup = c.dictionary.lookup('garden', undefined, { childSafe: true })
     expect(lookup.entries[0].examples.every((e) => !/crap/i.test(e.en))).toBe(true)
+  })
+})
+
+describe('DictionaryService: câu cho thẻ điền từ', () => {
+  it('trả mọi câu mẫu có từ đó, thứ tự cố định', async () => {
+    await c.packs.install(buildFixturePack(tmp))
+    const first = c.dictionary.clozeExamples('word:en:book', 'A1_1')
+    const linked = PRACTICE_SENTENCES.filter(([, , words]) => words.includes('book'))
+    expect(first.map((s) => s.en).sort()).toEqual(
+      [...linked.map(([en]) => en), 'I book every day.'].sort()
+    )
+    expect(c.dictionary.clozeExamples('word:en:book', 'A1_1')).toEqual(first)
+  })
+
+  it('profile trẻ em không nhận câu chứa từ nhạy cảm, kể cả câu nằm trong ví dụ của từ', async () => {
+    const [crapEn, crapVi] = PRACTICE_SENTENCES.at(-1)!
+    // Gói thật: mọi ví dụ của từ cũng có trong bảng sentences
+    const example = {
+      en: crapEn,
+      vi: crapVi,
+      sourceId: `tatoeba:${9000 + PRACTICE_SENTENCES.length - 1}`
+    }
+    await c.packs.install(
+      buildFixturePack(tmp, '1.0.0', (db) =>
+        db
+          .prepare(
+            "UPDATE words SET data = json_set(data, '$.examples', json(?)) WHERE id = 'word:en:garden'"
+          )
+          .run(JSON.stringify([example]))
+      )
+    )
+    const texts = (id: string, childSafe: boolean): string[] =>
+      c.dictionary.clozeExamples(id, 'A1_1', { childSafe }).map((s) => s.en)
+    expect(texts('word:en:garden', false).filter((en) => en === crapEn)).toHaveLength(1)
+    expect(texts('word:en:garden', true).length).toBeGreaterThan(0)
+    expect(texts('word:en:garden', true)).not.toContain(crapEn)
+    expect(texts('word:en:crap', true)).toEqual([])
+  })
+
+  it('xếp câu vừa trình độ, có bản dịch, ngắn trước; bỏ câu quá ngắn/dài; tối đa 20 câu', async () => {
+    const rows: Array<[string, string, string | null, string]> = [
+      ['e', 'We ponder it all.', 'x', 'A2_2'], // quá một bậc trên A1_2
+      ['d', 'We ponder it now.', null, 'A1_1'],
+      ['c', 'We ponder it again today.', 'x', 'A2_1'],
+      ['b', 'They ponder this.', 'x', 'A1_1'],
+      ['a', 'We ponder this it.', 'x', 'PA1_1'],
+      ['short', 'I ponder.', 'x', 'A1_1'],
+      ['long', `We ponder ${'very '.repeat(20)}long.`, 'x', 'A1_1']
+    ]
+    for (let i = 0; i < 20; i++) rows.push([`z${i}`, `Some ponder number ${i}.`, null, 'C2'])
+    await c.packs.install(
+      buildFixturePack(tmp, '1.0.0', (db) => {
+        for (const [id, en, vi, level] of rows) {
+          db.prepare(
+            "INSERT INTO sentences (id, en, vi, level, source, data) VALUES (?, ?, ?, ?, '{}', '{}')"
+          ).run(id, en, vi, level)
+          db.prepare("INSERT INTO sentence_words VALUES ('word:en:ponder', ?)").run(id)
+        }
+      })
+    )
+    const ids = c.dictionary.clozeExamples('word:en:ponder', 'A1_2').map((s) => s.id)
+    expect(ids).toHaveLength(20)
+    expect(ids.slice(0, 5)).toEqual(['b', 'a', 'c', 'd', 'e'])
+    expect(ids).not.toContain('short')
+    expect(ids).not.toContain('long')
   })
 })
 

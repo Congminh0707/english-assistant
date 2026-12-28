@@ -173,7 +173,7 @@ export class MicroLearningService {
         }
       }
     }
-    const entry = this.deps.dictionary.entryById(row.contentId)
+    const entry = this.deps.dictionary.entryById(row.contentId, this.dictionaryOptions())
     if (!entry || entry.vi.length === 0) return null
     return {
       kind: 'recall',

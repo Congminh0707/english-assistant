@@ -12,6 +12,7 @@ import { pictureForWord } from '@shared/pictures'
 import {
   clozeAttempt,
   contextPartsOf,
+  enterCanRate,
   hintIsMeaning,
   isFixedBlank,
   suggestedRating
@@ -51,6 +52,8 @@ const helped = ref(false)
 const picked = ref<number | null>(null)
 const speakOpen = ref(false)
 let shownAt = 0
+/** Lúc lộ đáp án, để Enter bấm vội không chấm thẻ trước khi kịp đọc */
+let revealedAt = 0
 /** Tổng thời gian đã ôn trong phiên (ms), để ước lượng thời gian còn lại */
 let spentMs = 0
 
@@ -161,7 +164,7 @@ function focusAnswer(): void {
 const suggested = computed<StudyRating | null>(() =>
   suggestedRating(checked.value, {
     helped: helped.value,
-    typedCloze: typing.value && card.value?.direction === 'cloze'
+    typing: typing.value
   })
 )
 
@@ -311,8 +314,11 @@ function onKeyDown(e: KeyboardEvent): void {
   if (e.key === ' ' || e.key === 'Enter') {
     if (finished.value || loading.value) return
     e.preventDefault()
-    if (revealed.value) void rate(suggested.value ?? 3)
-    else if (!answerable.value) reveal()
+    if (revealed.value) {
+      const shownMs = performance.now() - revealedAt
+      if (enterCanRate(suggested.value, { shownMs, repeat: e.repeat }))
+        void rate(suggested.value ?? 3)
+    } else if (!answerable.value) reveal()
   } else if (['1', '2', '3', '4'].includes(e.key)) {
     if (choiceMode.value) pickChoice(Number(e.key) - 1)
     else void rate(Number(e.key) as StudyRating)
@@ -322,6 +328,14 @@ function onKeyDown(e: KeyboardEvent): void {
     speakOpen.value = !speakOpen.value
   }
 }
+
+watch(
+  revealed,
+  (on) => {
+    if (on) revealedAt = performance.now()
+  },
+  { flush: 'sync' }
+)
 
 watch(
   () => card.value?.cardId,

@@ -324,7 +324,8 @@ export class StudyService {
 
     if (isPictureContentId(row.contentId)) return this.toPictureCard(row, base)
 
-    const entry = dictionary.entryById(row.contentId)
+    const childSafe = this.deps.profiles.active().isChild
+    const entry = dictionary.entryById(row.contentId, { childSafe })
     if (!entry) return null
     let direction = asCloze ? 'cloze' : toDirection(row.direction)
     let cloze: StudyCard['cloze'] = null

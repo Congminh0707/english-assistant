@@ -29,16 +29,28 @@ export function clozeAttempt(
 }
 
 /**
- * Mức chấm gợi ý khi lộ đáp án. `result` null là chưa có kết quả gõ: thẻ điền từ có ô gõ (`typedCloze`) thì là bỏ cuộc
- * → Quên; không thì chỉ gợi ý Khó nếu đã nhờ trợ giúp.
+ * Mức chấm gợi ý khi lộ đáp án. `result` null là chưa có kết quả gõ: thẻ có ô gõ (`typing`) thì là bỏ cuộc → Quên;
+ * không thì chỉ gợi ý Khó nếu đã nhờ trợ giúp.
  */
 export function suggestedRating(
   result: TypedResult | null,
-  { helped, typedCloze }: { helped: boolean; typedCloze: boolean }
+  { helped, typing }: { helped: boolean; typing: boolean }
 ): 1 | 2 | 3 | null {
-  if (result === null) return typedCloze ? 1 : helped ? 2 : null
+  if (result === null) return typing ? 1 : helped ? 2 : null
   return suggestRating(result, helped)
 }
+
+/** Thời gian tối thiểu để đọc đáp án của thẻ bị quên trước khi Enter/Space chấm điểm được */
+export const READ_ANSWER_MS = 1000
+
+/**
+ * Enter/Space có được chấm theo mức gợi ý chưa. Giữ phím không bao giờ chấm. Thẻ gợi ý Quên phải hiện đáp án đủ lâu,
+ * vì người vừa gõ sai hay bấm Enter lần nữa. Phím 1–4 và các nút chấm không bị chặn.
+ */
+export const enterCanRate = (
+  suggested: 1 | 2 | 3 | 4 | null,
+  { shownMs, repeat }: { shownMs: number; repeat: boolean }
+): boolean => !repeat && (suggested !== 1 || shownMs >= READ_ANSWER_MS)
 
 /** Chỗ trống là một vạch dài cố định (không lộ số chữ cái) khi chưa lộ chữ nào và chưa trả lời */
 export const isFixedBlank = (shownLetters: number, revealed: boolean): boolean =>

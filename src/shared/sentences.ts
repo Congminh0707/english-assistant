@@ -91,3 +91,16 @@ export function groupSentences(sentences: string[], maxChars: number): string[] 
   if (current) groups.push(current)
   return groups
 }
+
+/**
+ * Ngữ cảnh lưu cùng một từ: văn bản vừa giới hạn thì giữ nguyên, dài hơn thì chỉ lấy câu đầu tiên chứa từ đó.
+ * null nếu văn bản quá dài mà không câu nào chứa từ.
+ */
+export function contextForWord(text: string, word: string, max: number): string | null {
+  if (text.length <= max) return text
+  const key = (w: string): string => w.toLowerCase().replace(/’/g, "'")
+  const found = splitSentences(text).find((s) =>
+    s.split(/[^A-Za-z'’-]+/).some((w) => key(w) === key(word))
+  )
+  return found?.slice(0, max) ?? null
+}

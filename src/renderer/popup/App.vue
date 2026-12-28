@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import type { DictEntry, LookupResult } from '@shared/schemas/dictionary'
+import { CONTEXT_MAX_CHARS, type DictEntry, type LookupResult } from '@shared/schemas/dictionary'
 import {
   TRANSLATE_MAX_CHARS,
   type TranslateDirection,
   type TranslateResult
 } from '@shared/schemas/translate'
-import { looksVietnamese } from '@shared/sentences'
+import { contextForWord, looksVietnamese } from '@shared/sentences'
 import { invoke, IpcError } from '@renderer/shared/ipc'
 import { useSettingsStore } from '@renderer/shared/stores/settings'
 import { useTts } from '@renderer/shared/composables/useTts'
@@ -208,12 +208,16 @@ function onSubmit(): void {
 async function save(): Promise<void> {
   const e = entry.value
   if (!e || e.saved) return
+  const full = contextSentence.value
+  // Đoạn dài hơn giới hạn thì chỉ lưu câu chứa từ đã bấm (có thể là dạng chia, khác từ gốc)
+  const context = full && contextForWord(full, result.value?.query ?? e.lemma, CONTEXT_MAX_CHARS)
   try {
-    await invoke('vocab:save', { contentId: e.id, text: e.lemma, context: contextSentence.value })
+    await invoke('vocab:save', { contentId: e.id, text: e.lemma, context })
     e.saved = true
     showToast(t('popup.savedToast'))
   } catch (err) {
     console.warn('[popup] save failed', err)
+    showToast(t('popup.saveFailed'))
   }
 }
 

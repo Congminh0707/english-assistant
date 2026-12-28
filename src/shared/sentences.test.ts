@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  contextForWord,
   ensureTerminalPunctuation,
   groupSentences,
   looksVietnamese,
@@ -54,6 +55,18 @@ describe('ensureTerminalPunctuation', () => {
     expect(ensureTerminalPunctuation('She said "go!"')).toBe('She said "go!"')
     expect(ensureTerminalPunctuation('Wait…')).toBe('Wait…')
   })
+})
+
+describe('contextForWord', () => {
+  const filler = 'We walked along the quiet river for hours. '.repeat(14)
+  const long = `${filler}Her category was wrong. The cat’s bowl fell and the cat ran.`
+
+  it.each([
+    ['văn bản ngắn giữ nguyên', 'One. The cat ran. Two.', 'cat', 'One. The cat ran. Two.'],
+    ['quá dài: câu chứa đúng từ', long, 'Cat', 'The cat’s bowl fell and the cat ran.'],
+    ['quá dài: nháy cong', long, "cat's", 'The cat’s bowl fell and the cat ran.'],
+    ['quá dài, không có từ', long, 'dog', null]
+  ])('%s', (_name, text, word, want) => expect(contextForWord(text, word, 500)).toBe(want))
 })
 
 describe('groupSentences', () => {

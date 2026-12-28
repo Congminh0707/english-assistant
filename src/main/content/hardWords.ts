@@ -3,7 +3,7 @@
 // (kênh `dictionary:hard-words`). Không import electron.
 import { formatMeanings } from '@shared/cards'
 import { LEVEL_CODES, levelIndex, type LevelCode } from '@shared/schemas/content/level'
-import type { DictEntry, HardWord } from '@shared/schemas/dictionary'
+import { CONTEXT_MAX_CHARS, type DictEntry, type HardWord } from '@shared/schemas/dictionary'
 import { tokenizeWords } from '@shared/properNouns'
 import { splitSentences } from '@shared/sentences'
 import type { DictionaryService } from './DictionaryService'
@@ -17,9 +17,6 @@ export interface WordLevel {
   /** Mã level của mục từ ('A1_1'…); mã lạ không bao giờ tính là từ khó */
   level: string
 }
-
-/** Giới hạn ngữ cảnh của `SaveManyInputSchema` */
-const CONTEXT_MAX = 500
 
 /** Mục từ điển của một từ (từ gốc hoặc dạng biến tố) */
 function wordEntry(
@@ -106,7 +103,13 @@ export function describeHardWords(
     if (!entry) return []
     const { lemma, level } = entry
     return [
-      { text, lemma, vi: formatMeanings(entry.vi), level, context: context.slice(0, CONTEXT_MAX) }
+      {
+        text,
+        lemma,
+        vi: formatMeanings(entry.vi),
+        level,
+        context: context.slice(0, CONTEXT_MAX_CHARS)
+      }
     ]
   })
 }

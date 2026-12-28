@@ -2,6 +2,7 @@
   "$comment": "Từ nhạy cảm (tục, tình dục, xúc phạm, ma tuý...) — bị ẩn ở profile trẻ em (Word.sensitive → cột words.sensitive). Khoá = lemma viết thường, giá trị = nhóm. Chỉ liệt kê từ KHÔNG nên hiện cho trẻ; từ bình thường nhưng đời thường (kill, die, beer...) không đưa vào. Sửa xong: pnpm content:normalize merge level && pnpm content:build",
   "entries": {
     "abortion": "other",
+    "adultery": "sexual",
     "apeshit": "profanity",
     "arse": "profanity",
     "arsed": "profanity",
@@ -59,6 +60,7 @@
     "mick": "slur",
     "molest": "sexual",
     "motherfucker": "profanity",
+    "murderer": "other",
     "nigga": "slur",
     "nigger": "slur",
     "nuthouse": "profanity",

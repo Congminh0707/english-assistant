@@ -53,6 +53,9 @@ export const LookupResultSchema = z.object({
 })
 export type LookupResult = z.infer<typeof LookupResultSchema>
 
+/** Số ký tự tối đa của câu ngữ cảnh lưu cùng một từ */
+export const CONTEXT_MAX_CHARS = 500
+
 /** Từ khó gợi ý lưu trong câu đang tra ở popup; `text` + `context` gửi lại nguyên cho `vocab:save-many` */
 export const HardWordSchema = z.object({
   /** Từ như trong câu (chữ thường) */
@@ -61,14 +64,14 @@ export const HardWordSchema = z.object({
   /** Tối đa hai nghĩa đầu, rỗng nếu từ điển chưa có nghĩa Việt */
   vi: z.string(),
   level: z.string(),
-  context: z.string().max(500)
+  context: z.string().max(CONTEXT_MAX_CHARS)
 })
 export type HardWord = z.infer<typeof HardWordSchema>
 
 export const SaveWordInputSchema = z.object({
   contentId: z.string().nullable(),
   text: z.string().trim().min(1).max(100),
-  context: z.string().max(500).nullable().optional()
+  context: z.string().max(CONTEXT_MAX_CHARS).nullable().optional()
 })
 export type SaveWordInput = z.infer<typeof SaveWordInputSchema>
 

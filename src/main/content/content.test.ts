@@ -909,6 +909,46 @@ describe('PracticeService', () => {
   })
 })
 
+describe('DictionaryService: ví dụ và từ nhạy cảm ở profile trẻ em', () => {
+  const [crapEn, crapVi] = PRACTICE_SENTENCES.at(-1)!
+  const safe = PRACTICE_SENTENCES.findIndex(([, , words]) => words.includes('book'))
+  const idOf = (i: number): string => `tatoeba:${9000 + i}`
+
+  beforeEach(async () => {
+    await c.packs.install(
+      buildFixturePack(tmp, '1.0.0', (db) => {
+        db.prepare(
+          "UPDATE words SET data = json_set(data, '$.examples', json(?)) WHERE id = 'word:en:garden'"
+        ).run(
+          JSON.stringify([
+            { en: crapEn, vi: crapVi, sourceId: idOf(PRACTICE_SENTENCES.length - 1) },
+            { en: PRACTICE_SENTENCES[safe][0], vi: 'x', sourceId: idOf(safe) }
+          ])
+        )
+        // Gói đã phát hành chưa gắn cờ từ này; danh sách viết tay trong app thì có
+        db.prepare("UPDATE words SET lemma = 'Murderer' WHERE id = 'word:en:ponder'").run()
+      })
+    )
+  })
+
+  it('bỏ ví dụ của từ nếu có từ nhạy cảm, giữ ví dụ an toàn, ở cả popup và thẻ ôn', () => {
+    const examples = (childSafe: boolean): string[][] => [
+      c.dictionary.lookup('garden', undefined, { childSafe }).entries[0].examples.map((e) => e.en),
+      c.dictionary.entryById('word:en:garden', { childSafe })!.examples.map((e) => e.en)
+    ]
+    for (const list of examples(false)) expect(list).toContain(crapEn)
+    for (const list of examples(true)) {
+      expect(list).toContain(PRACTICE_SENTENCES[safe][0])
+      expect(list).not.toContain(crapEn)
+    }
+  })
+
+  it('ẩn từ có trong danh sách viết tay dù gói chưa gắn cờ', () => {
+    expect(c.dictionary.lookup('murderer').entries).toHaveLength(1)
+    expect(c.dictionary.lookup('murderer', undefined, { childSafe: true }).entries).toEqual([])
+  })
+})
+
 describe('DictionaryService: câu cho thẻ điền từ', () => {
   it('trả mọi câu mẫu có từ đó, thứ tự cố định', async () => {
     await c.packs.install(buildFixturePack(tmp))

@@ -108,6 +108,7 @@
     "save": "Save",
     "saved": "Saved",
     "savedToast": "Saved to your word list",
+    "saveFailed": "Couldn't save, please try again",
     "listen": "Listen",
     "examples": "Examples",
     "otherResults": "Other results",

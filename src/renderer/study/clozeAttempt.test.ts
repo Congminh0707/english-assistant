@@ -2,8 +2,10 @@ import { describe, expect, it } from 'vitest'
 import {
   clozeAttempt,
   contextPartsOf,
+  enterCanRate,
   hintIsMeaning,
   isFixedBlank,
+  READ_ANSWER_MS,
   splitAroundWord,
   suggestedRating
 } from './clozeAttempt'
@@ -35,16 +37,28 @@ describe('suggestedRating', () => {
     ['có ô gõ, bỏ cuộc ngay', null, false, true, 1],
     ['tắt gõ, có trợ giúp: tối đa Khó', null, true, false, 2],
     ['tắt gõ, không trợ giúp: không gợi ý mức nào', null, false, false, null]
-  ] as const)('%s', (_name, result, helped, typedCloze, want) =>
-    expect(suggestedRating(result, { helped, typedCloze })).toBe(want)
+  ] as const)('%s', (_name, result, helped, typing, want) =>
+    expect(suggestedRating(result, { helped, typing })).toBe(want)
   )
 
   it('gõ sai, được thử lại rồi bỏ cuộc → Quên', () => {
     const first = clozeAttempt('happy', answers, { hint: 'meaning', retried: false })
     expect(first.action).toBe('retry')
     // Khi thử lại, phiên ôn chưa ghi kết quả và tính là đã nhờ trợ giúp
-    expect(suggestedRating(null, { helped: true, typedCloze: true })).toBe(1)
+    expect(suggestedRating(null, { helped: true, typing: true })).toBe(1)
   })
+})
+
+describe('enterCanRate', () => {
+  it.each([
+    ['sai, Enter ngay sau khi lộ đáp án', 1, READ_ANSWER_MS - 1, false, false],
+    ['sai, đã đủ thời gian đọc', 1, READ_ANSWER_MS, false, true],
+    ['sai, giữ phím Enter', 1, READ_ANSWER_MS * 5, true, false],
+    ['đúng: chấm ngay', 3, 0, false, true],
+    ['không có mức gợi ý: chấm ngay', null, 0, false, true]
+  ] as const)('%s', (_name, suggested, shownMs, repeat, want) =>
+    expect(enterCanRate(suggested, { shownMs, repeat })).toBe(want)
+  )
 })
 
 describe('isFixedBlank', () => {

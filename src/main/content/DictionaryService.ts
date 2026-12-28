@@ -8,6 +8,21 @@ import { suggestSpelling, type SpellingCandidate } from './spelling'
 
 export const DICTIONARY_PACK = 'core-dictionary'
 
+// Danh sách từ nhạy cảm viết tay, cùng file với pipeline: từ mới thêm có tác dụng ngay với gói từ điển đã cài
+const curated = Object.values(
+  import.meta.glob('../../../content/curated/vocab/sensitive-words.json', {
+    eager: true,
+    import: 'default'
+  })
+)[0] as { entries: Record<string, string> }
+const CURATED_SENSITIVE = Object.keys(curated.entries)
+  .map((w) => `'${w.replace(/'/g, "''")}'`)
+  .join(',')
+
+/** Điều kiện SQL "từ nhạy cảm": cờ trong gói hoặc có trong danh sách viết tay. Chỉ dùng khi gói có cột `sensitive` */
+const sensitiveSql = (table: string): string =>
+  `(${table}.sensitive = 1 OR ${table}.lemma COLLATE NOCASE IN (${CURATED_SENSITIVE}))`
+
 const MAX_ENTRIES = 4
 const MAX_VI = 6
 const MAX_SENSES = 4
@@ -73,11 +88,14 @@ const INFLECTION_TAGS = new Set([
  * Cùng thuật toán với `pnpm content:lookup` (scripts/content/lookup.ts).
  */
 /**
- * Câu có từ nhạy cảm. Truy vấn con KHÔNG tương quan: SQLite tính một lần qua khoá chính (word_id, sentence_id).
- * Không dùng NOT EXISTS theo sentence_id — bảng không có chỉ mục đó nên mỗi câu quét cả bảng, hồ sơ trẻ em treo app.
+ * Câu có từ nhạy cảm. Mất hàng trăm ms trên gói thật, nên chỉ chạy một lần cho mỗi gói (`unsafeIds`), không nhúng
+ * vào từng truy vấn.
  */
-const UNSAFE_SENTENCES = `SELECT sentence_id FROM sentence_words
-  WHERE word_id IN (SELECT id FROM words WHERE sensitive = 1)`
+const UNSAFE_SENTENCES = `SELECT DISTINCT sentence_id AS id FROM sentence_words
+  WHERE word_id IN (SELECT id FROM words WHERE ${sensitiveSql('words')})`
+
+/** Bỏ các câu có id trong tham số (mảng JSON từ `unsafeIds`) */
+const NOT_UNSAFE = 's.id NOT IN (SELECT value FROM json_each(?))'
 
 export class DictionaryService {
   private statements: {
@@ -89,7 +107,9 @@ export class DictionaryService {
     /** Như `sentences` nhưng bỏ câu chứa từ nhạy cảm (profile trẻ em) */
     safeSentences: Database.Statement
     hasSensitive: boolean
-    /** Danh sách cột SELECT: thêm w.sensitive nếu gói có cột này */
+    /** Lọc danh sách id câu (JSON), chỉ giữ câu có trong bảng sentences và không chứa từ nhạy cảm */
+    safeIds: Database.Statement
+    /** Danh sách cột SELECT: thêm cột sensitive nếu gói có cột này */
     cols: string
   } | null = null
 
@@ -100,7 +120,18 @@ export class DictionaryService {
     safe: SpellingCandidate[]
   } | null = null
 
+  private unsafe: { db: Database.Database; json: string } | null = null
+
   constructor(private readonly packs: ContentPackService) {}
+
+  /** Id các câu có từ nhạy cảm, dạng mảng JSON để truyền vào truy vấn; tính một lần cho mỗi gói */
+  private unsafeIds(db: Database.Database): string {
+    if (this.unsafe?.db !== db) {
+      const rows = db.prepare(UNSAFE_SENTENCES).all() as { id: string }[]
+      this.unsafe = { db, json: JSON.stringify(rows.map((x) => x.id)) }
+    }
+    return this.unsafe.json
+  }
 
   lookup(
     raw: string,
@@ -133,7 +164,7 @@ export class DictionaryService {
     options: DictionaryOptions
   ): SpellingCandidate[] {
     if (!this.spelling || this.spelling.db !== stmts.db) {
-      const sens = stmts.hasSensitive ? 'w.sensitive' : '0'
+      const sens = stmts.hasSensitive ? sensitiveSql('w') : '0'
       const rows = stmts.db
         .prepare(
           `SELECT w.lemma AS text, w.lemma, w.freq_rank AS rank, ${sens} AS sensitive FROM words w
@@ -161,10 +192,7 @@ export class DictionaryService {
   ): PracticeSentence[] {
     const stmts = this.prepare()
     if (!stmts || !levels.length) return []
-    const safe =
-      options.childSafe && stmts.hasSensitive
-        ? ` AND s.id NOT IN (${UNSAFE_SENTENCES})`
-        : ''
+    const safe = options.childSafe && stmts.hasSensitive ? ` AND ${NOT_UNSAFE}` : ''
     const rows = stmts.db
       .prepare(
         `SELECT s.id, s.en, s.vi, s.level FROM sentences s
@@ -173,7 +201,7 @@ export class DictionaryService {
          AND length(s.en) BETWEEN 12 AND 90${safe}
          ORDER BY random() LIMIT ?`
       )
-      .all(...levels, count * 6) as PracticeSentence[]
+      .all(...levels, ...(safe ? [this.unsafeIds(stmts.db)] : []), count * 6) as PracticeSentence[]
     const words = (text: string): number => text.split(' ').filter(Boolean).length
     return rows
       .filter((r) => {
@@ -197,8 +225,7 @@ export class DictionaryService {
     const row = stmts.db.prepare(`SELECT ${stmts.cols} FROM words w WHERE w.id = ?`).get(wordId) as
       WordRow | undefined
     if (!row || isHidden(row, options)) return []
-    const safe =
-      options.childSafe && stmts.hasSensitive ? ` AND s.id NOT IN (${UNSAFE_SENTENCES})` : ''
+    const safe = options.childSafe && stmts.hasSensitive ? ` AND ${NOT_UNSAFE}` : ''
     const levels = LEVEL_CODES.slice(0, levelIndex(level) + 2)
     const out = stmts.db
       .prepare(
@@ -208,7 +235,7 @@ export class DictionaryService {
            s.vi IS NULL, length(s.en), s.id
          LIMIT ${MAX_CLOZE_EXAMPLES}`
       )
-      .all(wordId, ...levels) as ClozeCandidate[]
+      .all(wordId, ...(safe ? [this.unsafeIds(stmts.db)] : []), ...levels) as ClozeCandidate[]
 
     // Ví dụ ngoài bảng sentences không kiểm được từ nhạy cảm nên không đưa cho trẻ em
     if (options.childSafe) return out
@@ -249,7 +276,7 @@ export class DictionaryService {
   ): string[] {
     const stmts = this.prepare()
     if (!stmts || !levels.length) return []
-    const safe = options.childSafe && stmts.hasSensitive ? ' AND sensitive = 0' : ''
+    const safe = options.childSafe && stmts.hasSensitive ? ` AND NOT ${sensitiveSql('words')}` : ''
     const rows = stmts.db
       .prepare(
         `SELECT lemma FROM words
@@ -289,13 +316,16 @@ export class DictionaryService {
     return this.prepare() !== null
   }
 
-  /** Một mục từ theo id (dùng cho thẻ ôn tập / từ của khoảnh khắc) */
-  entryById(id: string): DictEntry | null {
+  /**
+   * Một mục từ theo id (dùng cho thẻ ôn tập / từ của khoảnh khắc). `childSafe` chỉ lọc câu ví dụ: từ đã có thẻ thì
+   * vẫn trả về.
+   */
+  entryById(id: string, options: DictionaryOptions = {}): DictEntry | null {
     const stmts = this.prepare()
     if (!stmts) return null
     const row = stmts.db.prepare(`SELECT ${stmts.cols} FROM words w WHERE w.id = ?`).get(id) as
       WordRow | undefined
-    return row ? this.toEntry(stmts, { row, via: 'lemma', formTags: [] }, new Set()) : null
+    return row ? this.toEntry(stmts, { row, via: 'lemma', formTags: [] }, new Set(), options) : null
   }
 
   /**
@@ -306,12 +336,12 @@ export class DictionaryService {
     id: string,
     options: DictionaryOptions = {}
   ): { entry: DictEntry; correct: string; distractors: string[] } | null {
-    const entry = this.entryById(id)
+    const entry = this.entryById(id, options)
     // Dùng tối đa 2 nghĩa đầu (giống màn ôn) — không cắt còn 1 nghĩa ngắn làm lệch với lúc ôn
     const correct = entry ? formatMeanings(entry.vi) : ''
     if (!entry || !correct) return null
     const stmts = this.prepare()!
-    const safe = options.childSafe && stmts.hasSensitive ? ' AND sensitive = 0' : ''
+    const safe = options.childSafe && stmts.hasSensitive ? ` AND NOT ${sensitiveSql('words')}` : ''
     const pick = (sql: string, ...params: unknown[]): string[] =>
       (stmts.db.prepare(sql).all(...params) as { vi_short: string }[]).map((r) =>
         formatMeanings(r.vi_short.split(/\s*;\s*/))
@@ -350,7 +380,7 @@ export class DictionaryService {
   ): DictEntry | null {
     const stmts = this.prepare()
     if (!stmts || !levels.length) return null
-    const safe = options.childSafe && stmts.hasSensitive ? ' AND sensitive = 0' : ''
+    const safe = options.childSafe && stmts.hasSensitive ? ` AND NOT ${sensitiveSql('words')}` : ''
     const rows = stmts.db
       .prepare(
         `SELECT id FROM words WHERE level IN (${levels.map(() => '?').join(',')})
@@ -358,7 +388,7 @@ export class DictionaryService {
       )
       .all(...levels) as { id: string }[]
     const id = rows.find((r) => !exclude.has(r.id))?.id
-    return id ? this.entryById(id) : null
+    return id ? this.entryById(id, options) : null
   }
 
   private prepare(): NonNullable<DictionaryService['statements']> | null {
@@ -368,7 +398,7 @@ export class DictionaryService {
     const hasSensitive = (db.pragma('table_info(words)') as { name: string }[]).some(
       (c) => c.name === 'sensitive'
     )
-    const COLS = hasSensitive ? `${BASE_COLS}, w.sensitive` : BASE_COLS
+    const COLS = hasSensitive ? `${BASE_COLS}, ${sensitiveSql('w')} AS sensitive` : BASE_COLS
     this.statements = {
       db,
       cols: COLS,
@@ -392,8 +422,14 @@ export class DictionaryService {
       safeSentences: db.prepare(
         hasSensitive
           ? `SELECT s.en, s.vi FROM sentence_words sw JOIN sentences s ON s.id = sw.sentence_id
-             WHERE sw.word_id = ? AND s.id NOT IN (${UNSAFE_SENTENCES})
+             WHERE sw.word_id = ? AND ${NOT_UNSAFE}
              ORDER BY s.vi IS NULL, length(s.en) LIMIT 3`
+          : 'SELECT 1 WHERE 0'
+      ),
+      safeIds: db.prepare(
+        hasSensitive
+          ? `SELECT s.id FROM sentences s
+             WHERE s.id IN (SELECT value FROM json_each(?)) AND ${NOT_UNSAFE}`
           : 'SELECT 1 WHERE 0'
       )
     }
@@ -493,11 +529,21 @@ export class DictionaryService {
     word: Partial<Word>,
     options: DictionaryOptions = {}
   ): DictEntry['examples'] {
-    const out = (word.examples ?? []).map((e) => ({ en: e.en, vi: e.vi ?? null }))
+    const filter = options.childSafe && stmts.hasSensitive
+    let own = word.examples ?? []
+    if (filter && own.length) {
+      // Ví dụ không có trong bảng sentences không kiểm được từ nhạy cảm nên cũng bỏ
+      const ids = JSON.stringify(own.map((e) => `sentence:${e.sourceId}`))
+      const safe = new Set(
+        (stmts.safeIds.all(ids, this.unsafeIds(stmts.db)) as { id: string }[]).map((r) => r.id)
+      )
+      own = own.filter((e) => safe.has(`sentence:${e.sourceId}`))
+    }
+    const out = own.map((e) => ({ en: e.en, vi: e.vi ?? null }))
     if (out.length < MAX_EXAMPLES) {
       const rows = (
-        options.childSafe && stmts.hasSensitive ? stmts.safeSentences : stmts.sentences
-      ).all(id) as { en: string; vi: string | null }[]
+        filter ? stmts.safeSentences.all(id, this.unsafeIds(stmts.db)) : stmts.sentences.all(id)
+      ) as { en: string; vi: string | null }[]
       for (const s of rows) {
         if (!out.some((o) => o.en === s.en)) out.push({ en: s.en, vi: s.vi })
       }

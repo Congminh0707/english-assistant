@@ -2,6 +2,19 @@
 
 Mỗi lần phát hành ghi một mục (tiếng Việt). `scripts/release/check-version.mjs` yêu cầu mục cho phiên bản mới nếu file này tồn tại.
 
+## 2.10.0 — 2026-12-29
+
+- Thẻ điền từ hỏi một câu khác ở mỗi lần ôn (khi từ có nhiều câu ví dụ), để nhớ từ chứ không nhớ câu
+- Từ đã nhớ lâu thì ít gợi ý hơn: chỉ hiện bản dịch hoặc nghĩa; gõ sai lần đầu được thử lại một lần
+- Mới: "Câu luyện do AI viết" (Cài đặt → Ôn thẻ, mặc định tắt, cần có Claude Code trên máy). Khi bật, từ đang học và câu bạn đã lưu được gửi cho Claude để viết câu luyện đúng nghĩa; hồ sơ trẻ em không dùng. Câu không hay thì bấm "Bỏ câu này" (phím X)
+- Popup tra cứu có nút lưu nhanh các từ khó trong câu; tra đoạn dài hơn 500 ký tự thì lưu đúng câu chứa từ, lưu lỗi thì có báo
+- Bấm "Không nhớ" ở thẻ gõ thì gợi ý "Quên"; bấm Enter vội sau khi trả lời sai không còn chấm thẻ trước khi kịp đọc đáp án
+- Nghe từ trong khung "Nói to" trước khi trả lời thì gợi ý tối đa "Khó" (trừ thẻ nhận diện và thẻ nghe-gõ)
+- Hoàn tác hiện lại đúng dạng thẻ và câu vừa hỏi
+- Hồ sơ trẻ em không còn thấy câu ví dụ có từ nhạy cảm
+- Xoá từ khỏi sổ thì xoá luôn câu đã lưu cùng từ; câu còn sót của các từ đã xoá trước đây được dọn khi cập nhật
+- "Tạo thẻ cho từ đã thuộc" không làm app bị đứng, lỗi giữa chừng thì có báo
+
 ## 2.9.0 — 2026-12-22
 
 - Hỗ trợ tiếng Anh Anh/Úc: khi gõ đáp án, viết chính tả kiểu Anh/Úc (colour, organise, centre, travelled) vẫn được chấm đúng ở ôn thẻ, điền chỗ trống, dịch câu và nghe chép

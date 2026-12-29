@@ -6,6 +6,7 @@ import {
   hintIsMeaning,
   isFixedBlank,
   READ_ANSWER_MS,
+  sayItHelps,
   splitAroundWord,
   suggestedRating
 } from './clozeAttempt'
@@ -78,6 +79,19 @@ describe('hintIsMeaning', () => {
     ['không có gợi ý', null, false]
   ])('%s', (_name, hint, want) =>
     expect(hintIsMeaning({ hint, vi: ['miễn cưỡng', ' ngần ngại ', 'lưỡng lự'] })).toBe(want)
+  )
+})
+
+describe('sayItHelps', () => {
+  it.each([
+    ['Việt→Anh, nghe mẫu', 'vi_en', 'listen', true],
+    ['Việt→Anh, chấm xong', 'vi_en', 'scored', true],
+    ['điền từ, nghe mẫu', 'cloze', 'listen', true],
+    ['nghe-gõ, nghe mẫu: đề bài đã đọc từ', 'audio_en', 'listen', false],
+    ['nghe-gõ, chấm xong: hiện chữ của từ', 'audio_en', 'scored', true],
+    ['nhận diện: từ đã hiện sẵn', 'en_vi', 'scored', false]
+  ] as const)('%s', (_name, direction, event, want) =>
+    expect(sayItHelps(direction, event)).toBe(want)
   )
 })
 

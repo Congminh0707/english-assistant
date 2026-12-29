@@ -288,16 +288,23 @@ const updateMb = computed(() => Math.round((update.status.value?.sizeBytes ?? 0)
 
 const backfilling = ref(false)
 const backfillMessage = ref('')
+const backfillFailed = ref(false)
 
 /** Tạo thẻ phụ cho các từ đã thuộc từ trước (sau khi bật thêm hướng thẻ) */
 async function backfill(): Promise<void> {
   backfilling.value = true
+  backfillFailed.value = false
+  backfillMessage.value = ''
   try {
     const { created } = await invoke('study:backfill')
     backfillMessage.value = t('study.settings.backfillDone', { n: created })
-    emit('changed')
+  } catch (err) {
+    console.warn('[settings] backfill failed', err)
+    backfillFailed.value = true
+    backfillMessage.value = t('study.settings.backfillFailed')
   } finally {
     backfilling.value = false
+    emit('changed') // lỗi giữa chừng thì các thẻ đã tạo vẫn được giữ
   }
 }
 
@@ -931,7 +938,9 @@ onMounted(async () => {
             </div>
           </template>
           <div class="row">
-            <span class="muted">{{ backfillMessage || t('study.settings.backfillHint') }}</span>
+            <span :class="backfillFailed ? 'error' : 'muted'" role="status">{{
+              backfillMessage || t('study.settings.backfillHint')
+            }}</span>
             <button type="button" class="btn btn--sm" :disabled="backfilling" @click="backfill">
               {{ t('study.settings.backfill') }}
             </button>

@@ -51,6 +51,9 @@ export class StudyService {
     direction: StudyCard['direction']
   } | null = null
 
+  /** Thẻ nhận diện vừa chấm khi đang hỏi kiểu điền từ: hoàn tác thì hiện lại đúng kiểu đó */
+  private ratedAsCloze: string | null = null
+
   /**
    * Câu đã lưu đã hiện trong ngày, để câu vừa thấy ở thẻ này không thành bài điền của thẻ khác. Giá trị là id thẻ
    * đã dùng câu làm bài điền (thẻ đó được dùng lại khi gọi lại / hoàn tác), null nếu câu chỉ hiện ra.
@@ -113,12 +116,7 @@ export class StudyService {
       if (settled) break
     }
     if (!pick) return { card: null, dueCount }
-    this.shown = {
-      cardId: pick.row.id,
-      context: pick.row.contextSentence,
-      direction: pick.card.direction
-    }
-    this.markShown(pick.row, pick.card)
+    this.setShown(pick.row, pick.card)
     return { card: pick.card, dueCount }
   }
 
@@ -146,6 +144,11 @@ export class StudyService {
     const day = localDayKey(this.deps.clock.now())
     if (this.shownSentences.day !== day) this.shownSentences = { day, byText: new Map() }
     return this.shownSentences.byText
+  }
+
+  private setShown(row: SrsCardRow, card: StudyCard): void {
+    this.shown = { cardId: row.id, context: row.contextSentence, direction: card.direction }
+    this.markShown(row, card)
   }
 
   /** Mọi thẻ của từ có câu đã lưu đều hiện câu đó (mặt trước hoặc sau khi trả lời) nên luôn đánh dấu */
@@ -180,6 +183,8 @@ export class StudyService {
 
   rate(cardId: string, rating: StudyRating, elapsedMs: number): StudyRateResult {
     const { intervalDays } = this.deps.srs.review(cardId, rating, { elapsedMs, source: 'study' })
+    const shown = this.shown
+    this.ratedAsCloze = shown?.cardId === cardId && shown.direction === 'cloze' ? cardId : null
     return { intervalDays, dueCount: this.deps.srs.dueCount() }
   }
 
@@ -188,8 +193,9 @@ export class StudyService {
     const { srs, vocab, profiles } = this.deps
     const cardId = srs.undoLast()
     const row = cardId ? vocab.findCard(profiles.activeId(), cardId) : undefined
-    const card = row ? this.toCard(row) : null
-    if (row && card) this.markShown(row, card)
+    const asCloze = row?.direction === 'en_vi' && row.id === this.ratedAsCloze
+    const card = row ? this.toCard(row, asCloze) : null
+    if (row && card) this.setShown(row, card)
     return { card, dueCount: srs.dueCount() }
   }
 

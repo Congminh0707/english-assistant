@@ -267,3 +267,27 @@ describe('migration 0011: đánh dấu bài viết tự do đã tính Elo', () =
     db.close()
   })
 })
+
+describe('migration 0015: xoá câu đã lưu của thẻ đã xoá', () => {
+  it('chỉ xoá câu ở thẻ đã xoá mềm, thẻ còn dùng giữ câu', () => {
+    const file = join(dir, 'user.db')
+    const old = openUserDb(file, partialMigrations(15))
+    old.sqlite.exec(`
+      INSERT INTO profiles (id, name, track, created_at, updated_at) VALUES ('p', 'p', 'general', 1, 1);
+      INSERT INTO srs_cards (id, profile_id, content_id, direction, context_sentence, due, stability, difficulty, created_at, updated_at, deleted_at)
+      VALUES ('con', 'p', 'word:en:go', 'en_vi', 'I go home.', 1, 0, 0, 1, 1, NULL),
+             ('xoa', 'p', 'word:en:bank', 'en_vi', 'My bank is closed.', 1, 0, 0, 1, 1, 5);
+    `)
+    old.close()
+
+    const upgraded = openUserDb(file, FULL)
+    const rows = upgraded.sqlite
+      .prepare('SELECT id, context_sentence AS s, deleted_at AS d FROM srs_cards ORDER BY id')
+      .all()
+    upgraded.close()
+    expect(rows).toEqual([
+      { id: 'con', s: 'I go home.', d: null },
+      { id: 'xoa', s: null, d: 5 }
+    ])
+  })
+})

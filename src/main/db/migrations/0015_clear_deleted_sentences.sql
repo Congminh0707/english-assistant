@@ -1,0 +1,1 @@
+UPDATE `srs_cards` SET `context_sentence` = NULL WHERE `deleted_at` IS NOT NULL AND `context_sentence` IS NOT NULL;

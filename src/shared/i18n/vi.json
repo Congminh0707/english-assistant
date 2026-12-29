@@ -1018,6 +1018,7 @@
       "backfill": "Tạo thẻ cho từ đã thuộc",
       "backfillHint": "Bật thêm loại thẻ? Tạo bù thẻ phụ cho các từ bạn đã thuộc.",
       "backfillDone": "Đã tạo {n} thẻ mới.",
+      "backfillFailed": "Chưa tạo xong thẻ. Bấm lại để tạo tiếp, thẻ đã tạo vẫn được giữ.",
       "hideReviewed": "Ẩn từ vừa ôn",
       "hideNever": "Không ẩn",
       "hideFor": "Ẩn {text}",

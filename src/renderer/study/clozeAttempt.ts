@@ -40,6 +40,15 @@ export function suggestedRating(
   return suggestRating(result, helped)
 }
 
+/**
+ * Dùng khung "Nói to" trước khi trả lời có làm lộ đáp án không: `listen` = nghe mẫu, `scored` = kết quả chấm (hiện chữ
+ * hoặc âm của từ). Thẻ nghe-gõ đã đọc từ trong đề nên chỉ kết quả chấm mới lộ thêm.
+ */
+export const sayItHelps = (
+  direction: StudyCard['direction'],
+  event: 'listen' | 'scored'
+): boolean => direction !== 'en_vi' && !(direction === 'audio_en' && event === 'listen')
+
 /** Thời gian tối thiểu để đọc đáp án của thẻ bị quên trước khi Enter/Space chấm điểm được */
 export const READ_ANSWER_MS = 1000
 

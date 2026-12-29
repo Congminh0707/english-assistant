@@ -412,11 +412,11 @@ export class VocabRepository {
       .all()
   }
 
-  /** Xoá mềm các thẻ phụ của một từ (đặt lại tiến độ của từ) */
+  /** Xoá mềm các thẻ phụ của một từ (đặt lại tiến độ của từ); thẻ đã xoá không giữ câu, tạo lại thì lấy câu của thẻ gốc */
   softDeleteSiblings(profileId: string, contentId: string, now: number): void {
     this.db
       .update(srsCards)
-      .set({ deletedAt: now, suspended: true, updatedAt: now })
+      .set({ deletedAt: now, suspended: true, contextSentence: null, updatedAt: now })
       .where(
         and(
           eq(srsCards.profileId, profileId),
@@ -429,14 +429,14 @@ export class VocabRepository {
   }
 
   /**
-   * Xoá từ khỏi sổ: bỏ saved_words, xoá mềm thẻ (giữ nhật ký ôn để thống kê), xoá hẳn câu AI và dòng theo dõi vì câu
-   * có thể dựa trên nội dung riêng của người dùng
+   * Xoá từ khỏi sổ: bỏ saved_words, xoá mềm thẻ (giữ nhật ký ôn để thống kê) nhưng xoá câu đã lưu trên thẻ, xoá hẳn
+   * câu AI và dòng theo dõi, vì các câu này là nội dung riêng của người dùng
    */
   removeWord(profileId: string, contentId: string, now: number): boolean {
     return this.db.transaction((tx) => {
       const card = tx
         .update(srsCards)
-        .set({ deletedAt: now, suspended: true, updatedAt: now })
+        .set({ deletedAt: now, suspended: true, contextSentence: null, updatedAt: now })
         .where(
           and(
             eq(srsCards.profileId, profileId),

@@ -1018,6 +1018,7 @@
       "backfill": "Create cards for known words",
       "backfillHint": "Turned on another card type? Create the extra cards for words you already know.",
       "backfillDone": "Created {n} new cards.",
+      "backfillFailed": "Could not finish creating cards. Press again to continue; cards already created are kept.",
       "hideReviewed": "Hide reviewed words",
       "hideNever": "Never hide",
       "hideFor": "Hide for {text}",

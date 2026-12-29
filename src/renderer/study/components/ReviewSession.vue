@@ -15,6 +15,7 @@ import {
   enterCanRate,
   hintIsMeaning,
   isFixedBlank,
+  sayItHelps,
   suggestedRating
 } from '../clozeAttempt'
 import { formatInterval } from '../format'
@@ -24,7 +25,7 @@ import AuNote from './AuNote.vue'
 
 // Phiên ôn thẻ SRS với 4 dạng thẻ: nhận diện (lật thẻ), Việt→Anh (gõ từ), nghe-gõ, điền từ.
 // Gõ đáp án thì gợi ý mức chấm (đúng → Được, gần đúng → Khó, sai → Quên); phím 1–4 chấm, Enter chọn mức gợi ý,
-// R mở/đóng khung nói to, Z (hoặc U, Ctrl+Z) hoàn tác.
+// R mở/đóng khung nói to, X bỏ câu AI vừa hỏi, Z (hoặc U, Ctrl+Z) hoàn tác.
 // Thẻ điền từ: từ đã nhớ lâu chỉ hiện nghĩa, gõ sai được thử lại một lần; đã nhờ trợ giúp thì gợi ý tối đa "Khó".
 const emit = defineEmits<{ exit: []; changed: [] }>()
 
@@ -46,7 +47,7 @@ const answerInput = ref<HTMLInputElement>()
 const shownLetters = ref(1)
 /** Thẻ điền từ: đã dùng lượt thử lại */
 const retried = ref(false)
-/** Thẻ điền từ: đã bấm Gợi ý, nghe câu trước khi trả lời, hoặc phải thử lại */
+/** Trước khi trả lời đã bấm Gợi ý, nghe câu, phải thử lại (thẻ điền từ), hoặc nghe/xem từ ở khung "nói to" */
 const helped = ref(false)
 /** Thẻ nhận diện có trắc nghiệm: lựa chọn đã bấm; mở khung "nói to" (tuỳ chọn) */
 const picked = ref<number | null>(null)
@@ -155,12 +156,23 @@ const { state: dropState, ...sentenceDrop } = createSentenceDrop((id) =>
   invoke('study:drop-sentence', { id })
 )
 
+/** "Bỏ câu này": chỉ sau khi trả lời, thẻ đang hỏi bằng câu AI */
+function dropSentence(): void {
+  const id = aiSentence.value?.sentenceId
+  if (id && revealed.value) void sentenceDrop.drop(id)
+}
+
+/** Khung "nói to" đọc hoặc hiện từ trước khi trả lời thì tính là trợ giúp */
+function onSayIt(event: 'listen' | 'scored'): void {
+  if (card.value && !revealed.value && sayItHelps(card.value.direction, event)) helped.value = true
+}
+
 /** Đưa con trỏ về ô gõ khi thẻ còn chờ gõ (đang ở nút khác thì chữ gõ tiếp sẽ thành phím tắt) */
 function focusAnswer(): void {
   if (typing.value && !revealed.value) void nextTick(() => answerInput.value?.focus())
 }
 
-/** Mức chấm gợi ý: đúng → Được (thẻ điền từ đã nhờ trợ giúp → Khó), gần đúng → Khó, sai hoặc bỏ cuộc → Quên */
+/** Mức chấm gợi ý: đúng → Được (đã nhờ trợ giúp → Khó), gần đúng → Khó, sai hoặc bỏ cuộc → Quên */
 const suggested = computed<StudyRating | null>(() =>
   suggestedRating(checked.value, {
     helped: helped.value,
@@ -309,6 +321,9 @@ function onKeyDown(e: KeyboardEvent): void {
   if (e.ctrlKey) return
   // Đang dùng khung "nói to": phím Space/Enter/số thuộc về các nút trong khung đó
   if ((e.target as HTMLElement | null)?.closest?.('.speak-panel')) return
+  // Đã Tab tới "Bỏ câu này" (bấm chuột không đưa focus vào nút): Space/Enter bấm nút, không chấm thẻ
+  const onDrop = (e.target as HTMLElement | null)?.closest?.('.drop:not(:disabled)')
+  if (onDrop && (e.key === ' ' || e.key === 'Enter')) return
   const inInput = (e.target as HTMLElement | null)?.tagName === 'INPUT'
   if (inInput && !revealed.value) return // đang gõ đáp án: Enter xử lý ở ô nhập
   if (e.key === ' ' || e.key === 'Enter') {
@@ -324,6 +339,8 @@ function onKeyDown(e: KeyboardEvent): void {
     else void rate(Number(e.key) as StudyRating)
   } else if (e.key.toLowerCase() === 'z' || e.key.toLowerCase() === 'u') {
     void undo()
+  } else if (e.key.toLowerCase() === 'x') {
+    if (!e.repeat) dropSentence()
   } else if (e.key.toLowerCase() === 'r' && !inInput) {
     speakOpen.value = !speakOpen.value
   }
@@ -567,7 +584,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeyDown))
             class="btn btn--sm drop"
             :disabled="dropState !== 'idle'"
             @mousedown.prevent
-            @click="sentenceDrop.drop(aiSentence.sentenceId)"
+            @click="dropSentence"
           >
             <UiIcon :name="dropState === 'dropped' ? 'check' : 'trash'" />
             {{
@@ -575,6 +592,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeyDown))
                 ? t('study.review.sentenceDropped')
                 : t('study.review.dropSentence')
             }}
+            <kbd v-if="dropState !== 'dropped'">X</kbd>
           </button>
           <div v-for="(ex, i) in card.examples" :key="i" class="example">
             <button type="button" class="btn btn--xs btn--icon" @click="speak(ex.en)">
@@ -639,7 +657,14 @@ onUnmounted(() => window.removeEventListener('keydown', onKeyDown))
           </button>
         </div>
         <div v-if="speakOpen" class="speak-panel">
-          <SpeakPractice :key="card.cardId" :expected="card.lemma" can-listen phonemes />
+          <SpeakPractice
+            :key="card.cardId"
+            :expected="card.lemma"
+            can-listen
+            phonemes
+            @listen="onSayIt('listen')"
+            @scored="onSayIt('scored')"
+          />
         </div>
       </div>
     </template>

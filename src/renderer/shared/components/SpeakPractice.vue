@@ -34,7 +34,11 @@ const props = defineProps<{
   /** Giao diện cho bé: kết quả chỉ là sao + lời khen (không hiện ký hiệu âm vị/mẹo) */
   kids?: boolean
 }>()
-const emit = defineEmits<{ scored: [score: SpeechScore, heard: string] }>()
+const emit = defineEmits<{
+  scored: [score: SpeechScore, heard: string]
+  /** Người học bấm nghe mẫu */
+  listen: []
+}>()
 
 const { t } = useI18n()
 const stt = useStt()
@@ -88,6 +92,11 @@ const tips = computed(() => {
 const kidsStars = computed(() =>
   score.value?.verdict === 'great' ? 3 : score.value?.verdict === 'good' ? 2 : 1
 )
+
+function listenSample(): void {
+  emit('listen')
+  speak(props.expected, undefined, 0.9)
+}
 
 async function toggle(): Promise<void> {
   if (busy.value) return
@@ -174,7 +183,7 @@ function retry(): void {
           type="button"
           class="btn"
           :disabled="recording || busy"
-          @click="speak(expected, undefined, 0.9)"
+          @click="listenSample"
         >
           <UiIcon name="volume" /> {{ t('speech.listenSample') }}
         </button>

@@ -1346,6 +1346,29 @@ describe('thẻ ôn tập nhiều hướng', () => {
     expect(undone.cloze).toEqual(before.cloze)
   })
 
+  it('hoàn tác thẻ nhận diện được hỏi kiểu điền từ hiện lại đúng kiểu và câu đó, kể cả khi chấm lại', () => {
+    onlyCloze()
+    c.settings.set('review.dirCloze', false)
+    const context = 'I go to school with a good book.'
+    saveAndGraduate('go', context)
+    saveAndGraduate('book', context)
+    clock.advance(60 * DAY)
+    const first = c.study.next().card!
+    expect(first.direction).toBe('en_vi')
+    c.study.rate(first.cardId, 3, 1000)
+    const asked = c.study.next().card!
+    expect(asked.direction).toBe('cloze')
+
+    for (let i = 0; i < 2; i++) {
+      c.study.rate(asked.cardId, 3, 1000)
+      c.study.next()
+      const undone = c.study.undo().card!
+      expect(undone.cardId).toBe(asked.cardId)
+      expect(undone.direction).toBe('cloze')
+      expect(undone.cloze).toEqual(asked.cloze)
+    }
+  })
+
   it('gọi next() hai lần khi chưa chấm ra cùng một câu', () => {
     onlyCloze()
     saveAndGraduate('book', 'We read a good book every night.')

@@ -885,6 +885,18 @@ describe('lưu lại từ đã xoá', () => {
     leaveOldRows()
   })
 
+  it('xoá từ thì xoá luôn câu đã lưu ở mọi thẻ của từ', () => {
+    expect(contexts()).toEqual([null, null])
+  })
+
+  it('đặt lại tiến độ rồi xoá từ: thẻ phụ đã gỡ trước đó cũng không giữ câu', () => {
+    learn('bank', S1)
+    c.study.resetWord('word:en:bank')
+    expect(contexts()).toEqual([S1, null]) // từ còn trong sổ nên thẻ gốc giữ câu
+    c.study.removeWord('word:en:bank')
+    expect(contexts()).toEqual([null, null])
+  })
+
   it('lưu lại từ câu khác: thẻ, thẻ phụ và dữ liệu gửi đi chỉ còn câu mới, dòng cũ bị xoá', async () => {
     learn('bank', BANK)
     expect(contexts()).toEqual([BANK, BANK])
@@ -913,7 +925,7 @@ describe('lưu lại từ đã xoá', () => {
       'chặn xoá'
     )
     expect(c.study.words()).toEqual([])
-    expect(contexts()).toEqual([S1, S1])
+    expect(contexts()).toEqual([null, null])
     expect(savedRows()).toHaveLength(1)
   })
 })

@@ -166,7 +166,7 @@ Mã PIN phụ huynh không nằm ở bảng riêng: lưu dạng `{salt, hash}` �
 | content_id | `word:en:apple` hoặc `phrase:<nhóm>:<băm câu>` (mẫu câu Phrasebook, đã dùng) hoặc `custom:<uuid>` |
 | direction | `en_vi`/`vi_en`/`audio_en`/`cloze`/`audio_picture` |
 | custom_front, custom_back | TEXT NULL — thẻ người dùng tự tạo |
-| context_sentence | TEXT NULL — câu gốc khi lưu từ lúc dịch |
+| context_sentence | TEXT NULL — câu gốc khi lưu từ lúc dịch. Thẻ đã xoá mềm luôn là NULL: xoá từ và gỡ thẻ phụ đều xoá câu; migration 0015 (2026-12-29) xoá câu còn sót ở các thẻ đã xoá trước đó |
 | due | INTEGER | thời điểm đến hạn |
 | stability, difficulty | REAL | FSRS |
 | elapsed_days, scheduled_days, reps, lapses | INTEGER | FSRS |
